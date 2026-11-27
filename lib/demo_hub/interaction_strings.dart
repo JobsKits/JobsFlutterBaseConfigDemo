@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:jobs_demo_foundation/jobs_demo_foundation.dart';
 
 String interactionTr(BuildContext context, String key) {

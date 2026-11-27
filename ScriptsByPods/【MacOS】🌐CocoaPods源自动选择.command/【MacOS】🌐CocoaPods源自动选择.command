@@ -333,96 +333,20 @@ jobs_terminal_style_bootstrap "$0" "$@"
 # <<< Jobs terminal style protection v1 <<<
 
 # JOBS_INPUT_CHOICE_STYLE_BEGIN
-# 只展示提示选项；不读取答案、不改变默认值、返回码或业务环境。
+# 控制码只发送到支持样式的终端。
 jobs_prompt_color_ready() {
   [ -z "${NO_COLOR+x}" ] && [ -n "${TERM:-}" ] && [ "${TERM:-}" != dumb ] &&
-    [ "${PLAIN_OUTPUT:-0}" != 1 ] && [ "${IS_SOURCETREE_RUNTIME:-0}" != 1 ]
+    [ "${PLAIN_OUTPUT:-0}" != 1 ] && [ "${IS_SOURCETREE_RUNTIME:-0}" != 1 ] &&
+    ! /usr/bin/env | LC_ALL=C /usr/bin/grep -qiE '^(SOURCETREE|SOURCE_TREE)'
 }
-# 原生 awk 分段着色；任意/非空输入优先，括号内外沿用同一个选项。
+# 提示整段红色加粗，普通输出保留原有样式。
 jobs_prompt_format() {
-  /usr/bin/awk -v color="${1:-0}" -v lines="${2:-0}" -v keep="${3:-0}" '
-    function typedEnter(value, start, prefix) {
-      prefix = substr(value, 1, start - 1)
-      gsub(/[“”‘’「」『』"]/, "", prefix)
-      gsub(sprintf("%c", 39), "", prefix)
-      if (prefix ~ /(空格|[Ss][Pp][Aa][Cc][Ee])[[:space:]]*(后|再|并|[Tt][Hh][Ee][Nn])?[[:space:]]*$/) return 1
-      return prefix ~ /(输入|键入|填写|[Tt]ype)[^；;|]*[[:alnum:]_+-]+[[:space:]]*(后|再|并)?[[:space:]]*$/
-    }
-    function greenPosition(value, token, start) {
-      if (match(value, /(直接|仅|只需|只|按下|按)?[[:space:]]*(回车|回車)/)) {
-        start = RSTART
-        return typedEnter(value, start) ? 0 : start
-      }
-      if (!match(value, /(^|[^[:alnum:]_])([Ee][Nn][Tt][Ee][Rr]|[Rr][Ee][Tt][Uu][Rr][Nn])([^[:alnum:]_]|$)/)) return 0
-      start = RSTART
-      token = substr(value, RSTART, RLENGTH)
-      match(token, /[Ee][Nn][Tt][Ee][Rr]|[Rr][Ee][Tt][Uu][Rr][Nn]/)
-      start += RSTART - 1
-      return typedEnter(value, start) ? 0 : start
-    }
-    function segment(value, inherited, start, kind, prefix, body, red, green, connector, left, right, splitAt) {
-      if (value == "") return value
-      kind = inherited
-      start = 1
-      if (!kind) {
-        if (match(value, /(输入)?(任意|任何)(非空)?(字符|内容|输入|键)|非空(字符|内容|输入)?|其它输入|其他输入|[Tt]ype (anything|any[^ ]*)|[Pp]ress any key/)) {
-          red = RSTART
-        }
-        green = greenPosition(value)
-        if (red && green && green < red) {
-          left = substr(value, 1, red - 1)
-          right = substr(value, red)
-          connector = ""
-          if (match(left, /(或者|或)[[:space:]]*$/)) {
-            connector = substr(left, RSTART)
-            left = substr(left, 1, RSTART - 1)
-          }
-          return segment(left, 0) connector segment(right, 31)
-        }
-        if (red && green && red < green && match(value, /或[[:space:]]*(直接|仅|只需|只|按下|按)?(回车|回車)/)) {
-          splitAt = RSTART
-          return segment(substr(value, 1, splitAt - 1), 31) "或" segment(substr(value, splitAt + length("或")), 0)
-        }
-        if (red) {
-          kind = 31
-          start = red
-        } else if (green) {
-          kind = 32
-          start = green
-        }
-      }
-      if (!kind || !color) return value
-      prefix = substr(value, 1, start - 1)
-      body = substr(value, start)
-      return prefix esc "[1;" kind "m" body esc "[0m"
-    }
-    function render(value, output, part, boundary, inherited, kind, consumed, depth, original) {
-      original = value
-      gsub(esc "\\[[0-9;]*m", "", value)
-      if (color && keep && !greenPosition(value) && value !~ /(任意|任何|非空|其它输入|其他输入|[Tt]ype (anything|any[^ ]*)|[Pp]ress any key)/) return original
-      output = ""
-      inherited = 0
-      depth = 0
-      while (match(value, /[；;\/|，,、？?：:=＝（）()\[\]【】]/)) {
-        part = substr(value, 1, RSTART - 1)
-        boundary = substr(value, RSTART, RLENGTH)
-        consumed = RSTART + RLENGTH
-        output = output segment(part, inherited) boundary
-        if (boundary ~ /[（(\[【]/) {
-          depth++
-          if (part ~ /(任意|任何|非空|其它输入|其他输入|[Tt]ype (anything|any[^ ]*)|[Pp]ress any key)/) inherited = 31
-          else if (greenPosition(part)) inherited = 32
-        } else if (boundary ~ /[）)\]】]/) {
-          if (depth) depth--
-        } else if (boundary ~ /[：:=＝]/) {
-          if (!inherited) {
-            if (part ~ /(任意|任何|非空|其它输入|其他输入)/) inherited = 31
-            else if (greenPosition(part)) inherited = 32
-          }
-        } else if (!depth) inherited = 0
-        value = substr(value, consumed)
-      }
-      return output segment(value, inherited)
+  /usr/bin/awk -v color="${1:-0}" -v lines="${2:-0}" -v role="${3:-prompt}" '
+    function render(value) {
+      if (color && role == "display") return value
+      gsub(esc "\\[[0-?]*[ -/]*[@-~]", "", value)
+      if (color && role == "prompt" && value != "") return esc "[1;31m" value esc "[0m"
+      return value
     }
     BEGIN { esc = sprintf("%c", 27); first = 1 }
     {
@@ -455,17 +379,19 @@ jobs_prompt_render() {
 jobs_prompt_stream() {
   local jobs_prompt_color=0
   if [ -t 1 ] && jobs_prompt_color_ready; then jobs_prompt_color=1; fi
-  jobs_prompt_format "$jobs_prompt_color" 1 1
+  jobs_prompt_format "$jobs_prompt_color" 1 display
 }
 # 显示管道保留原末尾换行；只删除本轮追加的最后一个结束标记。
 jobs_prompt_filter() {
   local jobs_prompt_color=0
   if [ -t 1 ] && jobs_prompt_color_ready; then jobs_prompt_color=1; fi
-  { /bin/cat; printf '\001'; } | jobs_prompt_format "$jobs_prompt_color" 2 1
+  { /bin/cat; printf '\001'; } | jobs_prompt_format "$jobs_prompt_color" 2 "${1:-display}"
 }
 # 仅包装原 printf/echo/print 展示，原参数、尾换行与显示命令退出码保持不变。
 jobs_prompt_output() {
   local jobs_prompt_status=0 jobs_prompt_stderr=0 jobs_prompt_arg="" jobs_prompt_previous=""
+  local jobs_prompt_role=plain
+  if [ -t 0 ]; then jobs_prompt_role=prompt; fi
   if [ "${1:-}" = print ]; then
     for jobs_prompt_arg in "$@"; do
       case "$jobs_prompt_arg" in -?*u2*|-u2) jobs_prompt_stderr=1 ;; esac
@@ -476,22 +402,22 @@ jobs_prompt_output() {
   fi
   if [ -n "${ZSH_VERSION:-}" ]; then
     if [ "$jobs_prompt_stderr" = 1 ]; then
-      "$@" 2>&1 | jobs_prompt_filter >&2
+      "$@" 2>&1 | jobs_prompt_filter "$jobs_prompt_role" >&2
       jobs_prompt_status=$(( ${pipestatus[1]} != 0 ? ${pipestatus[1]} : ${pipestatus[2]} ))
     else
-      "$@" | jobs_prompt_filter
+      "$@" | jobs_prompt_filter "$jobs_prompt_role"
       jobs_prompt_status=$(( ${pipestatus[1]} != 0 ? ${pipestatus[1]} : ${pipestatus[2]} ))
     fi
   elif [ -n "${BASH_VERSION:-}" ]; then
-    "$@" | jobs_prompt_filter
+    "$@" | jobs_prompt_filter "$jobs_prompt_role"
     jobs_prompt_status=$(( ${PIPESTATUS[0]} != 0 ? ${PIPESTATUS[0]} : ${PIPESTATUS[1]} ))
   else
-    "$@" | jobs_prompt_filter
+    "$@" | jobs_prompt_filter "$jobs_prompt_role"
     jobs_prompt_status=$?
   fi
   return "$jobs_prompt_status"
 }
-# 仅替换日志 primitive 的 tee：磁盘同步追加纯文，终端保留非选项原色。
+# 仅替换日志 primitive 的 tee：磁盘同步追加纯文，终端保留普通日志原色。
 jobs_prompt_tee() {
   local jobs_prompt_log="$1" jobs_prompt_line="" jobs_prompt_newline=0
   while :; do
@@ -563,9 +489,9 @@ show_script_intro_and_wait() {
   for intro_row in "${(@f)INTRO_TEXT}"; do
     (( row_number += 1 ))
     if (( row_number == 1 )); then
-      jobs_prompt_output intro_line title "$intro_row"
+      intro_line title "$intro_row"
     else
-      jobs_prompt_output intro_line body "$intro_row"
+      intro_line body "$intro_row"
     fi
   done
   if (( help_entry == 1 )); then
@@ -667,7 +593,15 @@ configure_probe() {
   read_timeout JOBS_SPECS_CONNECT_TIMEOUT "${JOBS_SPECS_CONNECT_TIMEOUT:-2}"
   CONNECT_TIMEOUT="$REPLY"
   (( CONNECT_TIMEOUT > PROBE_TIMEOUT )) && CONNECT_TIMEOUT="$PROBE_TIMEOUT"
-  SAMPLE_PATH="${JOBS_SPECS_SAMPLE_PATH:-Specs/a/7/5/AFNetworking/4.0.1/AFNetworking.podspec.json}"
+  SAMPLE_PATH="${JOBS_SPECS_SAMPLE_PATH:-}"
+  FALLBACK_URL="${JOBS_SPECS_FALLBACK_URL:-$CDN_URL}"
+  if ! is_specs_url "$FALLBACK_URL"; then
+    log_message '✖ JOBS_SPECS_FALLBACK_URL 必须是两种官方源之一。'
+    exit 2
+  fi
+}
+# 所有样本走同一相对路径及文件名校验。
+validate_sample_path() {
   if [[ ! "$SAMPLE_PATH" =~ '^Specs/[0-9a-f]/[0-9a-f]/[0-9a-f]/[A-Za-z0-9_.+-]+/[A-Za-z0-9_.+-]+/[A-Za-z0-9_.+-]+[.]podspec[.]json$' || "$SAMPLE_PATH" == *'..'* ]]; then
     log_message '✖ JOBS_SPECS_SAMPLE_PATH 必须是 Specs 下的 podspec 相对路径，且不能包含路径穿越或 URL 参数。'
     exit 2
@@ -680,12 +614,6 @@ configure_probe() {
     log_message '✖ podspec 文件名与 pod 目录名不匹配。'
     exit 2
   fi
-  FALLBACK_URL="${JOBS_SPECS_FALLBACK_URL:-$CDN_URL}"
-  if ! is_specs_url "$FALLBACK_URL"; then
-    log_message '✖ JOBS_SPECS_FALLBACK_URL 必须是两种官方源之一。'
-    exit 2
-  fi
-  log_message "ℹ 模式：$SOURCE_MODE；同一探测样本：$SAMPLE_PATH；每个候选整体限时：${PROBE_TIMEOUT}s。"
 }
 # 只发现并验证本次需要的现有工具，不安装工具或改写 PATH。
 check_environment() {
@@ -813,7 +741,7 @@ run_bounded_candidate() {
   probe_candidate "$candidate" &
   local worker_pid=$!
   (
-    /bin/sleep "$PROBE_TIMEOUT"
+    /bin/sleep "$PROBE_TIMEOUT" || exit 0
     print -r -- "候选整体超过 ${PROBE_TIMEOUT}s，已终止 HTTP/Git 子进程。" > "$WORK_DIR/$candidate.timeout"
     terminate_process_tree "$worker_pid"
   ) &
@@ -828,6 +756,35 @@ run_bounded_candidate() {
     return 1
   fi
   return "$candidate_result"
+}
+# 无显式或锁定样本时，从官方分片索引选择一个稳定版本，两源继续验证同一份 podspec。
+discover_sample_path() {
+  [[ -n "$CURL_BIN" ]] || return 1
+  local index_url='' version=''
+  local index_timeout=$(( CONNECT_TIMEOUT < 2 ? CONNECT_TIMEOUT : 2 ))
+  for index_url in \
+    'https://cdn.cocoapods.org/all_pods_versions_a_7_5.txt' \
+    'https://cocoapods.github.io/cdn.cocoapods.org/all_pods_versions_a_7_5.txt'; do
+    "$CURL_BIN" -q --silent --show-error --fail --location \
+      --proto '=https' --proto-redir '=https' --connect-timeout "$index_timeout" \
+      --max-time "$index_timeout" --max-filesize 4194304 \
+      --output "$WORK_DIR/pod-versions.txt" "$index_url" 2> "$WORK_DIR/pod-versions.error" || continue
+    version="$(/usr/bin/awk -F/ '
+      $1 == "AFNetworking" {
+        rows++
+        for (i = 2; i <= NF; i++) {
+          sub(/\r$/, "", $i)
+          if ($i ~ /^[0-9]+([.][0-9]+)+$/) version = $i
+        }
+      }
+      END { if (rows == 1 && version != "") print version }
+    ' "$WORK_DIR/pod-versions.txt")"
+    if [[ -n "$version" ]]; then
+      SAMPLE_PATH="Specs/a/7/5/AFNetworking/$version/AFNetworking.podspec.json"
+      return 0
+    fi
+  done
+  return 1
 }
 # 同时探测两个候选，不让前一项失败的等待时间串行累加。
 probe_sources() {
@@ -907,8 +864,14 @@ run_selection_workflow() {
   trap 'handle_signal INT' INT
   trap 'handle_signal TERM' TERM
   create_probe_workspace # 为本次网络请求创建可安全回收的专属目录。
-  probe_sources # 同时实测两个官方源，墙钟超时后终止传输进程树。
-  report_probe_results # 汇总可用性与同一 podspec 的下载耗时。
+  if [[ -n "$SAMPLE_PATH" ]] || discover_sample_path; then
+    validate_sample_path
+    log_message "ℹ 模式：$SOURCE_MODE；同一探测样本：$SAMPLE_PATH；每个候选整体限时：${PROBE_TIMEOUT}s。"
+    probe_sources # 同时实测两个官方源，墙钟超时后终止传输进程树。
+    report_probe_results # 汇总可用性与同一 podspec 的下载耗时。
+  else
+    log_message '⚠ 官方版本索引未提供可用样本，本次没有验证任何 podspec。'
+  fi
   select_source # 根据测量结果、指定模式与缓存回退规则选源。
   emit_selected_source # 输出唯一 URL 后随当前流程返回回收临时资源。
 }

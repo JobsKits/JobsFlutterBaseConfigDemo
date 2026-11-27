@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -106,11 +106,11 @@ void main() {
     await mount(tester);
     final clock = find.byKey(const ValueKey('floating-clock'));
     final origin = tester.getTopLeft(clock);
-    await dragClock(tester, clock, const Offset(340, 280));
+    await dragClock(tester, clock, const Offset(340, -280));
     await tester.pump();
     final moved = tester.getTopLeft(clock);
     final movedRect = tester.getRect(clock);
-    expect(moved.dy, greaterThan(origin.dy + 200));
+    expect(moved.dy, lessThan(origin.dy - 200));
     expect(
       movedRect.left == 8 ||
           movedRect.right == 792 ||

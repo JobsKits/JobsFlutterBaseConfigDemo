@@ -1,6 +1,6 @@
 // Match the Material API exported by the existing demo foundation.
 // ignore: deprecated_member_use
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:jobs_demo_foundation/jobs_demo_foundation.dart';
 
 String workflowTr(BuildContext context, String key) {

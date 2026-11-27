@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 import 'package:jobs_demo_foundation/jobs_demo_foundation.dart';
 
@@ -45,9 +45,11 @@ class LegacyGetDemoApp extends StatefulWidget {
     super.key,
     required this.title,
     required this.builder,
+    this.description,
   });
   final String title;
   final WidgetBuilder builder;
+  final String? description;
   @override
   State<LegacyGetDemoApp> createState() => _LegacyGetDemoAppState();
 }
@@ -80,35 +82,47 @@ class _LegacyGetDemoAppState extends State<LegacyGetDemoApp> {
     settings: settings,
     child: ListenableBuilder(
       listenable: settings,
-      builder: (_, __) => GetMaterialApp(
-        debugShowCheckedModeBanner: false,
-        title: widget.title,
-        theme: jobsDemoTheme(Brightness.light),
-        darkTheme: jobsDemoTheme(Brightness.dark),
-        themeMode: settings.themeMode,
-        locale: settings.locale,
-        supportedLocales: jobsDemoLocales,
-        localizationsDelegates: jobsDemoLocalizationDelegates,
-        home: Builder(
-          builder: (context) => Scaffold(
-            body: widget.builder(context),
-            bottomNavigationBar: SafeArea(
-              top: false,
-              child: TextButton(
-                onPressed: () => showModalBottomSheet<void>(
-                  context: context,
-                  isScrollControlled: true,
-                  builder: (_) => JobsDemoScope(
-                    settings: settings,
-                    child: const JobsDemoSettingsPanel(),
+      builder: (context, _) {
+        final scale = JobsDemoScale.of(context);
+        final light = jobsDemoTheme(Brightness.light, scale: scale);
+        final dark = jobsDemoTheme(Brightness.dark, scale: scale);
+        return GetMaterialApp(
+          debugShowCheckedModeBanner: false,
+          title: widget.title,
+          theme: jobsLegacyTheme(light),
+          darkTheme: jobsLegacyTheme(dark),
+          themeMode: jobsLegacyThemeMode(settings.themeMode),
+          builder: (context, child) =>
+              jobsModernGetBuilder(context, child, light: light, dark: dark),
+          locale: settings.locale,
+          supportedLocales: jobsDemoLocales,
+          localizationsDelegates: jobsDemoLocalizationDelegates,
+          home: Builder(
+            builder: (context) => Scaffold(
+              body: widget.description == null
+                  ? widget.builder(context)
+                  : JobsDemoDescription(
+                      text: widget.description!,
+                      child: Builder(builder: widget.builder),
+                    ),
+              bottomNavigationBar: SafeArea(
+                top: false,
+                child: TextButton(
+                  onPressed: () => showModalBottomSheet<void>(
+                    context: context,
+                    isScrollControlled: true,
+                    builder: (_) => JobsDemoScope(
+                      settings: settings,
+                      child: const JobsDemoSettingsPanel(),
+                    ),
                   ),
+                  child: Text(tr(context, '演示设置')),
                 ),
-                child: Text(tr(context, '演示设置')),
               ),
             ),
           ),
-        ),
-      ),
+        );
+      },
     ),
   );
 }

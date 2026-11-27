@@ -3,12 +3,13 @@ import 'dart:async';
 import 'legacy_strings.dart';
 export 'legacy_strings.dart';
 
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:jobs_demo_foundation/jobs_demo_foundation.dart';
+import 'package:jobs_flutter_base_config/utils/jobs_image_placeholder.dart';
 import 'package:jobs_runners/jobs_runners.dart';
 
 const _captureKey = #jobsLegacyAppCapture;
@@ -25,6 +26,7 @@ void legacyCaptureApp(Widget page) {
 void launchLegacyStandalone(
   Function action, {
   required String title,
+  String? description,
   bool supportsWeb = true,
   List<TargetPlatform>? supportedPlatforms,
 }) {
@@ -35,6 +37,7 @@ void launchLegacyStandalone(
       home: LegacyLaunchPage(
         action: action,
         title: title,
+        description: description,
         supportsWeb: supportsWeb,
         supportedPlatforms: supportedPlatforms,
       ),
@@ -47,12 +50,14 @@ class LegacyLaunchPage extends StatefulWidget {
     super.key,
     required this.action,
     required this.title,
+    this.description,
     this.onDispose,
     this.supportsWeb = true,
     this.supportedPlatforms,
   });
   final Function action;
   final String title;
+  final String? description;
   final VoidCallback? onDispose;
   final bool supportsWeb;
   final List<TargetPlatform>? supportedPlatforms;
@@ -189,23 +194,27 @@ class _LegacyLaunchPageState extends State<LegacyLaunchPage> {
 
   @override
   Widget build(BuildContext context) {
+    final scale = JobsDemoScale.of(context);
     legacyDisplayLocale =
         Localizations.maybeLocaleOf(context) ??
         JobsDemoScope.maybeOf(context)?.locale ??
         const Locale('zh');
-    if (!allowed)
+    if (!allowed) {
       return Scaffold(
-        appBar: JobsDemoAppBar(title: LegacyText(widget.title)),
+        appBar: JobsDemoAppBar(
+          title: LegacyText(widget.title),
+          description: widget.description,
+        ),
         body: Center(
           child: Padding(
-            padding: const EdgeInsets.all(24),
+            padding: EdgeInsets.all(scale.width(24)),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Icon(Icons.devices, size: 48),
-                const SizedBox(height: 16),
+                Icon(Icons.devices, size: scale.radius(48)),
+                SizedBox(height: scale.height(16)),
                 Text(tr(context, '当前平台不支持此设备功能')),
-                const SizedBox(height: 16),
+                SizedBox(height: scale.height(16)),
                 Text(
                   widget.supportedPlatforms?.map((e) => e.name).join(' / ') ??
                       '',
@@ -219,16 +228,24 @@ class _LegacyLaunchPageState extends State<LegacyLaunchPage> {
           ),
         ),
       );
+    }
     if (root != null) {
       return ScreenUtilInit(
         designSize: const Size(1125, 2436),
         minTextAdapt: true,
         splitScreenMode: true,
-        builder: (context, _) => _LegacyRoot(root: root!, title: widget.title),
+        builder: (context, _) => _LegacyRoot(
+          root: root!,
+          title: widget.title,
+          description: widget.description,
+        ),
       );
     }
     return Scaffold(
-      appBar: JobsDemoAppBar(title: LegacyText(widget.title)),
+      appBar: JobsDemoAppBar(
+        title: LegacyText(widget.title),
+        description: widget.description,
+      ),
       body: Column(
         children: [
           if (loading) const LinearProgressIndicator(),
@@ -244,11 +261,11 @@ class _LegacyLaunchPageState extends State<LegacyLaunchPage> {
                 ? Center(child: Text(tr(context, loading ? '运行中' : '无数据')))
                 : SelectionArea(
                     child: ListView(
-                      padding: const EdgeInsets.all(16),
+                      padding: EdgeInsets.all(scale.width(16)),
                       children: [
                         for (final line in logs)
                           Padding(
-                            padding: const EdgeInsets.only(bottom: 8),
+                            padding: EdgeInsets.only(bottom: scale.height(8)),
                             child: Text(line),
                           ),
                       ],
@@ -258,7 +275,7 @@ class _LegacyLaunchPageState extends State<LegacyLaunchPage> {
           SafeArea(
             top: false,
             child: Padding(
-              padding: const EdgeInsets.all(12),
+              padding: EdgeInsets.all(scale.width(12)),
               child: FilledButton(
                 onPressed: loading ? null : execute,
                 child: Text(tr(context, '开始')),
@@ -272,9 +289,14 @@ class _LegacyLaunchPageState extends State<LegacyLaunchPage> {
 }
 
 class _LegacyRoot extends StatelessWidget {
-  const _LegacyRoot({required this.root, required this.title});
+  const _LegacyRoot({
+    required this.root,
+    required this.title,
+    this.description,
+  });
   final Widget root;
   final String title;
+  final String? description;
   @override
   Widget build(BuildContext context) {
     legacyDisplayLocale =
@@ -309,7 +331,11 @@ class _LegacyRoot extends StatelessWidget {
     }
     return JobsDemoActionHost(
       child: Scaffold(
-        appBar: JobsDemoAppBar(title: LegacyText(title), actionHost: true),
+        appBar: JobsDemoAppBar(
+          title: LegacyText(title),
+          actionHost: true,
+          description: description,
+        ),
         body: SafeArea(child: page),
       ),
     );
@@ -360,12 +386,12 @@ class _LegacyAppBoundaryState extends State<LegacyAppBoundary> {
       currentBrightness = current.theme?.brightness;
     }
     if (previous is GetMaterialApp) {
-      previousMode = previous.themeMode;
+      previousMode = jobsModernThemeMode(previous.themeMode);
       previousLocale = previous.locale;
       previousBrightness = previous.theme?.brightness;
     }
     if (current is GetMaterialApp) {
-      currentMode = current.themeMode;
+      currentMode = jobsModernThemeMode(current.themeMode);
       currentLocale = current.locale;
       currentBrightness = current.theme?.brightness;
     }
@@ -407,6 +433,7 @@ class _LegacyAppBoundaryState extends State<LegacyAppBoundary> {
         JobsDemoScope.maybeOf(context)?.locale ??
         const Locale('zh');
     final settings = JobsDemoScope.maybeOf(context);
+    final scale = JobsDemoScale.of(context);
     navigation.settings = settings;
     final value = widget.app;
     if (value is MaterialApp) {
@@ -415,10 +442,10 @@ class _LegacyAppBoundaryState extends State<LegacyAppBoundary> {
         debugShowCheckedModeBanner: false,
         theme: settings == null
             ? value.theme ?? Theme.of(context)
-            : jobsDemoTheme(Brightness.light),
+            : jobsDemoTheme(Brightness.light, scale: scale),
         darkTheme: settings == null
             ? value.darkTheme ?? Theme.of(context)
-            : jobsDemoTheme(Brightness.dark),
+            : jobsDemoTheme(Brightness.dark, scale: scale),
         themeMode: settings?.themeMode ?? value.themeMode,
         locale:
             settings?.locale ??
@@ -483,12 +510,12 @@ class _LegacyAppBoundaryState extends State<LegacyAppBoundary> {
         navigatorKey: navigation.key,
         debugShowCheckedModeBanner: false,
         theme: settings == null
-            ? value.theme ?? Theme.of(context)
-            : jobsDemoTheme(Brightness.light),
+            ? jobsModernTheme(value.theme) ?? Theme.of(context)
+            : jobsDemoTheme(Brightness.light, scale: scale),
         darkTheme: settings == null
-            ? value.darkTheme ?? Theme.of(context)
-            : jobsDemoTheme(Brightness.dark),
-        themeMode: settings?.themeMode ?? value.themeMode,
+            ? jobsModernTheme(value.darkTheme) ?? Theme.of(context)
+            : jobsDemoTheme(Brightness.dark, scale: scale),
+        themeMode: settings?.themeMode ?? jobsModernThemeMode(value.themeMode),
         locale:
             settings?.locale ??
             Localizations.maybeLocaleOf(context) ??
@@ -509,10 +536,26 @@ class _LegacyAppBoundaryState extends State<LegacyAppBoundary> {
       );
     }
     if (value is CupertinoApp) {
+      const text = CupertinoTextThemeData();
+      TextStyle scaled(TextStyle style) =>
+          style.apply(fontSizeFactor: scale.factor);
       return CupertinoApp(
         navigatorKey: navigation.key,
         debugShowCheckedModeBanner: false,
-        theme: CupertinoThemeData(brightness: Theme.of(context).brightness),
+        theme: CupertinoThemeData(
+          brightness: Theme.of(context).brightness,
+          textTheme: text.copyWith(
+            textStyle: scaled(text.textStyle),
+            actionTextStyle: scaled(text.actionTextStyle),
+            actionSmallTextStyle: scaled(text.actionSmallTextStyle),
+            tabLabelTextStyle: scaled(text.tabLabelTextStyle),
+            navTitleTextStyle: scaled(text.navTitleTextStyle),
+            navLargeTitleTextStyle: scaled(text.navLargeTitleTextStyle),
+            navActionTextStyle: scaled(text.navActionTextStyle),
+            pickerTextStyle: scaled(text.pickerTextStyle),
+            dateTimePickerTextStyle: scaled(text.dateTimePickerTextStyle),
+          ),
+        ),
         locale: settings?.locale,
         supportedLocales: jobsDemoLocales,
         localizationsDelegates: [
@@ -577,6 +620,7 @@ Image legacyNetworkImage(
   excludeFromSemantics: excludeFromSemantics,
   filterQuality: filterQuality,
   matchTextDirection: matchTextDirection,
+  frameBuilder: jobsImageFrameBuilder,
   loadingBuilder: loadingBuilder,
   errorBuilder:
       errorBuilder ??

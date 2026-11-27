@@ -544,9 +544,9 @@ USE_COLOR=0
 CARGO_BIN=""
 RUSTUP_BIN=""
 INPUT_SHA=""
-ORT_VERSION="1.24.2"
-ORT_URL="https://download.onnxruntime.ai/pod-archive-onnxruntime-c-1.24.2.zip"
-ORT_SHA="f7100a992d2a8135168c8afd831e6a58b465349101982aa58b3e11d36e600b54"
+ORT_VERSION=""
+ORT_URL=""
+ORT_SHA=""
 typeset -a BUILD_TARGETS
 
 show_intro_and_authorize() {
@@ -652,7 +652,7 @@ verify_inputs() {
     [[ -n "$CARGO_BIN" ]] || CARGO_BIN="${CARGO_HOME:-$HOME/.cargo}/bin/cargo"
     RUSTUP_BIN="$(command -v rustup)"
     [[ -n "$RUSTUP_BIN" ]] || RUSTUP_BIN="${CARGO_HOME:-$HOME/.cargo}/bin/rustup"
-    [[ -x "$CARGO_BIN" && -x "$RUSTUP_BIN" ]] || { fail '需要Rust 1.92或更新版本及rustup，请先从https://rustup.rs准备工具链。'; return 1; }
+    [[ -x "$CARGO_BIN" && -x "$RUSTUP_BIN" ]] || { fail '缺少 Cargo 或 rustup。请按 Cargo.toml 的 rust-version 准备 Rust 工具链。'; return 1; }
     run_logged "$CARGO_BIN" --version || return 1
     [[ -f "$SOURCE_ROOT/Cargo.toml" && -f "$SOURCE_ROOT/Cargo.lock" && -f "$SOURCE_ROOT/src/lib.rs" && -f "$SOURCE_ROOT/include/JobsOCRCore.h" ]] || { fail 'Source/JobsOCR源码包不完整。'; return 1; }
     [[ -f "$SOURCE_ROOT/tests/core_contract.rs" && -f "$SOURCE_ROOT/tests/layout_contract.rs" && -f "$SOURCE_ROOT/tests/lm_contract.rs" ]] || { fail '源码包缺少可独立运行的测试。'; return 1; }
@@ -678,6 +678,21 @@ acquire_lock() {
     print -r -- "$$" > "$LOCK_DIR/owner" || return 1
     LOCK_HELD=1
     STAGING_ROOT="$(mktemp -d "$CACHE_ROOT/staging.XXXXXXXX")" || return 1
+}
+
+read_ort_manifest() {
+    local manifest="$SDK_ROOT/Source/ONNXRuntime.json"
+    [[ -f "$manifest" && ! -L "$manifest" ]] || { fail '缺少本项目的 ONNX Runtime 清单。'; return 1; }
+    ORT_VERSION="$(/usr/bin/plutil -extract version raw -o - "$manifest")" &&
+    ORT_URL="$(/usr/bin/plutil -extract url raw -o - "$manifest")" &&
+    ORT_SHA="$(/usr/bin/plutil -extract sha256 raw -o - "$manifest")" ||
+        { fail '无法读取 ONNX Runtime 清单的版本、地址或 SHA256。'; return 1; }
+    if [[ ! "$ORT_VERSION" =~ '^[0-9]+\.[0-9]+\.[0-9]+$' ||
+          "$ORT_URL" != "https://download.onnxruntime.ai/pod-archive-onnxruntime-c-$ORT_VERSION.zip" ||
+          ! "$ORT_SHA" =~ '^[0-9a-f]{64}$' ]]; then
+        fail 'ONNX Runtime 清单的稳定版本、官方归档地址或 SHA256 无效。'
+        return 1
+    fi
 }
 
 prepare_runtime() {
@@ -845,6 +860,7 @@ main() {
     (( authorization_code == 0 )) || return "$authorization_code"
     initialize_runtime || return 1 # 按脚本实际位置解析SDK及本次日志。
     verify_inputs || return 1 # 核对完整源码、Apple工具及Rust目标。
+    read_ort_manifest || return 1
     (( CHECK_ONLY )) && return 0
     acquire_lock || return 1 # 独占构建缓存并保留失败证据。
     calculate_input_sha || return 1 # 缓存同时绑定源码、构建器和目标集合。

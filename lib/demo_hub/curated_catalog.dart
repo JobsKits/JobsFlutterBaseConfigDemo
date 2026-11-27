@@ -1,22 +1,22 @@
 import 'legacy_catalog.dart';
-import '../demos/圆弧拖动进度/圆弧拖动进度.dart';
-import '../demos/迟滞霓虹滑块/迟滞霓虹滑块.dart';
-import '../demos/透视螺旋列表/透视螺旋列表.dart';
-import '../demos/矩阵坐标实验/矩阵坐标实验.dart';
-import '../demos/粒子形态实验/粒子形态实验.dart';
-import '../demos/几何表面实验/几何表面实验.dart';
-import '../demos/聊天阅读锚点/聊天阅读锚点.dart';
-import '../demos/同轴滚动接力/同轴滚动接力.dart';
-import '../demos/可拖面板吸顶列表/可拖面板吸顶列表.dart';
-import '../demos/麦位互动与声浪/麦位互动与声浪.dart';
-import '../demos/礼物双槽连击/礼物双槽连击.dart';
-import '../demos/代码变更审阅/代码变更审阅.dart';
-import '../demos/实时报价确认/实时报价确认.dart';
-import '../demos/通知处理收件箱/通知处理收件箱.dart';
-import '../demos/多来源额度归集/多来源额度归集.dart';
-import '../demos/片段着色器实验室/片段着色器实验室.dart';
-import '../demos/贝塞尔纸张翻页/贝塞尔纸张翻页.dart';
-import '../demos/八向取景画廊/八向取景画廊.dart';
+import '../demos/Demo@圆弧拖动进度/圆弧拖动进度.dart';
+import '../demos/Demo@迟滞霓虹滑块/迟滞霓虹滑块.dart';
+import '../demos/Demo@透视螺旋列表/透视螺旋列表.dart';
+import '../demos/Demo@矩阵坐标实验/矩阵坐标实验.dart';
+import '../demos/Demo@粒子形态实验/粒子形态实验.dart';
+import '../demos/Demo@几何表面实验/几何表面实验.dart';
+import '../demos/Demo@聊天阅读锚点/聊天阅读锚点.dart';
+import '../demos/Demo@同轴滚动接力/同轴滚动接力.dart';
+import '../demos/Demo@可拖面板吸顶列表/可拖面板吸顶列表.dart';
+import '../demos/Demo@麦位互动与声浪/麦位互动与声浪.dart';
+import '../demos/Demo@礼物双槽连击/礼物双槽连击.dart';
+import '../demos/Demo@代码变更审阅/代码变更审阅.dart';
+import '../demos/Demo@实时报价确认/实时报价确认.dart';
+import '../demos/Demo@通知处理收件箱/通知处理收件箱.dart';
+import '../demos/Demo@多来源额度归集/多来源额度归集.dart';
+import '../demos/Demo@片段着色器实验室/片段着色器实验室.dart';
+import '../demos/Demo@贝塞尔纸张翻页/贝塞尔纸张翻页.dart';
+import '../demos/Demo@八向取景画廊/八向取景画廊.dart';
 
 /// 四个来源经去重后的独立实现；源仓库与私库不参与运行时依赖。
 final curatedDemos = <LegacyDemoEntry>[
@@ -24,7 +24,8 @@ final curatedDemos = <LegacyDemoEntry>[
     id: 'curated-arc',
     title: '圆弧拖动进度',
     group: '几何与粒子',
-    sourcePath: 'lib/demos/圆弧拖动进度/圆弧拖动进度.dart',
+    sourcePath: 'lib/demos/Demo@圆弧拖动进度/圆弧拖动进度.dart',
+    description: curatedArcDescription,
     builder: (_) => const ArcProgressPage(),
     tags: ['arc', 'gesture', 'GSY'],
   ),
@@ -32,7 +33,8 @@ final curatedDemos = <LegacyDemoEntry>[
     id: 'curated-hysteresis',
     title: '迟滞霓虹滑块',
     group: '几何与粒子',
-    sourcePath: 'lib/demos/迟滞霓虹滑块/迟滞霓虹滑块.dart',
+    sourcePath: 'lib/demos/Demo@迟滞霓虹滑块/迟滞霓虹滑块.dart',
+    description: curatedHysteresisDescription,
     builder: (_) => const HysteresisSliderPage(),
     tags: ['hysteresis', 'slider', 'GSY'],
   ),
@@ -40,7 +42,8 @@ final curatedDemos = <LegacyDemoEntry>[
     id: 'curated-spiral',
     title: '透视螺旋列表',
     group: '几何与粒子',
-    sourcePath: 'lib/demos/透视螺旋列表/透视螺旋列表.dart',
+    sourcePath: 'lib/demos/Demo@透视螺旋列表/透视螺旋列表.dart',
+    description: curatedSpiralDescription,
     builder: (_) => const PerspectiveSpiralPage(),
     tags: ['3D', 'perspective', 'GSY'],
   ),
@@ -48,7 +51,8 @@ final curatedDemos = <LegacyDemoEntry>[
     id: 'curated-matrix',
     title: '矩阵坐标实验',
     group: '几何与粒子',
-    sourcePath: 'lib/demos/矩阵坐标实验/矩阵坐标实验.dart',
+    sourcePath: 'lib/demos/Demo@矩阵坐标实验/矩阵坐标实验.dart',
+    description: curatedMatrixDescription,
     builder: (_) => const MatrixCoordinatesPage(),
     tags: ['matrix', 'inverse', 'canvas'],
   ),
@@ -56,7 +60,8 @@ final curatedDemos = <LegacyDemoEntry>[
     id: 'curated-particles',
     title: '粒子形态实验',
     group: '几何与粒子',
-    sourcePath: 'lib/demos/粒子形态实验/粒子形态实验.dart',
+    sourcePath: 'lib/demos/Demo@粒子形态实验/粒子形态实验.dart',
+    description: curatedParticlesDescription,
     builder: (_) => const ParticleShapesPage(),
     tags: ['particles', 'Fibonacci', 'Lorenz', 'Aizawa'],
   ),
@@ -64,7 +69,8 @@ final curatedDemos = <LegacyDemoEntry>[
     id: 'curated-surfaces',
     title: '几何表面实验',
     group: '几何与粒子',
-    sourcePath: 'lib/demos/几何表面实验/几何表面实验.dart',
+    sourcePath: 'lib/demos/Demo@几何表面实验/几何表面实验.dart',
+    description: curatedSurfacesDescription,
     builder: (_) => const GeometrySurfacesPage(),
     tags: ['mesh', 'sphere', 'surface'],
   ),
@@ -72,7 +78,8 @@ final curatedDemos = <LegacyDemoEntry>[
     id: 'curated-chat-anchor',
     title: '聊天阅读锚点',
     group: '交互与阅读',
-    sourcePath: 'lib/demos/聊天阅读锚点/聊天阅读锚点.dart',
+    sourcePath: 'lib/demos/Demo@聊天阅读锚点/聊天阅读锚点.dart',
+    description: curatedChatAnchorDescription,
     builder: (_) => const ChatReadingAnchorDemo(),
     tags: ['chat', 'anchor', 'GSY'],
   ),
@@ -80,7 +87,8 @@ final curatedDemos = <LegacyDemoEntry>[
     id: 'curated-scroll-handoff',
     title: '同轴滚动接力',
     group: '交互与阅读',
-    sourcePath: 'lib/demos/同轴滚动接力/同轴滚动接力.dart',
+    sourcePath: 'lib/demos/Demo@同轴滚动接力/同轴滚动接力.dart',
+    description: curatedScrollHandoffDescription,
     builder: (_) => const ScrollHandoffDemo(),
     tags: ['scroll', 'gesture', 'handoff'],
   ),
@@ -88,7 +96,8 @@ final curatedDemos = <LegacyDemoEntry>[
     id: 'curated-sheet',
     title: '可拖面板吸顶列表',
     group: '交互与阅读',
-    sourcePath: 'lib/demos/可拖面板吸顶列表/可拖面板吸顶列表.dart',
+    sourcePath: 'lib/demos/Demo@可拖面板吸顶列表/可拖面板吸顶列表.dart',
+    description: curatedSheetDescription,
     builder: (_) => const DraggablePinnedSheetDemo(),
     tags: ['sheet', 'sliver', 'snap'],
   ),
@@ -96,7 +105,8 @@ final curatedDemos = <LegacyDemoEntry>[
     id: 'curated-voice-seats',
     title: '麦位互动与声浪',
     group: '交互与阅读',
-    sourcePath: 'lib/demos/麦位互动与声浪/麦位互动与声浪.dart',
+    sourcePath: 'lib/demos/Demo@麦位互动与声浪/麦位互动与声浪.dart',
+    description: curatedVoiceSeatsDescription,
     builder: (_) => const VoiceSeatDemo(),
     tags: ['voice', 'seats', 'Lym'],
   ),
@@ -104,7 +114,8 @@ final curatedDemos = <LegacyDemoEntry>[
     id: 'curated-gift-combo',
     title: '礼物双槽连击',
     group: '交互与阅读',
-    sourcePath: 'lib/demos/礼物双槽连击/礼物双槽连击.dart',
+    sourcePath: 'lib/demos/Demo@礼物双槽连击/礼物双槽连击.dart',
+    description: curatedGiftComboDescription,
     builder: (_) => const GiftComboDemo(),
     tags: ['gift', 'queue', 'Lym'],
   ),
@@ -112,7 +123,8 @@ final curatedDemos = <LegacyDemoEntry>[
     id: 'curated-shader',
     title: '片段着色器实验室',
     group: '交互与阅读',
-    sourcePath: 'lib/demos/片段着色器实验室/片段着色器实验室.dart',
+    sourcePath: 'lib/demos/Demo@片段着色器实验室/片段着色器实验室.dart',
+    description: curatedShaderDescription,
     builder: (_) => const FragmentShaderStudioPage(),
     tags: ['shader', 'GPU', 'GLSL', 'GSY'],
   ),
@@ -120,7 +132,8 @@ final curatedDemos = <LegacyDemoEntry>[
     id: 'curated-book',
     title: '贝塞尔纸张翻页',
     group: '交互与阅读',
-    sourcePath: 'lib/demos/贝塞尔纸张翻页/贝塞尔纸张翻页.dart',
+    sourcePath: 'lib/demos/Demo@贝塞尔纸张翻页/贝塞尔纸张翻页.dart',
+    description: curatedBookDescription,
     builder: (_) => const BezierPageTurnPage(),
     tags: ['Bézier', 'canvas', 'book'],
   ),
@@ -128,7 +141,8 @@ final curatedDemos = <LegacyDemoEntry>[
     id: 'curated-gallery',
     title: '八向取景画廊',
     group: '交互与阅读',
-    sourcePath: 'lib/demos/八向取景画廊/八向取景画廊.dart',
+    sourcePath: 'lib/demos/Demo@八向取景画廊/八向取景画廊.dart',
+    description: curatedGalleryDescription,
     builder: (_) => const EightDirectionGalleryPage(),
     tags: ['gallery', '8-way', 'GSY'],
   ),
@@ -136,7 +150,8 @@ final curatedDemos = <LegacyDemoEntry>[
     id: 'curated-code-review',
     title: '代码变更审阅',
     group: '产品工作流',
-    sourcePath: 'lib/demos/代码变更审阅/代码变更审阅.dart',
+    sourcePath: 'lib/demos/Demo@代码变更审阅/代码变更审阅.dart',
+    description: curatedCodeReviewDescription,
     builder: (_) => const CodeChangeReviewDemo(),
     tags: ['diff', 'review', 'GitHub', 'threads'],
   ),
@@ -144,7 +159,8 @@ final curatedDemos = <LegacyDemoEntry>[
     id: 'curated-live-quote',
     title: '实时报价确认',
     group: '产品工作流',
-    sourcePath: 'lib/demos/实时报价确认/实时报价确认.dart',
+    sourcePath: 'lib/demos/Demo@实时报价确认/实时报价确认.dart',
+    description: curatedLiveQuoteDescription,
     builder: (_) => const LiveQuoteConfirmationDemo(),
     tags: ['quote', 'snapshot', 'SG'],
   ),
@@ -152,7 +168,8 @@ final curatedDemos = <LegacyDemoEntry>[
     id: 'curated-notifications',
     title: '通知处理收件箱',
     group: '产品工作流',
-    sourcePath: 'lib/demos/通知处理收件箱/通知处理收件箱.dart',
+    sourcePath: 'lib/demos/Demo@通知处理收件箱/通知处理收件箱.dart',
+    description: curatedNotificationsDescription,
     builder: (_) => const NotificationInboxDemo(),
     tags: ['notifications', 'subscription', 'GitHub'],
   ),
@@ -160,7 +177,8 @@ final curatedDemos = <LegacyDemoEntry>[
     id: 'curated-collection',
     title: '多来源额度归集',
     group: '产品工作流',
-    sourcePath: 'lib/demos/多来源额度归集/多来源额度归集.dart',
+    sourcePath: 'lib/demos/Demo@多来源额度归集/多来源额度归集.dart',
+    description: curatedCollectionDescription,
     builder: (_) => const MultiSourceCollectionDemo(),
     tags: ['collection', 'idempotency', '51'],
   ),

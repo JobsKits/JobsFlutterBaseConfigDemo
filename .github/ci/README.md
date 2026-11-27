@@ -13,7 +13,7 @@
 | 工具链 | [**GitHub**](https://github.com/) 的 `xcode-27` Apple Silicon runner，显式选择 `Xcode_27.1.app`；运行时核对 [**Xcode**](https://developer.apple.com/xcode/) 与 iOS Simulator SDK 均不低于 `27.1`。缺失时失败，不退回 runner 默认 `27.0` |
 | Flutter | 从根目录 `.fvmrc` 读取 `stable` 频道并解析当次最新稳定 [**Flutter**](https://flutter.dev/) 归档；核对真实 `flutter --version --machine` 的频道及解析出的具体版本，不把 `stable` 与数字版本直接比较。Flutter `3.50.0` / Dart `3.14.0` 为已验基线 |
 | 依赖 | `flutter pub get --enforce-lockfile` 使用已提交 `pubspec.lock`，锁文件不得漂移。原生完整构建由 Flutter 在 runner 临时检出中正常解析 [**CocoaPods**](https://cocoapods.org/) 依赖 |
-| 分析 | [`analyze-scope.txt`](./analyze-scope.txt) 列出 Runner、本次窗口适配源码、备用入口、友盟模块与功能实验室、中文功能目录、公共基础包及对应测试。每项真实执行 `dart analyze --fatal-warnings`；error / warning 或文件缺失失败，info 原样保留日志 |
+| 分析 | [`analyze-scope.txt`](./analyze-scope.txt) 列出 Runner、窗口适配源码、主入口、启动初始化、友盟模块与功能实验室、中文功能目录、公共基础包及对应测试。每项执行 `dart analyze --fatal-warnings`。分析出错、告警或目标缺失都会失败，info 原样保留日志。 |
 | 回归 | 运行布局、友盟、形状按钮、功能实验室、旧目录适配及原生对齐 Demo、网络回退恢复和公共交互九个测试文件；不删除或改写既有测试 |
 | iOS 构建 | 对默认 `lib/main.dart` 执行完整 `flutter build ios --simulator --debug --no-pub --no-codesign`，正常链接全部原生插件，不过滤编译失败 |
 | 产物 | 核对固定 `Runner.app`、Bundle ID、真实可执行文件、Simulator 平台、构建 SDK≥27.1 与 arm64；全部成立才上传 `Runner.app.zip`，保存 7 天 |

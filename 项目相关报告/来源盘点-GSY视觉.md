@@ -65,7 +65,7 @@ P0 指本轮适合独立实现的能力缺口；P1 是在 P0 共用渲染／控�
 | --- | --- | --- | --- | --- |
 | P0 圆弧拖动进度 | [arc_seek_bar_demo_page.dart](../../../gsy_flutter_demo/lib/widget/animation/arc_seek_bar_demo_page.dart)：`atan2` 换算触点角度，旋转 90°、缺口 120°，PathMetric 求滑块位置 | 目标环形进度可显示／调值，但没有源这种弧形轨道直接操控。独立实验页，展示缺口、旋转、步进与触点吸附 | `value/onChanged/openAngle/rotationAngle/strokeWidth`；触点经过 0°、缺口两侧、0/100%、父尺寸变化；同时有原生 Slider／键盘替代操作 | 纯 Flutter 可重写，移除来源 `dart:io` 平台分支；来源固定 300×300、3.14 近似 π 不照搬。 |
 | P0 满值迟滞霓虹滑块 | [neon_slider_page.dart](../../../gsy_flutter_demo/lib/widget/animation/neon_slider_page.dart)：≥0.99 触发一次 700ms 高亮，<0.90 才重新就绪 | 目标数字动画／进度不是这个状态机。应显示触发次数与 armed 状态，让用户拖到 100%后在边界抖动验证 | `value/onChanged/triggerThreshold/resetThreshold/onReached`；0.98↔1.0 不重复、降到0.89后可重触发；缩减动效保留完成状态 | 纯 Flutter；来源 GestureDetector 需补 Semantics 与键盘／点击步进，不直接复制只能拖的控件。 |
-| P0 聊天阅读锚点 | [chat_list_scroll_demo_page.dart](../../../gsy_flutter_demo/lib/widget/basic/chat_list_scroll_demo_page.dart)、[chat_list_scroll_demo_page_2.dart](../../../gsy_flutter_demo/lib/widget/basic/chat_list_scroll_demo_page_2.dart)：两侧 Sliver 与 `centerKey`，extentAfter 区分离底部状态 | 目标 [聊天与站内信](../lib/demos/聊天与站内信/聊天与站内信.dart) send 后直接滚到底部，没有历史前插阅读锚点；补“短／长消息、首插、尾插、滚到底部”实验而非替代旧聊天业务 | `prepend/append/nearBottomThreshold/anchorId`；首可见消息与局部偏移保持、新消息计数入口、回到底部后清计数，保留空态与重载 | 纯 Flutter；来源递归 firstScrollToBottom／固定 Future.delayed 只作思路，不照搬时序与 mounted 风险。 |
+| P0 聊天阅读锚点 | [chat_list_scroll_demo_page.dart](../../../gsy_flutter_demo/lib/widget/basic/chat_list_scroll_demo_page.dart)、[chat_list_scroll_demo_page_2.dart](../../../gsy_flutter_demo/lib/widget/basic/chat_list_scroll_demo_page_2.dart)：两侧 Sliver 与 `centerKey`，extentAfter 区分离底部状态 | 目标 [聊天与站内信](../lib/demos/Demo@聊天与站内信/聊天与站内信.dart) send 后直接滚到底部，没有历史前插阅读锚点；补“短／长消息、首插、尾插、滚到底部”实验而非替代旧聊天业务 | `prepend/append/nearBottomThreshold/anchorId`；首可见消息与局部偏移保持、新消息计数入口、回到底部后清计数，保留空态与重载 | 纯 Flutter；来源递归 firstScrollToBottom／固定 Future.delayed 只作思路，不照搬时序与 mounted 风险。 |
 | P0 同轴滚动与手势仲裁 | [vp_list_demo_page.dart](../../../gsy_flutter_demo/lib/widget/scroll/vp_list_demo_page.dart)：touchSlop 50 与内列表 kTouchSlop 对照，同轴 `ScrollPosition.drag` 接力 | 目标 NestedScrollView + TabBarView 基本页不等同于四种组合；做横页纵列／纵页纵列／纵列纵页／双纵列对照 | `axis/handoffAtBoundary/touchSlop`；显示当前 drag owner、边界接力、斜拖对照、取消恢复；不要全 App 修改 MediaQuery 手势阈值 | 纯 Flutter 可重写；源码同轴接力涉及 RenderBox 坐标与 controller.hasClients，需要稳定布局后判断及严格 dispose。 |
 | P0 可拖面板与吸顶列表 | [demo_draggable_sheet_stick_page.dart](../../../gsy_flutter_demo/lib/widget/scroll/demo_draggable_sheet_stick_page.dart)、[list_link_bottomsheet_demo_page.dart](../../../gsy_flutter_demo/lib/widget/scroll/list_link_bottomsheet_demo_page.dart)：Sheet builder 的 ScrollController 传到内部 CustomScrollView，吸顶抓手与 controller.animateTo(1) | 与目标普通弹出容器不同：展示拖到最大后列表接管、列表回顶再缩小、预设高度 | `minExtent/initialExtent/maxExtent/snapSizes/controller`；实际 extent/scroll offset 可见，窄屏／横屏／键盘状态可用 | 优先官方 DraggableScrollableSheet 重写；源注有 solid_bottom_sheet 外部来源，不批量复制其旧实现。 |
 | P0 3D 螺旋列表 | [tornado_scroll_demo.dart](../../../gsy_flutter_demo/lib/widget/scroll/tornado_scroll_demo.dart)：拖动更新 offset，半径=150×twist，圆柱映射与 Matrix4 透视，twist可调0..1.5 | 目标滚轮列表只是官方 ListWheel；新增半径／间距／透视／扭曲度，0扭曲回直线列表 | `items/radius/pitch/perspective/twist/scrollOffset/onSelected`；深度排序、离屏裁剪、前后卡片真实命中、重置／步进替代拖动 | 只有 Flutter + vector_math；可脱私有库。源明确未做 Z-sort、只手势模拟没有惯性，重写需补真实深度排序并标为我们补齐。 |
@@ -298,18 +298,18 @@ P0 指本轮适合独立实现的能力缺口；P1 是在 P0 共用渲染／控�
 
 | Jobs 实际入口 | 对应来源能力 | 已落地的具体差异与边界 |
 | --- | --- | --- |
-| [圆弧拖动进度](../lib/demos/圆弧拖动进度/圆弧拖动进度.dart) | `arc_seek_bar_demo_page.dart` | 圆弧角度反解、可调缺口／旋转、缺口端点吸附；指针、原生参数滑块、键盘及无障碍增减共用 0..1 状态。 |
-| [迟滞霓虹滑块](../lib/demos/迟滞霓虹滑块/迟滞霓虹滑块.dart) | `neon_slider_page.dart` | ≥99% 单次触发，严格低于90%才复位；700ms 闪光与触发计数真实联动，减少动态效果时仍保留阈值状态与按钮操作。 |
-| [透视螺旋列表](../lib/demos/透视螺旋列表/透视螺旋列表.dart) | `tornado_scroll_demo.dart` | 四顶点透视、深度排序、按反绘制顺序命中、半径／间距／扭曲度与选项步进；未宣称惯性滚动。 |
-| [矩阵坐标实验](../lib/demos/矩阵坐标实验/矩阵坐标实验.dart) | `matrix_custom_painter_page.dart` | Canvas 应用正向矩阵绘制，点击用逆矩阵反解局部坐标并命中形状，同时展示矩阵数值；没有冒充来源的三栏 Canvas／Path 对照。 |
-| [粒子形态实验](../lib/demos/粒子形态实验/粒子形态实验.dart) | `particle_morphing_page.dart`、`fibonacci_sphere_page.dart`、`attractor_page.dart` | 同页提供球／立方体／圆环／心形、固定黄金角 Fibonacci、Lorenz／Aizawa 真方程；200／700／1600 质量档、固定 seed、手动变形、暂停／单步与发散保护。没有搬入全部四种来源吸引子或拖尾。 |
-| [几何表面实验](../lib/demos/几何表面实验/几何表面实验.dart) | `spatial_grid_page.dart`、`disco_sphere_page.dart` | 可控波动网格与扰动面片球，真实拓扑／投影／深度排序，焦点、分辨率和强度直接改变几何；按实际 delta 推进。 |
-| [片段着色器实验室](../lib/demos/片段着色器实验室/片段着色器实验室.dart) | 液态玻璃、波纹、弹性与马赛克 Shader 候选 | 独立 [GLSL](../shaders/jobs_visual_effects.frag) 和 Flutter FragmentProgram 管线；可见参数参与采样，静态玻璃及回退预览不持续驱动 ticker；加载失败可重试，旧资源按代次替换并释放。 |
-| [贝塞尔纸张翻页](../lib/demos/贝塞尔纸张翻页/贝塞尔纸张翻页.dart) | `book_page.dart`／`cal_point.dart` | 半平面裁剪、折痕反射与二次贝塞尔背面，短拖回弹、四角边界及按钮／无障碍翻页；正文为 Jobs 自写十语言内容，后台不提交半页。 |
-| [八向取景画廊](../lib/demos/八向取景画廊/八向取景画廊.dart) | `photo_gallery_demo_page.dart` 的二维取景交互 | 九幅 Jobs 自绘山水，八向手势、方向按钮、键盘、蒙版与缩略图共用边界；保留服务端空列表语义及重载／恢复入口，没有引入来源网络图片。 |
-| [聊天阅读锚点](../lib/demos/聊天阅读锚点/聊天阅读锚点.dart) | 两个 `chat_list_scroll_demo_page` | 变高消息前插后保持可见消息与局部偏移；近底跟随、远离底部累计未读、返回底部清计数，保留已有聊天业务入口。 |
-| [同轴滚动接力](../lib/demos/同轴滚动接力/同轴滚动接力.dart) | `vp_list_demo_page.dart` | 阈值后单一 owner、父子边界剩余位移分配与反向交接、正交对照、取消归位；没有把两个独立位移变化冒充接力或惯性。 |
-| [可拖面板吸顶列表](../lib/demos/可拖面板吸顶列表/可拖面板吸顶列表.dart) | `demo_draggable_sheet_stick_page.dart`／`list_link_bottomsheet_demo_page.dart` | 官方 DraggableScrollableSheet 共享列表 controller，25／55／95% 预设与 snap，拉伸→列表接管→回顶收回和吸顶头真实联动。 |
+| [圆弧拖动进度](../lib/demos/Demo@圆弧拖动进度/圆弧拖动进度.dart) | `arc_seek_bar_demo_page.dart` | 圆弧角度反解、可调缺口／旋转、缺口端点吸附；指针、原生参数滑块、键盘及无障碍增减共用 0..1 状态。 |
+| [迟滞霓虹滑块](../lib/demos/Demo@迟滞霓虹滑块/迟滞霓虹滑块.dart) | `neon_slider_page.dart` | ≥99% 单次触发，严格低于90%才复位；700ms 闪光与触发计数真实联动，减少动态效果时仍保留阈值状态与按钮操作。 |
+| [透视螺旋列表](../lib/demos/Demo@透视螺旋列表/透视螺旋列表.dart) | `tornado_scroll_demo.dart` | 四顶点透视、深度排序、按反绘制顺序命中、半径／间距／扭曲度与选项步进；未宣称惯性滚动。 |
+| [矩阵坐标实验](../lib/demos/Demo@矩阵坐标实验/矩阵坐标实验.dart) | `matrix_custom_painter_page.dart` | Canvas 应用正向矩阵绘制，点击用逆矩阵反解局部坐标并命中形状，同时展示矩阵数值；没有冒充来源的三栏 Canvas／Path 对照。 |
+| [粒子形态实验](../lib/demos/Demo@粒子形态实验/粒子形态实验.dart) | `particle_morphing_page.dart`、`fibonacci_sphere_page.dart`、`attractor_page.dart` | 同页提供球／立方体／圆环／心形、固定黄金角 Fibonacci、Lorenz／Aizawa 真方程；200／700／1600 质量档、固定 seed、手动变形、暂停／单步与发散保护。没有搬入全部四种来源吸引子或拖尾。 |
+| [几何表面实验](../lib/demos/Demo@几何表面实验/几何表面实验.dart) | `spatial_grid_page.dart`、`disco_sphere_page.dart` | 可控波动网格与扰动面片球，真实拓扑／投影／深度排序，焦点、分辨率和强度直接改变几何；按实际 delta 推进。 |
+| [片段着色器实验室](../lib/demos/Demo@片段着色器实验室/片段着色器实验室.dart) | 液态玻璃、波纹、弹性与马赛克 Shader 候选 | 独立 [GLSL](../lib/demos/Demo@片段着色器实验室/assets/jobs_visual_effects.frag) 和 Flutter FragmentProgram 管线；可见参数参与采样，静态玻璃及回退预览不持续驱动 ticker；加载失败可重试，旧资源按代次替换并释放。 |
+| [贝塞尔纸张翻页](../lib/demos/Demo@贝塞尔纸张翻页/贝塞尔纸张翻页.dart) | `book_page.dart`／`cal_point.dart` | 半平面裁剪、折痕反射与二次贝塞尔背面，短拖回弹、四角边界及按钮／无障碍翻页；正文为 Jobs 自写十语言内容，后台不提交半页。 |
+| [八向取景画廊](../lib/demos/Demo@八向取景画廊/八向取景画廊.dart) | `photo_gallery_demo_page.dart` 的二维取景交互 | 九幅 Jobs 自绘山水，八向手势、方向按钮、键盘、蒙版与缩略图共用边界；保留服务端空列表语义及重载／恢复入口，没有引入来源网络图片。 |
+| [聊天阅读锚点](../lib/demos/Demo@聊天阅读锚点/聊天阅读锚点.dart) | 两个 `chat_list_scroll_demo_page` | 变高消息前插后保持可见消息与局部偏移；近底跟随、远离底部累计未读、返回底部清计数，保留已有聊天业务入口。 |
+| [同轴滚动接力](../lib/demos/Demo@同轴滚动接力/同轴滚动接力.dart) | `vp_list_demo_page.dart` | 阈值后单一 owner、父子边界剩余位移分配与反向交接、正交对照、取消归位；没有把两个独立位移变化冒充接力或惯性。 |
+| [可拖面板吸顶列表](../lib/demos/Demo@可拖面板吸顶列表/可拖面板吸顶列表.dart) | `demo_draggable_sheet_stick_page.dart`／`list_link_bottomsheet_demo_page.dart` | 官方 DraggableScrollableSheet 共享列表 controller，25／55／95% 预设与 snap，拉伸→列表接管→回顶收回和吸顶头真实联动。 |
 
 六项几何模型与通用控件归入 Jobs 自有包 [JobsInteractiveGeometryByPub](../JobsByPubs/JobsInteractiveGeometryByPub/README.md)，只依赖 Flutter 与目标已有 `vector_math`。本轮采用方式是交互思想和标准数学的独立重写，没有直接拷入 GSY 代码、品牌、私有 Git 包、原文学正文、图片或字体，也没有修改来源仓库。几何六页的参数只保留于当前会话；主题和十语言切换复用宿主配置。Shader 参数、完整提交的书页页码及画廊场景清单通过目标既有 `UiDemoStore` 管理，画廊选中位置仍是会话状态。
 

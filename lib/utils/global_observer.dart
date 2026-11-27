@@ -1,39 +1,30 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
-/// 全局路由观察器，用于监听页面跳转并扩展功能：
-/// 1. 埋点上报页面路径
-/// 2. 记录日志
+/// 在调试控制台观察功能实验室的已命名路由。
 class GlobalRouteObserver extends RouteObserver<PageRoute<dynamic>> {
   @override
-  void didPush(Route route, Route? previousRoute) {
+  void didPush(Route<dynamic> route, Route<dynamic>? previousRoute) {
     super.didPush(route, previousRoute);
-
-    final routeName = route.settings.name;
-    final prevName = previousRoute?.settings.name;
-
-    /// ✅ 路由日志
-    debugPrint('👉 Pushed: $routeName (from: $prevName)');
-
-    /// ✅ 埋点上报
-    _trackPageView(routeName);
+    _log('push', route, previousRoute);
   }
 
   @override
-  void didPop(Route route, Route? previousRoute) {
+  void didPop(Route<dynamic> route, Route<dynamic>? previousRoute) {
     super.didPop(route, previousRoute);
-
-    final routeName = route.settings.name;
-    final prevName = previousRoute?.settings.name;
-
-    debugPrint('👈 Popped: $routeName (back to: $prevName)');
-    _trackPageView(prevName); // 回退后也上报新页面
+    _log('pop', route, previousRoute);
   }
 
-  // ✅ 模拟埋点上报
-  void _trackPageView(String? routeName) {
-    if (routeName == null) return;
-    debugPrint('📊 页面埋点上报: $routeName');
-    // TODO: 替换成你自己的上报 SDK
-    // Analytics.logPageView(routeName);
+  @override
+  void didReplace({Route<dynamic>? newRoute, Route<dynamic>? oldRoute}) {
+    super.didReplace(newRoute: newRoute, oldRoute: oldRoute);
+    _log('replace', newRoute, oldRoute);
+  }
+
+  void _log(String action, Route<dynamic>? route, Route<dynamic>? previous) {
+    final name = route?.settings.name;
+    if (name == null || name.isEmpty) return;
+    debugPrint(
+      'Jobs Flutter $action $name (${previous?.settings.name ?? '—'})',
+    );
   }
 }

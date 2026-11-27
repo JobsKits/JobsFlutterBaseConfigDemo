@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
 import 'package:jobs_demo_foundation/jobs_demo_foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -106,6 +106,7 @@ class _WorldClockPageState extends State<WorldClockPage>
 
   @override
   Widget build(BuildContext context) {
+    final demoScale = JobsDemoScale.of(context);
     final local = instant.toLocal();
     final locale = Localizations.localeOf(context).toString();
     final colors = Theme.of(context).colorScheme;
@@ -121,7 +122,7 @@ class _WorldClockPageState extends State<WorldClockPage>
               value: use12Hour,
               onChanged: changeFormat,
             ),
-            const Divider(height: 1),
+            Divider(height: demoScale.height(1)),
             Expanded(
               child: zones.isEmpty
                   ? JobsEmptyState(
@@ -131,19 +132,26 @@ class _WorldClockPageState extends State<WorldClockPage>
                     )
                   : ListView.separated(
                       key: const PageStorageKey('world-clock-list'),
-                      padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
+                      padding: EdgeInsets.fromLTRB(
+                        demoScale.width(20),
+                        demoScale.height(12),
+                        demoScale.width(20),
+                        demoScale.height(24),
+                      ),
                       itemCount: zones.length + 2,
                       separatorBuilder: (_, index) => index < 2
-                          ? const SizedBox(height: 20)
-                          : const Divider(height: 32),
+                          ? SizedBox(height: demoScale.height(20))
+                          : Divider(height: demoScale.height(32)),
                       itemBuilder: (context, index) {
                         if (index == 0) {
                           return Container(
                             key: const ValueKey('world-clock-current'),
-                            padding: const EdgeInsets.all(20),
+                            padding: EdgeInsets.all(demoScale.radius(20)),
                             decoration: BoxDecoration(
                               color: colors.primaryContainer,
-                              borderRadius: BorderRadius.circular(16),
+                              borderRadius: BorderRadius.circular(
+                                demoScale.radius(16),
+                              ),
                             ),
                             child: DefaultTextStyle.merge(
                               style: TextStyle(
@@ -191,6 +199,7 @@ class _WorldClockPageState extends State<WorldClockPage>
     required String locale,
     bool prominent = false,
   }) {
+    final demoScale = JobsDemoScale.of(context);
     final theme = Theme.of(context);
     final foreground = prominent
         ? theme.colorScheme.onPrimaryContainer
@@ -205,12 +214,12 @@ class _WorldClockPageState extends State<WorldClockPage>
           city,
           style: theme.textTheme.titleLarge?.copyWith(color: foreground),
         ),
-        const SizedBox(height: 4),
+        SizedBox(height: demoScale.height(4)),
         Text(
           '${clockUtcOffset(time.timeZoneOffset)} · $identifier',
           style: theme.textTheme.bodyMedium?.copyWith(color: secondary),
         ),
-        const SizedBox(height: 10),
+        SizedBox(height: demoScale.height(10)),
         Text(
           clockTime(time, use12Hour: use12Hour),
           style:
@@ -222,7 +231,7 @@ class _WorldClockPageState extends State<WorldClockPage>
                     fontFeatures: const [FontFeature.tabularFigures()],
                   ),
         ),
-        const SizedBox(height: 4),
+        SizedBox(height: demoScale.height(4)),
         Text(
           dateText(time, locale),
           style: theme.textTheme.bodyLarge?.copyWith(color: secondary),

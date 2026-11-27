@@ -1,6 +1,9 @@
+import 'package:jobs_demo_foundation/jobs_demo_foundation.dart'
+    show JobsDemoScale;
+
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:http/http.dart' as http;
 
 import 'interaction_strings.dart';
@@ -63,14 +66,14 @@ class InteractionRepository {
 
 Widget interactionEmpty(BuildContext context, VoidCallback reload) => Center(
   child: Padding(
-    padding: const EdgeInsets.all(20),
+    padding: EdgeInsets.all(JobsDemoScale.of(context).radius(20)),
     child: Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        const Icon(Icons.inbox_outlined, size: 44),
-        const SizedBox(height: 12),
+        Icon(Icons.inbox_outlined, size: JobsDemoScale.of(context).radius(44)),
+        SizedBox(height: JobsDemoScale.of(context).height(12)),
         Text(interactionTr(context, '暂无数据')),
-        const SizedBox(height: 12),
+        SizedBox(height: JobsDemoScale.of(context).height(12)),
         FilledButton.icon(
           onPressed: reload,
           icon: const Icon(Icons.refresh),
@@ -87,15 +90,18 @@ Widget interactionStatus(
   required VoidCallback reload,
   VoidCallback? clear,
 }) => Padding(
-  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+  padding: EdgeInsets.symmetric(
+    horizontal: JobsDemoScale.of(context).width(16),
+    vertical: JobsDemoScale.of(context).height(4),
+  ),
   child: Wrap(
-    spacing: 10,
+    spacing: JobsDemoScale.of(context).width(10),
     crossAxisAlignment: WrapCrossAlignment.center,
     children: [
       Chip(
         avatar: Icon(
           remote ? Icons.cloud_done_outlined : Icons.offline_bolt_outlined,
-          size: 18,
+          size: JobsDemoScale.of(context).radius(18),
         ),
         label: Text(interactionTr(context, remote ? '服务端数据' : '本地演示')),
       ),

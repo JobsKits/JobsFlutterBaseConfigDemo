@@ -1,14 +1,20 @@
-/// 统一的构建/脚本任务配置。✅推荐加入Git管理
+// 工作区任务。在命令面板运行 Tasks: Run Task 后，按 label 选择任务。
+// 字段参考见 https://code.visualstudio.com/docs/reference/tasks-appendix
 {
-    // See https://go.microsoft.com/fwlink/?LinkId=733558
-    // for the documentation about the tasks.json format
+    // VS Code 任务配置格式的版本号。
     "version": "2.0.0",
+    // 通过此数组声明工作区可执行的任务。
     "tasks": [
         {
+            // 任务选择器内显示的名称，也是调试配置引用任务时使用的名称。
             "label": "StartDebuggingByJobs",
+            // 在集成终端的 Shell 中解释命令，因此可使用 echo 等 Shell 命令。
             "type": "shell",
+            // 当前示例只打印 hello，用来确认任务可以执行。
             "command": "echo hello"
-            // "command": "flutter run lib/调用本地相册+调用本机摄像头拍照（全部验证通过）/CameraDemo.dart -v -d 00008110-000625583EE3801E"
+            // 如需运行相机 Demo，替换上方 command。-t 指定入口，-v 打印详细日志。
+            // -d 指定设备。可先运行 fvm flutter devices，查询可用设备 ID。
+            // "command": "fvm flutter run -t lib/demos/Demo@相机照片与视频采集/CameraPicAndVideoDemo.dart -v -d <设备ID>"
         }
     ]
 }

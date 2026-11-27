@@ -5,7 +5,7 @@ import 'dart:ui' as ui;
 
 // Match the Material API exported by the existing demo foundation.
 // ignore: deprecated_member_use
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -13,15 +13,15 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:jobs_demo_foundation/jobs_demo_foundation.dart';
 import 'package:jobs_flutter_base_config/demo_hub/workflow_strings.dart';
-import 'package:jobs_flutter_base_config/demos/代码变更审阅/代码变更审阅.dart';
-import 'package:jobs_flutter_base_config/demos/代码变更审阅/审阅模型.dart';
-import 'package:jobs_flutter_base_config/demos/实时报价确认/实时报价确认.dart';
-import 'package:jobs_flutter_base_config/demos/实时报价确认/报价模型.dart';
-import 'package:jobs_flutter_base_config/demos/通知处理收件箱/通知处理收件箱.dart';
-import 'package:jobs_flutter_base_config/demos/通知处理收件箱/通知模型.dart';
-import 'package:jobs_flutter_base_config/demos/多来源额度归集/多来源额度归集.dart';
-import 'package:jobs_flutter_base_config/demos/多来源额度归集/归集模型.dart';
-import 'package:jobs_flutter_base_config/demos/工作流共用/演示数据.dart';
+import 'package:jobs_flutter_base_config/demos/Demo@代码变更审阅/代码变更审阅.dart';
+import 'package:jobs_flutter_base_config/demos/Demo@代码变更审阅/审阅模型.dart';
+import 'package:jobs_flutter_base_config/demos/Demo@实时报价确认/实时报价确认.dart';
+import 'package:jobs_flutter_base_config/demos/Demo@实时报价确认/报价模型.dart';
+import 'package:jobs_flutter_base_config/demos/Demo@通知处理收件箱/通知处理收件箱.dart';
+import 'package:jobs_flutter_base_config/demos/Demo@通知处理收件箱/通知模型.dart';
+import 'package:jobs_flutter_base_config/demos/Demo@多来源额度归集/多来源额度归集.dart';
+import 'package:jobs_flutter_base_config/demos/Demo@多来源额度归集/归集模型.dart';
+import 'package:jobs_flutter_base_config/demos/Demo@工作流共用/演示数据.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/flutter_fonts.dart';
@@ -358,6 +358,21 @@ void main() {
     (tester) async {
       final store = offline();
       await mount(tester, CodeChangeReviewDemo(store: store));
+      final fileSearch = find.byType(TextField).first;
+      await tester.enterText(fileSearch, 'PRICE');
+      await tester.pumpAndSettle();
+      final path = tester.widget<Text>(
+        find.descendant(
+          of: find.byKey(const ValueKey('file-price')),
+          matching: find.text('lib/price.dart'),
+        ),
+      );
+      final spans = (path.textSpan as TextSpan).children!.cast<TextSpan>();
+      expect(spans.map((span) => span.text), ['lib/', 'price', '.dart']);
+      expect(spans[1].style?.color, Colors.white);
+      expect(find.byKey(const ValueKey('file-cache')), findsNothing);
+      await tester.enterText(fileSearch, '');
+      await tester.pumpAndSettle();
       await tester.tap(find.byKey(const ValueKey('resolve-t1')));
       await tester.pumpAndSettle();
       expect(find.text('重新打开'), findsWidgets);

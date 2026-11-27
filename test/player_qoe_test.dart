@@ -1,15 +1,14 @@
 import 'dart:async';
 import 'dart:convert';
-import 'dart:typed_data';
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jobs_demo_foundation/jobs_demo_foundation.dart';
-import 'package:jobs_flutter_base_config/demos/播放器实验室/播放器实验室.dart';
-import 'package:jobs_flutter_base_config/demos/播放器实验室/播放质量状态.dart';
-import 'package:jobs_flutter_base_config/demos/播放器实验室/播放质量文案.dart';
+import 'package:jobs_flutter_base_config/demos/Demo@播放器实验室/播放器实验室.dart';
+import 'package:jobs_flutter_base_config/demos/Demo@播放器实验室/播放质量状态.dart';
+import 'package:jobs_flutter_base_config/demos/Demo@播放器实验室/播放质量文案.dart';
 import 'package:jobs_platform_lab/jobs_platform_lab.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 

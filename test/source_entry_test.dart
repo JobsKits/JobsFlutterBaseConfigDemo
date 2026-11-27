@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:jobs_flutter_base_config/demos/拖动手势/DragDemo.dart' as drag;
-import 'package:jobs_flutter_base_config/demos/胶囊按钮切页/JobsSegmentTabs.dart'
+import 'package:jobs_flutter_base_config/demos/Demo@拖动手势/DragDemo.dart' as drag;
+import 'package:jobs_flutter_base_config/demos/Demo@胶囊按钮切页/JobsSegmentTabs.dart'
     as tabs;
 import 'package:shared_preferences/shared_preferences.dart';
 

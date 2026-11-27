@@ -1,18 +1,18 @@
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jobs_demo_foundation/jobs_demo_foundation.dart';
-import 'package:jobs_flutter_base_config/demos/图形验证码/graphic_captcha_demo.dart';
-import 'package:jobs_flutter_base_config/demos/手写签名板/handwriting_demo.dart';
-import 'package:jobs_flutter_base_config/demos/日历选择/calendar_demo.dart';
+import 'package:jobs_flutter_base_config/demos/Demo@图形验证码/graphic_captcha_demo.dart';
+import 'package:jobs_flutter_base_config/demos/Demo@手写签名板/handwriting_demo.dart';
+import 'package:jobs_flutter_base_config/demos/Demo@日历选择/calendar_demo.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/demo_toolbar.dart';
 
-import 'package:jobs_flutter_base_config/demos/多会话隔离/session_isolation_demo.dart';
-import 'package:jobs_flutter_base_config/demos/节流防抖/throttle_debounce_demo.dart';
-import 'package:jobs_flutter_base_config/demos/任务依赖编排/task_dependency_demo.dart';
+import 'package:jobs_flutter_base_config/demos/Demo@多会话隔离/session_isolation_demo.dart';
+import 'package:jobs_flutter_base_config/demos/Demo@节流防抖/throttle_debounce_demo.dart';
+import 'package:jobs_flutter_base_config/demos/Demo@任务依赖编排/task_dependency_demo.dart';
 
 // 运行 flutter test test/native_parity_demos_test.dart；验证笔迹持久化、日历范围和验证码校验。
 void main() {

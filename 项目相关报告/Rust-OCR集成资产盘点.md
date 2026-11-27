@@ -29,11 +29,11 @@
 | 编号 | 资产／入口 | 行为与默认 | 持久化与生命周期 | 代码位置 | 当前状态 |
 | --- | --- | --- | --- | --- | --- |
 | OCR-F01 | JobsByPubs 公共插件 | 调用 Rust Apple SDK，返回文字、行框、置信度和耗时；不伪造结果 | 每次显式识别；离开时取消，回调受页面代次保护 | `JobsByPubs/JobsRustOCRByPub` | 协议测试与真实iOS模拟器样本通过 |
-| OCR-F02 | 独立 Demo | 样本预览 → 样本／相册／拍照 → 紧凑开始／取消 → 状态 → 结果标题与快捷复制；单一整页滚动，全文自然展开；保留行框与逐行置信度 | 默认预览样本但不自动识别，图片与结果只存页面内存；取消选图／拍照保留已有图和结果 | `lib/demos/离线文字识别/离线文字识别.dart` | 本批Widget通过；新生产App由首页进入后真实识别35行／367ms，浅深、整页滚动与全文复制实屏通过；见第五节 |
+| OCR-F02 | 独立 Demo | 样本预览 → 样本／相册／拍照 → 紧凑开始／取消 → 状态 → 结果标题与快捷复制；单一整页滚动，全文自然展开；保留行框与逐行置信度 | 默认预览样本但不自动识别，图片与结果只存页面内存；取消选图／拍照保留已有图和结果 | `lib/demos/Demo@离线文字识别/离线文字识别.dart` | 本批Widget通过；新生产App由首页进入后真实识别35行／367ms，浅深、整页滚动与全文复制实屏通过；见第五节 |
 | OCR-F03 | 首页入口 | 媒体与设备组，稳定 ID `rust-ocr`，支持搜索、最近使用及源码定位 | 复用首页原有偏好合同 | `lib/demo_hub/platform_catalog.dart` | 源码已注册，当前300项；旧299项证据保留 |
 | OCR-F04 | 主题与十语 | 白天／黑夜／系统与十语言，嵌入宿主和独立运行均可切换 | 复用 JobsDemoSettings 的已有持久化 | 公共 Foundation 壳＋Demo 词典 | 词典完整性与十语×浅深Widget布局通过；生产App浅深切换及结果保留实屏通过，完整十语设备切换待验 |
 | OCR-F05 | Apple 交付 | 插件内保存规范 Core／Support／Resource SDK 副本，Podfile 使用相对依赖 | 模型与原始许可随包，无运行时下载 | 插件 `ios/JobsRustOCR`、`macos/JobsRustOCR` | SDK已装配，双端Pod解析通过；iOS模拟器App实际推理通过；Flutter MacOS App未验 |
-| OCR-F06 | 独立自动验收 | 原生zsh脚本自动发现模拟器／真机，默认官方Flutter构建独立入口；仅真实样本JSON符合本轮标识和文字锚点才通过 | 每次生成新报告；复用官方SPM缓存；显式DD覆盖受SDK源码审核门禁；临时配置受并发保护；App保留运行 | `lib/demos/离线文字识别/验收入口.dart`、[脚本包](../JobsByPubs/JobsRustOCRByPub/test/【MacOS】🧪移动OCR验收.command/README.md) | 默认官方模式已真实通过；DD覆盖仅命令合同静态检查 |
+| OCR-F06 | 独立自动验收 | 原生zsh脚本自动发现模拟器／真机，默认官方Flutter构建独立入口；仅真实样本JSON符合本轮标识和文字锚点才通过 | 每次生成新报告；复用官方SPM缓存；显式DD覆盖受SDK源码审核门禁；临时配置受并发保护；App保留运行 | `lib/demos/Demo@离线文字识别/验收入口.dart`、[脚本包](../JobsByPubs/JobsRustOCRByPub/test/【MacOS】🧪移动OCR验收.command/README.md) | 默认官方模式已真实通过；DD覆盖仅命令合同静态检查 |
 | OCR-F07 | 拍照与按钮对比 | 相册调用gallery、拍照调用camera；成功后等待手动识别，不自动上传；相机不可用／权限未开明确提示，可改选相册或样本 | 复用已有相机权限说明，读取不索取完整元数据；取消或失败不丢旧结果，离页代次阻止picker晚回调；明暗按钮使用成对ColorScheme背景／前景，禁用态仍清楚 | 同一页面＋`识别文案.dart` | picker协议、窄屏十语×浅深20组合通过；生产Simulator实际触发后置镜头不可用提示，关闭后原图／结果／Clipboard保留；物理拍照真机待验 |
 
 ## 二、<span id="validation">验证与限制</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>

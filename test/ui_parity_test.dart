@@ -3,7 +3,7 @@ import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jobs_demo_foundation/jobs_demo_foundation.dart';
 import 'package:jobs_flutter_base_config/demo_hub/ui_parity_catalog.dart';
@@ -102,8 +102,12 @@ void main() {
     tester,
   ) async {
     await page(tester, '国家地区区号');
-    await tester.enterText(find.byType(TextField), 'CN');
+    await tester.enterText(find.byType(TextField), 'cn');
     await tester.pump();
+    final code = tester.widget<Text>(find.text('CN').first);
+    final match = (code.textSpan as TextSpan).children!.single as TextSpan;
+    expect(match.text, 'CN');
+    expect(match.style?.color, Colors.white);
     expect(find.text('+86'), findsOneWidget);
     await tester.tap(find.text('+86'));
     await tester.pump();

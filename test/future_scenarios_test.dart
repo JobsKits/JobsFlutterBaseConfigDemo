@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 
-import '../lib/demos/协议扩展与模块化/协议扩展与模块化.dart';
+import '../lib/demos/Demo@协议扩展与模块化/协议扩展与模块化.dart';
 
 void main() {
   test('Serial requests propagate predecessor output', () async {

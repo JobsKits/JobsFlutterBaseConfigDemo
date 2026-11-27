@@ -5,7 +5,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' as ui;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -15,8 +15,8 @@ import 'package:image_picker_platform_interface/image_picker_platform_interface.
 import 'package:jobs_demo_foundation/jobs_demo_foundation.dart';
 import 'package:jobs_rust_ocr/jobs_rust_ocr.dart';
 
-import 'package:jobs_flutter_base_config/demos/离线文字识别/离线文字识别.dart';
-import 'package:jobs_flutter_base_config/demos/离线文字识别/识别文案.dart';
+import 'package:jobs_flutter_base_config/demos/Demo@离线文字识别/离线文字识别.dart';
+import 'package:jobs_flutter_base_config/demos/Demo@离线文字识别/识别文案.dart';
 
 import 'support/flutter_fonts.dart';
 

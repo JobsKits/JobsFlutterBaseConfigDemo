@@ -1,13 +1,13 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jobs_demo_foundation/jobs_demo_foundation.dart';
 import 'package:jobs_flutter_base_config/demo_hub/parallel_catalog.dart';
-import 'package:jobs_flutter_base_config/demos/空态重载/空态重载.dart';
-import 'package:jobs_flutter_base_config/demos/悬浮时钟/悬浮时钟.dart';
-import 'package:jobs_flutter_base_config/demos/验证码输入/验证码输入.dart';
-import 'package:jobs_flutter_base_config/demos/手势解锁/手势解锁.dart';
-import 'package:jobs_flutter_base_config/demos/钱包卡片/钱包卡片.dart';
-import 'package:jobs_flutter_base_config/demos/滑动解锁/滑动解锁.dart';
+import 'package:jobs_flutter_base_config/demos/Demo@空态重载/空态重载.dart';
+import 'package:jobs_flutter_base_config/demos/Demo@悬浮时钟/悬浮时钟.dart';
+import 'package:jobs_flutter_base_config/demos/Demo@验证码输入/验证码输入.dart';
+import 'package:jobs_flutter_base_config/demos/Demo@手势解锁/手势解锁.dart';
+import 'package:jobs_flutter_base_config/demos/Demo@钱包卡片/钱包卡片.dart';
+import 'package:jobs_flutter_base_config/demos/Demo@滑动解锁/滑动解锁.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/demo_toolbar.dart';

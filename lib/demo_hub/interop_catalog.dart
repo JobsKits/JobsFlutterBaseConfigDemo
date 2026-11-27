@@ -1,4 +1,4 @@
-import '../demos/原生与Flutter往返/原生与Flutter往返.dart';
+import '../demos/Demo@原生与Flutter往返/原生与Flutter往返.dart';
 import 'legacy_catalog.dart';
 
 final interopDemos = <LegacyDemoEntry>[
@@ -6,7 +6,8 @@ final interopDemos = <LegacyDemoEntry>[
     id: 'interop-native-flutter',
     title: '原生与Flutter往返',
     group: '原生能力对齐',
-    sourcePath: 'lib/demos/原生与Flutter往返/原生与Flutter往返.dart',
+    sourcePath: 'lib/demos/Demo@原生与Flutter往返/原生与Flutter往返.dart',
+    description: interopNativeFlutterDescription,
     tags: const [
       'FlutterDemoVC',
       'Native',

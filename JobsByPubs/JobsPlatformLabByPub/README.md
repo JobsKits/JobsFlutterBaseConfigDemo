@@ -54,7 +54,7 @@ await subscription.cancel();
 
 RTMP 输入为完整 `rtmp(s)://host/app/stream-key`，需要用户可用的真实服务地址。不要把推流密钥写进源码、README或共享日志。本包保留的 `video.streamStart` 是单独的 iOS WebSocket-JPEG 帧演示，不代替 RTMP，也不声称包含音频。
 
-长按视频场景位于宿主 `lib/demos/视频录制直播/长按视频录制.dart`，沿用`platform-video`入口，不增加重复目录条目。录前选择滤镜，松手后`video.import`才渲染成片；返回真实文件的`name/path/duration/bytes/filter`后预览及保存。`player.command(load,path)`仅接受本App沙盒视频，可避免通过通道复制整段视频；`video.discard(path)`仅清理临时／cache录制，已导入文件用`video.delete(name)`清理。
+长按视频场景位于宿主 `lib/demos/Demo@视频录制直播/长按视频录制.dart`，沿用`platform-video`入口，不增加重复目录条目。录前选择滤镜，松手后`video.import`才渲染成片；返回真实文件的`name/path/duration/bytes/filter`后预览及保存。`player.command(load,path)`仅接受本App沙盒视频，可避免通过通道复制整段视频；`video.discard(path)`仅清理临时／cache录制，已导入文件用`video.delete(name)`清理。
 
 ## 三、Widget 与 Unity 宿主资源 <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
 

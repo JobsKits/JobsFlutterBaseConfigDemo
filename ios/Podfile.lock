@@ -13,7 +13,7 @@ PODS:
     - OrderedSet (~> 6.0.3)
   - flutter_plugin_engagelab (0.0.3):
     - Flutter
-    - MTPush (= 5.3.0)
+    - MTPush (= 5.4.4)
   - HaishinKit (2.0.9):
     - Logboard (~> 2.5.0)
   - jobs_platform_lab (0.1.0):
@@ -28,9 +28,9 @@ PODS:
     - JobsRustOCR/Support/JobsRustOCRPrivate (= 0.1.0)
   - JobsRustOCR/Support/JobsRustOCRPrivate (0.1.0)
   - Logboard (2.5.0)
-  - MTPush (5.3.0)
+  - MTPush (5.4.4)
   - OrderedSet (6.0.3)
-  - UMAPM (2.1.7):
+  - UMAPM (2.2.1):
     - UMCommon
   - UMCommon (7.7.0):
     - UMDevice
@@ -92,15 +92,15 @@ SPEC CHECKSUMS:
   Flutter: 71a624a5bc0c04062bf19101d501e466baf2fb47
   flutter_icmp_ping: 47c1df3440c18ddd39fc457e607bb3b42d4a339f
   flutter_inappwebview_ios: b89ba3482b96fb25e00c967aae065701b66e9b99
-  flutter_plugin_engagelab: f8f43c301aab184bef2370c131c50385321d1c12
+  flutter_plugin_engagelab: 5e97a9409fb6e0d9b8b8626493641ca92487228d
   HaishinKit: add48c1321b98351e38498fe869efee230c92d05
   jobs_platform_lab: 006666b47dea7576a62641df1df4e8f16f4c27d8
   jobs_rust_ocr: 081f2b4f064bbb49bd0487801e203c269b2bd97d
   JobsRustOCR: 255b2491d6c4c7ae651cbc0a65655103271f3342
   Logboard: 4674a3d86681539a0ad1fca528d888b90871e268
-  MTPush: a801354d9a8a9191819a8a9e03484531cc702ede
+  MTPush: 9126bf9382300504a8570709e1421f599d76400d
   OrderedSet: e539b66b644ff081c73a262d24ad552a69be3a94
-  UMAPM: 24c100a2ec8ffd710f4f25575d92b46b9e4e63dd
+  UMAPM: 0e0cc12268e0832f2e4dbb1e7f1aa139d56fdf54
   UMCommon: 7740aabc9bdf25ee76d05c06ce09f980f4422cb2
   UMDevice: 20b7b3c37a36b2c5c7ca8b5a54386ff9ed2b3b19
   umeng_apm_sdk: 62096406fedba420191f284da145e63d64a3ffcb

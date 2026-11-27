@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:jobs_demo_foundation/jobs_demo_foundation.dart';
 
 import 'extra_strings.dart';
@@ -16,10 +16,15 @@ class ExtraFrame extends StatelessWidget {
   Widget build(BuildContext context) => Scaffold(
     appBar: JobsDemoAppBar(title: Text(extraTr(context, title))),
     body: ListView(
-      padding: const EdgeInsets.all(16),
+      padding: EdgeInsets.all(JobsDemoScale.of(context).radius(16)),
       children: [
         for (final child in children)
-          Padding(padding: const EdgeInsets.only(bottom: 12), child: child),
+          Padding(
+            padding: EdgeInsets.only(
+              bottom: JobsDemoScale.of(context).height(12),
+            ),
+            child: child,
+          ),
       ],
     ),
   );

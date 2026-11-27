@@ -333,96 +333,20 @@ jobs_terminal_style_bootstrap "$0" "$@"
 # <<< Jobs terminal style protection v1 <<<
 
 # JOBS_INPUT_CHOICE_STYLE_BEGIN
-# 只展示提示选项；不读取答案、不改变默认值、返回码或业务环境。
+# 控制码只发送到支持样式的终端。
 jobs_prompt_color_ready() {
   [ -z "${NO_COLOR+x}" ] && [ -n "${TERM:-}" ] && [ "${TERM:-}" != dumb ] &&
-    [ "${PLAIN_OUTPUT:-0}" != 1 ] && [ "${IS_SOURCETREE_RUNTIME:-0}" != 1 ]
+    [ "${PLAIN_OUTPUT:-0}" != 1 ] && [ "${IS_SOURCETREE_RUNTIME:-0}" != 1 ] &&
+    ! /usr/bin/env | LC_ALL=C /usr/bin/grep -qiE '^(SOURCETREE|SOURCE_TREE)'
 }
-# 原生 awk 分段着色；任意/非空输入优先，括号内外沿用同一个选项。
+# 提示整段红色加粗，普通输出保留原有样式。
 jobs_prompt_format() {
-  /usr/bin/awk -v color="${1:-0}" -v lines="${2:-0}" -v keep="${3:-0}" '
-    function typedEnter(value, start, prefix) {
-      prefix = substr(value, 1, start - 1)
-      gsub(/[“”‘’「」『』"]/, "", prefix)
-      gsub(sprintf("%c", 39), "", prefix)
-      if (prefix ~ /(空格|[Ss][Pp][Aa][Cc][Ee])[[:space:]]*(后|再|并|[Tt][Hh][Ee][Nn])?[[:space:]]*$/) return 1
-      return prefix ~ /(输入|键入|填写|[Tt]ype)[^；;|]*[[:alnum:]_+-]+[[:space:]]*(后|再|并)?[[:space:]]*$/
-    }
-    function greenPosition(value, token, start) {
-      if (match(value, /(直接|仅|只需|只|按下|按)?[[:space:]]*(回车|回車)/)) {
-        start = RSTART
-        return typedEnter(value, start) ? 0 : start
-      }
-      if (!match(value, /(^|[^[:alnum:]_])([Ee][Nn][Tt][Ee][Rr]|[Rr][Ee][Tt][Uu][Rr][Nn])([^[:alnum:]_]|$)/)) return 0
-      start = RSTART
-      token = substr(value, RSTART, RLENGTH)
-      match(token, /[Ee][Nn][Tt][Ee][Rr]|[Rr][Ee][Tt][Uu][Rr][Nn]/)
-      start += RSTART - 1
-      return typedEnter(value, start) ? 0 : start
-    }
-    function segment(value, inherited, start, kind, prefix, body, red, green, connector, left, right, splitAt) {
-      if (value == "") return value
-      kind = inherited
-      start = 1
-      if (!kind) {
-        if (match(value, /(输入)?(任意|任何)(非空)?(字符|内容|输入|键)|非空(字符|内容|输入)?|其它输入|其他输入|[Tt]ype (anything|any[^ ]*)|[Pp]ress any key/)) {
-          red = RSTART
-        }
-        green = greenPosition(value)
-        if (red && green && green < red) {
-          left = substr(value, 1, red - 1)
-          right = substr(value, red)
-          connector = ""
-          if (match(left, /(或者|或)[[:space:]]*$/)) {
-            connector = substr(left, RSTART)
-            left = substr(left, 1, RSTART - 1)
-          }
-          return segment(left, 0) connector segment(right, 31)
-        }
-        if (red && green && red < green && match(value, /或[[:space:]]*(直接|仅|只需|只|按下|按)?(回车|回車)/)) {
-          splitAt = RSTART
-          return segment(substr(value, 1, splitAt - 1), 31) "或" segment(substr(value, splitAt + length("或")), 0)
-        }
-        if (red) {
-          kind = 31
-          start = red
-        } else if (green) {
-          kind = 32
-          start = green
-        }
-      }
-      if (!kind || !color) return value
-      prefix = substr(value, 1, start - 1)
-      body = substr(value, start)
-      return prefix esc "[1;" kind "m" body esc "[0m"
-    }
-    function render(value, output, part, boundary, inherited, kind, consumed, depth, original) {
-      original = value
-      gsub(esc "\\[[0-9;]*m", "", value)
-      if (color && keep && !greenPosition(value) && value !~ /(任意|任何|非空|其它输入|其他输入|[Tt]ype (anything|any[^ ]*)|[Pp]ress any key)/) return original
-      output = ""
-      inherited = 0
-      depth = 0
-      while (match(value, /[；;\/|，,、？?：:=＝（）()\[\]【】]/)) {
-        part = substr(value, 1, RSTART - 1)
-        boundary = substr(value, RSTART, RLENGTH)
-        consumed = RSTART + RLENGTH
-        output = output segment(part, inherited) boundary
-        if (boundary ~ /[（(\[【]/) {
-          depth++
-          if (part ~ /(任意|任何|非空|其它输入|其他输入|[Tt]ype (anything|any[^ ]*)|[Pp]ress any key)/) inherited = 31
-          else if (greenPosition(part)) inherited = 32
-        } else if (boundary ~ /[）)\]】]/) {
-          if (depth) depth--
-        } else if (boundary ~ /[：:=＝]/) {
-          if (!inherited) {
-            if (part ~ /(任意|任何|非空|其它输入|其他输入)/) inherited = 31
-            else if (greenPosition(part)) inherited = 32
-          }
-        } else if (!depth) inherited = 0
-        value = substr(value, consumed)
-      }
-      return output segment(value, inherited)
+  /usr/bin/awk -v color="${1:-0}" -v lines="${2:-0}" -v role="${3:-prompt}" '
+    function render(value) {
+      if (color && role == "display") return value
+      gsub(esc "\\[[0-?]*[ -/]*[@-~]", "", value)
+      if (color && role == "prompt" && value != "") return esc "[1;31m" value esc "[0m"
+      return value
     }
     BEGIN { esc = sprintf("%c", 27); first = 1 }
     {
@@ -455,17 +379,19 @@ jobs_prompt_render() {
 jobs_prompt_stream() {
   local jobs_prompt_color=0
   if [ -t 1 ] && jobs_prompt_color_ready; then jobs_prompt_color=1; fi
-  jobs_prompt_format "$jobs_prompt_color" 1 1
+  jobs_prompt_format "$jobs_prompt_color" 1 display
 }
 # 显示管道保留原末尾换行；只删除本轮追加的最后一个结束标记。
 jobs_prompt_filter() {
   local jobs_prompt_color=0
   if [ -t 1 ] && jobs_prompt_color_ready; then jobs_prompt_color=1; fi
-  { /bin/cat; printf '\001'; } | jobs_prompt_format "$jobs_prompt_color" 2 1
+  { /bin/cat; printf '\001'; } | jobs_prompt_format "$jobs_prompt_color" 2 "${1:-display}"
 }
 # 仅包装原 printf/echo/print 展示，原参数、尾换行与显示命令退出码保持不变。
 jobs_prompt_output() {
   local jobs_prompt_status=0 jobs_prompt_stderr=0 jobs_prompt_arg="" jobs_prompt_previous=""
+  local jobs_prompt_role=plain
+  if [ -t 0 ]; then jobs_prompt_role=prompt; fi
   if [ "${1:-}" = print ]; then
     for jobs_prompt_arg in "$@"; do
       case "$jobs_prompt_arg" in -?*u2*|-u2) jobs_prompt_stderr=1 ;; esac
@@ -476,22 +402,22 @@ jobs_prompt_output() {
   fi
   if [ -n "${ZSH_VERSION:-}" ]; then
     if [ "$jobs_prompt_stderr" = 1 ]; then
-      "$@" 2>&1 | jobs_prompt_filter >&2
+      "$@" 2>&1 | jobs_prompt_filter "$jobs_prompt_role" >&2
       jobs_prompt_status=$(( ${pipestatus[1]} != 0 ? ${pipestatus[1]} : ${pipestatus[2]} ))
     else
-      "$@" | jobs_prompt_filter
+      "$@" | jobs_prompt_filter "$jobs_prompt_role"
       jobs_prompt_status=$(( ${pipestatus[1]} != 0 ? ${pipestatus[1]} : ${pipestatus[2]} ))
     fi
   elif [ -n "${BASH_VERSION:-}" ]; then
-    "$@" | jobs_prompt_filter
+    "$@" | jobs_prompt_filter "$jobs_prompt_role"
     jobs_prompt_status=$(( ${PIPESTATUS[0]} != 0 ? ${PIPESTATUS[0]} : ${PIPESTATUS[1]} ))
   else
-    "$@" | jobs_prompt_filter
+    "$@" | jobs_prompt_filter "$jobs_prompt_role"
     jobs_prompt_status=$?
   fi
   return "$jobs_prompt_status"
 }
-# 仅替换日志 primitive 的 tee：磁盘同步追加纯文，终端保留非选项原色。
+# 仅替换日志 primitive 的 tee：磁盘同步追加纯文，终端保留普通日志原色。
 jobs_prompt_tee() {
   local jobs_prompt_log="$1" jobs_prompt_line="" jobs_prompt_newline=0
   while :; do
@@ -627,8 +553,6 @@ gray_echo()      { log "\033[0;90m$1\033[0m"; }
 bold_echo()      { log "\033[1m$1\033[0m"; }
 underline_echo() { log "\033[4m$1\033[0m"; }
 
-ts() { date +"%Y%m%d_%H%M%S"; }
-
 # ================================== Flutter 项目根目录判断（按你给的规则） ==================================
 is_flutter_project_root() {
   [[ -f "$1/pubspec.yaml" && -d "$1/lib" ]]
@@ -736,44 +660,117 @@ setup_fvm_for_project() {
   gray_echo "当前项目 Flutter：$(jobs_flutter_sdk_command fvm flutter --version | head -n 1 || true)"
 }
 
-# ================================== 写入项目级 VSCode 设置，让 VSCode 跟随 .fvm/flutter_sdk ==================================
+# 只更新 VS Code 的 Flutter SDK 路径，保留 JSONC 中的注释与其他设置。
 ensure_vscode_settings() {
   local project_root="$1"
   local vscode_dir="$project_root/.vscode"
   local settings="$vscode_dir/settings.json"
 
-  mkdir -p "$vscode_dir"
+  mkdir -p "$vscode_dir" || return $?
+  if [[ ! -e "$settings" && ! -L "$settings" ]]; then
+    (setopt NO_CLOBBER; printf '%s\n' '{' '  "dart.flutterSdkPath": ".fvm/flutter_sdk"' '}' > "$settings") || return $?
+  elif ! command -v python3 >/dev/null 2>&1; then
+    error_echo "缺少 python3，无法检查 VS Code 配置：$settings"
+    return 1
+  elif ! python3 - "$settings" <<'PY'
+import datetime
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import stat
+import sys
+import tempfile
 
-  if [[ -f "$settings" ]]; then
-    cp "$settings" "${settings}.bak.$(ts)"
-    warn_echo "已备份：${settings}.bak.$(ts)"
-  fi
 
-  # 用 python 合并/写入，尽量保留其他设置
-  if command -v python3 >/dev/null 2>&1; then
-    python3 - <<PY
-import json, os
-p = "${settings}"
-data = {}
-if os.path.exists(p):
+# 用空白掩盖 JSONC 注释和末尾逗号，保留源码偏移供局部编辑。
+def jsonc_as_json(source):
+    string = r'"(?:[^"\\]|\\.)*"'
+    comments = string + r'|//[^\r\n]*|/\*.*?\*/'
+    clean = re.sub(
+        comments,
+        lambda match: re.sub(r'[^\r\n]', ' ', match[0]) if match[0][0] == '/' else match[0],
+        source,
+        flags=re.DOTALL,
+    )
+    clean = re.sub(string + r'|,(?=\s*[}\]])', lambda match: ' ' if match[0] == ',' else match[0], clean)
+    return ' ' + clean[1:] if clean.startswith('\ufeff') else clean
+
+
+# 扫描顶层字段，定位目标值的原文位置，避免改动嵌套的同名设置。
+def setting_span(clean, opening, key):
+    decoder = json.JSONDecoder()
+    whitespace = re.compile(r'[ \t\r\n]*')
+    cursor = whitespace.match(clean, opening + 1).end()
+    span = None
+    while clean[cursor] != '}':
+        name, end = decoder.raw_decode(clean, cursor)
+        value_start = clean.index(':', end) + 1
+        value_start = whitespace.match(clean, value_start).end()
+        _, value_end = decoder.raw_decode(clean, value_start)
+        if name == key:
+            span = value_start, value_end
+        cursor = whitespace.match(clean, value_end).end()
+        if clean[cursor] == ',':
+            cursor = whitespace.match(clean, cursor + 1).end()
+    return span
+
+
+# 验证原配置后原子写回，仅在配置确实有变化时建立备份。
+def update_settings(path):
+    path = path.resolve(strict=True)
+    original = path.read_bytes()
+    source = original.decode('utf-8')
+    clean = jsonc_as_json(source)
+    data = json.loads(clean.lstrip())
+    if not isinstance(data, dict):
+        raise ValueError('配置根节点必须是 JSON 对象')
+    key, value = 'dart.flutterSdkPath', '.fvm/flutter_sdk'
+    if data.get(key) == value:
+        return
+
+    opening = clean.index('{')
+    span = setting_span(clean, opening, key)
+    replacement = json.dumps(value)
+    if span is None:
+        newline = '\r\n' if '\r\n' in source else '\n'
+        rest = source[opening + 1:]
+        if not rest.startswith(('\n', '\r\n')):
+            rest = newline + rest
+        comma = ',' if data else ''
+        updated = f'{source[:opening + 1]}{newline}  "{key}": {replacement}{comma}{rest}'
+    else:
+        start, end = span
+        updated = source[:start] + replacement + source[end:]
+
+    stamp = datetime.datetime.now().strftime('%Y%m%d_%H%M%S_%f')
+    backup = path.with_name(f'{path.name}.bak.{stamp}')
+    with tempfile.NamedTemporaryFile(dir=path.parent, prefix=f'.{path.name}.', delete=False) as output:
+        pending = Path(output.name)
     try:
-        with open(p, "r", encoding="utf-8") as f:
-            data = json.load(f)
-    except Exception:
-        data = {}
-data["dart.flutterSdkPath"] = ".fvm/flutter_sdk"
-with open(p, "w", encoding="utf-8") as f:
-    json.dump(data, f, ensure_ascii=False, indent=2)
+        pending.write_bytes(updated.encode('utf-8'))
+        pending.chmod(stat.S_IMODE(path.stat().st_mode))
+        if path.read_bytes() != original:
+            raise ValueError('配置在写入前已被其他进程修改')
+        shutil.copy2(path, backup)
+        os.replace(pending, path)
+        print(f'已备份：{backup}')
+    finally:
+        pending.unlink(missing_ok=True)
+
+
+try:
+    update_settings(Path(sys.argv[1]))
+except (OSError, ValueError) as error:
+    sys.exit(str(error))
 PY
-  else
-    cat > "$settings" <<'JSON'
-{
-  "dart.flutterSdkPath": ".fvm/flutter_sdk"
-}
-JSON
+  then
+    error_echo "无法更新 VS Code 配置：$settings"
+    return 1
   fi
 
-  success_echo "已写入 VSCode 配置：$settings"
+  success_echo "已核对 VS Code 配置：$settings"
   gray_echo "dart.flutterSdkPath -> .fvm/flutter_sdk"
 }
 
@@ -798,7 +795,7 @@ main() {
   ensure_homebrew
   ensure_fvm
   setup_fvm_for_project "$project_root"
-  ensure_vscode_settings "$project_root"
+  ensure_vscode_settings "$project_root" || return $?
 
   success_echo "✅ 全部完成。建议重启 VS Code 或执行：Developer: Reload Window"
 }

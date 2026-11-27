@@ -11,7 +11,7 @@
 "/android/fastlane/README.md" filter=jobs-markdown-toc
 "/docs/原生功能对照.md" filter=jobs-markdown-toc
 "/JobsByPubs/JobsDemoFoundationByPub/assets/fonts/README.md" filter=jobs-markdown-toc
-"/lib/demos/原生与Flutter往返/README.md" filter=jobs-markdown-toc
+"/lib/demos/Demo@原生与Flutter往返/README.md" filter=jobs-markdown-toc
 "/项目相关报告/App骨架对照与补齐清单.md" filter=jobs-markdown-toc
 "/项目相关报告/Flutter-App骨架资产盘点.md" filter=jobs-markdown-toc
 "/项目相关报告/Flutter-iOS帧时间错误排查.md" filter=jobs-markdown-toc

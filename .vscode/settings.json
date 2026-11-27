@@ -1,41 +1,90 @@
 {
+  // 工具链
+  // 给 CMake Tools 指定 Linux 构建的源码目录。变量解析为当前工作区根目录。
   "cmake.sourceDirectory": "${workspaceFolder}/linux",
+  // Java 扩展检测到可空性注解时，自动启用基于注解的空值分析。
   "java.compile.nullAnalysis.mode": "automatic",
+  // 旧配置中用于表达 package: 导入偏好。当前 Dart Code 未注册这个设置，
+  // 要由分析器检查该规则，可在 analysis_options.yaml 中启用 always_use_package_imports。
   "dart.editImports": "always_use_package_imports",
+
+  // JSON 编辑
+  // 禁止自动下载远程 JSON Schema，避免编辑时发起相应的网络请求。
   "json.schemaDownload.enable": false,
+  // 关闭 JSON 语言服务的诊断。需要检查 JSON 语法和 Schema 时可改为 true。
   "json.validate.enable": false,
+
+  // 保存与恢复
+  // 保存时运行当前文件类型已配置的格式化器。
   "editor.formatOnSave": true,
+  // 修改后经过配置的等待时间自动保存。
   "files.autoSave": "afterDelay",
+  // 自动保存的等待时间，单位为毫秒。
   "files.autoSaveDelay": 100,
+  // 退出应用或关闭项目窗口时备份尚未保存的编辑内容，以便下次恢复。
   "files.hotExit": "onExitAndWindowClose",
+  // 悬停时按住修饰键才显示帮助。使用与多光标设置相对的修饰键。
+  "editor.hover.enabled": "onKeyboardModifier",
+  // 保存时删除每行末尾多余的空白。
   "files.trimTrailingWhitespace": true,
+  // 保存时确保文件最后以换行结束。
   "files.insertFinalNewline": true,
+  // 保存时遇到外部修改，以编辑器里的内容覆盖磁盘版本。
   "files.saveConflictResolution": "overwriteFileOnDisk",
+  // 启动时恢复上次会话打开的全部窗口。
   "window.restoreWindows": "all",
+
+  // 括号匹配
+  // 只显示光标所在范围的括号对引导线。
   "editor.guides.bracketPairs": "active",
+  // 对不同嵌套层级的匹配括号着色。
   "editor.bracketPairColorization.enabled": true,
+  // 光标紧邻括号时，标出与之配对的括号。
   "editor.matchBrackets": "always",
+
+  // Flutter 和终端环境
+  // 由 Dart Code 使用本项目 FVM 选择的 Flutter SDK。
+  // 切换版本时 FVM 更新符号链接，项目配置关闭 FVM 对此文件的自动重写，以保留注释。
   "dart.flutterSdkPath": ".fvm/flutter_sdk",
+  // 显式指向同一套 Flutter 附带的 Dart SDK，用于 Dart 分析和执行。
   "dart.sdkPath": ".fvm/flutter_sdk/bin/cache/dart-sdk",
+  // 新建集成终端继承 VS Code 的环境变量。该开关在 Windows 上不起作用。
   "terminal.integrated.inheritEnv": true,
+
+  // 编辑器外观
+  // 保留行号左侧的图标区域，方便查看或设置断点。
   "editor.glyphMargin": true,
+  // 代码行高度，单位为像素。
   "editor.lineHeight": 24,
+  // 编辑器代码字体大小，单位为像素。
   "editor.fontSize": 14,
+  // 覆盖当前 VS Code 主题的指定界面颜色。8 位十六进制格式为 #RRGGBBAA。
   "workbench.colorCustomizations": {
+    // 光标所在行的背景和边框。
     "editor.lineHighlightBackground": "#2B314080",
     "editor.lineHighlightBorder": "#2B3140",
+    // 按断点状态设置图标颜色，依次为启用、停用、未验证、位于当前栈帧和条件断点。
     "debugIcon.breakpointForeground": "#FF5A5A",
     "debugIcon.breakpointDisabledForeground": "#C06F6F",
     "debugIcon.breakpointUnverifiedForeground": "#FFAA00",
     "debugIcon.breakpointCurrentStackframeForeground": "#23D17F",
     "debugIcon.breakpointConditionalForeground": "#FFAA00"
   },
+
+  // Error Lens 扩展与 VS Code 的问题提示
+  // 开启 Error Lens 的行内诊断和高亮功能。
   "errorLens.enabled": true,
+  // 行内诊断文字使用常规字形。
   "errorLens.fontStyleItalic": false,
+  // 下列三项是错误、警告、信息的整行背景色 ID。Error Lens 从
+  // workbench.colorCustomizations 读取这些颜色，放在顶层时不会覆盖主题。
   "errorLens.errorBackground": "#ff000033",
   "errorLens.warningBackground": "#ffa50033",
   "errorLens.infoBackground": "#0080ff33",
+  // 在底部状态栏显示光标所在位置的诊断。
   "problems.showCurrentInStatus": true,
+  // 旧配置中用于表达警告级别的筛选意图。当前 VS Code 未注册这个键。
   "problems.showCurrentInStatusSeverity": "warning",
+  // 在资源管理器和打开的编辑器等位置显示问题标记。
   "problems.decorations.enabled": true
 }

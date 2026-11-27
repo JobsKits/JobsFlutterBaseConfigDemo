@@ -1,5 +1,5 @@
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jobs_demo_foundation/jobs_demo_foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -83,7 +83,7 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(find.byKey(const ValueKey('demo-actions-menu')), findsOneWidget);
-      expect(find.byKey(const ValueKey('demo-theme-action')), findsNothing);
+      expect(find.byKey(const ValueKey('demo-theme-action')), findsOneWidget);
       Future<void> open() async {
         await tester.tap(find.byKey(const ValueKey('demo-actions-menu')));
         await tester.pumpAndSettle();
@@ -108,8 +108,7 @@ void main() {
       await tester.tap(find.text('English'));
       await tester.pumpAndSettle();
       expect(value, 111);
-      await open();
-      await tester.tap(find.byKey(const ValueKey('demo-theme-menu-item')));
+      await tester.tap(find.byKey(const ValueKey('demo-theme-action')));
       await tester.pumpAndSettle();
       expect(settings.themeMode, ThemeMode.dark);
       await tester.pumpWidget(const SizedBox());
@@ -165,7 +164,7 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(find.byKey(const ValueKey('demo-actions-menu')), findsOneWidget);
-      expect(find.byKey(const ValueKey('demo-theme-action')), findsNothing);
+      expect(find.byKey(const ValueKey('demo-theme-action')), findsOneWidget);
       await tester.tap(find.byKey(const ValueKey('demo-actions-menu')));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Inner action'));
@@ -290,15 +289,23 @@ void main() {
         for (final mode in [ThemeMode.light, ThemeMode.dark]) {
           settings.setThemeMode(mode);
           await tester.pumpAndSettle();
-          await tester.tap(find.byKey(const ValueKey('demo-actions-menu')));
+          final page = find.byKey(const ValueKey('demo-description-page'));
+          await tester.tap(
+            find.byKey(const ValueKey('demo-description-action')),
+          );
+          await tester.pumpAndSettle();
+          expect(page, findsOneWidget);
+          expect(tester.takeException(), isNull);
+          await tester.tap(
+            find.descendant(of: page, matching: find.byType(BackButton)),
+          );
+          await tester.pumpAndSettle();
+          await tester.tap(find.byKey(const ValueKey('demo-theme-action')));
           await tester.pumpAndSettle();
           expect(
-            find.byKey(const ValueKey('demo-theme-menu-item')),
-            findsOneWidget,
+            settings.themeMode,
+            mode == ThemeMode.light ? ThemeMode.dark : ThemeMode.light,
           );
-          expect(tester.takeException(), isNull);
-          await tester.tap(find.byKey(const ValueKey('demo-theme-menu-item')));
-          await tester.pumpAndSettle();
         }
       }
       await tester.pumpWidget(const SizedBox());

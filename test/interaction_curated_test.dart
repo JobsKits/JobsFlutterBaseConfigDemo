@@ -7,12 +7,12 @@ import 'package:http/testing.dart';
 import 'package:jobs_demo_foundation/jobs_demo_foundation.dart';
 import 'package:jobs_flutter_base_config/demo_hub/interaction_strings.dart';
 import 'package:jobs_flutter_base_config/demo_hub/interaction_support.dart';
-import 'package:jobs_flutter_base_config/demos/可拖面板吸顶列表/可拖面板吸顶列表.dart';
-import 'package:jobs_flutter_base_config/demos/同轴滚动接力/同轴滚动接力.dart';
-import 'package:jobs_flutter_base_config/demos/礼物双槽连击/礼物双槽连击.dart';
-import 'package:jobs_flutter_base_config/demos/聊天阅读锚点/聊天阅读锚点.dart';
-import 'package:jobs_flutter_base_config/demos/麦位互动与声浪/麦位互动与声浪.dart';
-import 'package:flutter/material.dart';
+import 'package:jobs_flutter_base_config/demos/Demo@可拖面板吸顶列表/可拖面板吸顶列表.dart';
+import 'package:jobs_flutter_base_config/demos/Demo@同轴滚动接力/同轴滚动接力.dart';
+import 'package:jobs_flutter_base_config/demos/Demo@礼物双槽连击/礼物双槽连击.dart';
+import 'package:jobs_flutter_base_config/demos/Demo@聊天阅读锚点/聊天阅读锚点.dart';
+import 'package:jobs_flutter_base_config/demos/Demo@麦位互动与声浪/麦位互动与声浪.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/demo_toolbar.dart';

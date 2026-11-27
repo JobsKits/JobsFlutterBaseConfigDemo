@@ -18,6 +18,6 @@ dependencies:
     path: ./JobsByPubs/JobsLabRuntimeByPub
 ```
 
-公共包资源通过 `packages/jobs_lab_runtime/assets/catalog.json` 访问，独立命令入口为 `bin/jobs_lab_runtime.dart`。实际页面在宿主 `lib/demos/中文功能名/`，统一支持独立启动、十语与主题切换。
+公共包资源通过 `packages/jobs_lab_runtime/assets/catalog.json` 访问，独立命令入口为 `bin/jobs_lab_runtime.dart`。实际页面在宿主 `lib/demos/` 下的 `Demo@名字/` 目录，统一支持独立启动、十语与主题切换。
 
 验证：宿主 `test/lab_runtime_test.dart` 覆盖跨空间隔离、并发写入、白名单拒绝、补丁回滚、校验边界、压缩、密文篡改、CRUD 与计时生命周期。

@@ -1,5 +1,5 @@
 import 'dart:ui';
-import 'package:jobs_flutter_base_config/JobsDemoTools/Data/Data.3rd/本地数据存取/sp_util.dart';
+import 'package:jobs_flutter_base_config/demos/Demo@本地数据存取/sp_util.dart';
 
 /// 自动切换语言、持久化
 class LangService {

@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
-import 'package:jobs_flutter_base_config/JobsDemoTools/Data/Data.3rd/本地数据存取/sp_util.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:jobs_flutter_base_config/demos/Demo@本地数据存取/sp_util.dart';
 
 /// 自动切换主题、跟随系统
 class ThemeService {

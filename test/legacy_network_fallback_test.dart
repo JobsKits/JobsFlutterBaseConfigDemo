@@ -5,7 +5,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
-import 'package:jobs_flutter_base_config/demos/网络请求库教学/演示数据回退.dart';
+import 'package:jobs_flutter_base_config/demos/Demo@网络请求库教学/演示数据回退.dart';
 
 // 验证旧网络教学的实际传输、逐请求回退和服务恢复，不访问真实后端。
 void main() {

@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:jobs_platform_lab/jobs_platform_lab.dart';
 
 import 'platform_strings.dart';
@@ -92,41 +92,49 @@ class NativeLabPanel extends StatelessWidget {
     listenable: state,
     builder: (context, _) => Scaffold(
       appBar: JobsDemoAppBar(title: Text(platformText(context, title))),
-      body: ListView(
-        padding: const EdgeInsets.all(20),
-        children: [
-          if (!JobsPlatformLab.hasNativeBridge)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 16),
-              child: Text(platformText(context, '平台不支持')),
-            ),
-          ...children,
-          if (state.busy) const LinearProgressIndicator(),
-          const SizedBox(height: 20),
-          Row(
-            children: [
-              Expanded(
-                child: Text(
-                  platformText(context, '操作日志'),
-                  style: Theme.of(context).textTheme.titleMedium,
+      // 横屏三键导航可能位于屏幕侧边，滚动内容需留在系统安全区内。
+      body: SafeArea(
+        top: false,
+        child: ListView(
+          padding: EdgeInsets.all(JobsDemoScale.of(context).radius(20)),
+          children: [
+            if (!JobsPlatformLab.hasNativeBridge)
+              Padding(
+                padding: EdgeInsets.only(
+                  bottom: JobsDemoScale.of(context).height(16),
                 ),
+                child: Text(platformText(context, '平台不支持')),
               ),
-              TextButton(
-                onPressed: () {
-                  state.logs.clear();
-                  state.add('');
-                },
-                child: Text(platformText(context, '清空')),
-              ),
-            ],
-          ),
-          if (state.logs.isEmpty) Text(platformText(context, '尚无事件')),
-          for (final text in state.logs.take(15))
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: 8),
-              child: SelectableText(text),
+            ...children,
+            if (state.busy) const LinearProgressIndicator(),
+            SizedBox(height: JobsDemoScale.of(context).height(20)),
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    platformText(context, '操作日志'),
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                ),
+                TextButton(
+                  onPressed: () {
+                    state.logs.clear();
+                    state.add('');
+                  },
+                  child: Text(platformText(context, '清空')),
+                ),
+              ],
             ),
-        ],
+            if (state.logs.isEmpty) Text(platformText(context, '尚无事件')),
+            for (final text in state.logs.take(15))
+              Padding(
+                padding: EdgeInsets.symmetric(
+                  vertical: JobsDemoScale.of(context).height(8),
+                ),
+                child: SelectableText(text),
+              ),
+          ],
+        ),
       ),
     ),
   );

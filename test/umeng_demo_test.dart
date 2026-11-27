@@ -1,13 +1,13 @@
 import 'dart:async';
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jobs_flutter_base_config/demo_hub/legacy_strings.dart';
-import 'package:jobs_flutter_base_config/JobsDemoTools/Data/Data.3rd/Umeng/umeng_demo.dart';
-import 'package:jobs_flutter_base_config/JobsDemoTools/Data/Data.3rd/Umeng/umeng_demo_page.dart';
-import 'package:jobs_flutter_base_config/JobsDemoTools/Data/Data.3rd/Umeng/umeng_demo_sdk_client.dart';
-import 'package:jobs_flutter_base_config/JobsDemoTools/Data/Data.3rd/Umeng/umeng_demo_service.dart';
+import 'package:jobs_flutter_base_config/demos/Demo@友盟统计与崩溃/umeng_demo.dart';
+import 'package:jobs_flutter_base_config/demos/Demo@友盟统计与崩溃/umeng_demo_page.dart';
+import 'package:jobs_flutter_base_config/demos/Demo@友盟统计与崩溃/umeng_demo_sdk_client.dart';
+import 'package:jobs_flutter_base_config/demos/Demo@友盟统计与崩溃/umeng_demo_service.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

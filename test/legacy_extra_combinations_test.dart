@@ -1,18 +1,16 @@
 import 'dart:convert';
 
 import 'package:lottie/lottie.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:jobs_demo_foundation/jobs_demo_foundation.dart';
 import 'package:jobs_demo_foundation/jobs_input_tools.dart';
-import 'package:jobs_demo_foundation/jobs_edge_refresh.dart';
 import 'package:jobs_flutter_base_config/demo_hub/legacy_strings.dart';
-import 'package:jobs_flutter_base_config/demos/输入框与多行文本组合/输入框与多行文本组合.dart';
-import 'package:jobs_flutter_base_config/demos/横纵刷新与加载组合/横纵刷新与加载组合.dart';
+import 'package:jobs_flutter_base_config/demos/Demo@输入框与多行文本组合/输入框与多行文本组合.dart';
+import 'package:jobs_flutter_base_config/demos/Demo@横纵刷新与加载组合/横纵刷新与加载组合.dart';
 
 void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));

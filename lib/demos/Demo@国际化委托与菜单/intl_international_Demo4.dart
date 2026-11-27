@@ -1,0 +1,92 @@
+// 独立运行：flutter run -t "lib/demos/Demo@国际化委托与菜单/intl_international_Demo4.dart"
+// 使用本工程 pubspec.yaml 声明的依赖与资源。
+
+import 'package:jobs_flutter_base_config/demo_hub/legacy_launch.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:cupertino_ui/cupertino_ui.dart' show GlobalCupertinoLocalizations;
+import 'package:flutter_localizations/flutter_localizations.dart' show GlobalWidgetsLocalizations;
+
+import 'package:jobs_flutter_base_config/demos/Demo@国际化委托与菜单/locales.dart';
+import 'package:jobs_demo_foundation/jobs_demo_foundation.dart';
+
+const demoDescription =
+    '通过菜单切换 locale，查看本地化委托如何提供文案。';
+
+/// 独立运行与目录预览共用同一份原始教学逻辑。
+void main() => launchLegacyStandalone(legacyOriginalMain, description: demoDescription, title: '国际化委托与菜单');
+
+// 引入新创建的文件
+
+void legacyOriginalMain() {
+  legacyCaptureApp(const MyApp());
+}
+
+class MyApp extends StatefulWidget {
+  const MyApp({super.key});
+
+  @override
+  State<MyApp> createState() => _MyAppState();
+}
+
+class _MyAppState extends State<MyApp> {
+  Locale _locale = const Locale('zh', '');
+
+  void _switchLanguage(Locale locale) {
+    setState(() {
+      _locale = locale;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return LegacyAppBoundary(
+      app: MaterialApp(
+        localizationsDelegates: const [
+          // 提供 Material 设计组件的本地化资源。包括诸如按钮、对话框、日期选择器等在内的各种组件的本地化字符串。
+          GlobalMaterialLocalizations.delegate,
+          // 提供基本的小部件（widget）的本地化支持。这些小部件包括 TextField 的提示文本等。
+          GlobalWidgetsLocalizations.delegate,
+          // 提供 Cupertino（iOS 风格）组件的本地化支持。包括 iOS 风格的日期选择器、对话框等的本地化字符串。
+          GlobalCupertinoLocalizations.delegate,
+          AppLocalizationsDelegate(), // 添加本地化代理
+        ],
+        supportedLocales: const [
+          Locale('zh', ''), // Chinese, no country code
+          Locale('en', ''), // English, no country code
+          Locale('ja', ''), // Japanese, no country code
+        ],
+        locale: _locale,
+        home: Scaffold(
+          appBar: JobsDemoAppBar(
+            description: demoDescription,
+            title: const LegacyText('Intl Demo'),
+            actions: [
+              PopupMenuButton<Locale>(
+                onSelected: _switchLanguage,
+                itemBuilder: (BuildContext context) => getLocaleMenuItems(),
+                icon: const Icon(Icons.language),
+              ),
+            ],
+          ),
+          body: Center(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: <Widget>[
+                LegacyText(
+                  AppLocalizations.instance.hello, // 使用本地化字符串
+                  style: Theme.of(context).textTheme.headlineMedium,
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+Widget buildLegacyDemo(BuildContext context) => LegacyLaunchPage(
+  description: demoDescription,
+  action: legacyOriginalMain,
+  title: 'intl_international_Demo4',
+);

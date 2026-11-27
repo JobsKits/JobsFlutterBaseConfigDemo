@@ -14,11 +14,12 @@
       "cwd": "${workspaceFolder}"
     },
     {
-      "name": "JobsFlutterBaseConfigDemo", // 调试配置名称
+      "name": "JobsApp · GetMaterialApp", // 默认宿主
       "request": "launch", // 调试器请求类型，通常为 "launch" 或 "attach"
       "type": "dart", // 调试器类型，通常为 "dart" 或 "flutter"
       "program": "lib/main.dart", // ❤️要调试的程序的入口点
       "flutterMode": "debug",
+      "toolArgs": ["--dart-define=JOBS_APP_HOST=get"],
       // 👇关闭 SDK 和外部库的调用栈展开
       "debugSdkLibraries": false,
       "debugExternalLibraries": false
@@ -28,10 +29,30 @@
       // }
     },
     {
+      "name": "JobsApp · MaterialApp",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main.dart",
+      "flutterMode": "debug",
+      "toolArgs": ["--dart-define=JOBS_APP_HOST=material"],
+      "debugSdkLibraries": false,
+      "debugExternalLibraries": false
+    },
+    {
+      "name": "JobsApp · CupertinoApp",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main.dart",
+      "flutterMode": "debug",
+      "toolArgs": ["--dart-define=JOBS_APP_HOST=cupertino"],
+      "debugSdkLibraries": false,
+      "debugExternalLibraries": false
+    },
+    {
       "name": "友盟 U-APM + 移动统计 Demo",
       "request": "launch",
       "type": "dart",
-      "program": "lib/JobsDemoTools/Data/Data.3rd/Umeng/umeng_demo.dart",
+      "program": "lib/demos/Demo@友盟统计与崩溃/umeng_demo.dart",
       "env": {
         "JOBS_SPECS_SOURCE": "cdn"
       },

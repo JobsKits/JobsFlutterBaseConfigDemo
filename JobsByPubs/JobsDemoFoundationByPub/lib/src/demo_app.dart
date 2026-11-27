@@ -1,9 +1,27 @@
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:flutter/material.dart'
+    as legacy
+    show
+        ColorScheme,
+        Material,
+        MaterialType,
+        TabBar,
+        TabBarIndicatorSize,
+        TabController,
+        Theme,
+        ThemeData,
+        ThemeMode;
+import 'package:flutter_localizations/flutter_localizations.dart'
+    as legacy_localizations;
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'demo_colors.dart';
+import 'demo_description.dart';
+import 'demo_scale.dart';
 import 'demo_strings.dart';
+import 'demo_system_ui.dart';
 import 'refresh_strings.dart';
 
 const jobsDemoLocales = <Locale>[
@@ -32,41 +50,38 @@ const jobsDemoLanguageNames = <String>[
   '한국어',
 ];
 
+const _legacyMaterialDelegate = _FallbackLocalizationDelegate(
+  legacy_localizations.GlobalMaterialLocalizations.delegate,
+);
 const jobsDemoLocalizationDelegates = <LocalizationsDelegate<dynamic>>[
-  _MaterialDelegate(),
-  _CupertinoDelegate(),
-  GlobalWidgetsLocalizations.delegate,
+  _FallbackLocalizationDelegate(GlobalMaterialLocalizations.delegate),
+  _FallbackLocalizationDelegate(GlobalCupertinoLocalizations.delegate),
+  _legacyMaterialDelegate,
+  _FallbackLocalizationDelegate(
+    legacy_localizations.GlobalCupertinoLocalizations.delegate,
+  ),
+  legacy_localizations.GlobalWidgetsLocalizations.delegate,
 ];
 
-// Flutter 没有内置藏文控件词典，平台控件回退英语，业务词典仍按藏文显示。
-class _MaterialDelegate extends LocalizationsDelegate<MaterialLocalizations> {
-  const _MaterialDelegate();
-  @override
-  bool isSupported(Locale locale) => true;
-  @override
-  Future<MaterialLocalizations> load(Locale locale) =>
-      GlobalMaterialLocalizations.delegate.load(
-        GlobalMaterialLocalizations.delegate.isSupported(locale)
-            ? locale
-            : const Locale('en'),
-      );
-  @override
-  bool shouldReload(_MaterialDelegate old) => false;
-}
+// Flutter 没有内置藏文控件词典，现代控件与 GetX 的旧控件均回退英语。
+class _FallbackLocalizationDelegate extends LocalizationsDelegate<Object> {
+  const _FallbackLocalizationDelegate(this.delegate);
 
-class _CupertinoDelegate extends LocalizationsDelegate<CupertinoLocalizations> {
-  const _CupertinoDelegate();
+  final LocalizationsDelegate<Object> delegate;
+
+  @override
+  Type get type => delegate.type;
+
   @override
   bool isSupported(Locale locale) => true;
+
   @override
-  Future<CupertinoLocalizations> load(Locale locale) =>
-      GlobalCupertinoLocalizations.delegate.load(
-        GlobalCupertinoLocalizations.delegate.isSupported(locale)
-            ? locale
-            : const Locale('en'),
-      );
+  Future<Object> load(Locale locale) =>
+      delegate.load(delegate.isSupported(locale) ? locale : const Locale('en'));
+
   @override
-  bool shouldReload(_CupertinoDelegate old) => false;
+  bool shouldReload(_FallbackLocalizationDelegate old) =>
+      delegate != old.delegate;
 }
 
 enum JobsRefreshStyle { flutter, jobs }
@@ -90,22 +105,36 @@ class JobsDemoSettings extends ChangeNotifier {
   SharedPreferences? _prefs;
   bool _disposed = false;
 
-  Future<void> init() async {
+  Future<void> init({
+    ThemeMode? fallbackThemeMode,
+    Locale? fallbackLocale,
+  }) async {
     if (_disposed) return;
     final prefs = await SharedPreferences.getInstance();
     // 独立预览可能在原生偏好读取返回前已经关闭。
     if (_disposed) return;
     _prefs = prefs;
-    final mode = _prefs!.getInt('jobs_demo_theme');
-    if (mode != null && mode >= 0 && mode < ThemeMode.values.length) {
+    final migrations = <Future<bool>>[];
+    final mode = prefs.get('jobs_demo_theme');
+    if (mode is int && mode >= 0 && mode < ThemeMode.values.length) {
       themeMode = ThemeMode.values[mode];
+    } else if (fallbackThemeMode != null) {
+      themeMode = fallbackThemeMode;
+      migrations.add(prefs.setInt('jobs_demo_theme', themeMode.index));
     }
-    final language = _prefs!.getString('jobs_demo_locale');
-    if (language != null) {
-      locale = jobsDemoLocales.firstWhere(
-        (value) => value.toLanguageTag() == language,
-        orElse: () => const Locale('zh'),
+    final language = prefs.get('jobs_demo_locale');
+    final savedLocale = jobsDemoLocales
+        .where((value) => value.toLanguageTag() == language)
+        .firstOrNull;
+    if (savedLocale != null) {
+      locale = savedLocale;
+    } else if (fallbackLocale != null) {
+      locale = fallbackLocale;
+      migrations.add(
+        prefs.setString('jobs_demo_locale', locale.toLanguageTag()),
       );
+    } else if (language is String) {
+      locale = const Locale('zh');
     }
     final refresh = prefs.getString('jobs_demo_refresh_style');
     if (refresh != null) {
@@ -116,7 +145,8 @@ class JobsDemoSettings extends ChangeNotifier {
     }
     refreshHaptics = prefs.getBool('jobs_demo_refresh_haptics') ?? true;
     refreshSound = prefs.getBool('jobs_demo_refresh_sound') ?? true;
-    notifyListeners();
+    if (migrations.isNotEmpty) await Future.wait(migrations);
+    if (!_disposed) notifyListeners();
   }
 
   @override
@@ -169,16 +199,20 @@ class JobsDemoScope extends InheritedNotifier<JobsDemoSettings> {
   static JobsDemoSettings of(BuildContext context) => maybeOf(context)!;
 }
 
-ThemeData jobsDemoTheme(Brightness brightness) {
-  final dark = brightness == Brightness.dark;
+const _demoFontFallbacks = [
+  if (kIsWeb) 'packages/jobs_demo_foundation/NotoDemoCJK',
+  'packages/jobs_demo_foundation/NotoTibetan',
+];
+
+ThemeData jobsDemoTheme(Brightness brightness, {JobsDemoScale? scale}) {
   final colors = ColorScheme.fromSeed(
-    seedColor: const Color(0xFF176653),
+    seedColor: JobsDemoColors.themeSeed,
     brightness: brightness,
-    surface: dark ? const Color(0xFF151B19) : const Color(0xFFF6F8F5),
+    surface: JobsDemoColors.themeSurface(brightness),
   );
-  return ThemeData(
+  final theme = ThemeData(
     useMaterial3: true,
-    fontFamilyFallback: const ['packages/jobs_demo_foundation/NotoTibetan'],
+    fontFamilyFallback: _demoFontFallbacks,
     colorScheme: colors,
     scaffoldBackgroundColor: colors.surface,
     appBarTheme: AppBarTheme(
@@ -187,11 +221,111 @@ ThemeData jobsDemoTheme(Brightness brightness) {
       foregroundColor: colors.onSurface,
       scrolledUnderElevation: 0,
     ),
-    inputDecorationTheme: const InputDecorationTheme(
-      border: OutlineInputBorder(),
-      contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+    inputDecorationTheme: InputDecorationTheme(
+      border: const OutlineInputBorder(),
+      contentPadding: EdgeInsets.symmetric(
+        horizontal: scale?.width(16) ?? 16,
+        vertical: scale?.height(16) ?? 16,
+      ),
     ),
     cardTheme: const CardThemeData(margin: EdgeInsets.zero),
+  );
+  if (scale == null || scale.factor == 1) return theme;
+  final typography = theme.typography;
+  return theme.copyWith(
+    typography: typography.copyWith(
+      englishLike: typography.englishLike.apply(fontSizeFactor: scale.factor),
+      dense: typography.dense.apply(fontSizeFactor: scale.factor),
+      tall: typography.tall.apply(fontSizeFactor: scale.factor),
+    ),
+  );
+}
+
+/// extended_tabs 目前接收 Flutter SDK 旧版 TabController。
+typedef JobsLegacyTabController = legacy.TabController;
+typedef JobsLegacyTabBar = legacy.TabBar;
+typedef JobsLegacyTabBarIndicatorSize = legacy.TabBarIndicatorSize;
+
+Widget jobsLegacyTabSurface(BuildContext context, Widget child) =>
+    Localizations.override(
+      context: context,
+      delegates: const [_legacyMaterialDelegate],
+      child: legacy.Material(
+        type: legacy.MaterialType.transparency,
+        child: child,
+      ),
+    );
+
+legacy.ThemeMode jobsLegacyThemeMode(ThemeMode mode) =>
+    legacy.ThemeMode.values.byName(mode.name);
+
+ThemeMode? jobsModernThemeMode(legacy.ThemeMode? mode) =>
+    mode == null ? null : ThemeMode.values.byName(mode.name);
+
+legacy.ThemeData jobsLegacyTheme(ThemeData theme) {
+  final colors = theme.colorScheme;
+  return legacy.ThemeData(
+    useMaterial3: theme.useMaterial3,
+    fontFamilyFallback: _demoFontFallbacks,
+    colorScheme: legacy.ColorScheme.fromSeed(
+      seedColor: colors.primary,
+      brightness: theme.brightness,
+      primary: colors.primary,
+      onPrimary: colors.onPrimary,
+      surface: colors.surface,
+      onSurface: colors.onSurface,
+    ),
+    scaffoldBackgroundColor: theme.scaffoldBackgroundColor,
+  );
+}
+
+ThemeData? jobsModernTheme(legacy.ThemeData? theme) {
+  if (theme == null) return null;
+  final colors = theme.colorScheme;
+  final appBar = theme.appBarTheme;
+  return ThemeData(
+    useMaterial3: theme.useMaterial3,
+    fontFamilyFallback: _demoFontFallbacks,
+    colorScheme: ColorScheme.fromSeed(
+      seedColor: colors.primary,
+      brightness: theme.brightness,
+      primary: colors.primary,
+      onPrimary: colors.onPrimary,
+      secondary: colors.secondary,
+      onSecondary: colors.onSecondary,
+      surface: colors.surface,
+      onSurface: colors.onSurface,
+    ),
+    scaffoldBackgroundColor: theme.scaffoldBackgroundColor,
+    appBarTheme: AppBarTheme(
+      backgroundColor: appBar.backgroundColor,
+      foregroundColor: appBar.foregroundColor,
+      titleTextStyle: appBar.titleTextStyle,
+    ),
+  );
+}
+
+/// GetX 的路由仍依赖 SDK 主题；新版页面从同一导航器读取新版主题。
+Widget jobsModernGetBuilder(
+  BuildContext context,
+  Widget? child, {
+  ThemeData? light,
+  ThemeData? dark,
+}) {
+  final brightness = switch (JobsDemoScope.maybeOf(context)?.themeMode) {
+    ThemeMode.dark => Brightness.dark,
+    ThemeMode.light => Brightness.light,
+    ThemeMode.system => MediaQuery.platformBrightnessOf(context),
+    null => legacy.Theme.of(context).brightness,
+  };
+  return Theme(
+    data:
+        (brightness == Brightness.dark ? dark : light) ??
+        jobsDemoTheme(brightness, scale: JobsDemoScale.of(context)),
+    child: AnnotatedRegion(
+      value: jobsDemoSystemOverlayStyle(brightness),
+      child: ScaffoldMessenger(child: child ?? const SizedBox.shrink()),
+    ),
   );
 }
 
@@ -203,11 +337,13 @@ class JobsDemoApp extends StatefulWidget {
     this.title = 'Jobs Demo',
     this.settings,
     this.showSettings = true,
+    this.description,
   });
   final Widget home;
   final String title;
   final JobsDemoSettings? settings;
   final bool showSettings;
+  final String? description;
   @override
   State<JobsDemoApp> createState() => _JobsDemoAppState();
 }
@@ -235,14 +371,35 @@ class _JobsDemoAppState extends State<JobsDemoApp> {
         debugShowCheckedModeBanner: false,
         title: widget.title,
         locale: settings.locale,
-        theme: jobsDemoTheme(Brightness.light),
-        darkTheme: jobsDemoTheme(Brightness.dark),
+        theme: jobsDemoTheme(
+          Brightness.light,
+          scale: JobsDemoScale.of(context),
+        ),
+        darkTheme: jobsDemoTheme(
+          Brightness.dark,
+          scale: JobsDemoScale.of(context),
+        ),
         themeMode: settings.themeMode,
         supportedLocales: jobsDemoLocales,
         localizationsDelegates: jobsDemoLocalizationDelegates,
+        builder: (context, child) {
+          final theme = Theme.of(context);
+          return AnnotatedRegion(
+            value: jobsDemoSystemOverlayStyle(theme.brightness),
+            child: legacy.Theme(
+              data: jobsLegacyTheme(theme),
+              child: child ?? const SizedBox.shrink(),
+            ),
+          );
+        },
         home: Builder(
           builder: (context) => Scaffold(
-            body: widget.home,
+            body: widget.description == null
+                ? widget.home
+                : JobsDemoDescription(
+                    text: widget.description!,
+                    child: widget.home,
+                  ),
             bottomNavigationBar: widget.showSettings
                 ? SafeArea(
                     top: false,
@@ -285,23 +442,18 @@ class JobsDemoSettingsPanel extends StatelessWidget {
         physics: scrollable ? null : const NeverScrollableScrollPhysics(),
         padding: const EdgeInsets.all(20),
         children: [
-          Text(
-            tr(context, '主题'),
-            style: Theme.of(context).textTheme.titleLarge,
-          ),
-          const SizedBox(height: 12),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: ThemeMode.values
-                .map(
-                  (mode) => ChoiceChip(
-                    label: Text(tr(context, ['跟随系统', '白天', '黑夜'][mode.index])),
-                    selected: settings.themeMode == mode,
-                    onSelected: (_) => settings.setThemeMode(mode),
-                  ),
-                )
-                .toList(),
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            title: Text(tr(context, '主题')),
+            subtitle: Text(
+              tr(context, ['跟随系统', '白天', '黑夜'][settings.themeMode.index]),
+            ),
+            trailing: const Icon(Icons.swap_horiz),
+            onTap: () {
+              final modes = ThemeMode.values;
+              final nextIndex = (settings.themeMode.index + 1) % modes.length;
+              settings.setThemeMode(modes[nextIndex]);
+            },
           ),
           const SizedBox(height: 24),
           Text(

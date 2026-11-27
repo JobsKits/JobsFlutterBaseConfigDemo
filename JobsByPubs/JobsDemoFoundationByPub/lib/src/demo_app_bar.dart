@@ -1,9 +1,11 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'demo_app.dart';
+import 'demo_description.dart';
+import 'demo_scale.dart';
 import 'demo_strings.dart';
 
-/// Demo的原导航配置保持不变，右侧统一为主题或页面动作入口。
+/// Demo 导航统一提供说明与主题切换，业务操作排在它们左侧。
 class JobsDemoAppBar extends AppBar {
   JobsDemoAppBar({
     super.key,
@@ -11,6 +13,7 @@ class JobsDemoAppBar extends AppBar {
     super.automaticallyImplyLeading,
     super.title,
     List<Widget>? actions,
+    String? description,
     bool actionHost = false,
     super.automaticallyImplyActions,
     super.flexibleSpace,
@@ -45,6 +48,7 @@ class JobsDemoAppBar extends AppBar {
          actions: [
            JobsDemoActions(
              actions: actions ?? const [],
+             description: description,
              actionHost: actionHost,
            ),
          ],
@@ -75,14 +79,14 @@ class _JobsDemoActionHostState extends State<JobsDemoActionHost> {
 }
 
 class _ActionRegistry extends ChangeNotifier {
-  final entries = <Object, List<Widget>>{};
+  final entries = <Object, _DemoActionContent>{};
   bool disposed = false;
-  List<Widget> get actions => entries.values.lastOrNull ?? const [];
+  _DemoActionContent? get active => entries.values.lastOrNull;
 
-  void put(Object owner, List<Widget>? actions) {
+  void put(Object owner, _DemoActionContent? content) {
     if (disposed) return;
     entries.remove(owner);
-    if (actions != null) entries[owner] = actions;
+    if (content != null) entries[owner] = content;
     notifyListeners();
   }
 
@@ -93,6 +97,8 @@ class _ActionRegistry extends ChangeNotifier {
     super.dispose();
   }
 }
+
+typedef _DemoActionContent = ({List<Widget> actions, String? description});
 
 class _ActionScope extends InheritedWidget {
   const _ActionScope({required this.registry, required super.child});
@@ -108,9 +114,11 @@ class JobsDemoActions extends StatefulWidget {
   const JobsDemoActions({
     super.key,
     this.actions = const [],
+    this.description,
     this.actionHost = false,
   });
   final List<Widget> actions;
+  final String? description;
   final bool actionHost;
 
   @override
@@ -155,7 +163,10 @@ class _JobsDemoActionsState extends State<JobsDemoActions> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted && request == revision && current) {
         // Popup覆盖同一路由时保留注册；新页面自行置顶，返回时旧页再接回。
-        target.put(this, widget.actions);
+        target.put(this, (
+          actions: widget.actions,
+          description: widget.description,
+        ));
       }
     });
   }
@@ -178,37 +189,67 @@ class _JobsDemoActionsState extends State<JobsDemoActions> {
     if (widget.actionHost && registry != null) {
       return ListenableBuilder(
         listenable: registry!,
-        builder: (context, _) =>
-            button([...widget.actions, ...registry!.actions]),
+        builder: (context, _) {
+          final active = registry!.active;
+          return buttons([
+            ...widget.actions,
+            ...?active?.actions,
+          ], active?.description ?? widget.description);
+        },
       );
     }
-    return button(widget.actions);
+    return buttons(widget.actions, widget.description);
   }
 
-  Widget button(List<Widget> original) {
+  Widget buttons(List<Widget> original, String? description) {
     JobsDemoStrings.registerTranslations(_actionTranslations);
+    final scale = JobsDemoScale.of(context);
     final dark = Theme.of(context).brightness == Brightness.dark;
     final label = tr(context, dark ? '切换到白天' : '切换到黑夜');
-    final icon = Icon(
-      dark ? Icons.light_mode_outlined : Icons.dark_mode_outlined,
+    final entries = menuEntries(original, scale);
+    final help = description ?? JobsDemoDescription.maybeOf(context);
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      // The main actions stay at the physical right edge in every locale.
+      textDirection: TextDirection.ltr,
+      children: [
+        if (entries.isNotEmpty) actionMenu(entries, scale),
+        IconButton(
+          key: const ValueKey('demo-description-action'),
+          tooltip: tr(context, 'Demo 说明'),
+          icon: Icon(Icons.help_outline, size: scale.radius(24)),
+          onPressed: () => Navigator.of(context).push<void>(
+            MaterialPageRoute<void>(
+              builder: (_) => _DemoDescriptionPage(description: help),
+            ),
+          ),
+        ),
+        IconButton(
+          key: const ValueKey('demo-theme-action'),
+          tooltip: label,
+          onPressed: () => JobsDemoScope.maybeOf(
+            context,
+          )?.setThemeMode(dark ? ThemeMode.light : ThemeMode.dark),
+          icon: Icon(
+            dark ? Icons.light_mode_outlined : Icons.dark_mode_outlined,
+            size: scale.radius(24),
+          ),
+        ),
+      ],
     );
-    void toggle() => JobsDemoScope.maybeOf(
-      context,
-    )?.setThemeMode(dark ? ThemeMode.light : ThemeMode.dark);
-    final entries = menuEntries(original);
-    if (entries.isEmpty) {
-      return IconButton(
-        key: const ValueKey('demo-theme-action'),
-        tooltip: label,
-        onPressed: toggle,
-        icon: icon,
-      );
-    }
+  }
+
+  Widget actionMenu(
+    List<PopupMenuEntry<VoidCallback>> entries,
+    JobsDemoScale scale,
+  ) {
     return PopupMenuButton<VoidCallback>(
       key: const ValueKey('demo-actions-menu'),
       tooltip: tr(context, '更多'),
       position: PopupMenuPosition.under,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(scale.radius(8)),
+      ),
       icon: Icon(opened ? Icons.more_horiz : Icons.more_horiz_outlined),
       onOpened: () => setState(() => opened = true),
       onCanceled: () => setState(() => opened = false),
@@ -216,25 +257,14 @@ class _JobsDemoActionsState extends State<JobsDemoActions> {
         setState(() => opened = false);
         action();
       },
-      itemBuilder: (_) => [
-        PopupMenuItem<VoidCallback>(
-          key: const ValueKey('demo-theme-menu-item'),
-          value: toggle,
-          child: Row(
-            children: [
-              icon,
-              const SizedBox(width: 12),
-              Flexible(child: Text(label)),
-            ],
-          ),
-        ),
-        const PopupMenuDivider(),
-        ...entries,
-      ],
+      itemBuilder: (_) => entries,
     );
   }
 
-  List<PopupMenuEntry<VoidCallback>> menuEntries(List<Widget> actions) {
+  List<PopupMenuEntry<VoidCallback>> menuEntries(
+    List<Widget> actions,
+    JobsDemoScale scale,
+  ) {
     final entries = <PopupMenuEntry<VoidCallback>>[];
     for (final action in actions) {
       if (action is IconButton) {
@@ -247,7 +277,7 @@ class _JobsDemoActionsState extends State<JobsDemoActions> {
             child: Row(
               children: [
                 action.icon,
-                const SizedBox(width: 12),
+                SizedBox(width: scale.width(12)),
                 Flexible(child: Text(label)),
               ],
             ),
@@ -285,7 +315,7 @@ class _JobsDemoActionsState extends State<JobsDemoActions> {
                     ? Row(
                         children: [
                           Icon(item.checked ? Icons.check : null),
-                          const SizedBox(width: 12),
+                          SizedBox(width: scale.width(12)),
                           Flexible(child: item.child!),
                         ],
                       )
@@ -313,7 +343,61 @@ class _JobsDemoActionsState extends State<JobsDemoActions> {
   }
 }
 
+class _DemoDescriptionPage extends StatelessWidget {
+  const _DemoDescriptionPage({required this.description});
+
+  final String? description;
+
+  @override
+  Widget build(BuildContext context) {
+    final scale = JobsDemoScale.of(context);
+    final colors = Theme.of(context).colorScheme;
+    return Scaffold(
+      key: const ValueKey('demo-description-page'),
+      appBar: AppBar(title: Text(tr(context, 'Demo 说明'))),
+      body: SafeArea(
+        child: SingleChildScrollView(
+          padding: EdgeInsets.all(scale.width(20)),
+          child: SelectionArea(
+            child: Text(
+              tr(context, description ?? '请返回演示页操作控件，观察交互和状态变化。'),
+              style: TextStyle(
+                fontSize: scale.font(16),
+                color: colors.onSurface,
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 const _actionTranslations = <String, List<String>>{
+  'Demo 说明': [
+    'Demo 说明',
+    'Demo 說明',
+    'དཔེ་སྟོན་གསལ་བཤད།',
+    'About this demo',
+    'デモの説明',
+    'À propos de la démo',
+    'Acerca de la demo',
+    'Über diese Demo',
+    'О демонстрации',
+    '데모 설명',
+  ],
+  '请返回演示页操作控件，观察交互和状态变化。': [
+    '请返回演示页操作控件，观察交互和状态变化。',
+    '請返回示範頁操作控制項，觀察互動和狀態變化。',
+    'དཔེ་སྟོན་ལ་ལོག་ནས་བེད་སྤྱོད་དང་གནས་སྟངས་ཀྱི་འགྱུར་བ་ལ་ལྟོས།',
+    'Return to the demo to try its controls and observe state changes.',
+    'デモに戻り、操作と状態の変化を確認してください。',
+    'Revenez à la démo pour essayer ses commandes et observer les changements d’état.',
+    'Vuelve a la demo para probar los controles y observar cambios de estado.',
+    'Kehre zur Demo zurück und beobachte, wie sich der Zustand beim Bedienen ändert.',
+    'Вернитесь к демонстрации, чтобы попробовать элементы управления и увидеть изменения состояния.',
+    '데모로 돌아가 조작하고 상태 변화를 확인하세요.',
+  ],
   '切换到白天': [
     '切换到白天',
     '切換到白天',

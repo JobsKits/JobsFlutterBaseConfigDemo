@@ -3,8 +3,13 @@ part of 'demo_hub_app.dart';
 enum HubFilter { all, recent }
 
 class DemoHome extends StatefulWidget {
-  const DemoHome({super.key, required this.repository});
+  const DemoHome({
+    super.key,
+    required this.repository,
+    this.host = JobsAppHost.get,
+  });
   final CatalogRepository repository;
+  final JobsAppHost host;
   @override
   State<DemoHome> createState() => _DemoHomeState();
 }
@@ -13,29 +18,10 @@ class _DemoHomeState extends State<DemoHome> {
   final menu = JobsSideMenuController();
   final scroll = ScrollController();
   final floating = HomeFloatingController();
-  final layout = HomeLayout();
+  final layout = HomeLayout()..collapsed.addAll(demoGroups);
   final List<String> recent = [];
   final List<String> history = [];
-  late final List<LegacyDemoEntry> demos = [
-    ...parallelDemos.map(
-      (e) => LegacyDemoEntry(
-        id: e.id,
-        title: e.title,
-        group: e.group,
-        sourcePath: e.sourcePath,
-        tags: e.tags,
-        builder: e.builder,
-      ),
-    ),
-    ...nativeDemos,
-    ...dataParityDemos,
-    ...interopDemos,
-    ...extraDemos,
-    ...uiParityDemos,
-    ...platformDemos,
-    ...legacyDemos,
-    ...curatedDemos,
-  ];
+  final demos = hubDirectoryDemos;
   HubFilter filter = HubFilter.all;
   bool fullMenu = false;
   bool pushMenu = true;
@@ -80,7 +66,8 @@ class _DemoHomeState extends State<DemoHome> {
 
   void resetLayout() {
     layout.restore({});
-    layout.collapsed.addAll(demos.map((e) => e.group).toSet().skip(1));
+    layout.groups.addAll(demoGroups);
+    layout.collapsed.addAll(demoGroups);
   }
 
   @override
@@ -97,6 +84,7 @@ class _DemoHomeState extends State<DemoHome> {
       final knownIds = demos.map((entry) => entry.id).toSet();
       recent.addAll(
         (prefs.getStringList('hub.recent') ?? [])
+            .map(demoDirectoryId)
             .where(knownIds.contains)
             .toSet()
             .take(30),
@@ -109,11 +97,21 @@ class _DemoHomeState extends State<DemoHome> {
       if (layout.remember) {
         layout.restore({
           for (final key in layout.snapshot.keys)
-            key: prefs.getStringList('hub.layout.$key') ?? [],
+            key: [
+              for (final value in prefs.getStringList('hub.layout.$key') ?? [])
+                key == 'entries' || key == 'pinned'
+                    ? demoDirectoryId(value)
+                    : value,
+            ],
         });
       }
-      if (!layout.remember || !prefs.containsKey('hub.layout.collapsed')) {
-        layout.collapsed.addAll(demos.map((e) => e.group).toSet().skip(1));
+      layout.groups.removeWhere((group) => !demoGroups.contains(group));
+      layout.collapsed.removeWhere(
+        (group) => group != '@pinned' && !demoGroups.contains(group),
+      );
+      if (layout.groups.isEmpty) {
+        layout.groups.addAll(demoGroups);
+        layout.collapsed.addAll(demoGroups);
       }
     });
   }
@@ -132,7 +130,7 @@ class _DemoHomeState extends State<DemoHome> {
     setState(() {
       layout.entries
         ..clear()
-        ..addAll(ids.where(known.contains).toSet());
+        ..addAll(ids.map(demoDirectoryId).where(known.contains).toSet());
     });
   }
 
@@ -165,12 +163,15 @@ class _DemoHomeState extends State<DemoHome> {
     );
   }
 
-  Future<void> visit(Widget page) async {
+  Future<void> visit(WidgetBuilder builder, {String? routeName}) async {
+    if (!homeActive) return;
+    final navigator = Navigator.of(context);
+    final route = widget.host.page(builder, name: routeName);
     menu.close();
     setState(() => homeActive = false);
     try {
-      await Navigator.of(context)
-          .push(MaterialPageRoute<void>(builder: (_) => page));
+      await navigator.push(route);
+      await route.completed;
     } finally {
       if (mounted) setState(() => homeActive = true);
     }
@@ -183,16 +184,23 @@ class _DemoHomeState extends State<DemoHome> {
     if (recent.length > 30) recent.removeLast();
     persist('recent', recent);
     setState(() {});
+    final routeName = '/demo/${entry.id}';
     if (from == null) {
-      visit(entry.builder(context));
+      unawaited(visit(entry.buildPage, routeName: routeName));
     } else {
-      Navigator.of(from).push(MaterialPageRoute<void>(builder: entry.builder));
+      unawaited(
+        Navigator.of(from)
+            .push(widget.host.page(entry.buildPage, name: routeName)),
+      );
     }
   }
 
-  void searchDemos() => visit(
-    _DemoSearchPage(
-      demos: demos,
+  void searchDemos({bool browsePreviousUI = false}) => visit(
+    (_) => _DemoSearchPage(
+      demos: browsePreviousUI
+          ? demos.where((entry) => demoDirectoryGroup(entry) == null).toList()
+          : demos,
+      browsePreviousUI: browsePreviousUI,
       history: history,
       repository: widget.repository,
       saveHistory: () => persist('history', history),
@@ -206,7 +214,7 @@ class _DemoHomeState extends State<DemoHome> {
         layout.pinned.insert(0, entry.id);
         layout.collapsed.remove('@pinned');
       } else {
-        layout.collapsed.remove(entry.group);
+        layout.collapsed.remove(demoDirectoryGroup(entry));
       }
     });
     saveLayout();
@@ -224,7 +232,8 @@ class _DemoHomeState extends State<DemoHome> {
   List<LegacyDemoEntry> get visible => demos
       .where(
         (e) => switch (filter) {
-          HubFilter.all => true,
+          HubFilter.all =>
+            demoDirectoryGroup(e) != null || layout.pinned.contains(e.id),
           HubFilter.recent => recent.contains(e.id),
         },
       )
@@ -242,7 +251,9 @@ class _DemoHomeState extends State<DemoHome> {
   @override
   Widget build(BuildContext context) {
     final settings = JobsDemoScope.of(context);
-    final colors = Theme.of(context).colorScheme;
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    final systemBars = jobsDemoSystemOverlayStyle(theme.brightness);
     final entries = visible;
     final byId = {for (final entry in entries) entry.id: entry};
     final grouped = <String, List<String>>{};
@@ -256,7 +267,7 @@ class _DemoHomeState extends State<DemoHome> {
     } else {
       if (pinned.isNotEmpty) grouped['@pinned'] = pinned;
       for (final id in ids.where((id) => !layout.pinned.contains(id))) {
-        grouped.putIfAbsent(byId[id]!.group, () => []).add(id);
+        grouped.putIfAbsent(demoDirectoryGroup(byId[id]!)!, () => []).add(id);
       }
     }
     final groups = [
@@ -264,10 +275,7 @@ class _DemoHomeState extends State<DemoHome> {
         '@recent'
       else ...[
         if (pinned.isNotEmpty) '@pinned',
-        ...layout.ordered(
-          demos.map((entry) => entry.group).where(grouped.containsKey),
-          layout.groups,
-        ),
+        ...layout.ordered(demoGroups.where(grouped.containsKey), layout.groups),
       ],
     ];
     final anyExpanded = groups.any((key) => !layout.collapsed.contains(key));
@@ -315,7 +323,12 @@ class _DemoHomeState extends State<DemoHome> {
               ListTile(
                 leading: const Icon(Icons.play_circle_outline),
                 title: Text(tr(context, '开屏演示')),
-                onTap: () => visit(DemoSplash(next: () => const _SplashDone())),
+                onTap: () => visit(
+                  (_) => DemoSplash(
+                    next: () => const _SplashDone(),
+                    destinationName: '/preview/splash/complete',
+                  ),
+                ),
               ),
             ],
           ),
@@ -326,7 +339,7 @@ class _DemoHomeState extends State<DemoHome> {
         active: homeActive,
         showClock: showClock,
         onOpenClock: () => visit(
-          WorldClockPage(
+          (_) => WorldClockPage(
             onFormatChanged: (value) => unawaited(
               widget.repository.savePreference('worldClock12Hour', value),
             ),
@@ -348,11 +361,11 @@ class _DemoHomeState extends State<DemoHome> {
         },
         child: Scaffold(
           key: const ValueKey('demo-home'),
-          backgroundColor: Theme.of(context).brightness == Brightness.dark
-              ? const Color(0xff0f1115)
-              : Colors.white,
+          backgroundColor: JobsDemoColors.homeBackground(context),
           appBar: AppBar(
             centerTitle: true,
+            systemOverlayStyle: systemBars,
+            backgroundColor: systemBars.statusBarColor,
             leading: IconButton(
               tooltip: tr(context, '打开菜单'),
               onPressed: menu.toggle,
@@ -400,6 +413,8 @@ class _DemoHomeState extends State<DemoHome> {
                 onSelected: (action) {
                   setState(() => moreOpen = false);
                   if (action == 'search') searchDemos();
+                  if (action == 'previous-ui')
+                    searchDemos(browsePreviousUI: true);
                   if (action == 'settings') showSettings(settings);
                   if (action == 'collapse') {
                     setState(() {
@@ -416,6 +431,10 @@ class _DemoHomeState extends State<DemoHome> {
                   PopupMenuItem(
                     value: 'search',
                     child: Text(tr(context, '搜索Demo')),
+                  ),
+                  PopupMenuItem(
+                    value: 'previous-ui',
+                    child: Text(tr(context, previousUiExamples)),
                   ),
                   PopupMenuItem(
                     value: 'collapse',
@@ -503,11 +522,9 @@ class _DemoHomeState extends State<DemoHome> {
                                   vertical: 8,
                                 ),
                                 child: Material(
-                                  color:
-                                      Theme.of(context).brightness ==
-                                          Brightness.dark
-                                      ? const Color(0xff191b20)
-                                      : const Color(0xfff2f2f7),
+                                  color: JobsDemoColors.homeGroupSurface(
+                                    context,
+                                  ),
                                   borderRadius: BorderRadius.circular(14),
                                   clipBehavior: Clip.antiAlias,
                                   child: Column(
@@ -544,18 +561,25 @@ class _DemoHomeState extends State<DemoHome> {
                                                   Text('(${groupIds.length})'),
                                                 ],
                                               ),
-                                              titleTextStyle: TextStyle(
-                                                fontSize: 17,
-                                                fontWeight: FontWeight.w500,
-                                                color: colors.onSurface,
-                                              ),
+                                              titleTextStyle: theme
+                                                  .textTheme
+                                                  .titleMedium
+                                                  ?.copyWith(
+                                                    fontSize: 17,
+                                                    fontWeight: FontWeight.w500,
+                                                    color: colors.onSurface,
+                                                  ),
                                               subtitle: Text(
                                                 '${groupIds.length} Demo · ${tr(context, collapsed ? '点击展开' : '已展开')}',
                                               ),
-                                              subtitleTextStyle: TextStyle(
-                                                fontSize: 13,
-                                                color: colors.onSurfaceVariant,
-                                              ),
+                                              subtitleTextStyle: theme
+                                                  .textTheme
+                                                  .bodySmall
+                                                  ?.copyWith(
+                                                    fontSize: 13,
+                                                    color:
+                                                        colors.onSurfaceVariant,
+                                                  ),
                                               trailing: Icon(
                                                 group == '@recent'
                                                     ? Icons.history
@@ -666,97 +690,105 @@ class _DemoHomeState extends State<DemoHome> {
     HubFilter.recent => '最近使用',
   };
 
-  Widget entryTile(LegacyDemoEntry entry, int index) => ListTile(
-    key: ValueKey('demo-${entry.id}'),
-    contentPadding: const EdgeInsets.symmetric(horizontal: 16),
-    minTileHeight: 56,
-    minVerticalPadding: 8,
-    title: Text(tr(context, entry.title)),
-    titleTextStyle: TextStyle(
-      fontSize: 17,
-      color: Theme.of(context).colorScheme.onSurface,
-    ),
-    subtitle: entry.tags.isEmpty
-        ? null
-        : Text(
-            entry.tags.take(2).join(' · '),
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
+  Widget entryTile(LegacyDemoEntry entry, int index) {
+    // 窄屏把置顶移进更多菜单，给行标题和中央留出进入 Demo 的点击区。
+    final compactActions = MediaQuery.sizeOf(context).width < 400;
+    final pinned = layout.pinned.contains(entry.id);
+    final pinLabel = tr(context, pinned ? '取消置顶' : '置顶');
+    final theme = Theme.of(context);
+    return ListTile(
+      key: ValueKey('demo-${entry.id}'),
+      contentPadding: const EdgeInsets.symmetric(horizontal: 16),
+      minTileHeight: 56,
+      minVerticalPadding: 8,
+      title: Text(tr(context, entry.title)),
+      titleTextStyle: theme.textTheme.titleMedium?.copyWith(
+        fontSize: 17,
+        color: theme.colorScheme.onSurface,
+      ),
+      subtitle: entry.tags.isEmpty
+          ? null
+          : Text(
+              entry.tags.take(2).join(' · '),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+      subtitleTextStyle: theme.textTheme.bodySmall?.copyWith(
+        fontSize: 12,
+        color: theme.colorScheme.onSurfaceVariant,
+      ),
+      onTap: () => open(entry),
+      trailing: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (!compactActions)
+            IconButton(
+              tooltip: pinLabel,
+              icon: Icon(pinned ? Icons.push_pin : Icons.push_pin_outlined),
+              onPressed: () => pin(entry),
+            ),
+          PopupMenuButton<String>(
+            tooltip: tr(context, '更多'),
+            onSelected: (action) {
+              if (action == 'pin') pin(entry);
+              if (action == 'source')
+                showDialog<void>(
+                  context: context,
+                  builder: (_) => AlertDialog(
+                    title: Text(tr(context, '源码位置')),
+                    content: SelectableText(entry.sourcePath),
+                    actions: [
+                      TextButton(
+                        onPressed: () => Navigator.pop(context),
+                        child: Text(tr(context, '取消')),
+                      ),
+                    ],
+                  ),
+                );
+              if (action == 'run') {
+                Clipboard.setData(
+                  ClipboardData(text: 'flutter run -t "${entry.entryPath}"'),
+                );
+                ScaffoldMessenger.of(
+                  context,
+                ).showSnackBar(SnackBar(content: Text(tr(context, '复制运行命令'))));
+              }
+            },
+            itemBuilder: (_) => [
+              if (compactActions)
+                PopupMenuItem(value: 'pin', child: Text(pinLabel)),
+              PopupMenuItem(value: 'source', child: Text(tr(context, '源码位置'))),
+              PopupMenuItem(value: 'run', child: Text(tr(context, '复制运行命令'))),
+            ],
           ),
-    subtitleTextStyle: TextStyle(
-      fontSize: 12,
-      color: Theme.of(context).colorScheme.onSurfaceVariant,
-    ),
-    onTap: () => open(entry),
-    trailing: Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        IconButton(
-          tooltip: tr(
-            context,
-            layout.pinned.contains(entry.id) ? '取消置顶' : '置顶',
-          ),
-          icon: Icon(
-            layout.pinned.contains(entry.id)
-                ? Icons.push_pin
-                : Icons.push_pin_outlined,
-          ),
-          onPressed: () => pin(entry),
-        ),
-        PopupMenuButton<String>(
-          tooltip: tr(context, '更多'),
-          onSelected: (action) {
-            if (action == 'source')
-              showDialog<void>(
-                context: context,
-                builder: (_) => AlertDialog(
-                  title: Text(tr(context, '源码位置')),
-                  content: SelectableText(entry.sourcePath),
-                  actions: [
-                    TextButton(
-                      onPressed: () => Navigator.pop(context),
-                      child: Text(tr(context, '取消')),
-                    ),
-                  ],
+          if (filter != HubFilter.recent)
+            ReorderableDragStartListener(
+              index: index,
+              child: Tooltip(
+                message: tr(context, '拖动排序'),
+                child: const Padding(
+                  padding: EdgeInsets.all(8),
+                  child: Icon(Icons.drag_handle),
                 ),
-              );
-            if (action == 'run') {
-              Clipboard.setData(
-                ClipboardData(text: 'flutter run -t "${entry.entryPath}"'),
-              );
-              ScaffoldMessenger.of(context)
-                  .showSnackBar(SnackBar(content: Text(tr(context, '复制运行命令'))));
-            }
-          },
-          itemBuilder: (_) => [
-            PopupMenuItem(value: 'source', child: Text(tr(context, '源码位置'))),
-            PopupMenuItem(value: 'run', child: Text(tr(context, '复制运行命令'))),
-          ],
-        ),
-        if (filter != HubFilter.recent)
-          ReorderableDragStartListener(
-            index: index,
-            child: Tooltip(
-              message: tr(context, '拖动排序'),
-              child: const Padding(
-                padding: EdgeInsets.all(8),
-                child: Icon(Icons.drag_handle),
               ),
             ),
+          Icon(
+            Icons.chevron_right,
+            size: 16,
+            color: Theme.of(context).colorScheme.onSurfaceVariant,
           ),
-        Icon(
-          Icons.chevron_right,
-          size: 16,
-          color: Theme.of(context).colorScheme.onSurfaceVariant,
-        ),
-      ],
-    ),
-  );
+        ],
+      ),
+    );
+  }
 
   void showSettings(JobsDemoSettings settings) => visit(
-    StatefulBuilder(
+    (_) => StatefulBuilder(
       builder: (context, update) => Scaffold(
-        appBar: AppBar(title: Text(tr(context, '设置'))),
+        appBar: AppBar(
+          title: Text(tr(context, '设置')),
+          automaticallyImplyActions: false,
+        ),
         body: ListView(
           key: const ValueKey('hub-settings-list'),
           children: [
@@ -833,12 +865,14 @@ class _DemoSearchPage extends StatefulWidget {
     required this.repository,
     required this.saveHistory,
     required this.onOpen,
+    this.browsePreviousUI = false,
   });
   final List<LegacyDemoEntry> demos;
   final List<String> history;
   final CatalogRepository repository;
   final VoidCallback saveHistory;
   final void Function(LegacyDemoEntry, BuildContext) onOpen;
+  final bool browsePreviousUI;
   @override
   State<_DemoSearchPage> createState() => _DemoSearchPageState();
 }
@@ -873,10 +907,14 @@ class _DemoSearchPageState extends State<_DemoSearchPage> {
     final query = search.text.trim().toLowerCase();
     final results = widget.demos
         .where(
-          (entry) =>
-              '${tr(context, entry.title)} ${entry.title} ${entry.group} ${entry.tags.join(' ')} ${entry.sourcePath}'
-                  .toLowerCase()
-                  .contains(query),
+          (entry) => [entry, ...?demoCollections[entry.id]?.members].any(
+            (item) =>
+                '${tr(context, item.title)} ${item.title} ${item.group} '
+                        '${tr(context, demoDirectoryGroup(entry) ?? previousUiExamples)} '
+                        '${item.tags.join(' ')} ${item.sourcePath}'
+                    .toLowerCase()
+                    .contains(query),
+          ),
         )
         .toList();
     return Scaffold(
@@ -886,13 +924,17 @@ class _DemoSearchPageState extends State<_DemoSearchPage> {
         title: TextField(
           key: const ValueKey('hub-search'),
           controller: search,
-          autofocus: true,
+          onTapOutside: (_) => FocusManager.instance.primaryFocus?.unfocus(),
+          autofocus: !widget.browsePreviousUI,
           onSubmitted: (_) {
             remember();
             setState(() {});
           },
           decoration: InputDecoration(
-            hintText: tr(context, '搜索功能'),
+            hintText: tr(
+              context,
+              widget.browsePreviousUI ? previousUiExamples : '搜索功能',
+            ),
             prefixIcon: const Icon(Icons.search),
             suffixIcon: query.isEmpty
                 ? null
@@ -911,7 +953,7 @@ class _DemoSearchPageState extends State<_DemoSearchPage> {
         ],
       ),
       body: SafeArea(
-        child: query.isEmpty
+        child: query.isEmpty && !widget.browsePreviousUI
             ? (widget.history.isEmpty
                   ? JobsEmptyState(
                       title: tr(context, '没有搜索历史'),
@@ -965,8 +1007,24 @@ class _DemoSearchPageState extends State<_DemoSearchPage> {
                 keyboardDismissBehavior:
                     ScrollViewKeyboardDismissBehavior.onDrag,
                 itemBuilder: (context, index) => ListTile(
-                  title: Text(tr(context, results[index].title)),
-                  subtitle: Text(tr(context, results[index].group)),
+                  title: Text.rich(
+                    jobsSearchHighlight(
+                      context,
+                      tr(context, results[index].title),
+                      query,
+                    ),
+                  ),
+                  subtitle: Text.rich(
+                    jobsSearchHighlight(
+                      context,
+                      tr(
+                        context,
+                        demoDirectoryGroup(results[index]) ??
+                            previousUiExamples,
+                      ),
+                      query,
+                    ),
+                  ),
                   onTap: () {
                     remember();
                     widget.onOpen(results[index], context);

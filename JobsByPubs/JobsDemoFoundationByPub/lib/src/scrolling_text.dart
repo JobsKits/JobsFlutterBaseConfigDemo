@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter/scheduler.dart';
 
 /// 文字未溢出时静止；溢出时按逻辑像素／秒循环或往返，响应系统减少动态效果。

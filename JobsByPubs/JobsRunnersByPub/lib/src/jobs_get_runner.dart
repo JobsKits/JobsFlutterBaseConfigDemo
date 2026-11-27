@@ -1,4 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:cupertino_ui/cupertino_ui.dart'
+    show GlobalCupertinoLocalizations;
+import 'package:flutter/material.dart' as legacy show Colors, Theme, ThemeData;
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
@@ -62,7 +65,20 @@ class JobsGetRunner extends StatelessWidget {
         builder: (context, _) => GetMaterialApp(
           debugShowCheckedModeBanner: false,
           title: title ?? 'GetX Demo'.tr,
-          theme: ThemeData(primarySwatch: Colors.blue),
+          theme: legacy.ThemeData(primarySwatch: legacy.Colors.blue),
+          localizationsDelegates: const [
+            GlobalMaterialLocalizations.delegate,
+            GlobalCupertinoLocalizations.delegate,
+          ],
+          builder: (context, child) => Theme(
+            data: ThemeData(
+              colorScheme: ColorScheme.fromSeed(
+                seedColor: Colors.blue,
+                brightness: legacy.Theme.of(context).brightness,
+              ),
+            ),
+            child: ScaffoldMessenger(child: child ?? const SizedBox.shrink()),
+          ),
           initialBinding: bindings,
           navigatorObservers: navigatorObservers ?? const [],
           home: Builder(

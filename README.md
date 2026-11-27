@@ -585,9 +585,25 @@ OCR 自建核心按源码交付，入口为 [Source/JobsOCR](<./JobsByPubs/JobsR
 
 ## <span id="demo-hub">功能实验室与独立预览</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
-**单个 Demo 快速运行：** 新开终端输入 `frun`，按提示输入或拖入含 `main()` 的实际 `.dart` 文件；也可直接 `frun '文件路径.dart'`。命令自动定位所属 `pubspec.yaml`，优先使用项目 FVM SDK，从工程根目录运行所选源码。终端入口由 [JobsMacEnvVarConfigs](<../../JobsGenesis/JobsConfigOS/🌍JobsMacEnvVarConfigs/README.md>) 提供；右键文件的“从终端运行 Flutter Demo”由 [OS@Extension](<../../JobsGenesis/OS@Extension/README.md>) 提供，更新对应运行功能后生效。操作、取消及辅助文件边界见[独立源码运行](./docs/功能实验室.md#standalone-file-run)。
+**主应用入口**是可复用的启动模板。源码按执行顺序说明 Flutter 绑定、错误报告、时区、横竖屏、iOS Ping、偏好、语言、SQLite、系统栏、全局比例尺和 EasyLoading。以此开新项目时，可按功能删减不需要的初始化及其依赖。原备用开屏流程已接入功能组的「启动与路由演示」。所有 Demo 源码集中在 `lib/demos/`，普通示例的入口及专属文件位于 `Demo@名字/`，主题集合的子示例位于 `Demo@主题/Demo@名字/`。[主应用源码](./lib/main.dart) [单入口资产盘点](./项目相关报告/Demo源码目录整理.md#single-app-main-20261121)
 
-默认 `lib/main.dart` 进入开屏，结束后替换路由进入按实际用途归组的功能目录，不显示来源新旧标签；圆圈省略号菜单进入独占搜索／批量折叠／设置。首页采用与Swift一致的圆角分组卡片、主副文字及行内分隔，支持分组拖放、置顶、布局记忆、最近使用、左侧覆盖或平移菜单，以及时间／长按／旋转计时／Bug悬浮工具；开屏与覆盖路由期间浮钟隐藏并停计时。组头保留折叠、数量与拖动柄，功能行保留源码／运行命令菜单。功能入口统一在 `lib/demos/中文功能目录/`，公共壳、菜单、空态与设置在 `JobsByPubs/JobsDemoFoundationByPub/`。
+**切换 App 宿主。** 在 VS Code 的「运行和调试」中选择 MaterialApp、CupertinoApp 或 GetMaterialApp。三个配置都从 `lib/main.dart` 启动 `JobsApp`，使用同一个功能目录。终端在项目根可以选择以下任一启动命令。普通 `flutter run` 默认使用 GetMaterialApp。
+
+```shell
+flutter run --dart-define=JOBS_APP_HOST=material
+flutter run --dart-define=JOBS_APP_HOST=cupertino
+flutter run --dart-define=JOBS_APP_HOST=get
+```
+
+**单个 Demo 快速运行：** 新开终端输入 `frun`，按提示输入或拖入含 `main()` 的实际 `.dart` 文件；也可直接 `frun '文件路径.dart'`。命令自动定位所属 `pubspec.yaml`，优先使用项目 FVM SDK，从工程根目录运行所选源码。终端入口由 [JobsMacEnvVarConfigs](<../../JobsGenesis/JobsConfigOS/【MacOS】🌍JobsMacEnvVarConfigs/README.md>) 提供；右键文件的“从终端运行 Flutter Demo”由 [OS@Extension](<../../JobsGenesis/OS@Extension/README.md>) 提供，更新对应运行功能后生效。操作、取消及辅助文件边界见[独立源码运行](./docs/功能实验室.md#standalone-file-run)。
+
+主应用在启动时按已恢复的主题设置系统栏。功能组的「系统栏样式」可切换白底、黑底和应用默认方案，逐项查看八个构造参数，并在手动方案里分别设置状态栏和导航栏的对比度保护。「加载提示」用 EasyLoading 演示进度及成败状态，「系统能力实验室」可以按需保持屏幕常亮。[启动能力的入口、成品与验收范围](./项目相关报告/Demo源码目录整理.md#runtime-capabilities-20261122)
+
+主应用统一从 `lib/main.dart` 启动，先进入开屏，结束后展示「Flutter 原生控件」「Jobs 封装控件」「功能 Demo」三个分组。前两组每页只讲一个控件，使用本地样例，构造参数在使用处有中文备注。功能组包含状态管理、网络、存储、设备等示例。圆圈省略号菜单可浏览既有界面组合示例，也可进入独占搜索、批量折叠或设置。首页支持分组拖放、置顶、布局记忆、最近使用、左侧覆盖或平移菜单，以及时间／长按／旋转计时／Bug 悬浮工具。点击功能行标题区或右箭头进入 Demo，行内「更多」可查看源码或复制运行命令。公共壳、比例尺、配色、菜单、空态与设置在 `JobsByPubs/JobsDemoFoundationByPub/`。
+
+「功能 Demo」中的 GetX、Provider、Riverpod、BLoC、国际化、标签分页、组件互调和容器演示各有一个入口。先进入主题，再点选带组内序号的子示例。容器演示提供 iOS 风格、Android 风格及 GetX 应用容器，GetX 列表也可打开同一份 GetX 容器实现。搜索子示例时可定位相应主题。详见[主题集合与源码位置](./项目相关报告/Demo源码目录整理.md#demo-collections-20261121)。
+
+「Flutter 原生控件」中的 `CustomPaint / CustomPainter` 用同一条进度线讲解画布组件和绘制委托。切换前景与背景观察覆盖顺序，隐藏 `child` 查看期望尺寸生效，拖动滑块观察委托收到通知后更新绘制。[自定义绘制 Demo 源码](./lib/demos/Demo@CustomPaint自定义绘制/custom_paint_demo.dart)
 
 最近使用从侧栏进入，按最近打开顺序独立展开，不受首页分组折叠或置顶排序影响，也不手工拖排；普通目录、搜索和最近列表打开功能均前插去重，最多记住 30 项。收藏入口和行菜单收藏项已移除，旧收藏数据保留但不再读写。
 
@@ -595,12 +611,12 @@ OCR 自建核心按源码交付，入口为 [Source/JobsOCR](<./JobsByPubs/JobsR
 
 设置提供半开／全开、Material默认／Jobs刷新提示、十种语言和白天／黑夜／跟随系统，以及默认开启、分别记忆的刷新触觉／声音开关。普通适配与分页列表共用刷新模型，支持横纵两端、reverse／RTL、成功刷新和加载时间分别记录、失败重试及无更多；首次明确无时间记录。列表随手势移动、渐增阻尼，最大越界120逻辑像素，松手回弹；横向指示按腾出宽度自然换行、按可用高度整体缩放，完整显示状态与历史时间。Jobs手动操作提供单次音震，自动初载安静、离屏不补放。专门教学控件保留自身配置，实际界面范围、真机声音触觉及其它待验条件见资产表。
 
-每个已注册Demo右上角共用唯一动作入口：无其它动作时直接切换白天／黑夜，有业务动作时收进同一菜单并保留原功能，主题提示显示下一行为。主App、嵌套应用容器和源码独立运行共享设置；“跟随系统”仍在完整设置面板选择。
+每个 Demo 最右侧按钮直接切换全局白天／黑夜，左邻问号进入可滚动的说明页，说明文字来自对应源码的导入区下方。页面有业务动作时在更左侧保留菜单。主 App 与源码独立入口复用同一套主题设置，完整设置还提供「跟随系统」和十种语言。
 
 - [功能实验室开发与运行](./docs/功能实验室.md)：目录职责、独立运行、API 回退和验证命令。
 - [刷新交互与Demo公共入口资产盘点](./项目相关报告/刷新交互与Demo公共入口资产盘点.md)：刷新成功时间、横向刷新／加载、声音触觉、公共主题动作及首页卡片的需求合同、实现位置与验证边界。
 - [Rust OCR 集成资产盘点](./项目相关报告/Rust-OCR集成资产盘点.md)：共享 Rust 核心的离线识别 Demo、JobsByPubs 插件、样本／选图／行框／取消与 Apple SDK 接入状态；本入口使当前目录由299增至300项，不外推旧299项验证证据到新增OCR。
-- [Demo 源码目录整理](./项目相关报告/Demo源码目录整理.md)：移除独立转发入口与源码中间目录，登记迁移范围、引用更新及本批验证。
+- [Demo 三组教学和运行成品](./项目相关报告/Demo源码目录整理.md#teaching-catalog-20261121)：记录目录、中文参数说明、运行命令、资源归属与验证结果。
 - [四库功能与 UI 蒸馏盘点](./项目相关报告/四库功能与UI蒸馏盘点.md)：18 个新增入口、公共交互几何包、播放器诊断恢复、来源依赖与取舍；每项记录默认值、持久化、生命周期及验证边界。
 - [App 骨架资产对照与补齐清单](./项目相关报告/App骨架对照与补齐清单.md)：OC 两工程／Swift UIKit／SwiftUI 与 Flutter 的入口、行为、默认值、持久化、实现差异及验证边界；SwiftUI按增量范围盘点，每次修改 App 同步维护。
 - [原生功能逐项对照](./docs/原生功能对照.md)：OC／Swift 首页真实清单与移植范围，不能把目录接入当成全部功能已达成 1:1。
@@ -609,12 +625,13 @@ OCR 自建核心按源码交付，入口为 [Source/JobsOCR](<./JobsByPubs/JobsR
 ```shell
 flutter pub get
 flutter run -t lib/main.dart
-flutter run -t lib/demos/异形按钮/异形按钮.dart
+flutter run -t lib/demos/Demo@异形按钮/异形按钮.dart
+flutter run -t 'lib/demos/Demo@GetX/collection_demo.dart'
 flutter test
 flutter build ios --simulator --debug
 ```
 
-[**VS Code**](https://code.visualstudio.com/) 直接打开某个 `lib/demos/<中文功能>/` 下的实现源码，文件头注给出 `flutter run -t` 命令，导入／part指令后即为 `main`；选择“运行当前 Demo 文件”即可调试。首页每行“更多”的源码定位与复制运行命令指向同一实际文件；已删除175个纯转发 `入口.dart`，46个带实现的入口按功能命名，175个 `源码/` 中间目录的内容已上移。原 `lib/JobsDemoTools` 的包级兼容导出仍直接指向真实实现。独立入口与主 App 使用同一个页面 Widget，不在主 App 中二次 `runApp`；公共主题入口与十语设置保持响应式，代码名、教学数据和控制台输出保留教学含义。
+[**VS Code**](https://code.visualstudio.com/) 直接打开 `lib/demos/` 下的实际实现源码，文件头注给出 `flutter run -t` 命令，选择“运行当前 Demo 文件”即可调试。首页每行“更多”的源码定位与复制运行命令指向同一实际文件；已删除175个纯转发 `入口.dart`，46个带实现的入口按功能命名，175个 `源码/` 中间目录的内容已上移。`lib/demos` 是应用唯一的 Demo 源码目录，实际入口、专属辅助代码与资源放在各自的 `Demo@名字/` 中。通用辅助库位于 `lib/utils` 及相应本地包。从首页进入和独立运行同一个 Demo 时使用同一个页面 Widget。独立调试使用自己的 `-t` 目标，主应用从 `lib/main.dart` 统一启动；公共主题入口与十语设置保持响应式，代码名、教学数据和控制台输出保留教学含义。
 
 ## <span id="cocoapods-network-route">CocoaPods 安装网络选路</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
@@ -2195,7 +2212,7 @@ plugins/
   Downloading darwin-x64-release/gen_snapshot tools...                4.6s
   ```
 
-* [**友盟 U-APM + 移动统计**](https://www.umeng.com/apm) 使用独立入口 `lib/JobsDemoTools/Data/Data.3rd/Umeng/umeng_demo.dart`；运行、原生配置与后台验证见[友盟 Demo 运行说明](#umeng-demo-run)。默认 `lib/main.dart` 继续运行原示例。
+* [**友盟 U-APM + 移动统计**](https://www.umeng.com/apm) 使用独立入口 `lib/demos/Demo@友盟统计与崩溃/umeng_demo.dart`；运行、原生配置与后台验证见[友盟 Demo 运行说明](#umeng-demo-run)。默认 `lib/main.dart` 继续运行原示例。
 
 ## <span id="jobs-toc-heading-37" data-jobs-toc="v2">四、⚖️[**Flutter**](https://flutter.dev/)代码规范 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
@@ -3049,14 +3066,15 @@ bool isOver18Years(int y, int m, int d) {
 
 ```dart
 SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
-    statusBarColor: Colors.white, // 状态栏背景颜色
-    statusBarIconBrightness: Brightness.dark, // 状态栏图标颜色（黑色）
-    statusBarBrightness: Brightness.light, // 适用于iOS
-
-    systemNavigationBarColor: Colors.white, // 导航栏背景颜色
-    systemNavigationBarIconBrightness: Brightness.dark, // 导航栏图标为黑色
-    systemNavigationBarDividerColor: Colors.white, // 导航栏分割线颜色（可选）
-  ));
+  statusBarColor: Colors.white, // Android 状态栏底色。
+  statusBarIconBrightness: Brightness.dark, // Android 状态栏使用深色图标。
+  statusBarBrightness: Brightness.light, // iOS 根据浅色背景选择状态栏文字样式。
+  systemStatusBarContrastEnforced: false, // Android 10+ 透明状态栏的对比度保护。
+  systemNavigationBarColor: Colors.white, // Android 导航栏底色。
+  systemNavigationBarIconBrightness: Brightness.dark, // Android 导航栏使用深色图标。
+  systemNavigationBarDividerColor: Colors.white, // Android 导航栏分隔线颜色。
+  systemNavigationBarContrastEnforced: true, // Android 10+ 透明导航栏的对比度保护。
+));
 ```
 
 ###  <span id="jobs-toc-heading-47" data-jobs-toc="v2">3、🚪配置入口 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
@@ -6274,7 +6292,8 @@ extension WidgetExtension on Widget {
 
 ```dart
 import 'package:jobs_runners/jobs_runners.dart';
-import 'package:jobs_flutter_base_config/JobsDemoTools/Utils/Extensions/WidgetExtension/JobsWidgetExtension.dart';
+import 'package:jobs_flutter_base_config/demos/Demo@手势链式扩展/onGestures.dart';
+import 'package:jobs_flutter_base_config/utils/extensions/onWidgets.dart';
 
 void main() =>
     runApp(const JobsMaterialRunner(GestureDemoPage(), title: '手势扩展示例'));
@@ -7726,7 +7745,7 @@ builder: (context, child) {
   >
   > 所以，[**Flutter**](https://flutter.dev/) 没办法像 iOS 那样，一行代码全搞定。
 
-#### <span id="jobs-toc-heading-199" data-jobs-toc="v2">25.2、[**JobsRichText**](https://github.com/JobsKit/JobsFlutterBaseConfigDemo/blob/main/lib/JobsDemoTools/JobsFlutterTools/JobsRichText.dart) <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+#### <span id="jobs-toc-heading-199" data-jobs-toc="v2">25.2、[**JobsRichText**](<./lib/demos/Demo@富文本拼接封装/JobsRichText.dart>) <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 ```dart
 import 'package:flutter/material.dart';
@@ -8479,8 +8498,8 @@ graph LR
 ```dart
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:jobs_flutter_base_config/JobsDemoTools/UI/UI.3rd🌹/GetX/💥GetX的值双向绑定/Counter/jobs_binding.dart';
-import 'package:jobs_flutter_base_config/JobsDemoTools/UI/UI.3rd🌹/GetX/💥GetX的值双向绑定/Counter/jobs_page.dart';
+import 'package:jobs_flutter_base_config/demos/Demo@GetX/Demo@GetX双向数值绑定/jobs_binding.dart';
+import 'package:jobs_flutter_base_config/demos/Demo@GetX/Demo@GetX双向数值绑定/jobs_page.dart';
 
 void main() {
   runApp(
@@ -9245,7 +9264,7 @@ late final MyTabCtrl tabController = getOrPut(() => MyTabCtrl());
     import 'package:flutter/material.dart';
     import 'package:get/get.dart';
     import 'package:jobs_runners/jobs_runners.dart';
-    import 'package:jobs_flutter_base_config/JobsDemoTools/Utils/JobsCommonUtil.dart';
+    import 'package:jobs_flutter_base_config/demos/Demo@调试输出与工具函数/JobsCommonUtil.dart';
 
     // ✅ 操作说明：
     // 点击“➕ 增加计数”按钮：
@@ -10012,7 +10031,7 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:flutter_advanced_networkimage_2/provider.dart';
 import 'package:jobs_runners/jobs_runners.dart';
-import 'package:jobs_flutter_base_config/JobsDemoTools/Utils/JobsCommonUtil.dart';
+import 'package:jobs_flutter_base_config/demos/Demo@调试输出与工具函数/JobsCommonUtil.dart';
 
 void main() => runApp(JobsGetRunner(const AdvancedNetworkImageDemo(),
     title: 'AdvancedNetworkImage 全属性示例'));
@@ -10400,7 +10419,7 @@ final rows = list
 >     * 遍历时才会临时生成数据，如果不存下来，数据用完就没了
 >     * **只有 `.toList()` / `.toSet()`** 这种收集操作，才会把数据铺成连续内存
 
-### <span id="jobs-toc-heading-248" data-jobs-toc="v2">31、[<font color=red>**字符串处理**</font>](https://github.com/JobsKit/JobsFlutterBaseConfigDemo/blob/main/lib/JobsDemoTools/Utils/Extensions/AnyExtensions/onString.dart) <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-248" data-jobs-toc="v2">31、[<font color=red>**字符串处理**</font>](<./lib/utils/extensions/onString.dart>) <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 #### <span id="jobs-toc-heading-249" data-jobs-toc="v2">31.1、多行字符串语法 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
@@ -10475,7 +10494,7 @@ final rows = list
   import 'package:flutter/material.dart';
   import 'package:get/get.dart';
   import 'package:jobs_runners/jobs_runners.dart';
-  import 'package:jobs_flutter_base_config/JobsDemoTools/JobsFlutterTools/JobsWebView/htmlContent.dart';
+  import 'package:jobs_flutter_base_config/demos/Demo@响应式网页容器/HtmlContent.dart';
   import 'JobsWebViewWidget.dart'; // 原始 WebView 组件
 
   void main() {
@@ -10558,7 +10577,7 @@ final rows = list
   import 'package:flutter/material.dart';
   import 'package:get/get.dart';
   import 'package:jobs_runners/jobs_runners.dart';
-  import 'package:jobs_flutter_base_config/JobsDemoTools/Utils/JobsCommonUtil.dart';
+  import 'package:jobs_flutter_base_config/demos/Demo@调试输出与工具函数/JobsCommonUtil.dart';
   import 'package:webview_flutter/webview_flutter.dart';
 
   /// --------------------------------------------------------------------------
@@ -12011,7 +12030,7 @@ void main() {
 
 ### <span id="jobs-toc-heading-281" data-jobs-toc="v2">44、 <font id=Widget拓展语法糖>🍬**`Widget`**拓展语法糖</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-#### <span id="jobs-toc-heading-282" data-jobs-toc="v2">44.1、[**`onGestures.dart`**](https://github.com/JobsKit/JobsFlutterBaseConfigDemo/blob/main/lib/JobsDemoTools/Utils/Extensions/WidgetExtensions/onGestures.dart) <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+#### <span id="jobs-toc-heading-282" data-jobs-toc="v2">44.1、[**`onGestures.dart`**](<./lib/demos/Demo@手势链式扩展/onGestures.dart>) <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 ##### <span id="jobs-toc-heading-283" data-jobs-toc="v2">44.1.1、点击/双击/长按 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
@@ -12143,7 +12162,7 @@ Positioned(
 ),
 ```
 
-#### <span id="jobs-toc-heading-287" data-jobs-toc="v2">44.2、[**`onList.dart`**](https://github.com/JobsKit/JobsFlutterBaseConfigDemo/blob/main/lib/JobsDemoTools/Utils/Extensions/WidgetExtensions/onList.dart) <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+#### <span id="jobs-toc-heading-287" data-jobs-toc="v2">44.2、[**`onList.dart`**](<./lib/utils/extensions/onList.dart>) <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 ```dart
 [
@@ -12166,7 +12185,7 @@ Positioned(
 ),
 ```
 
-#### <span id="jobs-toc-heading-288" data-jobs-toc="v2">44.3、[**`onText.dart`**](https://github.com/JobsKit/JobsFlutterBaseConfigDemo/blob/main/lib/JobsDemoTools/Utils/Extensions/WidgetExtensions/onText.dart) <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+#### <span id="jobs-toc-heading-288" data-jobs-toc="v2">44.3、[**`onText.dart`**](<./lib/utils/extensions/onText.dart>) <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 ```dart
 return Text("点我试试,试试就试试")
@@ -12189,7 +12208,7 @@ return Text("点我试试,试试就试试")
     .scrollable();
 ```
 
-#### <span id="jobs-toc-heading-289" data-jobs-toc="v2">44.4、[**`onWidgets.dart`**](https://github.com/JobsKit/JobsFlutterBaseConfigDemo/blob/main/lib/JobsDemoTools/Utils/Extensions/WidgetExtensions/onWidgets.dart) <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+#### <span id="jobs-toc-heading-289" data-jobs-toc="v2">44.4、[**`onWidgets.dart`**](<./lib/utils/extensions/onWidgets.dart>) <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * 最基础卡片
 
@@ -12291,7 +12310,7 @@ return Text("点我试试,试试就试试")
         .shadow();
     ```
 
-#### <span id="jobs-toc-heading-290" data-jobs-toc="v2">44.5、[**`onTransform.dart`**](https://github.com/JobsKit/JobsFlutterBaseConfigDemo/blob/main/lib/JobsDemoTools/Utils/Extensions/WidgetExtensions/onTransform.dart) <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+#### <span id="jobs-toc-heading-290" data-jobs-toc="v2">44.5、[**`onTransform.dart`**](<./lib/utils/extensions/onTransform.dart>) <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 ```dart
 const Text("你好 Jobs")
@@ -12299,7 +12318,7 @@ const Text("你好 Jobs")
     .translate3D(0, 20, 0); // 🔄 三维平移：向下 20
 ```
 
-#### <span id="jobs-toc-heading-291" data-jobs-toc="v2">44.6、[**`onNum.dart`**](https://github.com/JobsKit/JobsFlutterBaseConfigDemo/blob/main/lib/JobsDemoTools/Utils/Extensions/AnyExtensions/onNum.dart) <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+#### <span id="jobs-toc-heading-291" data-jobs-toc="v2">44.6、[**`onNum.dart`**](<./lib/utils/extensions/onNum.dart>) <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * 转换为`BorderRadiusGeometry`
 
@@ -12314,7 +12333,7 @@ const Text("你好 Jobs")
   1.str
   ```
 
-#### <span id="jobs-toc-heading-292" data-jobs-toc="v2">44.7、[<font id=onDateTime.dart>**`onDateTime.dart`**</font>](https://github.com/JobsKit/JobsFlutterBaseConfigDemo/blob/main/lib/JobsDemoTools/Utils/Extensions/AnyExtensions/onDateTime.dart) <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+#### <span id="jobs-toc-heading-292" data-jobs-toc="v2">44.7、[<font id=onDateTime.dart>**`onDateTime.dart`**</font>](<./lib/utils/extensions/onDateTime.dart>) <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 ```dart
 Now.ymd;       // 2025-08-25
@@ -12323,7 +12342,7 @@ Now.ymdCn;     // 2025年08月25日
 Now.ymdHmsCn;  // 2025年08月25日 16时12分41秒
 ```
 
-#### <span id="jobs-toc-heading-293" data-jobs-toc="v2">44.8、[**`onImage.dart`**](https://github.com/JobsKit/JobsFlutterBaseConfigDemo/blob/main/lib/JobsDemoTools/Utils/Extensions/WidgetExtensions/onImage.dart) <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+#### <span id="jobs-toc-heading-293" data-jobs-toc="v2">44.8、[**`onImage.dart`**](<./lib/utils/extensions/onImage.dart>) <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * 背景图是 **Asset**
 
@@ -12473,7 +12492,7 @@ ClipRRect(
 )
 ```
 
-### <span id="jobs-toc-heading-301" data-jobs-toc="v2">47、广告轮播图@[**`JobsBannerCarousel`**](https://github.com/JobsKit/JobsFlutterBaseConfigDemo/blob/main/lib/JobsDemoTools/JobsFlutterTools/%E5%B9%BF%E5%91%8A%E8%BD%AE%E6%92%AD%E5%9B%BE/JobsBannerCarousel.dart)使用说明 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-301" data-jobs-toc="v2">47、广告轮播图@[**`JobsBannerCarousel`**](<./lib/demos/Demo@广告轮播组件/JobsBannerCarousel.dart>)使用说明 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 > ```dart
 > /// 空态组件
@@ -12687,7 +12706,7 @@ ClipRRect(
   }
   ```
 
-### <span id="jobs-toc-heading-302" data-jobs-toc="v2">48、[**`JobsExcel`**](https://github.com/JobsKit/JobsFlutterBaseConfigDemo/blob/main/lib/JobsDemoTools/JobsFlutterTools/Excel/JobsExcel.dart) <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-302" data-jobs-toc="v2">48、[**`JobsExcel`**](<./lib/demos/Demo@表格等宽列/JobsExcel.dart>) <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 > ```dart
 > /// 使用说明
@@ -13377,7 +13396,7 @@ Future.delayed(Duration(seconds: 1), () {
   > | **scheduleFrameCallback** | 下一帧开始绘制前 | 和 UI 同步，做动画逻辑、依赖帧的计算      |
   > | **addPostFrameCallback**  | 当前帧绘制结束后 | 获取布局信息、调用 `setState` 安全更新 UI |
 
-### <span id="jobs-toc-heading-328" data-jobs-toc="v2">54、[**`JobsRefreshLoad`：下拉刷新&上拉加载**](https://github.com/JobsKit/JobsFlutterBaseConfigDemo/tree/main/lib/JobsDemoTools/JobsFlutterTools/JobsRefreshLoad) <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-328" data-jobs-toc="v2">54、[**`JobsRefreshLoad`：下拉刷新&上拉加载**](<./JobsByPubs/JobsRefreshByPub/lib>) <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 > 1️⃣ **`RefreshIndicator` 只支持下拉刷新**，[**Flutter**](https://flutter.dev/) 没有内建**上拉释放加载更多**
 >
@@ -13844,7 +13863,7 @@ ScrollController mainScrollController = ScrollController();
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart'; // ⚡ 必须导入,用于 Clipboard
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:jobs_flutter_base_config/JobsDemoTools/JobsFlutterTools/通用点击组件/CommonRipple.dart';
+import 'package:jobs_flutter_base_config/demos/Demo@系统剪贴板与邀请码/CommonRipple.dart';
 import 'package:jobs_runners/jobs_runners.dart';
 import 'package:oktoast/oktoast.dart';
 
@@ -16253,7 +16272,7 @@ void main() {
       
       import 'package:built_value/serializer.dart';
       import 'package:built_value/standard_json_plugin.dart';
-      import 'package:jobs_flutter_base_config/JobsDemoTools/Data/Data.3rd/JSONs.analyze/built_value_demo✅/利用脚本自动生成的built_value序列化文件/video_item.dart';
+      import 'package:jobs_flutter_base_config/demos/Demo@不可变模型与JSON解析/video_item.dart';
       import 'package:built_collection/built_collection.dart'; // ✅ 没有这一句就会找不到 BuiltList
       
       part 'serializers.g.dart'; // ✅ 生成器才能识别到它，并生成对应的序列化文件
@@ -20915,17 +20934,14 @@ Stream.periodic(const Duration(seconds: 1), (count) => count)
 
 ### 8.3、<span id="statistics-pages">页面、子页面与路由</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
-计数时间：默认功能实验室为 **2026-11-16**；备用入口原基线 **2026-10-19**，友盟独立入口原基线 **2026-10-21**；单位选用**页面组件**，按每个入口实际装配的全屏根内容分别计数，不把控件、Demo 片段、半屏、弹层、浮层或未接入的样例算页面。跨端共用同一套 Dart 页面，平台数不乘进页面总数。
+页面计数采用**页面组件**口径，按各目标实际装配的全屏根内容分别计数。主应用采用 2026-11-21 功能目录核对，友盟独立调试目标保留 2026-10-21 验证基线。控件、Demo 片段、半屏、弹层、浮层及未接入样例均排除在统计之外。跨端共用同一套 Dart 页面，平台数不乘进页面总数。
 
 | 端 / 入口 | 页面数（含子页） | 子页面数 | 路由数 | 依据 |
 | --- | ---: | ---: | ---: | --- |
-| 共用 `lib/main.dart` 功能实验室 | 5 个框架页＋300 个功能入口（2026-11-16核对） | 开屏／首页／独占搜索／设置／世界时钟；功能内部子页未全量计数 | 替换开屏与独立 push；300 个源码入口，OCR原生接入与实跑状态另见资产表 | `demo_hub` 九份注册表：原281项＋四库蒸馏18项＋Rust OCR 1项；世界时钟只增骨架页，ID全表去重，旧299项验证基线保留 |
-| 备用架构 `lib/mainss.dart`，不并入默认入口 | 2 | 1 | 2 | `lib/routes/app_pages.dart` 的 `/` 与 `/home`；启动页和首页组件，由 `mainss.dart` 的 `GetMaterialApp` 配置 |
-| 友盟独立入口 `lib/JobsDemoTools/Data/Data.3rd/Umeng/umeng_demo.dart`，不并入默认入口 | 2 | 1 | 2 个实际页面路由 | `MaterialApp.home` 的 `/` 与手动压入的 `/umeng/detail`；Android / iOS 执行 SDK，Web / 桌面仅预览界面，鸿蒙宿主尚未适配 |
+| 主应用 `lib/main.dart` | 5 个骨架页；Demo 入口数见[目录盘点](./项目相关报告/Demo源码目录整理.md#demo-collections-20261121) | 开屏、首页、搜索、设置、世界时钟；Demo 内部子页另计 | 开屏替换导航，主题列表、子示例与说明页各自压入导航栈 | `lib/demo_hub/hub_catalog.dart` 的实际注册；世界时钟由首页浮钟独立打开 |
+| 友盟独立入口 `lib/demos/Demo@友盟统计与崩溃/umeng_demo.dart`，不并入默认入口 | 2 | 1 | 2 个实际页面路由 | `MaterialApp.home` 的 `/` 与手动压入的 `/umeng/detail`；Android / iOS 执行 SDK，Web / 桌面仅预览界面，鸿蒙宿主尚未适配 |
 
-`GetPage` 路由只是备用架构的静态注册；`lib/JobsDemoTools/` 中的独立 `main()`、演示组件及未验证示例不构成默认 App 的可达页面。平台目录存在代表模板覆盖，不能代替六个平台启动验收。没有独立 H5 容器进入默认入口，相关 WebView Demo 不计入上述数字。
-
-复核默认入口的九份注册表，以 `lib/demo_hub/home_page.dart` 中 `demos` 聚合为准；世界时钟由首页浮钟独立push，不属于这九份Demo注册表。备用架构对照 `rg -n 'GetPage\(|getPages:|initialRoute:' lib/routes/app_pages.dart lib/mainss.dart`。备用路由中 `Home` / `Splash` 导入大小写与实际 `home` / `splash` 目录不一致，大小写敏感系统上需要先修正源码；README 不能代替这项实现修复。
+功能实验室的可见入口以目录注册为准。具备独立 `main()` 的教学目标及验收页可按具体文件路径运行。平台模板覆盖和各平台实测分开记录。
 
 ### 8.4、<span id="statistics-backend">后端规模适用边界</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
@@ -20950,14 +20966,11 @@ Stream.periodic(const Duration(seconds: 1), (count) => count)
 flowchart LR
     A["lib/main.dart"] --> B["DemoHubApp / JobsDemoFoundationByPub"]
     B --> C["全局设置、十语、主题与手势菜单"]
-    B --> R["九份功能注册目录 / lib/demos 中文目录"]
+    B --> R["功能注册目录 / lib/demos 编号与中文目录"]
     R --> D["异形按钮：CustomShapeButton / ShapePainter"]
     D --> E["vibration 公共插件"]
     E --> X[["平台振动 API：外部边界"]]
-    F["备用 lib/mainss.dart"] --> G["lib/routes/app_pages.dart"]
-    G --> H["lib/pages/splash 与 home"]
-    F --> I["theme_service.dart / lang_service.dart"]
-    I --> J["SharedPreferences 本机持久化"]
+    C --> J["SharedPreferences 本机持久化"]
     U["独立 Umeng/umeng_demo.dart"] --> V["umeng_demo_page.dart / service.dart"]
     V --> W["umeng_demo_sdk_client.dart"]
     W --> N["Android / iOS：sdk_native.dart"]
@@ -20986,7 +20999,7 @@ flowchart TD
     I --> C
 ```
 
-默认流程通过 CatalogRepository 请求目录与偏好，并在未部署服务端时快速回退；具体接口契约见[功能实验室](./docs/功能实验室.md)。`app_initializer.dart` 与 `mainss.dart` 仍是备用初始化链；友盟保留独立入口。
+主应用通过 CatalogRepository 请求目录与偏好，服务端未部署时使用本地演示数据。友盟保留独立调试目标。接口契约见[功能实验室](./docs/功能实验室.md)。
 
 ```mermaid
 flowchart TD
@@ -21008,10 +21021,10 @@ flowchart TD
 
 | 类目 | 是否涉及 | 实现方式与证据 / 边界 |
 | --- | --- | --- |
-| 网络与安全 | 示例涉及，默认页未用 | `lib/JobsDemoTools/Data/Data.3rd/MQTT/` 与 pubspec 的 http / dio / mqtt_client；encrypt / pointycastle 是依赖与示例，不等于全接口加密。统一鉴权、SSL Pinning、密钥安全存储未核验；flutter_secure_storage 已注释，不算已接入 |
+| 网络与安全 | 示例涉及，默认页未用 | `lib/demos/Demo@MQTT消息发布订阅一/`、`lib/demos/Demo@MQTT消息发布订阅二/` 与 pubspec 的 http / dio / mqtt_client；encrypt / pointycastle 是依赖与示例，不等于全接口加密。统一鉴权、SSL Pinning、密钥安全存储未核验；flutter_secure_storage 已注释，不算已接入 |
 | 持久化 / 数据库 / 缓存 | 示例涉及 | `本地数据存取/`、`数据库操作/FMDB_Demo.dart` 与 shared_preferences / sqflite；缓存为 flutter_cache_manager / cached_network_image。迁移策略与生产数据库版本未形成统一基线，具体锁版见依赖表 |
 | 端能力 | 多项示例 | 当前默认页使用 vibration；camera / image_picker / video_player / audioplayers / flutter_plugin_engagelab / flutter_local_notifications 已声明，运行权限、推送厂商 Key 仍需按平台配置。蓝牙、生物识别、NFC、支付不因包清单缺失或注释而视为交付 |
-| 国际化 / 主题 | 已有备用架构 | `lib/services/lang_service.dart`、`theme_service.dart`、`notifier/locale_notifier.dart`、`assets/i18n/`；当前形状按钮页没有装配该完整壳 |
+| 国际化 / 主题 | 主应用已接入 | `JobsDemoSettings` 保存十种语言与白天／黑夜／跟随系统外观，Demo 复用主题和设置面板 |
 | 工程 / 监控 / 热更新 | 部分涉及 | FVM、各平台目录、CocoaPods 网络选路与 ScriptsByDevTools；友盟独立 Demo（2026-10-21）提供 U-App 事件 / 账号 / 页面时长及 U-APM 主动捕获、框架与异步异常测试，后台接收仍待确认；flutter_phoenix 是本地 Widget 重建能力，不等于远程代码热更新；CI 与生产监控未核验 |
 | API 回退 / 列表空态 | 按示例核验 | 默认页无动态列表或 API；JobsRefreshByPub 提供刷新加载组件，不能据此宣称所有独立示例都统一实现服务端优先与失败回退 |
 | 后端能力 | 不适用 | 本仓不交付幂等、限流、熔断、分布式锁、事务或对账后台；客户端例子不构成后端验收 |
@@ -21093,7 +21106,7 @@ for category, (files, lines) in sorted(totals.items()):
 PY_STATS
 ```
 
-**2026-10-21 工作区补记**：`lib/JobsDemoTools/Data/Data.3rd/Umeng/` 的 7 个自维护 Dart 文件共 1,050 物理行，`test/umeng_demo_test.dart` 为 1 个测试文件、370 物理行；按读取文件的 `splitlines()` 等价口径计算，含空行与注释。这些新增文件尚未进入上述 `git ls-files` 基线，补记只统计友盟 Dart 模块与其测试，不与原饼图混算，也不代表全仓规模已经重算。
+**2026-10-21 工作区补记**：友盟 Demo（现位于 `lib/demos/Demo@友盟统计与崩溃/`）的 7 个自维护 Dart 文件共 1,050 物理行，`test/umeng_demo_test.dart` 为 1 个测试文件、370 物理行；按读取文件的 `splitlines()` 等价口径计算，含空行与注释。这些新增文件尚未进入上述 `git ls-files` 基线，补记只统计友盟 Dart 模块与其测试，不与原饼图混算，也不代表全仓规模已经重算。
 
 ### 8.8、<span id="statistics-dependencies">直接依赖清单与风险</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
@@ -21108,61 +21121,61 @@ PY_STATS
 | jobs_demo_foundation | 0.1.0；声明 `path` | 本仓自维护 | `./JobsByPubs/JobsDemoFoundationByPub` | MIT；Noto字体OFL | 直接 | 十语、主题、菜单、空态、预览壳与算法 | 主入口及中文功能目录实际复用 |
 | jobs_runners | 0.1.0；声明 `SDK / path` | 本仓自维护 path | `./JobsByPubs/JobsRunnersByPub` | 待核实 | 直接 | Material / Cupertino / GetX 页面运行壳 | 源码引用 `JobsByPubs/JobsRefreshByPub/example/上拉加载&下拉刷新/JobsRefreshLoad.dart` |
 | jobs_safety_get_value | 0.0.1；声明 `SDK / path` | 本仓自维护 path | `./JobsByPubs/JobsSafetyGetValueByPub` | MIT | 直接 | 安全取值辅助函数 | 源码引用 `JobsByPubs/JobsSafetyGetValueByPub/example/lib/main.dart` |
-| flutter_svg | 2.2.4；声明 `any` | 公库 pub.dev | [pub.dev](https://pub.dev/packages/flutter_svg) | MIT | 直接 | SVG 解析与显示 | 源码引用 `lib/JobsDemoTools/Utils/JobsTools.dart` |
-| oktoast | 3.4.0；声明 `any` | 公库 pub.dev | [pub.dev](https://pub.dev/packages/oktoast) | Apache-2.0 | 直接 | 轻量级toast | 源码引用 `lib/JobsDemoTools/JobsFlutterTools/剪切板复制/NativeClipboard.dart` |
-| extended_tabs | 5.0.0；声明 `any` | 公库 pub.dev | [pub.dev](https://pub.dev/packages/extended_tabs) | MIT | 直接 | 扩展TabBar | 源码引用 `lib/JobsDemoTools/JobsFlutterTools/高仿@JXCategoryView/JobsCategoryPage.dart` |
+| flutter_svg | 2.2.4；声明 `any` | 公库 pub.dev | [pub.dev](https://pub.dev/packages/flutter_svg) | MIT | 直接 | SVG 解析与显示 | 源码引用 `lib/utils/JobsTools.dart` |
+| oktoast | 3.4.0；声明 `any` | 公库 pub.dev | [pub.dev](https://pub.dev/packages/oktoast) | Apache-2.0 | 直接 | 轻量级toast | 源码引用 `lib/demos/Demo@系统剪贴板与邀请码/NativeClipboard.dart` |
+| extended_tabs | 5.0.0；声明 `any` | 公库 pub.dev | [pub.dev](https://pub.dev/packages/extended_tabs) | MIT | 直接 | 扩展TabBar | 源码引用 `lib/demos/Demo@自适应分类分页/JobsCategoryPage.dart` |
 | cupertino_icons | 1.0.8；声明 `any` | 公库 pub.dev | [pub.dev](https://pub.dev/packages/cupertino_icons) | MIT | 直接 | Cupertino 图标字体 | 已声明；未命中静态 import，使用待核实 |
-| device_preview | 1.3.1；声明 `any` | 公库 pub.dev | [pub.dev](https://pub.dev/packages/device_preview) | MIT | 直接 | 多设备模拟器（外部包裹） | 源码引用 `lib/JobsDemoTools/UI/UI.Origin🌍/页面的构建/Pages/3rd/DevicePreviewAppDemo.dart` |
-| easy_localization | 3.0.8；声明 `any` | 公库 pub.dev | [pub.dev](https://pub.dev/packages/easy_localization) | MIT | 直接 | 国际化根容器（外部包裹） | 源码引用 `lib/JobsDemoTools/UI/UI.Origin🌍/页面的构建/Pages/3rd/EasyLocalizationAppDemo.dart` |
-| flutter_phoenix | 1.1.1；声明 `any` | 公库 pub.dev | [pub.dev](https://pub.dev/packages/flutter_phoenix) | MIT | 直接 | 热重启容器（外部包裹） | 源码引用 `lib/JobsDemoTools/UI/UI.Origin🌍/页面的构建/Pages/3rd/PhoenixAppDemo.dart` |
-| screenshot | 3.0.0；声明 `any` | 公库 pub.dev | [pub.dev](https://pub.dev/packages/screenshot) | MIT | 直接 | 截屏操作 | 源码引用 `lib/JobsDemoTools/Data/Data.3rd/截屏操作/Screenshot.dart` |
-| vibration | 3.1.8；声明 `any` | 公库 pub.dev | [pub.dev](https://pub.dev/packages/vibration) | BSD（条款版本待核实） | 直接 | 震动 | 源码引用 `lib/JobsDemoTools/Data/Data.3rd/监听/跨页面监听/controllers/form_controller.dart` |
-| carousel_slider | 5.1.2；声明 `any` | 公库 pub.dev | [pub.dev](https://pub.dev/packages/carousel_slider) | MIT | 直接 | 用于轮播图 | 源码引用 `lib/JobsDemoTools/UI/UI.3rd🌹/轮播图✅/CarouselSliderDemo.dart` |
-| card_swiper | 3.0.1；声明 `any` | 公库 pub.dev | [pub.dev](https://pub.dev/packages/card_swiper) | MIT | 直接 | 用于轮播图 | 源码引用 `lib/JobsDemoTools/UI/UI.3rd🌹/轮播图✅/CardSwiperDemo.dart` |
-| easy_refresh | 3.5.0；声明 `any` | 公库 pub.dev | [pub.dev](https://pub.dev/packages/easy_refresh) | MIT | 直接 | 用于下拉刷新 | 源码引用 `lib/JobsDemoTools/UI/UI.3rd🌹/上拉加载、下拉刷新/Easy_refresh_demo.dart` |
-| webview_flutter | 4.13.1；声明 `any` | 公库 pub.dev | [pub.dev](https://pub.dev/packages/webview_flutter) | BSD（条款版本待核实） | 直接 | 用于显示网页 | 源码引用 `lib/JobsDemoTools/JobsFlutterTools/JobsWebView/JobsWebViewWidget.dart` |
-| camera | 0.12.0+1；声明 `any` | 公库 pub.dev | [pub.dev](https://pub.dev/packages/camera) | BSD（条款版本待核实） | 直接 | 用于拍照 | 源码引用 `lib/JobsDemoTools/UI/UI.3rd🌹/调用本地相册+调用本机摄像头拍照✅/AllInOne✅/CameraPicAndVideoDemo.dart` |
-| image_picker | 1.2.1；声明 `any` | 公库 pub.dev | [pub.dev](https://pub.dev/packages/image_picker) | Apache-2.0 | 直接 | image_picker 插件只能分别调用拍照或录像功能，但不能直接调用系统相机应用的完整界面 | 源码引用 `lib/JobsDemoTools/UI/UI.3rd🌹/调用本地相册+调用本机摄像头拍照✅/CameraPicDemo✅.dart` |
-| flutter_inappwebview | 6.1.5；声明 `any` | 公库 pub.dev | [pub.dev](https://pub.dev/packages/flutter_inappwebview) | Apache-2.0 | 直接 | 用于显示网页 (iOS) | 源码引用 `lib/JobsDemoTools/UI/UI.3rd🌹/Inappwebview/InappwebviewDemo1.dart` |
-| flutter_fortune_wheel | 1.3.2；声明 `any` | 公库 pub.dev | [pub.dev](https://pub.dev/packages/flutter_fortune_wheel) | MIT | 直接 | 用于显示抽奖转盘 | 源码引用 `lib/JobsDemoTools/UI/UI.Origin🌍/抽奖轮盘/第三方库flutter_fortune_wheel实现抽奖轮盘/FortuneWheelDemo.dart` |
-| flutter_easyloading | 3.0.5；声明 `any` | 公库 pub.dev | [pub.dev](https://pub.dev/packages/flutter_easyloading) | MIT | 直接 | 加载提示 | 源码引用 `lib/JobsDemoTools/JobsFlutterTools/Network/error.dart` |
-| cached_network_image | 3.4.1；声明 `any` | 公库 pub.dev | [pub.dev](https://pub.dev/packages/cached_network_image) | MIT | 直接 | 用于显示网络图片 | 源码引用 `lib/JobsDemoTools/JobsFlutterTools/广告轮播图/JobsBannerCarousel.dart` |
-| flutter_cache_manager | 3.4.1；声明 `any` | 公库 pub.dev | [pub.dev](https://pub.dev/packages/flutter_cache_manager) | MIT | 直接 | 用于处理网络图片(独立缓存控制) | 源码引用 `lib/JobsDemoTools/JobsFlutterTools/广告轮播图/JobsBannerCarousel.dart` |
-| equatable | 2.0.8；声明 `any` | 公库 pub.dev | [pub.dev](https://pub.dev/packages/equatable) | MIT | 直接 | 用于定义值对象的相等性 | 源码引用 `lib/JobsDemoTools/Data/Data.3rd/BLoC（未验证）/CounterEvent.dart` |
-| built_value | 8.12.4；声明 `any` | 公库 pub.dev | [pub.dev](https://pub.dev/packages/built_value) | BSD（条款版本待核实） | 直接 | 用于序列化/反序列化数据 | 源码引用 `lib/JobsDemoTools/Data/Data.3rd/JSONs.analyze/built_value_demo✅/利用脚本自动生成的built_value序列化文件/serializers.dart` |
-| built_collection | 5.1.1；声明 `any` | 公库 pub.dev | [pub.dev](https://pub.dev/packages/built_collection) | BSD（条款版本待核实） | 直接 | 用于序列化/反序列化数据 | 源码引用 `lib/JobsDemoTools/Data/Data.3rd/JSONs.analyze/built_value_demo✅/利用脚本自动生成的built_value序列化文件/serializers.dart` |
-| shared_preferences | 2.5.4；声明 `any` | 公库 pub.dev | [pub.dev](https://pub.dev/packages/shared_preferences) | BSD（条款版本待核实） | 直接 | 用于存储键值对数据 | 源码引用 `lib/JobsDemoTools/Data/Data.3rd/本地数据存取/Storage.dart` |
-| encrypt | 5.0.3；声明 `any` | 公库 pub.dev | [pub.dev](https://pub.dev/packages/encrypt) | BSD（条款版本待核实） | 直接 | 用于加密数据 | 源码引用 `lib/JobsDemoTools/JobsFlutterTools/Network/helper.dart` |
-| pointycastle | 3.9.1；声明 `any` | 公库 pub.dev | [pub.dev](https://pub.dev/packages/pointycastle) | MIT | 直接 | 用于加密数据 | 源码引用 `lib/JobsDemoTools/JobsFlutterTools/Network/helper.dart` |
-| json_annotation | 4.11.0；声明 `any` | 公库 pub.dev | [pub.dev](https://pub.dev/packages/json_annotation) | BSD（条款版本待核实） | 直接 | 用于处理json数据 | 源码引用 `lib/JobsDemoTools/Data/Data.3rd/Model/UserModel.dart` |
+| device_preview | 1.3.1；声明 `any` | 公库 pub.dev | [pub.dev](https://pub.dev/packages/device_preview) | MIT | 直接 | 多设备模拟器（外部包裹） | 源码引用 `lib/demos/Demo@设备尺寸预览容器/DevicePreviewAppDemo.dart` |
+| easy_localization | 3.0.8；声明 `any` | 公库 pub.dev | [pub.dev](https://pub.dev/packages/easy_localization) | MIT | 直接 | 国际化根容器（外部包裹） | 源码引用 `lib/demos/Demo@资源词典国际化/EasyLocalizationAppDemo.dart` |
+| flutter_phoenix | 1.1.1；声明 `any` | 公库 pub.dev | [pub.dev](https://pub.dev/packages/flutter_phoenix) | MIT | 直接 | 热重启容器（外部包裹） | 源码引用 `lib/demos/Demo@应用状态树重启/PhoenixAppDemo.dart` |
+| screenshot | 3.0.0；声明 `any` | 公库 pub.dev | [pub.dev](https://pub.dev/packages/screenshot) | MIT | 直接 | 截屏操作 | 源码引用 `lib/demos/Demo@页面截图与保存/Screenshot.dart` |
+| vibration | 3.1.8；声明 `any` | 公库 pub.dev | [pub.dev](https://pub.dev/packages/vibration) | BSD（条款版本待核实） | 直接 | 震动 | 源码引用 `lib/demos/Demo@GetX/Demo@跨页面状态监听/form_controller.dart` |
+| carousel_slider | 5.1.2；声明 `any` | 公库 pub.dev | [pub.dev](https://pub.dev/packages/carousel_slider) | MIT | 直接 | 用于轮播图 | 源码引用 `lib/demos/Demo@滑块图片轮播/CarouselSliderDemo.dart` |
+| card_swiper | 3.0.1；声明 `any` | 公库 pub.dev | [pub.dev](https://pub.dev/packages/card_swiper) | MIT | 直接 | 用于轮播图 | 源码引用 `lib/demos/Demo@卡片图片轮播/CardSwiperDemo.dart` |
+| easy_refresh | 3.5.0；声明 `any` | 公库 pub.dev | [pub.dev](https://pub.dev/packages/easy_refresh) | MIT | 直接 | 用于下拉刷新 | 源码引用 `lib/demos/Demo@第三方刷新组件教学/Easy_refresh_demo.dart` |
+| webview_flutter | 4.13.1；声明 `any` | 公库 pub.dev | [pub.dev](https://pub.dev/packages/webview_flutter) | BSD（条款版本待核实） | 直接 | 用于显示网页 | 源码引用 `lib/demos/Demo@网页容器与资源加载/JobsWebViewWidget.dart` |
+| camera | 0.12.0+1；声明 `any` | 公库 pub.dev | [pub.dev](https://pub.dev/packages/camera) | BSD（条款版本待核实） | 直接 | 用于拍照 | 源码引用 `lib/demos/Demo@相机照片与视频采集/CameraPicAndVideoDemo.dart` |
+| image_picker | 1.2.1；声明 `any` | 公库 pub.dev | [pub.dev](https://pub.dev/packages/image_picker) | Apache-2.0 | 直接 | image_picker 插件只能分别调用拍照或录像功能，但不能直接调用系统相机应用的完整界面 | 源码引用 `lib/demos/Demo@系统相机拍照/CameraPicDemo✅.dart` |
+| flutter_inappwebview | 6.1.5；声明 `any` | 公库 pub.dev | [pub.dev](https://pub.dev/packages/flutter_inappwebview) | Apache-2.0 | 直接 | 用于显示网页 (iOS) | 源码引用 `lib/demos/Demo@嵌入网页混合滚动/InappwebviewDemo1.dart` |
+| flutter_fortune_wheel | 1.3.2；声明 `any` | 公库 pub.dev | [pub.dev](https://pub.dev/packages/flutter_fortune_wheel) | MIT | 直接 | 用于显示抽奖转盘 | 源码引用 `lib/demos/Demo@组件抽奖轮盘/FortuneWheelDemo.dart` |
+| flutter_easyloading | 3.0.5；声明 `any` | 公库 pub.dev | [pub.dev](https://pub.dev/packages/flutter_easyloading) | MIT | 直接 | 加载提示 | 源码引用 `lib/utils/network/error.dart` |
+| cached_network_image | 3.4.1；声明 `any` | 公库 pub.dev | [pub.dev](https://pub.dev/packages/cached_network_image) | MIT | 直接 | 用于显示网络图片 | 源码引用 `lib/demos/Demo@广告轮播组件/JobsBannerCarousel.dart` |
+| flutter_cache_manager | 3.4.1；声明 `any` | 公库 pub.dev | [pub.dev](https://pub.dev/packages/flutter_cache_manager) | MIT | 直接 | 用于处理网络图片(独立缓存控制) | 源码引用 `lib/demos/Demo@广告轮播组件/JobsBannerCarousel.dart` |
+| equatable | 2.0.8；声明 `any` | 公库 pub.dev | [pub.dev](https://pub.dev/packages/equatable) | MIT | 直接 | 用于定义值对象的相等性 | 源码引用 `lib/demos/Demo@BLoC/Demo@事件驱动状态管理/CounterEvent.dart` |
+| built_value | 8.12.4；声明 `any` | 公库 pub.dev | [pub.dev](https://pub.dev/packages/built_value) | BSD（条款版本待核实） | 直接 | 用于序列化/反序列化数据 | 源码引用 `lib/demos/Demo@不可变模型与JSON解析/serializers.dart` |
+| built_collection | 5.1.1；声明 `any` | 公库 pub.dev | [pub.dev](https://pub.dev/packages/built_collection) | BSD（条款版本待核实） | 直接 | 用于序列化/反序列化数据 | 源码引用 `lib/demos/Demo@不可变模型与JSON解析/serializers.dart` |
+| shared_preferences | 2.5.4；声明 `any` | 公库 pub.dev | [pub.dev](https://pub.dev/packages/shared_preferences) | BSD（条款版本待核实） | 直接 | 用于存储键值对数据 | 源码引用 `lib/demos/Demo@本地数据存取/Storage.dart` |
+| encrypt | 5.0.3；声明 `any` | 公库 pub.dev | [pub.dev](https://pub.dev/packages/encrypt) | BSD（条款版本待核实） | 直接 | 用于加密数据 | 源码引用 `lib/utils/network/helper.dart` |
+| pointycastle | 3.9.1；声明 `any` | 公库 pub.dev | [pub.dev](https://pub.dev/packages/pointycastle) | MIT | 直接 | 用于加密数据 | 源码引用 `lib/utils/network/helper.dart` |
+| json_annotation | 4.11.0；声明 `any` | 公库 pub.dev | [pub.dev](https://pub.dev/packages/json_annotation) | BSD（条款版本待核实） | 直接 | 用于处理json数据 | 源码引用 `lib/demos/Demo@注解模型序列化/UserModel.dart` |
 | get | 4.7.3；声明 `any` | 公库 pub.dev | [pub.dev](https://pub.dev/packages/get) | MIT | 直接 | 用于管理应用状态 | 源码引用 `JobsByPubs/JobsRunnersByPub/lib/src/jobs_cupertino_runner.dart` |
-| provider | 6.1.5+1；声明 `any` | 公库 pub.dev | [pub.dev](https://pub.dev/packages/provider) | MIT | 直接 | 用于管理应用状态 | 源码引用 `lib/JobsDemoTools/Data/Data.3rd/MQTT/mqtt_demo1/mqtt_demo1.dart` |
-| flutter_riverpod | 2.6.1；声明 `any` | 公库 pub.dev | [pub.dev](https://pub.dev/packages/flutter_riverpod) | MIT | 直接 | 用于管理应用状态 | 源码引用 `lib/JobsDemoTools/Data/Data.3rd/Riverpod/Riverpod.dart` |
-| bloc | 9.2.0；声明 `any` | 公库 pub.dev | [pub.dev](https://pub.dev/packages/bloc) | MIT | 直接 | 用于管理应用状态 | 源码引用 `lib/JobsDemoTools/Data/Data.3rd/BLoC（未验证）/CounterBloc.dart` |
-| flutter_bloc | 9.1.1；声明 `any` | 公库 pub.dev | [pub.dev](https://pub.dev/packages/flutter_bloc) | MIT | 直接 | 用于管理应用状态 | 源码引用 `lib/JobsDemoTools/Data/Data.3rd/BLoC（未验证）/BLoC.dart` |
-| dart_ping_ios | 4.0.2；声明 `any` | 公库 pub.dev | [pub.dev](https://pub.dev/packages/dart_ping_ios) | BSD（条款版本待核实） | 直接 | 用途待核实 | 源码引用 `lib/mainss.dart` |
-| http | 1.6.0；声明 `any`，override 精确 `1.6.0` | 公库 pub.dev | [pub.dev](https://pub.dev/packages/http) | BSD（条款版本待核实） | 直接 | 网络请求与 U-APM 兼容 | 源码引用 `lib/JobsDemoTools/Data/Data.3rd/网络请求/Dio/HttpDemo/shared/demo_http.dart`；override 适配 U-APM 的旧 `^0.13.1` 约束 |
-| umeng_common_sdk | 1.3.0；精确声明 `1.3.0` | 友盟官方公库 pub.dev | [pub.dev](https://pub.dev/packages/umeng_common_sdk/versions/1.3.0) | 待确认；发布包 LICENSE 仅为 `Add your license here.` | 直接 | U-App 移动统计 | 源码引用 `lib/JobsDemoTools/Data/Data.3rd/Umeng/umeng_demo_sdk_native.dart`；独立入口使用 |
-| umeng_apm_sdk | 2.3.7；精确声明 `2.3.7` | 友盟官方公库 pub.dev | [pub.dev](https://pub.dev/packages/umeng_apm_sdk/versions/2.3.7) | 待确认；发布包 LICENSE 仅为 `Add your license here.` | 直接 | U-APM 异常监控 | 源码引用 `lib/JobsDemoTools/Data/Data.3rd/Umeng/umeng_demo_sdk_native.dart`；独立入口使用 |
-| dio | 5.9.2；声明 `any` | 公库 pub.dev | [pub.dev](https://pub.dev/packages/dio) | MIT | 直接 | 用于网络请求 | 源码引用 `lib/JobsDemoTools/Data/Data.3rd/网络请求/Dio/DioDemo/dio_demo_page.dart` |
-| mqtt_client | 10.11.9；声明 `any` | 公库 pub.dev | [pub.dev](https://pub.dev/packages/mqtt_client) | MIT | 直接 | 用于连接MQTT服务器 | 源码引用 `lib/JobsDemoTools/Data/Data.3rd/MQTT/mqtt_demo1/mqtt_manager.dart` |
-| sqflite | 2.4.2；声明 `any` | 公库 pub.dev | [pub.dev](https://pub.dev/packages/sqflite) | BSD（条款版本待核实） | 直接 | 用于本地数据库 | 源码引用 `lib/JobsDemoTools/Data/Data.3rd/数据库操作/FMDB_Demo.dart` |
-| video_player | 2.11.1；声明 `any` | 公库 pub.dev | [pub.dev](https://pub.dev/packages/video_player) | BSD（条款版本待核实） | 直接 | 用于播放视频 | 源码引用 `lib/JobsDemoTools/UI/UI.3rd🌹/App启动页面/AppLaunchPage_demo1.dart` |
-| audioplayers | 5.2.1；声明 `^5.2.1` | 公库 pub.dev | [pub.dev](https://pub.dev/packages/audioplayers) | MIT | 直接 | 用于播放音频 | 源码引用 `lib/JobsDemoTools/UI/UI.Origin🌍/抽奖轮盘/纯原生Flutter实现抽奖轮/LuckyWheelPage.dart` |
-| intl | 0.20.3；声明 `any` | 公库 pub.dev | [pub.dev](https://pub.dev/packages/intl) | BSD（条款版本待核实） | 直接 | 提供国际化和本地化设施，包括消息翻译、复数和性别、日期/数字格式和解析以及双向文本 | 源码引用 `lib/JobsDemoTools/Data/Data.3rd/intl✅/intl_format_Demo.dart` |
+| provider | 6.1.5+1；声明 `any` | 公库 pub.dev | [pub.dev](https://pub.dev/packages/provider) | MIT | 直接 | 用于管理应用状态 | 源码引用 `lib/demos/Demo@MQTT消息发布订阅一/mqtt_demo1.dart` |
+| flutter_riverpod | 2.6.1；声明 `any` | 公库 pub.dev | [pub.dev](https://pub.dev/packages/flutter_riverpod) | MIT | 直接 | 用于管理应用状态 | 源码引用 `lib/demos/Demo@Riverpod/Demo@Riverpod状态管理/Riverpod.dart` |
+| bloc | 9.2.0；声明 `any` | 公库 pub.dev | [pub.dev](https://pub.dev/packages/bloc) | MIT | 直接 | 用于管理应用状态 | 源码引用 `lib/demos/Demo@BLoC/Demo@事件驱动状态管理/CounterBloc.dart` |
+| flutter_bloc | 9.1.1；声明 `any` | 公库 pub.dev | [pub.dev](https://pub.dev/packages/flutter_bloc) | MIT | 直接 | 用于管理应用状态 | 源码引用 `lib/demos/Demo@BLoC/Demo@事件驱动状态管理/BLoC.dart` |
+| dart_ping_ios | 4.0.2；声明 `any` | 公库 pub.dev | [pub.dev](https://pub.dev/packages/dart_ping_ios) | BSD（条款版本待核实） | 直接 | 注册 iOS Ping 实现 | 源码引用 `lib/core/app_initializer.dart` |
+| http | 1.6.0；声明 `any`，override 精确 `1.6.0` | 公库 pub.dev | [pub.dev](https://pub.dev/packages/http) | BSD（条款版本待核实） | 直接 | 网络请求与 U-APM 兼容 | 源码引用 `lib/demos/Demo@HTTP网络教学启动/demo_http.dart`；override 适配 U-APM 的旧 `^0.13.1` 约束 |
+| umeng_common_sdk | 1.3.0；精确声明 `1.3.0` | 友盟官方公库 pub.dev | [pub.dev](https://pub.dev/packages/umeng_common_sdk/versions/1.3.0) | 待确认；发布包 LICENSE 仅为 `Add your license here.` | 直接 | U-App 移动统计 | 源码引用 `lib/demos/Demo@友盟统计与崩溃/umeng_demo_sdk_native.dart`；独立入口使用 |
+| umeng_apm_sdk | 2.3.7；精确声明 `2.3.7` | 友盟官方公库 pub.dev | [pub.dev](https://pub.dev/packages/umeng_apm_sdk/versions/2.3.7) | 待确认；发布包 LICENSE 仅为 `Add your license here.` | 直接 | U-APM 异常监控 | 源码引用 `lib/demos/Demo@友盟统计与崩溃/umeng_demo_sdk_native.dart`；独立入口使用 |
+| dio | 5.9.2；声明 `any` | 公库 pub.dev | [pub.dev](https://pub.dev/packages/dio) | MIT | 直接 | 用于网络请求 | 源码引用 `lib/demos/Demo@Dio网络教学启动/dio_demo_page.dart` |
+| mqtt_client | 10.11.9；声明 `any` | 公库 pub.dev | [pub.dev](https://pub.dev/packages/mqtt_client) | MIT | 直接 | 用于连接MQTT服务器 | 源码引用 `lib/demos/Demo@MQTT消息发布订阅一/mqtt_manager.dart` |
+| sqflite | 2.4.2；声明 `any` | 公库 pub.dev | [pub.dev](https://pub.dev/packages/sqflite) | BSD（条款版本待核实） | 直接 | 用于本地数据库 | 源码引用 `lib/demos/Demo@SQLite数据库读写/FMDB_Demo.dart` |
+| video_player | 2.11.1；声明 `any` | 公库 pub.dev | [pub.dev](https://pub.dev/packages/video_player) | BSD（条款版本待核实） | 直接 | 用于播放视频 | 源码引用 `lib/demos/Demo@媒体广告开屏/AppLaunchPage_demo1.dart` |
+| audioplayers | 5.2.1；声明 `^5.2.1` | 公库 pub.dev | [pub.dev](https://pub.dev/packages/audioplayers) | MIT | 直接 | 用于播放音频 | 源码引用 `lib/demos/Demo@原生画布抽奖轮盘/LuckyWheelPage.dart` |
+| intl | 0.20.3；声明 `any` | 公库 pub.dev | [pub.dev](https://pub.dev/packages/intl) | BSD（条款版本待核实） | 直接 | 提供国际化和本地化设施，包括消息翻译、复数和性别、日期/数字格式和解析以及双向文本 | 源码引用 `lib/demos/Demo@日期货币格式化/intl_format_Demo.dart` |
 | timezone | 0.11.0；声明 `any` | 公库 pub.dev | [pub.dev](https://pub.dev/packages/timezone) | BSD（条款版本待核实） | 直接 | 用于获取设备时区 | 源码引用 `lib/core/app_initializer.dart` |
-| flutter_localizations | 0.0.0；声明 `SDK / path` | 官方 SDK | 随 Flutter SDK | 待核实 | 直接 | 一个使用地图数据进行应用内定位的软件包 | 源码引用 `lib/JobsDemoTools/Data/Data.3rd/intl✅/intl_international_Demo1/intl_international_Demo1.dart` |
-| wakelock_plus | 1.5.1；声明 `any` | 公库 pub.dev | [pub.dev](https://pub.dev/packages/wakelock_plus) | BSD（条款版本待核实） | 直接 | 用于保持屏幕常亮 | 源码引用 `lib/mainss.dart` |
-| flutter_plugin_engagelab | 1.3.9+530530；声明 `any` | 公库 pub.dev | [pub.dev](https://pub.dev/packages/flutter_plugin_engagelab) | 待核实 | 直接 | 极光推送 | 源码引用 `lib/JobsDemoTools/Data/Data.3rd/监听/生命周期的监听/AppLifecycleStateDemo.dart` |
+| flutter_localizations | 0.0.0；声明 `SDK / path` | 官方 SDK | 随 Flutter SDK | 待核实 | 直接 | 一个使用地图数据进行应用内定位的软件包 | 源码引用 `lib/demos/Demo@国际化/Demo@国际化示例一/intl_international_Demo1.dart` |
+| wakelock_plus | 1.5.1；声明 `any` | 公库 pub.dev | [pub.dev](https://pub.dev/packages/wakelock_plus) | BSD（条款版本待核实） | 直接 | 提供设备屏幕常亮能力 | 系统能力实验室提供按需常亮 |
+| flutter_plugin_engagelab | 1.3.9+530530；声明 `any` | 公库 pub.dev | [pub.dev](https://pub.dev/packages/flutter_plugin_engagelab) | 待核实 | 直接 | 极光推送 | 源码引用 `lib/demos/Demo@应用前后台状态观察/AppLifecycleStateDemo.dart` |
 | file_picker | 10.3.10；声明 `any` | 公库 pub.dev | [pub.dev](https://pub.dev/packages/file_picker) | MIT | 直接 | 实现文件选择器功能，允许用户从本地文件系统中选择任意文件（如图片、PDF、文档、视频等），并获取路径用于上传等操作。 | 已声明；未命中静态 import，使用待核实 |
-| connectivity_plus | 7.0.0；声明 `any` | 公库 pub.dev | [pub.dev](https://pub.dev/packages/connectivity_plus) | BSD（条款版本待核实） | 直接 | 用于检查设备网络连接状态 | 源码引用 `lib/JobsDemoTools/Utils/AppManager.dart` |
-| url_launcher | 6.3.2；声明 `any` | 公库 pub.dev | [pub.dev](https://pub.dev/packages/url_launcher) | BSD（条款版本待核实） | 直接 | 用于在移动应用中打开 URLs，包括网页、电子邮件、电话等 | 源码引用 `lib/JobsDemoTools/UI/UI.3rd🌹/App启动页面/AppLaunchPage_demo1.dart` |
-| path | 1.9.1；声明 `any` | 公库 pub.dev | [pub.dev](https://pub.dev/packages/path) | BSD（条款版本待核实） | 直接 | 用于处理文件路径 | 源码引用 `lib/JobsDemoTools/Data/Data.3rd/数据库操作/FMDB_Demo.dart` |
-| path_provider | 2.1.5；声明 `any` | 公库 pub.dev | [pub.dev](https://pub.dev/packages/path_provider) | BSD（条款版本待核实） | 直接 | 用于获取文件路径 | 源码引用 `lib/JobsDemoTools/UI/UI.3rd🌹/视频播放✅/VideoPlayerController_file_demo.dart` |
-| flutter_local_notifications | 21.0.0；声明 `any` | 公库 pub.dev | [pub.dev](https://pub.dev/packages/flutter_local_notifications) | BSD（条款版本待核实） | 直接 | 用于显示本地通知 | 源码引用 `lib/JobsDemoTools/Data/Data.3rd/本地通知✅/LocalNotificationsDemo.dart` |
+| connectivity_plus | 7.0.0；声明 `any` | 公库 pub.dev | [pub.dev](https://pub.dev/packages/connectivity_plus) | BSD（条款版本待核实） | 直接 | 用于检查设备网络连接状态 | 源码引用 `lib/core/AppManager.dart` |
+| url_launcher | 6.3.2；声明 `any` | 公库 pub.dev | [pub.dev](https://pub.dev/packages/url_launcher) | BSD（条款版本待核实） | 直接 | 用于在移动应用中打开 URLs，包括网页、电子邮件、电话等 | 源码引用 `lib/demos/Demo@媒体广告开屏/AppLaunchPage_demo1.dart` |
+| path | 1.9.1；声明 `any` | 公库 pub.dev | [pub.dev](https://pub.dev/packages/path) | BSD（条款版本待核实） | 直接 | 用于处理文件路径 | 源码引用 `lib/demos/Demo@SQLite数据库读写/FMDB_Demo.dart` |
+| path_provider | 2.1.5；声明 `any` | 公库 pub.dev | [pub.dev](https://pub.dev/packages/path_provider) | BSD（条款版本待核实） | 直接 | 用于获取文件路径 | 源码引用 `lib/demos/Demo@临时文件视频播放/VideoPlayerController_file_demo.dart` |
+| flutter_local_notifications | 21.0.0；声明 `any` | 公库 pub.dev | [pub.dev](https://pub.dev/packages/flutter_local_notifications) | BSD（条款版本待核实） | 直接 | 用于显示本地通知 | 源码引用 `lib/demos/Demo@本地系统通知/LocalNotificationsDemo.dart` |
 | auto_route | 11.1.0；声明 `any` | 公库 pub.dev | [pub.dev](https://pub.dev/packages/auto_route) | MIT | 直接 | 用于管理应用路由 | 已声明；未命中静态 import，使用待核实 |
 | flutter_screenutil | 5.9.3；声明 `any` | 公库 pub.dev | [pub.dev](https://pub.dev/packages/flutter_screenutil) | Apache-2.0 | 直接 | 用于屏幕适配 | 源码引用 `JobsByPubs/JobsRunnersByPub/lib/src/jobs_cupertino_runner.dart` |
-| crypto | 3.0.7；声明 `any` | 公库 pub.dev | [pub.dev](https://pub.dev/packages/crypto) | BSD（条款版本待核实） | 直接 | 摘要与哈希 | 源码引用 `lib/JobsDemoTools/JobsFlutterTools/Network/helper.dart` |
+| crypto | 3.0.7；声明 `any` | 公库 pub.dev | [pub.dev](https://pub.dev/packages/crypto) | BSD（条款版本待核实） | 直接 | 摘要与哈希 | 源码引用 `lib/utils/network/helper.dart` |
 | flutter_test | 0.0.0；声明 `SDK / path` | 官方 SDK | 随 Flutter SDK | 待核实 | 直接（开发） | SDK | 源码引用 `test/widget_test.dart` |
 | flutter_lints | 6.0.0；声明 `any` | 公库 pub.dev | [pub.dev](https://pub.dev/packages/flutter_lints) | BSD（条款版本待核实） | 直接（开发） | Flutter代码规范 | 开发工具；执行覆盖待核实 |
 | build_runner | 2.13.1；声明 `any` | 公库 pub.dev | [pub.dev](https://pub.dev/packages/build_runner) | BSD（条款版本待核实） | 直接（开发） | 用途待核实 | 开发工具；执行覆盖待核实 |
@@ -21191,7 +21204,7 @@ fvm flutter build ios \
 
 通过项目初始化脚本刷新已绑定的 `stable` SDK；脚本在无工程的临时目录调用 SDK 实际入口升级，隔离项目依赖锁。普通 `fvm flutter run` 不自动升级 SDK，也不改变本机独立全局 Flutter。SDK 更新后再单独执行必要的依赖解析与验证。
 
-需要备用架构时用 `fvm flutter run -t lib/mainss.dart`，先处理前述导入大小写。Web / 桌面可使用 `fvm flutter run -d chrome` 等相应设备；插件能否支持该目标必须实机验证，不把拥有平台模板写成全插件兼容。iOS / macOS 插件依赖安装按各平台 Podfile 的自包含网络选路执行；安装会联网、写缓存与锁文件，先检查原锁文件与可用开发环境。
+Web / 桌面可使用 `fvm flutter run -d chrome` 等相应设备；插件能否支持该目标必须实机验证，不把拥有平台模板写成全插件兼容。iOS / macOS 插件依赖安装按各平台 Podfile 的自包含网络选路执行；安装会联网、写缓存与锁文件，先检查原锁文件与可用开发环境。
 
 | 环境 / 问题 | 配置位置与处理 |
 | --- | --- |
@@ -21202,11 +21215,11 @@ fvm flutter build ios \
 | 依赖解析漂移 | 先保存 / 比较已提交 `pubspec.lock`，大量 `any` 会在重新解析或升级时漂移；不要删除锁文件后声称可复现 |
 | 离线预览 | 默认形状按钮页不需要后端；依赖与平台工具链须预先安装。网络 / MQTT / 图片 Demo 各有外部条件，不能保证断网运行 |
 
-目录职责：`lib/` 为 App 与演示源码，`JobsByPubs/` 为本仓自有 path 包，`ios` / `android` / `macos` / `windows` / `linux` / `web` 为平台工程，`ScriptsByPods/` 管依赖安装网络模块，`ScriptsByDevTools/` 管开发入口，`FlutterDocs.md/` 与原文主体是学习资料；`.dart_tool`、平台临时目录与构建产物不属于业务规模。
+目录职责：`lib/` 为 App 源码，`lib/demos/` 为唯一的应用 Demo 源码目录，`JobsByPubs/` 为本仓自有 path 包，`ios` / `android` / `macos` / `windows` / `linux` / `web` 为平台工程，`ScriptsByPods/` 管依赖安装网络模块，`ScriptsByDevTools/` 管开发入口，`FlutterDocs.md/` 与原文主体是学习资料；`.dart_tool`、平台临时目录与构建产物不属于业务规模。
 
 #### 8.9.1、<span id="umeng-demo-run">友盟 U-APM + 移动统计 Demo</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
-入口为 [`lib/JobsDemoTools/Data/Data.3rd/Umeng/umeng_demo.dart`](./lib/JobsDemoTools/Data/Data.3rd/Umeng/umeng_demo.dart)，默认 `lib/main.dart` 为功能实验室。也可以在 `.vscode/launch.json` 选择“友盟 U-APM + 移动统计 Demo”启动。该页通过官方 Flutter 插件演示友盟 U-App 与 U-APM，异常监控使用 U-APM；[**腾讯 Bugly**](https://bugly.qq.com/) 是另一套产品，不能使用友盟 AppKey 初始化。
+入口为 [`lib/demos/Demo@友盟统计与崩溃/umeng_demo.dart`](./lib/demos/Demo@友盟统计与崩溃/umeng_demo.dart)，默认 `lib/main.dart` 为功能实验室。也可以在 `.vscode/launch.json` 选择“友盟 U-APM + 移动统计 Demo”启动。该页通过官方 Flutter 插件演示友盟 U-App 与 U-APM，异常监控使用 U-APM；[**腾讯 Bugly**](https://bugly.qq.com/) 是另一套产品，不能使用友盟 AppKey 初始化。
 
 1、从仓库根安装依赖。运行 iOS 前，在 `ios/` 安装原生插件依赖；此步骤会联网并更新 Pods / 锁文件，按该目录既有 Podfile 网络选路执行。
 
@@ -21218,7 +21231,7 @@ fvm flutter build ios \
   )
   fvm flutter devices
   JOBS_SPECS_SOURCE=cdn fvm flutter run \
-    -t lib/JobsDemoTools/Data/Data.3rd/Umeng/umeng_demo.dart
+    -t lib/demos/Demo@友盟统计与崩溃/umeng_demo.dart
   ```
 
   此 Demo 的启动配置及上述命令只为当前安装 / 启动进程固定官方 CDN Specs，避免自动选中缺少锁定 UMAPM 版本的本地 Git Specs；不修改全局源或代理。
@@ -21246,9 +21259,9 @@ Web 界面预览与本模块检查命令如下。Web 只展示页面与统计子
 
 ```shell
 fvm flutter run -d chrome \
-  -t lib/JobsDemoTools/Data/Data.3rd/Umeng/umeng_demo.dart
+  -t lib/demos/Demo@友盟统计与崩溃/umeng_demo.dart
 fvm flutter analyze \
-  lib/JobsDemoTools/Data/Data.3rd/Umeng \
+  lib/demos/Demo@友盟统计与崩溃 \
   test/umeng_demo_test.dart
 fvm flutter test test/umeng_demo_test.dart
 ```
@@ -21265,21 +21278,23 @@ fvm flutter test test/umeng_demo_test.dart
 
 ### 9.1、<span id="iphone-duo-coverage">实际处理与保留边界</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
+下表记录 2026-10-23 适配时的源码落点。原备用启动器及其页面为历史路径，主应用现统一从 `lib/main.dart` 启动。
+
 | 文件 / 范围 | 旧写法 → 当前行为 / 保留原因 |
 | --- | --- |
 | `JobsByPubs/JobsRunnersByPub/lib/src/jobs_material_runner.dart`、`jobs_get_runner.dart`、`jobs_cupertino_runner.dart` | 所有壳启用 `splitScreenMode` 并响应 `MediaQueryData` 变化；body 逐边使用 `SafeArea`，`builder` 收到已消费安全区后的局部 context。保留页面 Element 与导航状态，不通过更换 Key 重启页面 |
-| `lib/JobsDemoTools/JobsFlutterTools/JobsFlutterTool.dart` | 替换全局 `onMetricsChanged` / `views.first`；`JobsScreenListener(context)` 监听所属 `FlutterView`，返回取消函数供 `dispose` 调用，不覆盖 Flutter 的布局刷新回调。仓内没有旧签名调用方 |
-| `lib/JobsDemoTools/JobsFlutterTools/JobsSafeArea/JobsSmartSafeArea.dart`、`JobsSafeArea.dart` | 祖先存在 `SafeArea` 就跳过 → 按当前 MediaQuery 逐边消费；支持仅消费部分边的嵌套。Scaffold 默认保留键盘避让，自定义底栏同样避让左右和底部 |
-| `lib/demos/异形按钮/异形按钮.dart` | 保留原形状按钮入口，在窄矮窗口可滚动；默认主入口为功能实验室 |
+| `lib/utils/JobsFlutterTool.dart` | 替换全局 `onMetricsChanged` / `views.first`；`JobsScreenListener(context)` 监听所属 `FlutterView`，返回取消函数供 `dispose` 调用，不覆盖 Flutter 的布局刷新回调。仓内没有旧签名调用方 |
+| `lib/utils/JobsSmartSafeArea.dart`、`JobsSafeArea.dart` | 祖先存在 `SafeArea` 就跳过 → 按当前 MediaQuery 逐边消费；支持仅消费部分边的嵌套。Scaffold 默认保留键盘避让，自定义底栏同样避让左右和底部 |
+| `lib/demos/Demo@异形按钮/异形按钮.dart` | 保留原形状按钮入口，在窄矮窗口可滚动；默认主入口为功能实验室 |
 | `lib/mainss.dart` | 取消 Dart 层三处强制竖屏，跟随宿主声明的支持方向；保留原备用入口装配与初始化流程 |
 | `lib/pages/splash/splash_page.dart`、`splash_view.dart` | ScreenUtil 适应分屏与 inset 变化；导航计时器在 State 初始化并在释放时取消，尺寸重建不再重复排队跳转 |
-| `lib/JobsDemoTools/JobsFlutterTools/JobsWebView/JobsWebViewWidget.dart` | 全局 `Get.context` 首次高度写进 HTML → 网页按自身 `100vh` / `100dvh` 视口限制图片，保留比例与主体，resize 无须重载网页 |
-| `lib/JobsDemoTools/JobsFlutterTools/广告轮播图/JobsBannerCarousel.dart` | 按所在容器约束实时计算轮播尺寸，保持当前页；图片默认 `BoxFit.contain` 保留主体，明确需要裁切时由 `imageFit` 指定；独立入口逐边避让 |
-| `lib/JobsDemoTools/JobsFlutterTools/Excel/JobsExcel.dart` | 三个独立入口启用 ScreenUtil 分屏与 MediaQuery 变化刷新；表格已有 LayoutBuilder 与当前 context 像素对齐，继续保留 |
-| `lib/JobsDemoTools/UI/UI.Origin🌍/动画过渡UI/AnimatedDemo.dart` | 全屏宽高定位 → 每帧布局按 body 的局部约束重算并限制在可用范围内，保留展开 / 收起状态 |
-| `lib/JobsDemoTools/UI/UI.Origin🌍/滚动控件✅/PageViewDemo.dart` | 移除子页全屏宽高，让 PageView 按当前局部 viewport 约束铺满；滚动方向通过 `isVertical` 参数选择 |
-| `lib/JobsDemoTools/UI/UI.Origin🌍/Overlay/JobsOverlay.dart`、`❤️页面布局示例❤️/Overlay/Overlay.dart` | 全屏坐标固定定位 → 按 Overlay 当前约束、逐边安全区、最大内容宽度与滚动布局，释放页面时移除浮层 |
-| `lib/JobsDemoTools/UI/UI.Origin🌍/弹出框/弹出框@GridView.dart`、`弹出框@表格.dart` | 去除全屏宽度减常量，按安全区内最大宽高约束弹层；网格按当前可用宽度决定列数，关闭按钮留在可见区域 |
+| `lib/demos/Demo@网页容器与资源加载/JobsWebViewWidget.dart` | 全局 `Get.context` 首次高度写进 HTML → 网页按自身 `100vh` / `100dvh` 视口限制图片，保留比例与主体，resize 无须重载网页 |
+| `lib/demos/Demo@广告轮播组件/JobsBannerCarousel.dart` | 按所在容器约束实时计算轮播尺寸，保持当前页；图片默认 `BoxFit.contain` 保留主体，明确需要裁切时由 `imageFit` 指定；独立入口逐边避让 |
+| `lib/demos/Demo@表格等宽列/JobsExcel.dart` | 三个独立入口启用 ScreenUtil 分屏与 MediaQuery 变化刷新；表格已有 LayoutBuilder 与当前 context 像素对齐，继续保留 |
+| `lib/demos/Demo@按钮大小位置动画/AnimatedDemo.dart` | 全屏宽高定位 → 每帧布局按 body 的局部约束重算并限制在可用范围内，保留展开 / 收起状态 |
+| `lib/demos/Demo@横向分页滚动/PageViewDemo.dart` | 移除子页全屏宽高，让 PageView 按当前局部 viewport 约束铺满；滚动方向通过 `isVertical` 参数选择 |
+| `lib/demos/Demo@自定义浮层/JobsOverlay.dart`、`lib/demos/Demo@浮层布局教学/Overlay.dart` | 全屏坐标固定定位 → 按 Overlay 当前约束、逐边安全区、最大内容宽度与滚动布局，释放页面时移除浮层 |
+| `lib/demos/Demo@网格弹出菜单/弹出框@GridView.dart`、`弹出框@表格.dart` | 去除全屏宽度减常量，按安全区内最大宽高约束弹层；网格按当前可用宽度决定列数，关闭按钮留在可见区域 |
 | `ios/Runner/Info.plist`、`ios/Runner.xcodeproj/project.pbxproj`、`ios/Flutter/*.xcconfig`、`ios/Runner/AppDelegate.swift` | 只读核对：已有 `LaunchScreen`；iPad 四个方向齐全；没有 `UIRequiresFullScreen`；已使用 `FlutterSceneDelegate` 和隐式引擎注册。无须修改或再次迁移 |
 | 其它 `MediaQuery`、`SafeArea` 和组件固定尺寸 | 已按命中反扫；实时读取当前 context 的键盘 / 字体 / DPR、系统 SafeArea 包装和控件设计尺寸继续保留。设计稿 `1125 × 2436` 是缩放参考，不是设备识别表 |
 

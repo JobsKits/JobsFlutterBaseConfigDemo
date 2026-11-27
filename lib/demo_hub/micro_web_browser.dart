@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:js_interop';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:web/web.dart' as web;
 
 class MicroWebView extends StatefulWidget {

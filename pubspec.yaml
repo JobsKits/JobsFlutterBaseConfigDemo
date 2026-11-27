@@ -59,6 +59,7 @@ dependencies:
   flutter_easyloading: any #
   # google_mobile_ads: any # 用于显示广告。初始化的时候必须要带 Key 否则程序崩溃
   cached_network_image: any # 用于显示网络图片
+  transparent_image: ^2.0.1 # 网络图片加载时使用的透明占位
   # 图片处理
   # flutter_native_image: any # 用于处理原生图片 🚨 打包失败
   flutter_cache_manager: any # 用于处理网络图片(独立缓存控制)
@@ -79,6 +80,7 @@ dependencies:
   flutter_bloc: any # 用于管理应用状态
   # 用户权限处理
   # 网络请求
+  dart_ping: 9.0.1 # 系统能力 Demo 的本机回环 Ping。
   dart_ping_ios: any #
   http: any # 用于网络请求
   # Chopper: any # 用于网络请求
@@ -133,6 +135,8 @@ dependencies:
   flutter_markdown_plus: ^1.0.12
 
 # U-APM 的旧 http 约束按官方指引适配项目已有的 1.x API。
+  material_ui: ^1.11.1
+  cupertino_ui: ^1.1.7
 dependency_overrides:
   http: 1.6.0
 
@@ -144,6 +148,7 @@ dev_dependencies:
   build_runner: any
   json_serializable: any
   built_value_generator: any # 用于生成序列化/反序列化代码
+  image_picker_platform_interface: any
 flutter_gen:
   output: lib/gen/ # 生成文件的目录
 # For information on the generic Dart part of this file, see the
@@ -151,16 +156,15 @@ flutter_gen:
 flutter:
   uses-material-design: true # 指示应用程序是否应该使用 Material Design 风格
   shaders:
-    - shaders/jobs_visual_effects.frag
+    - lib/demos/Demo@片段着色器实验室/assets/jobs_visual_effects.frag
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/assets-and-images/#resolution-aware
   # For details regarding adding assets from package dependencies, see
   # https://flutter.dev/assets-and-images/#from-packages
-  assets: # 路径名不能有中文，否则可能无法正常读取
+  assets:
     - assets/
     - assets/Fonts/
     - assets/HTML/
-    - assets/HTML/micro_lab/
     - assets/i18n/
     - assets/Images/
     - assets/Images/CarouselAssets/
@@ -173,6 +177,9 @@ flutter:
     - assets/Sounds/
     - assets/Video/
     - lib/resource/
+    - lib/demos/Demo@HTML富文本表格/assets/bonus_rich_text_data.json
+    - lib/demos/Demo@PWA离线容器/assets/micro_lab/
+    - lib/demos/Demo@图文混排与样式/assets/share_icon.png
 
 # For details regarding fonts from package dependencies,
 # see https://flutter.dev/custom-fonts/#from-packages

@@ -31,6 +31,12 @@
   - [9.1、已完成的限定验证](#jobs-toc-heading-22)
   - [9.2、依据盘点继续处理的顺序](#jobs-toc-heading-23)
 - [十、中英混排核心与源码状态](#mixed-script-source-20261117)
+- [十一、教学目录和导航当前状态](#teaching-home-20261121)
+- [十二、主入口收口](#single-app-startup-20261121)
+- [十三、主入口与系统栏的运行行为](#live-system-bars-20261122)
+- [十四、应用间跳转](#inter-app-launch-20261123)
+- [十五、网络图片透明占位](#network-image-placeholder-20261124)
+- [十六、iOS WebSocket 双向通信](#ios-websocket-demo-20261125)
 
 </details>
 <!-- jobs-toc:end -->
@@ -49,6 +55,12 @@
 
 2026-11-16 Rust OCR 独立增量：共享核心插件位于 `JobsByPubs/JobsRustOCRByPub`，目录新增“离线文字识别”后当前为300入口；仍复用同一搜索、最近、源码定位、十语与三主题骨架。新增能力与 SDK／实际推理／设备验证分别记录在 [Rust OCR 集成资产盘点](./Rust-OCR集成资产盘点.md)，上面的299项冻结证据不自动覆盖新增能力。
 
+2026-11-20 目录增量覆盖 FL-S02、FL-S06、FL-S09 与 FL-S13。Demo 使用目标路由上下文构建，退出动画结束后恢复首页浮层。小于 400 逻辑像素时，置顶移入行内「更多」，条目正文和右箭头均可打开详情。尺寸和字号共用视口比例尺，白天和黑夜配色由公共函数按实际主题解析，跟随系统沿用原设置及持久化键。编号、公共入口及验证范围见[当前 Demo 盘点](./Demo源码目录整理.md#numbered-scaled-demos)。
+
+2026-11-21 新增八个主题列表入口。首页和搜索先打开列表，再由整行进入子示例。主题及子示例的源码统一按 `Demo@名字` 定位。当前结构与本批验证见[主题列表资产盘点](./Demo源码目录整理.md#demo-collections-20261121)。
+
+2026-11-23 应用间跳转增量覆盖 FL-S02、FL-S05 与 FL-S13。基线已有单个 Flutter App 内的原生宿主往返，以及桌面组件使用的 `jobsflutter:///widget` 入口。新增独立的 iOS 跨 App 跳转 Demo，见[应用间跳转](#inter-app-launch-20261123)。
+
 ## 一、<span id="scope">范围与证据口径</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 - `FL-S01` 至 `FL-S15` 是骨架资产编号；原十四项编号保留，追加公共 Demo 动作入口；按启动、导航、菜单／搜索、侧栏、目录组织、悬浮、设置、刷新、数据与生命周期分类，与原生报告按同义类别比较。
@@ -64,18 +76,18 @@
 | 编号 | 骨架资产 | 原有基线 | 当前新增／调整 | 主要证据 |
 | --- | --- | --- | --- | --- |
 | FL-S01 | 启动与开屏 | 设置初始化后启动；2 秒开屏，可跳过或开始探索；替换导航移除开屏 | 开屏演示及其覆盖路由共用首页活动门禁，开屏在栈顶时首页浮钟隐藏、停计时且不可命中，真正返回首页后恢复 | [主入口](../lib/main.dart)、[DemoSplash](../lib/demo_hub/demo_hub_app.dart)、[开屏门禁测试](../test/splash_floating_gate_test.dart) |
-| FL-S02 | 应用容器与导航 | `GetMaterialApp`、公共主题／语言；功能页使用导航栈；独立预览壳 | 首页 `visit()` 统一维护独占页面活动状态 | [DemoHubApp](../lib/demo_hub/demo_hub_app.dart)、[首页](../lib/demo_hub/home_page.dart)、[JobsDemoApp](../JobsByPubs/JobsDemoFoundationByPub/lib/src/demo_app.dart) |
-| FL-S03 | 右上菜单与搜索 | 首页常驻搜索框；右上角齿轮直接进设置；搜索在首页状态内切换 | 圆形省略号触发下拉菜单；搜索／全部收缩展开／设置；搜索为独立路由，空态按可用宽度居中 | [首页与搜索页](../lib/demo_hub/home_page.dart)、[公共空态](../JobsByPubs/JobsDemoFoundationByPub/lib/src/empty_state.dart) |
+| FL-S02 | 应用容器与导航 | `GetMaterialApp`、公共主题／语言；功能页使用导航栈；独立预览壳 | 首页 `visit()` 统一维护独占页面活动状态。主题导航为目录 → 主题列表 → 子示例，按原栈返回。 | [DemoHubApp](../lib/demo_hub/demo_hub_app.dart)、[首页](../lib/demo_hub/home_page.dart)、[主题列表](../lib/demo_hub/demo_collections.dart) |
+| FL-S03 | 右上菜单与搜索 | 首页常驻搜索框；右上角齿轮直接进设置；搜索在首页状态内切换 | 圆形省略号触发搜索、全部收缩展开及设置。搜索为独立路由，命中子示例名称、关键词或源码时显示对应主题。结果标题和分组名称随输入高亮可见的匹配文字。 | [首页与搜索页](../lib/demo_hub/home_page.dart)、[关键词高亮](../JobsByPubs/JobsDemoFoundationByPub/lib/src/search_highlight.dart)、[公共空态](../JobsByPubs/JobsDemoFoundationByPub/lib/src/empty_state.dart) |
 | FL-S04 | 左侧菜单 | 左上按钮、边缘拖动、半宽／全宽覆盖、遮罩／返回关闭 | 独立增加 `overlay / push`，平移完整首页；宽度仍可半宽／全宽 | [JobsSideMenu](../JobsByPubs/JobsDemoFoundationByPub/lib/src/side_menu.dart) |
-| FL-S05 | 分组组织 | 按注册分组展示标题与条目；分组不可折叠或移动 | 单组／全部折叠展开、数量与拖动柄；组头移动菜单移除。按 Swift 实际卡片参数统一圆角14、卡片H10/V8、组17/13、行17/12及最小行高56；保留稳定ID、置顶／拖排／最近／折叠 | [首页](../lib/demo_hub/home_page.dart)、[HomeLayout](../lib/demo_hub/home_layout.dart)、[真实几何测试](../test/demo_home_cards_test.dart) |
-| FL-S06 | 行排序与置顶 | 收藏星标，不含实际置顶或拖动落点 | 组内拖动；置顶移入 `@pinned`，取消回原组；布局记忆开关及重置 | [HomeLayout](../lib/demo_hub/home_layout.dart)、[entryTile](../lib/demo_hub/home_page.dart) |
-| FL-S07 | 收藏／最近／历史 | 收藏、本地最近 30 项、搜索历史 20 项；本地存储与偏好 PUT | 已移除侧栏收藏入口与行菜单收藏项，遗留收藏键保留但不读写；最近使用独立始终展开，按最近 ID 排列，不受分组折叠／置顶排序影响且不手工拖排；独立搜索共用最近与历史记录 | [首页与搜索页](../lib/demo_hub/home_page.dart) |
+| FL-S05 | 分组组织 | 按注册分组展示标题与条目；分组不可折叠或移动 | 单组或全部折叠展开、数量与拖动柄。首页卡片圆角 14、水平 10／垂直 8、组文字 17／13、行文字 17／12、最小行高 56。功能 Demo 提供八个主题入口，子列表按登记顺序从 1 编号。 | [首页](../lib/demo_hub/home_page.dart)、[HomeLayout](../lib/demo_hub/home_layout.dart)、[主题列表与验收](./Demo源码目录整理.md#demo-collections-20261121) |
+| FL-S06 | 行排序与置顶 | 收藏星标，不含实际置顶或拖动落点 | 组内拖动，置顶移入 `@pinned`，取消回原组。布局记忆和服务端排序中的子示例 ID 对应主题行并去重。 | [HomeLayout](../lib/demo_hub/home_layout.dart)、[entryTile](../lib/demo_hub/home_page.dart) |
+| FL-S07 | 收藏／最近／历史 | 收藏、本地最近 30 项、搜索历史 20 项；本地存储与偏好 PUT | 已移除侧栏收藏入口与行菜单收藏项。最近使用始终展开，按最近 ID 排列，已记录的子示例通过对应主题进入；重复主题合并。 | [首页与搜索页](../lib/demo_hub/home_page.dart) |
 | FL-S08 | 首页悬浮层 | 主首页没有用户所述四种悬浮控件 | 时间、“按”、旋转秒数、Bug；全屏拖动吸边；独占／开屏／后台隐藏与暂停；时间按文字／字号／安全区自适应，短按世界页、长按拖动。原8项专项含80布局组合及世界页6项通过，新开屏门禁1项通过；历史界面证据不替代当前包实触 | [HomeFloatingControls](../lib/demo_hub/home_floating_controls.dart)、[开屏门禁测试](../test/splash_floating_gate_test.dart) |
-| FL-S09 | 全局设置 | 跟随系统／白天／黑夜；十语言；侧栏宽度；独立预览设置面板 | 共用面板提供侧栏呈现、布局记忆／重置、时钟显隐、控件样式；刷新触觉／声音两个独立开关均默认开，本地持久化并纳入首页偏好PUT快照 | [JobsDemoSettings](../JobsByPubs/JobsDemoFoundationByPub/lib/src/demo_app.dart)、[首页设置与快照](../lib/demo_hub/home_page.dart) |
+| FL-S09 | 全局设置 | 跟随系统／白天／黑夜；十语言；侧栏宽度；独立预览设置面板 | 首页进入设置，设置页顶栏保留返回和标题；点主题行依次循环跟随系统 → 白天 → 黑夜 → 跟随系统，立即显示并保存当前模式。同页提供侧栏呈现、布局记忆／重置、时钟显隐、控件样式；刷新触觉／声音两个独立开关均默认开，本地持久化并纳入首页偏好 PUT 快照 | [JobsDemoSettings](../JobsByPubs/JobsDemoFoundationByPub/lib/src/demo_app.dart)、[首页设置与快照](../lib/demo_hub/home_page.dart)、[三宿主设置回归](../test/jobs_app_hosts_test.dart) |
 | FL-S10 | 刷新控件 | 主首页使用 Material `RefreshIndicator`；Foundation边缘协议与JobsRefreshByPub分页封装各自存在 | 两包现共用 `JobsEdgeRefreshController`：横纵／两端／reverse与RTL、两角色成功时间、互斥／无更多／重试；横向自然换行＋按可用高整体缩放，不省略完整时间。升级30＋兼容16共46项通过，真实SDK冷包两端ready、释放与原菜单限定实触通过；真机音震另验，详见[刷新合同](#refresh-assets) | [边缘模型与视图](../JobsByPubs/JobsDemoFoundationByPub/lib/jobs_edge_refresh.dart)、[适配器](../JobsByPubs/JobsDemoFoundationByPub/lib/src/adaptive_refresh.dart)、[分页包](../JobsByPubs/JobsRefreshByPub/lib/JobsRefresh.dart) |
 | FL-S11 | 目录 API 与回退 | 随包目录立即显示；GET 排序、PUT 偏好；900ms 超时；失败保留本地 | 布局快照与新开关接偏好 PUT；重载有请求代次及布局修订保护 | [CatalogRepository](../lib/demo_hub/catalog_repository.dart)、[首页](../lib/demo_hub/home_page.dart) |
 | FL-S12 | 资源与生命周期 | 开屏 Timer 取消；搜索／菜单控制器释放；公共包自有设置释放保护 | 悬浮时钟、动画、音频与摇动监听的前后台／页面活动治理；世界页仅前台当前路由计时，恢复立即校时 | [悬浮层](../lib/demo_hub/home_floating_controls.dart)、[世界页](../lib/demo_hub/world_clock_page.dart)、[公共壳](../JobsByPubs/JobsDemoFoundationByPub/lib/src/demo_app.dart) |
-| FL-S13 | 源码定位与独立启动 | 原分离入口与实现、源码中间目录增加定位层级 | sourcePath／entryPath同指真实实现，头注给出运行命令，导入／part指令后为main；175个纯转发入口删除、46个实现入口按功能命名，175个源码目录的263文件上移；辅助文件不造main，ID／顺序／偏好与生命周期不变；本批验证见专项盘点 | [登记与源定位](../lib/demo_hub/legacy_catalog.dart)、[胶囊实际源码目标](../lib/demos/胶囊按钮切页/JobsSegmentTabs.dart)、[目录整理盘点](./Demo源码目录整理.md) |
+| FL-S13 | 源码定位与启动 | 原分离入口与实现、源码中间目录和旧转发目录增加定位层级 | 主应用由 `lib/main.dart` 启动。主题及各子示例在 `lib/demos/` 下以 `Demo@名字` 定位，登记的 sourcePath／entryPath 按真实文件同步，独立调试使用对应的 main 和原工程依赖。 | [主入口](../lib/main.dart)、[登记与源定位](../lib/demo_hub/legacy_catalog.dart)、[统一目录与验证](./Demo源码目录整理.md#demo-collections-20261121) |
 | FL-S14 | 世界时钟与首页标识 | 无世界时钟骨架页；Flutter 首页仅主标题 | 时间按钮短按push世界时钟、长按拖动；当前时区与全球代表地区、日期星期和12／24小时开关；首页副标题项目来源；详见下文 | [模型](../lib/demo_hub/world_clock.dart)、[页面](../lib/demo_hub/world_clock_page.dart)、[十语](../lib/demo_hub/world_clock_strings.dart)；源码／全仓／构建通过，限定实际导航及开关已验 |
 | FL-S15 | 公共Demo动作入口 | 各页自行创建AppBar或嵌套容器，主题入口不统一 | 每个已注册Demo仅一个可见右上动作入口：无业务动作直接切换明暗，有业务动作收进同一菜单并保留原回调／禁用态；嵌套Material／Cupertino／GetX和源码独立运行共用设置，提示显示下一行为 | [JobsDemoAppBar／Actions／Host](../JobsByPubs/JobsDemoFoundationByPub/lib/src/demo_app_bar.dart)、[全目录实际主题测试](../test/demo_toolbar_coverage_test.dart)；当前300 builder逐项通过，原299 ID基线保留，OCR仅验公共入口 |
 
@@ -85,7 +97,7 @@
 
 - `main()` 先等待 `JobsDemoSettings.init()`，再 `runApp`；设置读取在首帧之前完成。
 - `DemoSplash` 默认 `2s`，`leave()` 用 `leaving` 防重复跳转，取消 Timer 后执行 `pushReplacement`；开屏销毁也取消 Timer。
-- 首页通过 `visit()` 进入搜索、设置、世界时钟、开屏演示或功能页：先关菜单，把 `homeActive` 置为 `false`，返回时在 `finally` 恢复；悬浮层随之隐藏与暂停。
+- 首页通过 `visit()` 进入搜索、设置、世界时钟、开屏演示或功能页。先关菜单并暂停悬浮层，再在目标路由上下文构建页面。退出动效完成后在 `finally` 恢复首页活动状态。
 - 首页额外观察当前 `ModalRoute`；开屏演示及其上方覆盖路由存在时也保持浮控非活动，不依赖固定延迟。新增门禁用例实际覆盖开屏结束／路由返回后的恢复；对应新包真实触控另列。
 - 搜索结果进入功能页使用搜索页自己的 `BuildContext` 推入导航栈；返回先回搜索，取消搜索才回原首页筛选上下文。
 - 当前容器未建立多 Tab／多导航栈，也未统一处理外部深链、账户登录拦截或全局恢复导航栈；不能从功能子页的演示推断这些已成为骨架能力。
@@ -95,11 +107,14 @@
 | 项目 | 当前可核验行为 | 默认／限制 |
 | --- | --- | --- |
 | 首页右按钮 | `PopupMenuButton`，`CupertinoIcons.ellipsis_circle`，尺寸 32；菜单位置 `under` | 是本轮调整；形态和条目顺序仍需按原生截图验收 |
-| 搜索入口 | 仅菜单“搜索Demo”进入 `_DemoSearchPage` | 首页不直接创建搜索输入框 |
+| 搜索入口 | 首页「更多」中的「搜索Demo」和「既有界面示例」共用 `_DemoSearchPage` | 默认搜索词为空。「搜索Demo」显示历史或空态，「既有界面示例」显示其可浏览的条目 |
 | 搜索范围 | 译后标题、原始标题、组名、tags、源码路径的本地大小写无关包含匹配 | 搜索全部随包注册项，不受首页最近使用筛选限制；没有服务端检索 API |
+| 匹配高亮 | 结果标题、分组名称中的每处字面匹配均以白字显示。有效白天主题用深黄色 `#927000`，黑夜用灰色 `#616161` | 删除或清空搜索词时随结果刷新。配色随有效主题更新，跟随系统沿用全局设置。高亮由当前页面查询生成，退出释放搜索控制器，沿用原搜索历史存储 |
 | 历史 | 输入提交或打开结果时写入；最近在前、去重、上限 20；可逐条删除或清空 | 空输入展示历史；历史不是搜索建议服务 |
 | 搜索空态 | 无历史和无结果均使用公共空态；占满可用宽度，图标／标题／说明／操作共用水平中心轴；无结果可清空搜索，取消返回原首页 | 键盘挤压或内容超出高度时可滚动；重新加载当前仅请求目录排序，搜索列表仍是传入的本地注册项 |
-| 原有行附加动作 | 源码位置弹窗、复制独立运行命令 | 当前行菜单保留，未把这些动作混入首页全局菜单 |
+| 行内附加动作 | 源码位置弹窗、复制独立运行命令 | 小于 400 逻辑像素时，「更多」也提供置顶和取消置顶。行正文和右箭头保持可点 |
+
+Flutter 的 [搜索历史](../lib/demos/Demo@搜索历史/搜索历史.dart)、[区号](../lib/demos/Demo@国家地区区号/国家地区区号.dart)、[对象数据存储](../lib/demos/Demo@对象数据存储/对象数据存储.dart)、[图标字体](../lib/demos/Demo@图标字体实验/图标字体实验.dart)、[蓝牙实验室](../lib/demos/Demo@蓝牙实验室/蓝牙实验室.dart)、[代码变更审阅](../lib/demos/Demo@代码变更审阅/代码变更审阅.dart)和[独立分页示例](<../JobsByPubs/JobsRefreshByPub/example/上拉加载&下拉刷新/Refresh.dart>)的可见搜索结果也复用同一渲染逻辑。各入口沿用原有过滤、提交及页面状态。
 
 ### <span id="jobs-toc-heading-7" data-jobs-toc="v2">3.3、侧栏呈现矩阵 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
@@ -137,7 +152,7 @@
 
 来源中性迁移：119个功能目录去掉“旧例·”前缀，68项来源桶条目按显式稳定ID分入已有六组（基础31、数据16、交互9、媒体9、网络2、原生1），新增蒸馏三组保留；所有189个相关功能ID不变。`HomeLayout.restore` 仅从旧偏好的 `groups`／`collapsed` 过滤废组键 `原有功能`，保留其它功能组顺序、展开状态、条目顺序及置顶；当前读取只归一化内存，下次原有 `saveLayout` 正常写回，不主动清空布局或最近使用。目录迁移伴随三份生成part按原字节移动，未改生成内容。
 
-源码头部入口与源定位已统一：前批迁移核查时300个主／独立运行文件包含175个实现源码、46个自身带实现的入口和79个独立或转发文件，不是300个首页功能；这是并行OCR新增独立main之前的历史基线，不能作为当前文件总数。当前目录整理已删除另175个纯兼容入口、将46个实现入口按功能命名，并上移175个源码目录的263文件；88个helper不补main、三份生成part保字节。头注给出项目相对运行命令，main位于导入／part指令之后。175个factory留在对应实际源码，首页登记直接import该实现，sourcePath／entryPath相同；`lib/JobsDemoTools`的旧包级转发改指新位置。公共主题动作、稳定ID／顺序、偏好键与页面生命周期保持，当前验证见[目录整理盘点](./Demo源码目录整理.md)，前批证据不代替本批验证。运行仍依赖当前工程pubspec、资源及辅助库，不声明脱离工程可直接运行。拖动手势的自由／水平／垂直安全实现合一，避免独立源码与首页行为分叉；最终整包验证另计。
+源码定位、首页登记与独立运行都使用 `lib/demos` 下的实际实现。运行目标在对应中文功能目录中，入口头注给出项目相对命令，main 位于导入／part 指令之后。辅助文件随对应功能维护，独立运行复用工程 pubspec、资源、公共辅助库与主题动作。拖动手势的自由／水平／垂直模式共享实现。历次源码入口拆合和本轮归并核查见[统一目录与验证](./Demo源码目录整理.md#single-demo-directory)。
 - 置顶后自动滚到顶部；取消置顶回原组并展开。长列表中实际滚动与落点仍需按目标设备复核。
 - **记忆与服务端排序有明确边界。** 当前先读取本地偏好，再请求服务；成功响应替换 `layout.entries` 的行排序，失败保留本地。组顺序、置顶与折叠不由 `api/demos` 返回。需要验收“有服务”与“无服务”两种重启结果，不能只测离线记忆。
 - `restore()` 已对 `groups / entries / pinned` 去重；模型回归覆盖重复旧偏好与不完整旧顺序，不把损坏数据渲染成重复条目。
@@ -179,11 +194,12 @@
 ### <span id="jobs-toc-heading-14" data-jobs-toc="v2">6.1、设置资产 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - `JobsDemoSettings` 是 `ChangeNotifier`，通过 `JobsDemoScope` 向主 App 和子路由传播。主 App 用 `GetMaterialApp` 响应设置，独立预览用 `JobsDemoApp`。
-- 三主题是跟随系统／白天／黑夜，默认跟随系统；公共主题使用语义 `ColorScheme`，同时提供藏文字体回退资源。
+- 主设置从首页右上菜单或侧栏进入，Material、Cupertino、GetX 三个宿主共用同一设置页。顶栏显示返回和标题，右侧为空。主题行显示当前模式，每次点击切到下一项，黑夜之后回到跟随系统，全程在当前页完成。默认跟随系统，已打开页面随设置刷新；开启跟随系统后响应设备外观变化。公共主题使用语义 `ColorScheme`，同时提供藏文字体回退资源。
 - 十语为简体中文／繁体中文／藏文／英文／日文／法文／西班牙文／德文／俄文／韩文；默认简体中文。系统控件没有藏语本地化时使用英语回退，不等于系统控件已有完整藏文译本。
 - 主设置页面嵌入 `JobsDemoSettingsPanel`；新增 `JobsControlStyleSettings` 统一提供“全局控件样式 → 下拉刷新 → Flutter 默认／Jobs 封装”。选项切换立即传播，并保存枚举名。
 - 同一区域提供“刷新触觉／刷新声音”两个独立开关，均默认开启、立即生效；它们只控制公共刷新反馈，不改变请求是否执行，也不接管首页其它悬浮控件的音效。
 - 首页新增文案在 `home_strings.dart`、悬浮文案在 `home_floating_strings.dart`、世界页文案与代表城市在 `world_clock_strings.dart`；公共刷新阶段、结果及时间记录在 Foundation `refresh_strings.dart`，由公共词库注册。每条均十列，术语译法仍需母语人员校对。
+- 2026-11-24 [三宿主设置 Widget 测试](../test/jobs_app_hosts_test.dart)与[首页回归](../test/demo_hub_test.dart)合计 21 项通过。设置用例覆盖从首页进入、顶栏右侧无动作、三态单击循环、当前页保持打开、偏好键写入、跟随系统外观和返回首页。[启动测试](../test/app_startup_test.dart)另有 8 项通过，覆盖模拟偏好存储的恢复、旧键迁移和无效值回退，并经生产 `main()` 验证首页实际主题。Flutter 3.50.0 隔离 Web Release 构建通过，`main.dart.js` 的 SHA-256 为 `f93f04c85a4acabd1158a24fc08e784d8e6bea9fd662bc6f3be4eed1d0db6064`。Web 成品启动和交互、设备冷启动及实屏验证待补。
 
 ### <span id="jobs-toc-heading-15" data-jobs-toc="v2">6.2、实际键与默认值 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
@@ -276,6 +292,7 @@
 | 静态检查 | 公共变更文件限定 `flutter analyze --no-pub --no-fatal-infos` | 检查时无 error／warning，保留 SDK 导入弃用 info；末次距离类型修复已重新编译运行公共 15 项测试 |
 | 首页综合回归 | [demo_hub_test.dart](../test/demo_hub_test.dart) | 此前骨架批次全仓 556 项通过，包含独占搜索、置顶、真实组拖动、记忆开关重启、设置 PUT、布局损坏保护与悬浮层专项；公共包另有 15 项通过，共 571 项，不覆盖下述本批调整 |
 | 搜索空态居中增量 | [demo_hub_test.dart](../test/demo_hub_test.dart) | 本批首页 8 项回归通过；其中几何断言覆盖 `402×874＋键盘320`、`874×402＋键盘180＋文字1.6倍` 两种布局下的无历史／无结果空态：宽度等于可用页面宽，图标／标题／说明／操作按钮与页面中心轴一致，高度不足可滚到重新加载；不外推为本批重新全跑全仓或实体画面验收 |
+| 2026-11-24 搜索匹配高亮 | [目录](../test/demo_hub_test.dart)、[区号](../test/ui_parity_test.dart)、[文件审阅](../test/workflow_curated_test.dart) | 三组共 111 项通过，独立分页示例另验重叠命中。覆盖标题同词两处、中文分组、大小写、清空、已打开搜索页随手动和系统主题刷新、区号和文件路径。白字对深黄色和灰色的对比度分别为 4.63:1 和 6.19:1。定向分析无错误或警告。Web release JavaScript 构建通过，Chrome 在 `402×874` 视口实际搜索后，切换系统外观并核对两处命中的前景和背景像素。iOS 与 Android 真机交互待验。 |
 | 2026-11-15最近使用／收藏移除／下拉边界旧批 | [demo_hub_test.dart](../test/demo_hub_test.dart)、[legacy_extra_combinations_test.dart](../test/legacy_extra_combinations_test.dart)、[adaptive_refresh_test.dart](../JobsByPubs/JobsDemoFoundationByPub/test/adaptive_refresh_test.dart) | 首页10项＋既有边缘组合6项、公共组件15项通过，共限定31项；连续下拉1200px断言当时iOS Material／Jobs目录固定不动，该物理策略已superseded；搜索打开后最近记录去重与重启、收藏入口／菜单项移除结果保留，不外推当前跟手或全仓重新验收 |
 | 2026-11-15旧批 iOS 构建与启动 | 主入口 iOS Simulator debug | 构建通过（276.6秒），新版重新安装启动后已观察到首页；重连后AX确认侧栏无收藏、最近空态与重新加载、行菜单仅源码位置／复制运行命令。真实长下拉仍未验：多次输入返回 `noWindowsAvailable`，一次坐标动作返回成功但无法确认落到手机内容，不计为通过；不作为当前滚动物理的构建结果 |
 | 2026-11-16跟手刷新与组头简化阶段 | 首页、公共刷新与其限定测试 | 首页10项＋既有边缘组合6项、公共组件19项，共35项通过；4文件限定分析无error／warning，8项info；iOS Simulator debug阶段构建通过（87.1秒）。组头无移动菜单、保留拖动；Material／Jobs列表跟手、最大120逻辑像素越界及松手回弹，拖动与惯性阶段均有限幅。当阶段尚未实触，后续补验见最终记录；随后追加功能语义与源码头部入口迁移，须另验最终包，不能沿用这35项或87.1秒阶段包。上方31项及276.6秒保留为旧物理策略历史批次 |
@@ -323,5 +340,49 @@
 当前[iOS 随仓源码](<../JobsByPubs/JobsRustOCRByPub/ios/JobsRustOCR/Source/JobsOCR>)和[MacOS 随仓源码](<../JobsByPubs/JobsRustOCRByPub/macos/JobsRustOCR/Source/JobsOCR>)已同步本机验收通过的中英混排路由，包含 `pipeline.rs`、`runtime.rs`、`lib.rs`、`routing.rs`、独立 E2E 测试和 `MixedScript` 夹具。核心常规测试 30 项、显式 E2E 1 项覆盖 8 张真实夹具（其中 4 张精确逐行控制）通过；范围与证据见[共享核心回归记录](<../../../OCR/项目相关报告/混排回归/README.md>)。
 
 本状态确认核心本机回归及随仓源码一致；本宿主尚未使用此次新核心重编、运行，原有 35 行样本／界面／Workflow 记录仍限原批次。使用新核心前先运行[SDK 本地构建入口](<../JobsByPubs/JobsRustOCRByPub/ios/JobsRustOCR/Scripts/BuildRustOCR.command>)，源码输入哈希变化会使旧库缓存失效；保留本地构建方式，不分发自建 `.a`。显式 E2E 需指定本机 ORT 与随 SDK 的模型目录。
+
+## 十一、<span id="teaching-home-20261121">教学目录和导航当前状态</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+自 2026-11-21 起，FL-S05 的普通目录显示 Flutter 原生控件、Jobs 封装控件及功能 Demo，初始三个组均合上，浮钟初始居底部中央。折叠、拖排、置顶、最近及搜索沿用现有数据键和稳定 ID，历史界面用法又可从「更多」浏览。Demo 右上直接切换全局主题，旁边的问号打开说明页。入口、默认值、运行成品及当前验证见[三组教学资产](./Demo源码目录整理.md#teaching-catalog-20261121)。
+
+原生控件组新增 `CustomPaint / CustomPainter`。目录和搜索使用稳定 ID `native-widget-custom-paint`，页面与独立入口共用画布和中文说明。[Demo 源码](../lib/demos/Demo@CustomPaint自定义绘制/custom_paint_demo.dart)
+
+## 十二、<span id="single-app-startup-20261121">主入口收口</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+主应用由带中文说明的 `lib/main.dart` 启动。绑定先于平台调用，框架错误与根 isolate 未捕获异步错误按现有处理配置上报。完整 IANA 时区、宿主支持的方向、iOS Ping 注册、主题语言偏好、Demo 词条和日期数据在首屏前准备。iOS 与 Android 还准备 SQLite 演示文件并归还连接，失败时记录日志后继续进入目录。新版偏好有效时优先，旧格式走一次迁移，最后执行一次 `runApp`。[唯一主应用入口资产表](./Demo源码目录整理.md#single-app-main-20261121)
+
+方向请求完成后启动无状态 `JobsApp`，通过 `JOBS_APP_HOST` 选择 MaterialApp、CupertinoApp 或默认的 GetMaterialApp，三者共享同一个功能目录。根部 `GestureDetector` 点击空白时收键盘，应用壳负责监听器注册和释放，Debug 输出应用状态及命名路由进出。EngageLab 在支持的宿主上冷启动和从后台恢复时清零系统桌面图标的通知数字。旧开屏流程可通过功能组独立演示，系统能力实验室按需执行回环 Ping。[主入口](../lib/main.dart) [应用壳](../lib/demo_hub/demo_hub_app.dart) [桌面角标封装](../lib/core/engagelab_app_badge.dart)
+
+## 十三、<span id="live-system-bars-20261122">主入口与系统栏的运行行为</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+主入口恢复主题后提交系统栏样式，开屏和首页使用相应底色。公共构造器显式传入八个参数。主应用与独立运行宿主默认关闭状态栏对比度保护并开启导航栏对比度保护，功能组的系统栏 Demo 可在白底、黑底方案里临时分别切换两项。选择应用默认或退出 Demo 后采用宿主设置。
+
+根构建器使用当前窗口比例尺和主题配置 EasyLoading，并挂载全局提示层。功能组的加载提示复用该层，独立运行时创建自己的提示层。系统能力实验室提供默认关闭的常亮开关，退后台或离开示例恢复原状态。[入口、默认值、生命周期和验收范围](./Demo源码目录整理.md#runtime-capabilities-20261122)
+
+## 十四、<span id="inter-app-launch-20261123">应用间跳转</span>
+
+「功能实验室 → 功能 Demo → 应用间跳转」列出 Swift、SwiftUI 和 OC。使用宿主主题与语言，默认在 iOS 三行可用，失败后在页面内提示。无额外持久化，后台恢复后可继续使用原页面。其他平台显示不支持。 [页面](<../lib/demos/Demo@应用间跳转/应用间跳转.dart>) [目录](../lib/demo_hub/hub_catalog.dart)
+
+iOS 登记 `jobsflutterdemo://launch`。原桌面组件使用的 `jobsflutter:///widget` 使用原路由，新的跨应用地址走原生 Scene 回调。 [Info.plist](../ios/Runner/Info.plist) [AppDelegate](../ios/Runner/AppDelegate.swift)
+
+Dart 主入口和 Demo 定向分析无诊断，iOS arm64 模拟器构建通过。实测从普通目录与搜索进入，可分别唤起 Swift、SwiftUI、OC，且 OC 新旧、Swift 及 SwiftUI 均可唤起 Flutter。原桌面组件入口的依赖和路由登记已核对。
+
+## 十五、<span id="network-image-placeholder-20261124">网络图片透明占位</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+工程网络图片的透明占位使用 [**transparent_image**](https://pub.dev/packages/transparent_image) 的 `kTransparentImage`，依赖锁定为 `2.0.1`。公共入口用首帧状态控制占位，保留加载进度回调和调用方设置的布局、色彩及语义。透明占位只驻留内存，不增加持久化配置。
+
+| 入口 | 默认行为和失败回退 | 生命周期和持久化 | 源码 |
+| --- | --- | --- | --- |
+| 通用网图、按钮图标、富文本插图和 JSON 列表头像 | 首帧前透明占位。通用网图失败用随包花图，富文本用原问号，头像继续显示本地底图 | 首帧解码结束移除占位。采用现有 Flutter 图像缓存和控件生命周期 | [占位](../lib/utils/jobs_image_placeholder.dart) · [公共入口](../lib/demo_hub/legacy_launch.dart) · [按钮](../lib/utils/JobsBtnImageSpec.dart) · [富文本](../lib/demos/Demo@段落富文本与交互/attributed_text_view.dart) · [头像](../lib/demos/Demo@不可变模型与JSON解析/built_value.dart) |
+| 原生图片淡入加载 | `FadeInImage.memoryNetwork` 透明占位，目标图淡入 500 毫秒，原错误图标回退。示例使用 Flutter 官方样图 | 首帧后开始过渡，沿用 Flutter 图像缓存 | [淡入教学](<../lib/demos/Demo@原生图片淡入加载/FadeInImageDemo(系统原生).dart>) |
+| 广告轮播、网络图片缓存及文件图片缓存 | 加载控件使用透明底，保持原占位控件或进度，沿用各入口的错误控件 | 沿用缓存管理器、磁盘缓存和现有缓存键。文件缓存继续从下载后的文件绘制 | [广告轮播](../lib/demos/Demo@广告轮播组件/JobsBannerCarousel.dart) · [组件缓存](../lib/demos/Demo@网络图片缓存组件/CachedNetworkImageDemo.dart) · [文件缓存](../lib/demos/Demo@文件图片缓存/FileImageCacheDemo.dart) |
+
+组件源码和依赖已更新。`DecorationImage` 背景 DSL、内置本地资源和 Iconfont 教学的随包底图继续按原有入口显示。图片与目录回归共 18 项通过，其中 3 项覆盖网络图首帧、原有随包回退和淡入教学配置。定向分析 0 错误、0 警告，公共旧入口有 4 条原有格式提示。使用 Flutter 3.50.0 从含空格的改名副本构建 Web 成品通过。浏览器和移动设备的真实网图、弱网与磁盘缓存交互待实测。[图片加载回归](../test/network_image_loading_test.dart)
+
+## 十六、<span id="ios-websocket-demo-20261125">iOS WebSocket 双向通信</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+「功能实验室 → 网络与存储 → 双向网络通信」与独立运行共用 `WebSocketLabDemo`。iOS 固定显示并连接 `ws://192.168.1.15:8765`，握手成功且消息非空白时启用发送，通过同一连接写入消息与接收终端消息。连接状态、输入框、按钮与日志沿用宿主生效主题。初始消息为 `Jobs Flutter`，地址、正文、连接与日志均不写入磁盘，结束、失败或离页时清理会话。其他平台沿用可编辑的 `ws://localhost:18080/ws` 与本地回显。 [入口](../lib/demo_hub/data_parity_catalog.dart) · [实现](../lib/demos/Demo@双向网络通信/双向网络通信.dart) · [联调指引](../docs/功能实验室.md)
+
+Runner 已声明本地网络用途。客户端使用 Dart 原生 socket，沿用工程的 ATS 配置。定向分析无诊断，Runner plist 校验通过。Mac 回环上用同版本 `web_socket_channel` 验证了握手、中文双向收发和服务端断开。iOS 页面实触、真机局域网互发与系统权限弹窗待验。 [Runner 配置](../ios/Runner/Info.plist) · [Flutter 网络策略说明](https://docs.flutter.dev/release/breaking-changes/network-policy-ios-android)
 
 <a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

@@ -3,18 +3,18 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' as ui;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:jobs_demo_foundation/jobs_demo_foundation.dart';
-import 'package:jobs_flutter_base_config/demos/交互富文本/交互富文本.dart';
-import 'package:jobs_flutter_base_config/demos/数字标签与按钮动效/数字标签与按钮动效.dart';
-import 'package:jobs_flutter_base_config/demos/四向页面转场/四向页面转场.dart';
-import 'package:jobs_flutter_base_config/demos/弹出容器/弹出容器.dart';
-import 'package:jobs_flutter_base_config/demos/布局节点实验/布局节点实验.dart';
-import 'package:jobs_flutter_base_config/demos/联动分类菜单/联动分类菜单.dart';
-import 'package:jobs_flutter_base_config/demos/控制事件与按钮布局/控制事件与按钮布局.dart';
+import 'package:jobs_flutter_base_config/demos/Demo@交互富文本/交互富文本.dart';
+import 'package:jobs_flutter_base_config/demos/Demo@数字标签与按钮动效/数字标签与按钮动效.dart';
+import 'package:jobs_flutter_base_config/demos/Demo@四向页面转场/四向页面转场.dart';
+import 'package:jobs_flutter_base_config/demos/Demo@弹出容器/弹出容器.dart';
+import 'package:jobs_flutter_base_config/demos/Demo@布局节点实验/布局节点实验.dart';
+import 'package:jobs_flutter_base_config/demos/Demo@联动分类菜单/联动分类菜单.dart';
+import 'package:jobs_flutter_base_config/demos/Demo@控制事件与按钮布局/控制事件与按钮布局.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/demo_toolbar.dart';

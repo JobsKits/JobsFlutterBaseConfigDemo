@@ -53,8 +53,12 @@ void main() {
       }
       for (final source in ids.values) {
         expect(File(source).existsSync(), isTrue, reason: source);
+        final parts = source.split('/');
+        expect(parts.take(2), ['lib', 'demos'], reason: source);
+        final folders = parts.sublist(2, parts.length - 1);
+        expect(folders, everyElement(startsWith('Demo@')), reason: source);
         expect(
-          source.split('/')[2],
+          folders.last,
           matches(RegExp('[\u3400-\u9fff]')),
           reason: source,
         );

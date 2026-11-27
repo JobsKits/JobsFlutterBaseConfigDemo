@@ -83,7 +83,24 @@
 	<key>JobsWidgetAppGroup</key>
 	<string>group.com.example.jobsFlutterBaseConfigDemo</string>
 	<key>CFBundleURLTypes</key>
-	<array><dict><key>CFBundleURLName</key><string>Jobs Flutter</string><key>CFBundleURLSchemes</key><array><string>jobsflutter</string></array></dict></array>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>Jobs Flutter</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>jobsflutter</string>
+			</array>
+		</dict>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>$(PRODUCT_BUNDLE_IDENTIFIER).inter-app-launch</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>jobsflutterdemo</string>
+			</array>
+		</dict>
+	</array>
 	<key>UIBackgroundModes</key>
 	<array><string>audio</string><string>bluetooth-central</string></array>
 	<key>NSUserActivityTypes</key>

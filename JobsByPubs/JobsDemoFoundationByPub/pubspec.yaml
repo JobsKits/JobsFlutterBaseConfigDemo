@@ -13,6 +13,8 @@ dependencies:
   shared_preferences: ^2.5.3
   http: ^1.6.0
   audioplayers: ^5.2.1
+  material_ui: ^1.11.1
+  cupertino_ui: ^1.1.7
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -23,8 +25,12 @@ flutter:
     - assets/audio/
     - assets/iconfont/
     - assets/fonts/OFL.txt
+    - assets/fonts/OFL-NotoSansCJK.txt
     - assets/fonts/JobsIconfontCatalog.json
   fonts:
+    - family: NotoDemoCJK
+      fonts:
+        - asset: assets/fonts/NotoSansCJKsc-Regular.otf
     - family: NotoTibetan
       fonts:
         - asset: assets/fonts/NotoSerifTibetan-Regular.ttf

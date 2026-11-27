@@ -50,9 +50,9 @@ await client.cancel();
 
 ## 三、<span id="demo">Demo 与验证</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
 
-- 首页“媒体与设备 → 离线文字识别”，源码 `lib/demos/离线文字识别/离线文字识别.dart`，同文件提供独立 `main`。
+- 首页“媒体与设备 → 离线文字识别”，源码 `lib/demos/Demo@离线文字识别/离线文字识别.dart`，同文件提供独立 `main`。
 - 页面包括预置样本、选图、识别、取消、行框、逐行置信度与复制；结果空态和错误均可重新加载。页面初次打开不自动执行识别。
-- 独立自动验收入口 `lib/demos/离线文字识别/验收入口.dart` 复用同一页面与真实插件；同名 [MacOS 原生验收脚本包](test/【MacOS】🧪移动OCR验收.command/README.md) 支持 `--simulator`／`--device`、自动设备选择和实际样本 JSON 回执，编译成功不能代替通过。
+- 独立自动验收入口 `lib/demos/Demo@离线文字识别/验收入口.dart` 复用同一页面与真实插件；同名 [MacOS 原生验收脚本包](test/【MacOS】🧪移动OCR验收.command/README.md) 支持 `--simulator`／`--device`、自动设备选择和实际样本 JSON 回执，编译成功不能代替通过。
 - 宿主 `test/rust_ocr_test.dart` 覆盖协议解析、非法结果、十语、显式识别、取消晚回调及未接入平台。测试注入只用于测试，不进入生产识别路径。
 - 当前验证及未验边界见[资产盘点](../../项目相关报告/Rust-OCR集成资产盘点.md)。Dart 测试不能替代 SDK 模型推理、构建、实际页面或真机验收。
 - 2026-11-16已完成独立入口的官方iOS模拟器构建／启动和真实随包样本识别：35行、约645ms，模型／原始许可随App，新kernel含本轮run_id，989份Dart源码SHA未变。证据与冻结App从资产盘点进入；driver JSON是实际回调摘要，不含完整text／lines，真机与Flutter MacOS运行仍未验。

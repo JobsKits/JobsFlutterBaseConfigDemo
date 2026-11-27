@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 /// 数字段可独立样式化，前后缀不会参与插值；复用到标签、按钮主标题或副标题。
 class JobsFormattedNumber extends StatelessWidget {

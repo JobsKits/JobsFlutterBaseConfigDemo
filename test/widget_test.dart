@@ -1,9 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:jobs_flutter_base_config/JobsDemoTools/JobsFlutterTools/PopScope监听和自定义返回按钮行为/PopConfirmWrapper.dart';
-import 'package:jobs_flutter_base_config/JobsDemoTools/JobsFlutterTools/高仿@JXCategoryView/JobsCategoryPage.dart';
-import 'package:jobs_flutter_base_config/demos/异形按钮/异形按钮.dart' as entry;
+import 'package:jobs_demo_foundation/jobs_demo_foundation.dart';
+import 'package:jobs_flutter_base_config/demos/Demo@返回拦截与确认/PopConfirmWrapper.dart';
+import 'package:jobs_flutter_base_config/demos/Demo@自适应分类分页/JobsCategoryPage.dart';
+import 'package:jobs_flutter_base_config/demos/Demo@异形按钮/异形按钮.dart' as entry;
 
 void main() {
   const vibrationChannel = MethodChannel('vibration');
@@ -13,9 +14,9 @@ void main() {
     vibrationCalls.clear();
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(vibrationChannel, (call) async {
-      vibrationCalls.add(call);
-      return null;
-    });
+          vibrationCalls.add(call);
+          return null;
+        });
   });
 
   tearDown(() {
@@ -24,6 +25,10 @@ void main() {
   });
 
   testWidgets('实际主入口展示三种形状，点击放大后恢复', (tester) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(393, 800);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    addTearDown(tester.view.resetPhysicalSize);
     entry.main();
     await tester.pumpAndSettle();
 
@@ -46,6 +51,20 @@ void main() {
     expect(vibrationCalls, hasLength(1));
     expect(vibrationCalls.single.method, 'vibrate');
     expect(vibrationCalls.single.arguments['duration'], 200);
+    final baseFont = Theme.of(tester.element(buttons.first))
+        .textTheme
+        .bodyMedium!
+        .fontSize!;
+
+    tester.view.physicalSize = const Size(320, 700);
+    await tester.pumpAndSettle();
+    final ratio = 320 / 393;
+    expect(tester.getSize(buttons.first).width, closeTo(100 * ratio, .01));
+    expect(tester.getSize(buttons.first).height, closeTo(100 * ratio, .01));
+    expect(
+      Theme.of(tester.element(buttons.first)).textTheme.bodyMedium!.fontSize,
+      closeTo(baseFont * ratio, .01),
+    );
     expect(tester.takeException(), isNull);
   });
 
@@ -65,53 +84,81 @@ void main() {
   testWidgets('页签数量增加和减少时重建控制器，并保留或收敛选中页', (tester) async {
     final count = ValueNotifier(2);
     addTearDown(count.dispose);
-    await tester.pumpWidget(MaterialApp(
-      home: Scaffold(
-        body: ValueListenableBuilder<int>(
-          valueListenable: count,
-          builder: (context, value, child) => JobsCategoryPage(
-            key: const ValueKey('category'),
-            initialIndex: 1,
-            items: List.generate(
-              value,
-              (index) => ActivityBaseBean(
-                title: '页签 $index',
-                child: Center(child: Text('内容 $index')),
-                show: true,
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: ValueListenableBuilder<int>(
+            valueListenable: count,
+            builder: (context, value, child) => JobsCategoryPage(
+              key: const ValueKey('category'),
+              initialIndex: 1,
+              items: List.generate(
+                value,
+                (index) => ActivityBaseBean(
+                  title: '页签 $index',
+                  child: Center(child: Text('内容 $index')),
+                  show: true,
+                ),
               ),
             ),
           ),
         ),
       ),
-    ));
+    );
     await tester.pumpAndSettle();
     final pageElement = tester.element(find.byType(JobsCategoryPage));
-    expect(tester.widget<TabBar>(find.byType(TabBar)).controller!.index, 1);
+    expect(
+      tester
+          .widget<JobsLegacyTabBar>(find.byType(JobsLegacyTabBar))
+          .controller!
+          .index,
+      1,
+    );
 
     count.value = 3;
     await tester.pumpAndSettle();
     expect(tester.element(find.byType(JobsCategoryPage)), same(pageElement));
     expect(find.byType(Tab), findsNWidgets(3));
-    expect(tester.widget<TabBar>(find.byType(TabBar)).controller!.index, 1);
+    expect(
+      tester
+          .widget<JobsLegacyTabBar>(find.byType(JobsLegacyTabBar))
+          .controller!
+          .index,
+      1,
+    );
 
     await tester.tap(find.text('页签 2'));
     await tester.pumpAndSettle();
-    expect(tester.widget<TabBar>(find.byType(TabBar)).controller!.index, 2);
+    expect(
+      tester
+          .widget<JobsLegacyTabBar>(find.byType(JobsLegacyTabBar))
+          .controller!
+          .index,
+      2,
+    );
     expect(find.text('内容 2'), findsOneWidget);
 
     count.value = 1;
     await tester.pumpAndSettle();
     expect(tester.element(find.byType(JobsCategoryPage)), same(pageElement));
     expect(find.byType(Tab), findsOneWidget);
-    expect(tester.widget<TabBar>(find.byType(TabBar)).controller!.index, 0);
+    expect(
+      tester
+          .widget<JobsLegacyTabBar>(find.byType(JobsLegacyTabBar))
+          .controller!
+          .index,
+      0,
+    );
     expect(find.text('内容 0'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
   testWidgets('返回确认微任务执行前同步卸载，不再使用失效 context', (tester) async {
-    await tester.pumpWidget(const MaterialApp(
-      home: PopConfirmWrapper(child: Scaffold(body: Text('待离开页面'))),
-    ));
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: PopConfirmWrapper(child: Scaffold(body: Text('待离开页面'))),
+      ),
+    );
     final wrapperContext = tester.element(find.byType(PopConfirmWrapper));
     final popScope = tester.widget<PopScope>(
       find.descendant(

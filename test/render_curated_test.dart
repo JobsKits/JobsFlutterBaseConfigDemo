@@ -1,7 +1,7 @@
 import 'dart:ui' as ui;
 import 'dart:io';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jobs_demo_foundation/jobs_demo_foundation.dart';
@@ -18,10 +18,10 @@ import 'package:jobs_flutter_base_config/demo_hub/geometry_strings.dart';
 import 'package:jobs_flutter_base_config/demo_hub/interaction_strings.dart';
 import 'package:jobs_flutter_base_config/demo_hub/workflow_strings.dart';
 import 'package:jobs_flutter_base_config/demo_hub/render_strings.dart';
-import 'package:jobs_flutter_base_config/demos/八向取景画廊/八向取景画廊.dart';
-import 'package:jobs_flutter_base_config/demos/片段着色器实验室/片段着色器实验室.dart';
-import 'package:jobs_flutter_base_config/demos/贝塞尔纸张翻页/贝塞尔纸张翻页.dart';
-import 'package:jobs_flutter_base_config/demos/视觉素材共用/场景绘制.dart';
+import 'package:jobs_flutter_base_config/demos/Demo@八向取景画廊/八向取景画廊.dart';
+import 'package:jobs_flutter_base_config/demos/Demo@片段着色器实验室/片段着色器实验室.dart';
+import 'package:jobs_flutter_base_config/demos/Demo@贝塞尔纸张翻页/贝塞尔纸张翻页.dart';
+import 'package:jobs_flutter_base_config/demos/Demo@视觉素材共用/场景绘制.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 const pages = <Widget>[
@@ -309,7 +309,7 @@ void main() {
   testWidgets('编译后的FragmentProgram真实采样并输出不同效果', (tester) async {
     await tester.runAsync(() async {
       final program = await ui.FragmentProgram.fromAsset(
-        'shaders/jobs_visual_effects.frag',
+        'lib/demos/Demo@片段着色器实验室/assets/jobs_visual_effects.frag',
       );
       final texture = await createCuratedTexture(Brightness.light);
       try {

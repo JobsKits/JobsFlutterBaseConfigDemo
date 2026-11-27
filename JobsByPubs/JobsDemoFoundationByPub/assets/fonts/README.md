@@ -11,6 +11,7 @@
 - [一、来源与许可](#source)
 - [二、包内接入](#integration)
 - [三、验证方式](#verification)
+- [四、Web 中日韩字形](#web-cjk)
 
 </details>
 <!-- jobs-toc:end -->
@@ -37,16 +38,16 @@
 
 ## 二、<span id="integration">包内接入</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
-[包配置](../../pubspec.yaml)在 `flutter.fonts` 下声明 `NotoTibetan`，不要求宿主重复声明或复制字体。[公共主题](../../lib/src/demo_app.dart)统一提供包命名空间回退：
-
-```dart
-fontFamilyFallback: const ['packages/jobs_demo_foundation/NotoTibetan'],
-```
+[包配置](../../pubspec.yaml)在 `flutter.fonts` 下声明 `NotoTibetan`，[公共主题](../../lib/src/demo_app.dart)使用 `packages/jobs_demo_foundation/NotoTibetan` 作为字体回退。
 
 主工程、白天与黑夜主题、全局设置和独立 Demo 预览均消费此回退；已有拉丁文字字体和系统主题继续按默认字体优先匹配。系统控件的藏文翻译可用性由本地化委托决定，字形覆盖与控件翻译属于不同能力。
 
 ## 三、<span id="verification">验证方式</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 `file` 和 `fc-scan` 可检查字体格式、家族、样式及字符集。已核对语言名所用藏文字形与公共词库中的藏文码点均被字体覆盖。重新构建后应检查产物 `FontManifest.json` 中的 `packages/jobs_demo_foundation/NotoTibetan` 条目与对应本地字体资源，再在真实 Web 或设备界面观察藏文显示；仅检查源码声明不能代替实际渲染验收。
+
+## 四、<span id="web-cjk">Web 中日韩字形</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+Web 主题从随包的 [Noto Sans CJK SC Regular](./NotoSansCJKsc-Regular.otf) 获取简繁中文、日文和韩文字形，目录和说明在字体 CDN 不可用时仍可读。字体为 [**Noto Sans CJK 2.004**](https://github.com/notofonts/noto-cjk/releases/tag/Sans2.004) 的原始 OTF，已与官方 Git blob `dc15562470b4f842321894787a0d066879ccff8b` 比对。字体 SHA-256 为 `2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b`，同版本 [SIL OFL 1.1](./OFL-NotoSansCJK.txt) 随包分发。
 
 <a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

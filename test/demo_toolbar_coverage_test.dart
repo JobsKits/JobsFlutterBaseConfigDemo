@@ -1,43 +1,21 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:flutter/foundation.dart';
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get/get.dart';
 import 'package:jobs_demo_foundation/jobs_demo_foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../lib/demo_hub/curated_catalog.dart';
-import '../lib/demo_hub/data_parity_catalog.dart';
-import '../lib/demo_hub/extra_catalog.dart';
-import '../lib/demo_hub/interop_catalog.dart';
-import '../lib/demo_hub/legacy_catalog.dart';
-import '../lib/demo_hub/native_catalog.dart';
-import '../lib/demo_hub/parallel_catalog.dart';
-import '../lib/demo_hub/platform_catalog.dart';
-import '../lib/demo_hub/ui_parity_catalog.dart';
+import '../lib/demo_hub/hub_catalog.dart';
 
-// 遍历真实目录builder，检查公共入口接线；不替代具体Demo或真机能力验收。
+// 遍历真实目录构建入口，检查公共说明和主题操作。
 void main() {
-  final entries = <({String id, WidgetBuilder builder})>[
-    for (final entry in [
-      ...legacyDemos,
-      ...nativeDemos,
-      ...dataParityDemos,
-      ...interopDemos,
-      ...extraDemos,
-      ...uiParityDemos,
-      ...platformDemos,
-      ...curatedDemos,
-    ])
-      (id: entry.id, builder: entry.builder),
-    for (final entry in parallelDemos) (id: entry.id, builder: entry.builder),
-  ];
+  final entries = hubDemos;
 
   testWidgets(
-    'all registered Demo builders expose exactly one working theme/action entry',
+    'all registered Demo routes expose one working help and direct global theme',
     (tester) async {
       SharedPreferences.setMockInitialValues({});
       final registeredIds = entries.map((e) => e.id).toSet();
@@ -70,12 +48,14 @@ void main() {
             child: AnimatedBuilder(
               animation: settings,
               builder: (_, __) => GetMaterialApp(
-                theme: jobsDemoTheme(Brightness.light),
-                darkTheme: jobsDemoTheme(Brightness.dark),
-                themeMode: settings.themeMode,
+                theme: jobsLegacyTheme(jobsDemoTheme(Brightness.light)),
+                builder: jobsModernGetBuilder,
+                darkTheme: jobsLegacyTheme(jobsDemoTheme(Brightness.dark)),
+                themeMode: jobsLegacyThemeMode(settings.themeMode),
+                locale: settings.locale,
                 supportedLocales: jobsDemoLocales,
                 localizationsDelegates: jobsDemoLocalizationDelegates,
-                home: Builder(builder: entry.builder),
+                home: Builder(builder: entry.buildPage),
               ),
             ),
           ),
@@ -85,20 +65,33 @@ void main() {
         await tester.pump();
         expect(tester.takeException(), isNull, reason: entry.id);
         final direct = find.byKey(const ValueKey('demo-theme-action'));
-        final menu = find.byKey(const ValueKey('demo-actions-menu'));
+        final help = find.byKey(const ValueKey('demo-description-action'));
+        expect(direct, findsOneWidget, reason: entry.id);
+        expect(help, findsOneWidget, reason: entry.id);
         expect(
-          direct.evaluate().length + menu.evaluate().length,
-          1,
+          tester.getCenter(direct).dx,
+          greaterThan(tester.getCenter(help).dx),
           reason: entry.id,
         );
-        if (menu.evaluate().isNotEmpty) {
-          await tester.tap(menu);
-          await tester.pump();
-          await tester.pump(const Duration(milliseconds: 350));
-          await tester.tap(find.byKey(const ValueKey('demo-theme-menu-item')));
-        } else {
-          await tester.tap(direct);
-        }
+        expect(entry.description, isNotEmpty, reason: entry.id);
+        await tester.tap(help);
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 400));
+        final descriptionPage = find.byKey(
+          const ValueKey('demo-description-page'),
+        );
+        expect(descriptionPage, findsOneWidget, reason: entry.id);
+        expect(find.text(entry.description!), findsOneWidget, reason: entry.id);
+        await tester.tap(
+          find.descendant(
+            of: descriptionPage,
+            matching: find.byType(BackButton),
+          ),
+        );
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 400));
+        await tester.pump();
+        await tester.tap(direct);
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 350));
         await tester.pump();

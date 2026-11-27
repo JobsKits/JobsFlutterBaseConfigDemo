@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class AppConfig {
   static const Size designSize = Size(1125, 2436); // iPhone 14 Pro

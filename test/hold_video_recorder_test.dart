@@ -1,16 +1,15 @@
 import 'dart:async';
 
-import 'package:camera/camera.dart';
 import 'package:camera_platform_interface/camera_platform_interface.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jobs_demo_foundation/jobs_demo_foundation.dart';
 import 'package:jobs_platform_lab/jobs_platform_lab.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'package:jobs_flutter_base_config/demos/视频录制直播/长按视频录制.dart';
-import 'package:jobs_flutter_base_config/demos/视频录制直播/长按视频文案.dart';
+import 'package:jobs_flutter_base_config/demos/Demo@视频录制直播/长按视频录制.dart';
+import 'package:jobs_flutter_base_config/demos/Demo@视频录制直播/长按视频文案.dart';
 
 // The camera and channel are explicit test doubles; these assertions do not
 // claim a physical camera, photo library, PiP session or filter export ran.

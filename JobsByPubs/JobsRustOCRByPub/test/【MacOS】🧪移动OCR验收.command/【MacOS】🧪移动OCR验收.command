@@ -526,6 +526,7 @@ jobs_terminal_style_bootstrap "$0" "$@"
 # <<< Jobs terminal style protection v1 <<<
 
 OCR_SCRIPT_DIR="${0:A:h}"
+readonly OCR_DEMO_TARGET='lib/demos/Demo@离线文字识别/验收入口.dart'
 OCR_PROJECT=''
 OCR_FLUTTER=''
 OCR_MODE=''
@@ -599,7 +600,7 @@ ocr_parse() {
 ocr_find_project() {
   local candidate="${OCR_PROJECT:-$OCR_SCRIPT_DIR}"
   while [[ "$candidate" != / ]]; do
-    if [[ -f "$candidate/pubspec.yaml" && -f "$candidate/lib/demos/离线文字识别/验收入口.dart" ]]; then
+    if [[ -f "$candidate/pubspec.yaml" && -f "$candidate/$OCR_DEMO_TARGET" ]]; then
       OCR_PROJECT="$candidate"
       return 0
     fi
@@ -794,7 +795,7 @@ ocr_build() {
     ocr_require_audited_sdk || return $?
   fi
   ocr_backup_generated || return $?
-  local -a flutter_args=(build ios --debug --no-pub -d "$OCR_DEVICE_ID" -t 'lib/demos/离线文字识别/验收入口.dart' --dart-define=JOBS_OCR_AUTO=true "--dart-define=JOBS_OCR_RUN_ID=$OCR_RUN_ID")
+  local -a flutter_args=(build ios --debug --no-pub -d "$OCR_DEVICE_ID" -t "$OCR_DEMO_TARGET" --dart-define=JOBS_OCR_AUTO=true "--dart-define=JOBS_OCR_RUN_ID=$OCR_RUN_ID")
   [[ "$OCR_MODE" == simulator ]] && flutter_args+=(--simulator --no-codesign)
   local build_code=0 product=iphoneos
   [[ "$OCR_MODE" == simulator ]] && product=iphonesimulator
@@ -824,7 +825,7 @@ ocr_build() {
   local -a xcode=(xcrun xcodebuild)
   [[ "$(/usr/bin/uname -m)" == arm64 ]] && xcode=(/usr/bin/arch -arm64e xcrun xcodebuild)
   # Match Flutter's build flow: shared SourcePackages, BUILD_DIR, no validation-skip flags.
-  local -a build_args=(-clonedSourcePackagesDirPath "$OCR_SPM_CACHE" -workspace "$OCR_PROJECT/ios/Runner.xcworkspace" -scheme Runner -configuration Debug -sdk "$product" -destination "id=$OCR_DEVICE_ID" -derivedDataPath "$dd" -jobs 1 "BUILD_DIR=$OCR_IOS_BUILD" "FLUTTER_TARGET=$OCR_PROJECT/lib/demos/离线文字识别/验收入口.dart" "DART_DEFINES=$defines")
+  local -a build_args=(-clonedSourcePackagesDirPath "$OCR_SPM_CACHE" -workspace "$OCR_PROJECT/ios/Runner.xcworkspace" -scheme Runner -configuration Debug -sdk "$product" -destination "id=$OCR_DEVICE_ID" -derivedDataPath "$dd" -jobs 1 "BUILD_DIR=$OCR_IOS_BUILD" "FLUTTER_TARGET=$OCR_PROJECT/$OCR_DEMO_TARGET" "DART_DEFINES=$defines")
   [[ "$OCR_MODE" == simulator ]] && build_args+=(CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO 'CODE_SIGNING_IDENTITY=""')
   ocr_command build.log "${xcode[@]}" "${build_args[@]}" build || {
     build_code=$?; ocr_receipt failed native_build_failed '原生编译／签名失败，不能标记OCR通过。'; return "$build_code"
@@ -837,7 +838,7 @@ ocr_run() {
   local fifo="$OCR_RUN_DIR/flutter-input.fifo"
   /usr/bin/mkfifo "$fifo" || return 73
   exec {OCR_INPUT_FD}<>"$fifo"
-  (cd "$OCR_PROJECT" && "$OCR_FLUTTER" run --debug --no-pub --no-devtools -d "$OCR_DEVICE_ID" -t 'lib/demos/离线文字识别/验收入口.dart' "--use-application-binary=$OCR_APP" --dart-define=JOBS_OCR_AUTO=true "--dart-define=JOBS_OCR_RUN_ID=$OCR_RUN_ID") < "$fifo" > "$OCR_RUN_DIR/run.log" 2>&1 &
+  (cd "$OCR_PROJECT" && "$OCR_FLUTTER" run --debug --no-pub --no-devtools -d "$OCR_DEVICE_ID" -t "$OCR_DEMO_TARGET" "--use-application-binary=$OCR_APP" --dart-define=JOBS_OCR_AUTO=true "--dart-define=JOBS_OCR_RUN_ID=$OCR_RUN_ID") < "$fifo" > "$OCR_RUN_DIR/run.log" 2>&1 &
   OCR_RUN_PID=$!
   local start_seconds=$SECONDS
   local line=''

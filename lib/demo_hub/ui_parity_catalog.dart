@@ -1,45 +1,46 @@
 import 'legacy_catalog.dart';
-import '../demos/朋友圈浏览/朋友圈浏览.dart' as ui0;
-import '../demos/个人资料编辑/个人资料编辑.dart' as ui1;
-import '../demos/发帖草稿/发帖草稿.dart' as ui2;
-import '../demos/聊天与站内信/聊天与站内信.dart' as ui3;
-import '../demos/评论与回复/评论与回复.dart' as ui4;
-import '../demos/双风格认证/双风格认证.dart' as ui5;
-import '../demos/仪表盘/仪表盘.dart' as ui6;
-import '../demos/购物车步进/购物车步进.dart' as ui7;
-import '../demos/骨架与双球刷新/骨架与双球刷新.dart' as ui8;
-import '../demos/点赞与红包雨/点赞与红包雨.dart' as ui9;
-import '../demos/导火索倒计时/导火索倒计时.dart' as ui10;
-import '../demos/马赛克涂抹/马赛克涂抹.dart' as ui11;
-import '../demos/镂空遮罩/镂空遮罩.dart' as ui12;
-import '../demos/滑动卡片堆/滑动卡片堆.dart' as ui13;
-import '../demos/区间拖动吸边/区间拖动吸边.dart' as ui14;
-import '../demos/联动分类菜单/联动分类菜单.dart' as ui15;
-import '../demos/文字布局策略/文字布局策略.dart' as ui16;
-import '../demos/交互富文本/交互富文本.dart' as ui17;
-import '../demos/控制事件与按钮布局/控制事件与按钮布局.dart' as ui18;
-import '../demos/四向页面转场/四向页面转场.dart' as ui19;
-import '../demos/侧滑多方向配置/侧滑多方向配置.dart' as ui20;
-import '../demos/弹出容器/弹出容器.dart' as ui21;
-import '../demos/综合选择器/综合选择器.dart' as ui22;
-import '../demos/国家地区区号/国家地区区号.dart' as ui23;
-import '../demos/Markdown文档/Markdown文档.dart' as ui24;
-import '../demos/Lottie动画/Lottie动画.dart' as ui25;
-import '../demos/分组列表与网格/分组列表与网格.dart' as ui26;
-import '../demos/界面环境监听/界面环境监听.dart' as ui27;
-import '../demos/图标字体实验/图标字体实验.dart' as ui28;
-import '../demos/跑马灯文字/跑马灯文字.dart' as ui29;
-import '../demos/并发通知队列/并发通知队列.dart' as ui30;
-import '../demos/数字标签与按钮动效/数字标签与按钮动效.dart' as ui31;
-import '../demos/布局节点实验/布局节点实验.dart' as ui32;
-import '../demos/播放器实验室/播放器实验室.dart' as ui33;
+import '../demos/Demo@朋友圈浏览/朋友圈浏览.dart' as ui0;
+import '../demos/Demo@个人资料编辑/个人资料编辑.dart' as ui1;
+import '../demos/Demo@发帖草稿/发帖草稿.dart' as ui2;
+import '../demos/Demo@聊天与站内信/聊天与站内信.dart' as ui3;
+import '../demos/Demo@评论与回复/评论与回复.dart' as ui4;
+import '../demos/Demo@双风格认证/双风格认证.dart' as ui5;
+import '../demos/Demo@仪表盘/仪表盘.dart' as ui6;
+import '../demos/Demo@购物车步进/购物车步进.dart' as ui7;
+import '../demos/Demo@骨架与双球刷新/骨架与双球刷新.dart' as ui8;
+import '../demos/Demo@点赞与红包雨/点赞与红包雨.dart' as ui9;
+import '../demos/Demo@导火索倒计时/导火索倒计时.dart' as ui10;
+import '../demos/Demo@马赛克涂抹/马赛克涂抹.dart' as ui11;
+import '../demos/Demo@镂空遮罩/镂空遮罩.dart' as ui12;
+import '../demos/Demo@滑动卡片堆/滑动卡片堆.dart' as ui13;
+import '../demos/Demo@区间拖动吸边/区间拖动吸边.dart' as ui14;
+import '../demos/Demo@联动分类菜单/联动分类菜单.dart' as ui15;
+import '../demos/Demo@文字布局策略/文字布局策略.dart' as ui16;
+import '../demos/Demo@交互富文本/交互富文本.dart' as ui17;
+import '../demos/Demo@控制事件与按钮布局/控制事件与按钮布局.dart' as ui18;
+import '../demos/Demo@四向页面转场/四向页面转场.dart' as ui19;
+import '../demos/Demo@侧滑多方向配置/侧滑多方向配置.dart' as ui20;
+import '../demos/Demo@弹出容器/弹出容器.dart' as ui21;
+import '../demos/Demo@综合选择器/综合选择器.dart' as ui22;
+import '../demos/Demo@国家地区区号/国家地区区号.dart' as ui23;
+import '../demos/Demo@Markdown文档/Markdown文档.dart' as ui24;
+import '../demos/Demo@Lottie动画/Lottie动画.dart' as ui25;
+import '../demos/Demo@分组列表与网格/分组列表与网格.dart' as ui26;
+import '../demos/Demo@界面环境监听/界面环境监听.dart' as ui27;
+import '../demos/Demo@图标字体实验/图标字体实验.dart' as ui28;
+import '../demos/Demo@跑马灯文字/跑马灯文字.dart' as ui29;
+import '../demos/Demo@并发通知队列/并发通知队列.dart' as ui30;
+import '../demos/Demo@数字标签与按钮动效/数字标签与按钮动效.dart' as ui31;
+import '../demos/Demo@布局节点实验/布局节点实验.dart' as ui32;
+import '../demos/Demo@播放器实验室/播放器实验室.dart' as ui33;
 
 final uiParityDemos = <LegacyDemoEntry>[
   LegacyDemoEntry(
     id: 'ui-parity-0',
     title: '朋友圈浏览',
     group: '原生能力对齐',
-    sourcePath: 'lib/demos/朋友圈浏览/朋友圈浏览.dart',
+    sourcePath: 'lib/demos/Demo@朋友圈浏览/朋友圈浏览.dart',
+    description: ui0.demoDescription,
     tags: const [
       "JobsSwiftParityMomentsPreviewDemoVC",
       "GKPhotoBrowserByUIKitDemoVC",
@@ -51,7 +52,8 @@ final uiParityDemos = <LegacyDemoEntry>[
     id: 'ui-parity-1',
     title: '个人资料编辑',
     group: '原生能力对齐',
-    sourcePath: 'lib/demos/个人资料编辑/个人资料编辑.dart',
+    sourcePath: 'lib/demos/Demo@个人资料编辑/个人资料编辑.dart',
+    description: ui1.demoDescription,
     tags: const ["LGOEditProfileDemoVC", "JobsSwiftParityEditProfileDemoVC"],
     builder: (_) => const ui1.ProfileEditorDemo(),
   ),
@@ -59,7 +61,8 @@ final uiParityDemos = <LegacyDemoEntry>[
     id: 'ui-parity-2',
     title: '发帖草稿',
     group: '原生能力对齐',
-    sourcePath: 'lib/demos/发帖草稿/发帖草稿.dart',
+    sourcePath: 'lib/demos/Demo@发帖草稿/发帖草稿.dart',
+    description: ui2.demoDescription,
     tags: const ["JobsPostDraftDemoVC", "JobsPostVC"],
     builder: (_) => const ui2.PostDraftDemo(),
   ),
@@ -67,7 +70,8 @@ final uiParityDemos = <LegacyDemoEntry>[
     id: 'ui-parity-3',
     title: '聊天与站内信',
     group: '原生能力对齐',
-    sourcePath: 'lib/demos/聊天与站内信/聊天与站内信.dart',
+    sourcePath: 'lib/demos/Demo@聊天与站内信/聊天与站内信.dart',
+    description: ui3.demoDescription,
     tags: const [
       "LiveChatDemoVC",
       "JobsIMShowVC",
@@ -80,7 +84,8 @@ final uiParityDemos = <LegacyDemoEntry>[
     id: 'ui-parity-4',
     title: '评论与回复',
     group: '原生能力对齐',
-    sourcePath: 'lib/demos/评论与回复/评论与回复.dart',
+    sourcePath: 'lib/demos/Demo@评论与回复/评论与回复.dart',
+    description: ui4.demoDescription,
     tags: const ["JobsSwiftCommentDemoVC", "JobsOCCommentDemoVC"],
     builder: (_) => const ui4.CommentsDemo(),
   ),
@@ -88,7 +93,8 @@ final uiParityDemos = <LegacyDemoEntry>[
     id: 'ui-parity-5',
     title: '双风格认证',
     group: '原生能力对齐',
-    sourcePath: 'lib/demos/双风格认证/双风格认证.dart',
+    sourcePath: 'lib/demos/Demo@双风格认证/双风格认证.dart',
+    description: ui5.demoDescription,
     tags: const ["JobsAppDoorDemoVC", "JobsAppDoorDemoListVC"],
     builder: (_) => const ui5.AuthStylesDemo(),
   ),
@@ -96,7 +102,8 @@ final uiParityDemos = <LegacyDemoEntry>[
     id: 'ui-parity-6',
     title: '仪表盘',
     group: '原生能力对齐',
-    sourcePath: 'lib/demos/仪表盘/仪表盘.dart',
+    sourcePath: 'lib/demos/Demo@仪表盘/仪表盘.dart',
+    description: ui6.demoDescription,
     tags: const ["FTDashboadDemoVC", "JobsSwiftParityDashboardDemoVC"],
     builder: (_) => const ui6.GaugeDashboardDemo(),
   ),
@@ -104,7 +111,8 @@ final uiParityDemos = <LegacyDemoEntry>[
     id: 'ui-parity-7',
     title: '购物车步进',
     group: '原生能力对齐',
-    sourcePath: 'lib/demos/购物车步进/购物车步进.dart',
+    sourcePath: 'lib/demos/Demo@购物车步进/购物车步进.dart',
+    description: ui7.demoDescription,
     tags: const ["JobsOCNumberStepperDemoVC", "JobsSwiftNumberStepperDemoVC"],
     builder: (_) => const ui7.CartStepperDemo(),
   ),
@@ -112,7 +120,8 @@ final uiParityDemos = <LegacyDemoEntry>[
     id: 'ui-parity-8',
     title: '骨架与双球刷新',
     group: '原生能力对齐',
-    sourcePath: 'lib/demos/骨架与双球刷新/骨架与双球刷新.dart',
+    sourcePath: 'lib/demos/Demo@骨架与双球刷新/骨架与双球刷新.dart',
+    description: ui8.demoDescription,
     tags: const [
       "SkeletonViewDemoVC",
       "JobsOCSkeletonViewDemoVC",
@@ -124,7 +133,8 @@ final uiParityDemos = <LegacyDemoEntry>[
     id: 'ui-parity-9',
     title: '点赞与红包雨',
     group: '原生能力对齐',
-    sourcePath: 'lib/demos/点赞与红包雨/点赞与红包雨.dart',
+    sourcePath: 'lib/demos/Demo@点赞与红包雨/点赞与红包雨.dart',
+    description: ui9.demoDescription,
     tags: const [
       "JobsLongPressLikeDemoVC",
       "JobsRedPacketRainDemoVC",
@@ -136,7 +146,8 @@ final uiParityDemos = <LegacyDemoEntry>[
     id: 'ui-parity-10',
     title: '导火索倒计时',
     group: '原生能力对齐',
-    sourcePath: 'lib/demos/导火索倒计时/导火索倒计时.dart',
+    sourcePath: 'lib/demos/Demo@导火索倒计时/导火索倒计时.dart',
+    description: ui10.demoDescription,
     tags: const [
       "JobsCountdownLayerDemoVC",
       "JobsSysProgressDemoVC",
@@ -148,7 +159,8 @@ final uiParityDemos = <LegacyDemoEntry>[
     id: 'ui-parity-11',
     title: '马赛克涂抹',
     group: '原生能力对齐',
-    sourcePath: 'lib/demos/马赛克涂抹/马赛克涂抹.dart',
+    sourcePath: 'lib/demos/Demo@马赛克涂抹/马赛克涂抹.dart',
+    description: ui11.demoDescription,
     tags: const ["JobsMosaicDemoListVC", "MosaicDemoListVC"],
     builder: (_) => const ui11.MosaicBrushDemo(),
   ),
@@ -156,7 +168,8 @@ final uiParityDemos = <LegacyDemoEntry>[
     id: 'ui-parity-12',
     title: '镂空遮罩',
     group: '原生能力对齐',
-    sourcePath: 'lib/demos/镂空遮罩/镂空遮罩.dart',
+    sourcePath: 'lib/demos/Demo@镂空遮罩/镂空遮罩.dart',
+    description: ui12.demoDescription,
     tags: const ["TransparentRegionVC"],
     builder: (_) => const ui12.CutoutMaskDemo(),
   ),
@@ -164,7 +177,8 @@ final uiParityDemos = <LegacyDemoEntry>[
     id: 'ui-parity-13',
     title: '滑动卡片堆',
     group: '原生能力对齐',
-    sourcePath: 'lib/demos/滑动卡片堆/滑动卡片堆.dart',
+    sourcePath: 'lib/demos/Demo@滑动卡片堆/滑动卡片堆.dart',
+    description: ui13.demoDescription,
     tags: const ["JobsCardStackDemoVC", "GXCardViewDemoVC"],
     builder: (_) => const ui13.SwipeCardsDemo(),
   ),
@@ -172,7 +186,8 @@ final uiParityDemos = <LegacyDemoEntry>[
     id: 'ui-parity-14',
     title: '区间拖动吸边',
     group: '原生能力对齐',
-    sourcePath: 'lib/demos/区间拖动吸边/区间拖动吸边.dart',
+    sourcePath: 'lib/demos/Demo@区间拖动吸边/区间拖动吸边.dart',
+    description: ui14.demoDescription,
     tags: const ["JobsDockingScrollDemoVC", "JobsScrollViewVC"],
     builder: (_) => const ui14.BoundedDockDemo(),
   ),
@@ -180,7 +195,8 @@ final uiParityDemos = <LegacyDemoEntry>[
     id: 'ui-parity-15',
     title: '联动分类菜单',
     group: '原生能力对齐',
-    sourcePath: 'lib/demos/联动分类菜单/联动分类菜单.dart',
+    sourcePath: 'lib/demos/Demo@联动分类菜单/联动分类菜单.dart',
+    description: ui15.demoDescription,
     tags: const ["JobsVerticalMenuMainVC", "JobsLinkageMenuViewDemoVC"],
     builder: (_) => const ui15.LinkedMenuDemo(),
   ),
@@ -188,7 +204,8 @@ final uiParityDemos = <LegacyDemoEntry>[
     id: 'ui-parity-16',
     title: '文字布局策略',
     group: '原生能力对齐',
-    sourcePath: 'lib/demos/文字布局策略/文字布局策略.dart',
+    sourcePath: 'lib/demos/Demo@文字布局策略/文字布局策略.dart',
+    description: ui16.demoDescription,
     tags: const [
       "UILabelScrollingDemoVC",
       "JobsLabelBehaviorDemoVC",
@@ -202,7 +219,8 @@ final uiParityDemos = <LegacyDemoEntry>[
     id: 'ui-parity-17',
     title: '交互富文本',
     group: '原生能力对齐',
-    sourcePath: 'lib/demos/交互富文本/交互富文本.dart',
+    sourcePath: 'lib/demos/Demo@交互富文本/交互富文本.dart',
+    description: ui17.demoDescription,
     tags: const [
       "JobsInteractiveLabelDemoVC",
       "TestBaseLabelVC",
@@ -215,7 +233,8 @@ final uiParityDemos = <LegacyDemoEntry>[
     id: 'ui-parity-18',
     title: '控制事件与按钮布局',
     group: '原生能力对齐',
-    sourcePath: 'lib/demos/控制事件与按钮布局/控制事件与按钮布局.dart',
+    sourcePath: 'lib/demos/Demo@控制事件与按钮布局/控制事件与按钮布局.dart',
+    description: ui18.demoDescription,
     tags: const [
       "JobsControlEventsDemoVC",
       "JobsSwiftParityControlEventsDemoVC",
@@ -232,7 +251,8 @@ final uiParityDemos = <LegacyDemoEntry>[
     id: 'ui-parity-19',
     title: '四向页面转场',
     group: '原生能力对齐',
-    sourcePath: 'lib/demos/四向页面转场/四向页面转场.dart',
+    sourcePath: 'lib/demos/Demo@四向页面转场/四向页面转场.dart',
+    description: ui19.demoDescription,
     tags: const [
       "JobsNavigationDemoVC",
       "JobsViewPushDemoVC",
@@ -247,7 +267,8 @@ final uiParityDemos = <LegacyDemoEntry>[
     id: 'ui-parity-20',
     title: '侧滑多方向配置',
     group: '原生能力对齐',
-    sourcePath: 'lib/demos/侧滑多方向配置/侧滑多方向配置.dart',
+    sourcePath: 'lib/demos/Demo@侧滑多方向配置/侧滑多方向配置.dart',
+    description: ui20.demoDescription,
     tags: const ["JobsSideDrawerDemoVC"],
     builder: (_) => const ui20.DrawerConfigurationDemo(),
   ),
@@ -255,7 +276,8 @@ final uiParityDemos = <LegacyDemoEntry>[
     id: 'ui-parity-21',
     title: '弹出容器',
     group: '原生能力对齐',
-    sourcePath: 'lib/demos/弹出容器/弹出容器.dart',
+    sourcePath: 'lib/demos/Demo@弹出容器/弹出容器.dart',
+    description: ui21.demoDescription,
     tags: const [
       "FSPopoverDemoVC",
       "SwiftEntryKitDemoVC",
@@ -269,7 +291,8 @@ final uiParityDemos = <LegacyDemoEntry>[
     id: 'ui-parity-22',
     title: '综合选择器',
     group: '原生能力对齐',
-    sourcePath: 'lib/demos/综合选择器/综合选择器.dart',
+    sourcePath: 'lib/demos/Demo@综合选择器/综合选择器.dart',
+    description: ui22.demoDescription,
     tags: const ["BRPickerDemoVC", "PickersDemoView"],
     builder: (_) => const ui22.PickerLaboratoryDemo(),
   ),
@@ -277,7 +300,8 @@ final uiParityDemos = <LegacyDemoEntry>[
     id: 'ui-parity-23',
     title: '国家地区区号',
     group: '原生能力对齐',
-    sourcePath: 'lib/demos/国家地区区号/国家地区区号.dart',
+    sourcePath: 'lib/demos/Demo@国家地区区号/国家地区区号.dart',
+    description: ui23.demoDescription,
     tags: const ["JobsSwiftCountryCodeCtrlDemoVC", "JobsOCCountryCodeCtrl"],
     builder: (_) => const ui23.CountryCallingCodesDemo(),
   ),
@@ -285,7 +309,8 @@ final uiParityDemos = <LegacyDemoEntry>[
     id: 'ui-parity-24',
     title: 'Markdown文档',
     group: '原生能力对齐',
-    sourcePath: 'lib/demos/Markdown文档/Markdown文档.dart',
+    sourcePath: 'lib/demos/Demo@Markdown文档/Markdown文档.dart',
+    description: ui24.demoDescription,
     tags: const [
       "JobsMarkdownDocumentsDemoVC",
       "JobsOCMarkdownDocumentsDemoVC",
@@ -296,7 +321,8 @@ final uiParityDemos = <LegacyDemoEntry>[
     id: 'ui-parity-25',
     title: 'Lottie动画',
     group: '原生能力对齐',
-    sourcePath: 'lib/demos/Lottie动画/Lottie动画.dart',
+    sourcePath: 'lib/demos/Demo@Lottie动画/Lottie动画.dart',
+    description: ui25.demoDescription,
     tags: const ["LottieDemoVC"],
     builder: (_) => const ui25.LottieAnimationDemo(),
   ),
@@ -304,7 +330,8 @@ final uiParityDemos = <LegacyDemoEntry>[
     id: 'ui-parity-26',
     title: '分组列表与网格',
     group: '原生能力对齐',
-    sourcePath: 'lib/demos/分组列表与网格/分组列表与网格.dart',
+    sourcePath: 'lib/demos/Demo@分组列表与网格/分组列表与网格.dart',
+    description: ui26.demoDescription,
     tags: const [
       "EmptyTableViewDemoVC",
       "EmptyCollectionViewDemoVC",
@@ -319,7 +346,8 @@ final uiParityDemos = <LegacyDemoEntry>[
     id: 'ui-parity-27',
     title: '界面环境监听',
     group: '原生能力对齐',
-    sourcePath: 'lib/demos/界面环境监听/界面环境监听.dart',
+    sourcePath: 'lib/demos/Demo@界面环境监听/界面环境监听.dart',
+    description: ui27.demoDescription,
     tags: const [
       "JobsSwiftParityTraitChangeDemoVC",
       "ControlValuesDemoView",
@@ -331,7 +359,8 @@ final uiParityDemos = <LegacyDemoEntry>[
     id: 'ui-parity-28',
     title: '图标字体实验',
     group: '原生能力对齐',
-    sourcePath: 'lib/demos/图标字体实验/图标字体实验.dart',
+    sourcePath: 'lib/demos/Demo@图标字体实验/图标字体实验.dart',
+    description: ui28.demoDescription,
     tags: const ["JobsIconfontDemoListVC", "AsyncLinkShareDemoView"],
     builder: (_) => const ui28.IconFontLaboratoryDemo(),
   ),
@@ -339,7 +368,8 @@ final uiParityDemos = <LegacyDemoEntry>[
     id: 'ui-parity-29',
     title: '跑马灯文字',
     group: '原生能力对齐',
-    sourcePath: 'lib/demos/跑马灯文字/跑马灯文字.dart',
+    sourcePath: 'lib/demos/Demo@跑马灯文字/跑马灯文字.dart',
+    description: ui29.demoDescription,
     tags: const ["JobsMarqueeDemoVC", "JobsMarqueeViewDemoVC"],
     builder: (_) => const ui29.MarqueeTextDemo(),
   ),
@@ -347,7 +377,8 @@ final uiParityDemos = <LegacyDemoEntry>[
     id: 'ui-parity-30',
     title: '并发通知队列',
     group: '原生能力对齐',
-    sourcePath: 'lib/demos/并发通知队列/并发通知队列.dart',
+    sourcePath: 'lib/demos/Demo@并发通知队列/并发通知队列.dart',
+    description: ui30.demoDescription,
     tags: const ["CoreTextLearningVC"],
     builder: (_) => const ui30.ConcurrentNotificationsDemo(),
   ),
@@ -355,7 +386,8 @@ final uiParityDemos = <LegacyDemoEntry>[
     id: 'ui-parity-31',
     title: '数字标签与按钮动效',
     group: '原生能力对齐',
-    sourcePath: 'lib/demos/数字标签与按钮动效/数字标签与按钮动效.dart',
+    sourcePath: 'lib/demos/Demo@数字标签与按钮动效/数字标签与按钮动效.dart',
+    description: ui31.demoDescription,
     tags: const [
       "JobsAnimatedNumberLabelDemoVC",
       "AnimationEffectLabelDemoVC",
@@ -368,7 +400,8 @@ final uiParityDemos = <LegacyDemoEntry>[
     id: 'ui-parity-32',
     title: '布局节点实验',
     group: '原生能力对齐',
-    sourcePath: 'lib/demos/布局节点实验/布局节点实验.dart',
+    sourcePath: 'lib/demos/Demo@布局节点实验/布局节点实验.dart',
+    description: ui32.demoDescription,
     tags: const ["ComponentKitLikeKitchenSinkVC"],
     builder: (_) => const ui32.LayoutNodesDemo(),
   ),
@@ -376,7 +409,8 @@ final uiParityDemos = <LegacyDemoEntry>[
     id: 'ui-parity-33',
     title: '播放器实验室',
     group: '原生能力对齐',
-    sourcePath: 'lib/demos/播放器实验室/播放器实验室.dart',
+    sourcePath: 'lib/demos/Demo@播放器实验室/播放器实验室.dart',
+    description: ui33.demoDescription,
     tags: const ["BMPlayerDemoVC", "PNPlayerDemoVC", "JobsZFPlayerDemoListVC"],
     builder: (_) => const ui33.PlayerLaboratoryDemo(),
   ),

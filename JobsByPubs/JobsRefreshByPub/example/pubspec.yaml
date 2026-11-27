@@ -9,10 +9,11 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  jobs_demo_foundation:
+    path: ../../JobsDemoFoundationByPub
   jobs_refresh_load:
     path: ../
-  jobs_runners:
-    path: ../../JobsRunnersByPub
+  material_ui: ^1.11.1
 
 dev_dependencies:
   flutter_test:

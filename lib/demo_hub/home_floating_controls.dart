@@ -3,7 +3,7 @@ import 'dart:math' as math;
 
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:jobs_demo_foundation/jobs_demo_foundation.dart';
 import 'package:jobs_platform_lab/jobs_platform_lab.dart';
@@ -324,7 +324,11 @@ class _HomeFloatingControlsState extends State<HomeFloatingControls>
                       key: const ValueKey('floating-clock-position'),
                       area: clockArea,
                       size: clockGeometry.size,
-                      initial: Offset(clockArea.left + 7, clockArea.top + 64),
+                      initial: Offset(
+                        clockArea.center.dx - clockGeometry.size.width / 2,
+                        clockArea.bottom -
+                            math.max(86, clockGeometry.size.height),
+                      ),
                       keepDockedOnResize: true,
                       longPressToDrag: true,
                       onTap: widget.onOpenClock,
@@ -335,7 +339,7 @@ class _HomeFloatingControlsState extends State<HomeFloatingControls>
                         onTap: widget.onOpenClock,
                         child: Material(
                           key: const ValueKey('floating-clock'),
-                          color: const Color(0xff1565c0),
+                          color: JobsDemoColors.clockControl(context),
                           borderRadius: BorderRadius.circular(10),
                           child: SingleChildScrollView(
                             primary: false,
@@ -373,7 +377,7 @@ class _HomeFloatingControlsState extends State<HomeFloatingControls>
                             child: Material(
                               key: const ValueKey('floating-press'),
                               shape: const CircleBorder(),
-                              color: const Color(0xff7b1fa2),
+                              color: JobsDemoColors.holdControl(context),
                               child: Stack(
                                 fit: StackFit.expand,
                                 children: [
@@ -418,7 +422,7 @@ class _HomeFloatingControlsState extends State<HomeFloatingControls>
                           child: Material(
                             key: const ValueKey('floating-spin'),
                             shape: const CircleBorder(),
-                            color: const Color(0xffa84600),
+                            color: JobsDemoColors.debugControl(context),
                             child: Center(
                               child: Text(
                                 '${elapsed.elapsed.inSeconds}',

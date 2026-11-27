@@ -1,6 +1,6 @@
-import '../demos/播放器实验室/播放器文案.dart';
+import '../demos/Demo@播放器实验室/播放器文案.dart';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:jobs_demo_foundation/jobs_demo_foundation.dart';
 
 String uiTr(BuildContext context, String key) {

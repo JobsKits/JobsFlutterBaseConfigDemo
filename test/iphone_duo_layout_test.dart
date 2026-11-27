@@ -1,17 +1,17 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jobs_flutter_base_config/demo_hub/legacy_strings.dart';
-import 'package:jobs_flutter_base_config/JobsDemoTools/JobsFlutterTools/JobsFlutterTool.dart';
-import 'package:jobs_flutter_base_config/JobsDemoTools/JobsFlutterTools/JobsSafeArea/JobsSafeArea.dart';
-import 'package:jobs_flutter_base_config/JobsDemoTools/JobsFlutterTools/JobsSafeArea/JobsSmartSafeArea.dart';
-import 'package:jobs_flutter_base_config/JobsDemoTools/JobsFlutterTools/广告轮播图/JobsBannerCarousel.dart';
-import 'package:jobs_flutter_base_config/JobsDemoTools/UI/UI.Origin🌍/动画过渡UI/AnimatedDemo.dart'
+import 'package:jobs_flutter_base_config/utils/JobsFlutterTool.dart';
+import 'package:jobs_flutter_base_config/utils/JobsSafeArea.dart';
+import 'package:jobs_flutter_base_config/utils/JobsSmartSafeArea.dart';
+import 'package:jobs_flutter_base_config/demos/Demo@广告轮播组件/JobsBannerCarousel.dart';
+import 'package:jobs_flutter_base_config/demos/Demo@按钮大小位置动画/AnimatedDemo.dart'
     as animated;
-import 'package:jobs_flutter_base_config/JobsDemoTools/UI/UI.Origin🌍/弹出框/弹出框@GridView.dart'
+import 'package:jobs_flutter_base_config/demos/Demo@网格弹出菜单/弹出框@GridView.dart'
     as grid;
-import 'package:jobs_flutter_base_config/JobsDemoTools/UI/UI.Origin🌍/弹出框/弹出框@表格.dart'
+import 'package:jobs_flutter_base_config/demos/Demo@表格弹出菜单/弹出框@表格.dart'
     as table;
-import 'package:jobs_flutter_base_config/demos/异形按钮/异形按钮.dart' as entry;
+import 'package:jobs_flutter_base_config/demos/Demo@异形按钮/异形按钮.dart' as entry;
 import 'package:jobs_runners/jobs_runners.dart';
 
 void main() {

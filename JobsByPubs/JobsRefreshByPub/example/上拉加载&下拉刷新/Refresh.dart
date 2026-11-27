@@ -1,13 +1,15 @@
 import 'dart:async';
-import 'package:flutter/material.dart';
 
-void main() => runApp(const MaterialApp(
-      debugShowCheckedModeBanner: false,
-      home: GameRecordsPage(title: "hi"),
-    ));
+import 'package:jobs_demo_foundation/jobs_demo_foundation.dart';
+import 'package:material_ui/material_ui.dart';
+
+void main() => runApp(
+      const JobsDemoApp(title: 'hi', home: GameRecordsPage(title: 'hi')),
+    );
 
 /// =============================== 业务模型（自包含） ===============================
 enum BetStatus { success, fail }
+
 enum GameResult { win, lose, draw }
 
 class BetRecord {
@@ -85,9 +87,11 @@ class _GameRecordsPageState extends State<GameRecordsPage> {
   // ------- 分页 & 列表状态 -------
   final ScrollController _scrollController = ScrollController();
   final List<BetRecord> _data = [];
+  bool _isRefreshing = false;
   bool _isLoadingMore = false;
   bool _hasMore = true;
   int _page = 1;
+  int _requestGeneration = 0;
   final int _pageSize = 10;
 
   RecordQuery? _lastQuery;
@@ -108,16 +112,24 @@ class _GameRecordsPageState extends State<GameRecordsPage> {
 
   // 下拉刷新
   Future<void> _refresh() async {
-    _page = 1;
-    _hasMore = true;
-    _data.clear();
-    await _fetchPage(reset: true);
-    if (mounted) setState(() {});
+    // 搜索或重载后，上一轮请求的结果不能再改动新列表。
+    final generation = ++_requestGeneration;
+    setState(() {
+      _isRefreshing = true;
+      _isLoadingMore = false;
+      _page = 1;
+      _hasMore = true;
+      _data.clear();
+    });
+    await _fetchPage(generation);
+    if (mounted && generation == _requestGeneration) {
+      setState(() => _isRefreshing = false);
+    }
   }
 
   // 接近底部自动加载（可与上拉释放并存；不想要就注释掉内部调用）
   void _onScroll() {
-    if (!_hasMore || _isLoadingMore) return;
+    if (!_hasMore || _isLoadingMore || _isRefreshing) return;
     final pos = _scrollController.position;
     if (pos.pixels >= pos.maxScrollExtent - 200) {
       _loadMore();
@@ -125,15 +137,19 @@ class _GameRecordsPageState extends State<GameRecordsPage> {
   }
 
   Future<void> _loadMore() async {
-    if (_isLoadingMore) return;
+    if (_isRefreshing || _isLoadingMore || !_hasMore) return;
+    final generation = _requestGeneration;
     setState(() => _isLoadingMore = true);
-    await _fetchPage();
-    if (mounted) setState(() => _isLoadingMore = false);
+    await _fetchPage(generation);
+    if (mounted && generation == _requestGeneration) {
+      setState(() => _isLoadingMore = false);
+    }
   }
 
   // 模拟接口请求：基于种子数据生成分页数据
-  Future<void> _fetchPage({bool reset = false}) async {
+  Future<void> _fetchPage(int generation) async {
     await Future.delayed(const Duration(milliseconds: 400)); // 模拟网络耗时
+    if (!mounted || generation != _requestGeneration) return;
 
     // 根据查询条件过滤“服务端数据”。真实项目你在接口里处理。
     final allServerData = List<BetRecord>.generate(200, (i) {
@@ -184,24 +200,23 @@ class _GameRecordsPageState extends State<GameRecordsPage> {
 
   @override
   Widget build(BuildContext context) {
-    // 外层 Scaffold，深色背景
+    final scale = JobsDemoScale.of(context);
+    final colors = Theme.of(context).colorScheme;
     return Scaffold(
-      backgroundColor: const Color(0xFF171B24),
-      appBar: AppBar(
-        backgroundColor: const Color(0xFF171B24),
-        elevation: 0,
-        title: Text(widget.title, style: const TextStyle(color: Colors.white)),
-        centerTitle: false,
-      ),
+      appBar: JobsDemoAppBar(title: Text(widget.title)),
       body: Container(
-        padding:
-            const EdgeInsets.only(left: 12, top: 14, right: 12, bottom: 12),
-        decoration: BoxDecoration(
-          color: const Color(0xFF1F2430),
-          borderRadius: BorderRadius.circular(4),
-          border: Border.all(color: const Color(0xFF2B3140)),
+        padding: EdgeInsets.fromLTRB(
+          scale.width(12),
+          scale.height(14),
+          scale.width(12),
+          scale.height(12),
         ),
-        margin: const EdgeInsets.all(12),
+        decoration: BoxDecoration(
+          color: colors.surfaceContainer,
+          borderRadius: BorderRadius.circular(scale.radius(4)),
+          border: Border.all(color: JobsDemoColors.divider(context)),
+        ),
+        margin: EdgeInsets.all(scale.width(12)),
         child: Column(
           children: [
             RecordSearchBar(
@@ -211,13 +226,13 @@ class _GameRecordsPageState extends State<GameRecordsPage> {
                 await _refresh(); // 搜索后重置分页并重新加载
               },
             ),
-            const SizedBox(height: 8),
+            SizedBox(height: scale.height(8)),
             Expanded(
               child: RefreshIndicator(
-                color: const Color(0xFF2B2B2B),
-                backgroundColor: const Color(0xFFFFD8A6),
+                color: colors.onPrimary,
+                backgroundColor: colors.primary,
                 onRefresh: _refresh,
-                child: _buildListView(),
+                child: _buildListView(context),
               ),
             ),
           ],
@@ -226,7 +241,8 @@ class _GameRecordsPageState extends State<GameRecordsPage> {
     );
   }
 
-  Widget _buildListView() {
+  Widget _buildListView(BuildContext context) {
+    final scale = JobsDemoScale.of(context);
     final view = _applyLocalFilter(_data, null);
 
     Widget inner;
@@ -235,13 +251,11 @@ class _GameRecordsPageState extends State<GameRecordsPage> {
         controller: _scrollController,
         physics: const BouncingScrollPhysics(
             parent: AlwaysScrollableScrollPhysics()),
-        children: const [
-          SizedBox(height: 140),
-          Center(
-              child: Text('暂无数据',
-                  style: TextStyle(
-                      color: Color(0xFF9AA3B2), fontWeight: FontWeight.w600))),
-          SizedBox(height: 140),
+        children: [
+          SizedBox(
+            height: scale.height(280),
+            child: JobsEmptyState(title: '暂无数据', onReload: _refresh),
+          ),
         ],
       );
     } else {
@@ -249,11 +263,16 @@ class _GameRecordsPageState extends State<GameRecordsPage> {
         controller: _scrollController,
         physics: const BouncingScrollPhysics(
             parent: AlwaysScrollableScrollPhysics()),
-        padding: const EdgeInsets.only(bottom: 12),
+        padding: EdgeInsets.only(bottom: scale.height(12)),
         itemCount: view.length + 1,
-        itemBuilder: (_, i) {
-          if (i < view.length) return BetRecordTile(record: view[i]);
-          return _buildFooter(); // ↓ footer 会根据状态显示不同文案
+        itemBuilder: (context, i) {
+          if (i < view.length) {
+            return BetRecordTile(
+              record: view[i],
+              memberQuery: _lastQuery?.memberId ?? '',
+            );
+          }
+          return _buildFooter(context);
         },
       );
     }
@@ -292,38 +311,39 @@ class _GameRecordsPageState extends State<GameRecordsPage> {
     );
   }
 
-  Widget _buildFooter() {
+  Widget _buildFooter(BuildContext context) {
+    final scale = JobsDemoScale.of(context);
+    final colors = Theme.of(context).colorScheme;
     if (_isLoadingMore) {
-      return const Padding(
-        padding: EdgeInsets.symmetric(vertical: 12),
+      return Padding(
+        padding: EdgeInsets.symmetric(vertical: scale.height(12)),
         child: Center(
-          child: SizedBox(
-            height: 18,
-            width: 18,
+          child: SizedBox.square(
+            dimension: scale.width(18),
             child: CircularProgressIndicator(
-                strokeWidth: 2, color: Color(0xFFFFD8A6)),
+              strokeWidth: scale.radius(2),
+              color: colors.primary,
+            ),
           ),
         ),
       );
     }
 
+    final String message;
     if (!_hasMore) {
-      return const Padding(
-        padding: EdgeInsets.symmetric(vertical: 12),
-        child: Center(
-          child: Text('— 没有更多了 —',
-              style: TextStyle(color: Color(0xFF9AA3B2), fontSize: 12)),
-        ),
-      );
+      message = '— 没有更多了 —';
+    } else {
+      message = _readyToReleaseToLoad ? '释放加载更多' : '上拉加载更多';
     }
-
-    // 还可以加载：显示提示文案（根据是否达到阈值切换）
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 16),
+      padding: EdgeInsets.symmetric(vertical: scale.height(_hasMore ? 16 : 12)),
       child: Center(
         child: Text(
-          _readyToReleaseToLoad ? '释放加载更多' : '上拉加载更多',
-          style: const TextStyle(color: Color(0xFF9AA3B2), fontSize: 12),
+          message,
+          style: TextStyle(
+            color: colors.onSurfaceVariant,
+            fontSize: scale.font(12),
+          ),
         ),
       ),
     );
@@ -362,60 +382,70 @@ class _RecordSearchBarState extends State<RecordSearchBar> {
 
   @override
   Widget build(BuildContext context) {
+    final scale = JobsDemoScale.of(context);
+    final colors = Theme.of(context).colorScheme;
+    final fieldHeight = scale.height(36);
+    final fieldStyle = TextStyle(
+      color: colors.onSurface,
+      fontSize: scale.font(14),
+    );
+    final fieldFill = colors.surfaceContainerHigh;
+    final divider = JobsDemoColors.divider(context);
     return Row(
       children: [
         // 会员ID输入
         Expanded(
           child: SizedBox(
-            height: 36,
+            height: fieldHeight,
             child: TextField(
               controller: _memberCtrl,
-              cursorColor: const Color(0xFFFFD8A6),
-              style: const TextStyle(color: Colors.white, fontSize: 14),
+              cursorColor: colors.primary,
+              style: fieldStyle,
               decoration: InputDecoration(
                 hintText: '会员ID（可选）',
-                hintStyle:
-                    const TextStyle(color: Color(0xFF778099), fontSize: 14),
-                contentPadding:
-                    const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                hintStyle: fieldStyle.copyWith(color: colors.onSurfaceVariant),
+                contentPadding: EdgeInsets.symmetric(
+                  horizontal: scale.width(12),
+                  vertical: scale.height(8),
+                ),
                 filled: true,
-                fillColor: const Color(0xFF232939),
-                enabledBorder: _border(),
-                focusedBorder: _border(focused: true),
+                fillColor: fieldFill,
+                enabledBorder: _border(scale, divider),
+                focusedBorder: _border(scale, colors.primary, width: 1.2),
                 isDense: true,
               ),
             ),
           ),
         ),
-        const SizedBox(width: 8),
+        SizedBox(width: scale.width(8)),
         // 分类下拉
         SizedBox(
-          width: 140,
-          height: 36,
+          width: scale.width(140),
+          height: fieldHeight,
           child: DecoratedBox(
             decoration: BoxDecoration(
-              color: const Color(0xFF232939),
-              borderRadius: BorderRadius.circular(6),
+              color: fieldFill,
+              borderRadius: BorderRadius.circular(scale.radius(6)),
               border: Border.all(
-                  color: const Color(0xFF2B3140), width: 1, strokeAlign: 1),
+                color: divider,
+                width: scale.radius(1),
+                strokeAlign: BorderSide.strokeAlignOutside,
+              ),
             ),
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 8.0),
+              padding: EdgeInsets.symmetric(horizontal: scale.width(8)),
               child: DropdownButton<String>(
                 value: _category,
                 isExpanded: true,
                 isDense: true,
                 underline: const SizedBox.shrink(),
-                iconEnabledColor: const Color(0xFFFFD8A6),
-                dropdownColor: const Color(0xFF232939),
-                style: const TextStyle(color: Colors.white, fontSize: 14),
+                iconEnabledColor: colors.primary,
+                dropdownColor: fieldFill,
+                style: fieldStyle,
                 items: widget.categories
                     .map((e) => DropdownMenuItem<String>(
                           value: e,
-                          child: Text(
-                            e,
-                            style: const TextStyle(color: Colors.white),
-                          ),
+                          child: Text(e),
                         ))
                     .toList(),
                 onChanged: (v) => setState(() {
@@ -425,17 +455,17 @@ class _RecordSearchBarState extends State<RecordSearchBar> {
             ),
           ),
         ),
-        const SizedBox(width: 8),
+        SizedBox(width: scale.width(8)),
         // 搜索按钮
         SizedBox(
-          height: 36,
+          height: fieldHeight,
           child: ElevatedButton(
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFFFFD8A6),
-              foregroundColor: const Color(0xFF2B2B2B),
-              padding: const EdgeInsets.symmetric(horizontal: 14),
+              backgroundColor: colors.primary,
+              foregroundColor: colors.onPrimary,
+              padding: EdgeInsets.symmetric(horizontal: scale.width(14)),
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(6),
+                borderRadius: BorderRadius.circular(scale.radius(6)),
               ),
             ),
             onPressed: () {
@@ -447,18 +477,29 @@ class _RecordSearchBarState extends State<RecordSearchBar> {
                 gameCategory: cate,
               ));
             },
-            child: const Text('搜索', style: TextStyle(fontWeight: FontWeight.w600)),
+            child: Text(
+              '搜索',
+              style: TextStyle(
+                fontSize: scale.font(14),
+                fontWeight: FontWeight.w600,
+              ),
+            ),
           ),
         ),
       ],
     );
   }
 
-  OutlineInputBorder _border({bool focused = false}) => OutlineInputBorder(
-        borderRadius: BorderRadius.circular(6),
+  OutlineInputBorder _border(
+    JobsDemoScale scale,
+    Color color, {
+    double width = 1,
+  }) =>
+      OutlineInputBorder(
+        borderRadius: BorderRadius.circular(scale.radius(6)),
         borderSide: BorderSide(
-          color: focused ? const Color(0xFFFFD8A6) : const Color(0xFF2B3140),
-          width: focused ? 1.2 : 1.0,
+          color: color,
+          width: scale.radius(width),
         ),
       );
 }
@@ -466,24 +507,36 @@ class _RecordSearchBarState extends State<RecordSearchBar> {
 /// =============================== 列表项（自包含） ===============================
 class BetRecordTile extends StatelessWidget {
   final BetRecord record;
-  const BetRecordTile({super.key, required this.record});
+  final String memberQuery;
+  const BetRecordTile({
+    super.key,
+    required this.record,
+    this.memberQuery = '',
+  });
 
   @override
   Widget build(BuildContext context) {
+    final scale = JobsDemoScale.of(context);
+    final colors = Theme.of(context).colorScheme;
     final amountYuan = (record.amount / 100).toStringAsFixed(2);
-    final statusColor =
-        record.status == BetStatus.success ? const Color(0xFF5CD18C) : const Color(0xFFE57373);
+    final (statusBackground, statusColor) = switch (record.status) {
+      BetStatus.success => (colors.primaryContainer, colors.onPrimaryContainer),
+      BetStatus.fail => (colors.errorContainer, colors.onErrorContainer),
+    };
     final timeStr =
         "${record.betTime.year.toString().padLeft(4, '0')}-${record.betTime.month.toString().padLeft(2, '0')}-${record.betTime.day.toString().padLeft(2, '0')} "
         "${record.betTime.hour.toString().padLeft(2, '0')}:${record.betTime.minute.toString().padLeft(2, '0')}:${record.betTime.second.toString().padLeft(2, '0')}";
 
     return Container(
-      margin: const EdgeInsets.only(bottom: 8),
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      margin: EdgeInsets.only(bottom: scale.height(8)),
+      padding: EdgeInsets.symmetric(
+        horizontal: scale.width(12),
+        vertical: scale.height(10),
+      ),
       decoration: BoxDecoration(
-        color: const Color(0xFF232939),
-        borderRadius: BorderRadius.circular(6),
-        border: Border.all(color: const Color(0xFF2B3140)),
+        color: colors.surfaceContainerHigh,
+        borderRadius: BorderRadius.circular(scale.radius(6)),
+        border: Border.all(color: JobsDemoColors.divider(context)),
       ),
       child: Row(
         children: [
@@ -492,42 +545,62 @@ class BetRecordTile extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(record.gameName,
-                    style: const TextStyle(
-                        color: Colors.white, fontSize: 14, fontWeight: FontWeight.w600)),
-                const SizedBox(height: 6),
-                Row(
+                Text(
+                  record.gameName,
+                  style: TextStyle(
+                    color: colors.onSurface,
+                    fontSize: scale.font(14),
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                SizedBox(height: scale.height(6)),
+                Wrap(
+                  spacing: scale.width(12),
+                  runSpacing: scale.height(4),
                   children: [
-                    _kv('会员', record.memberId),
-                    const SizedBox(width: 12),
-                    _kv('单号', record.orderNo),
+                    _kv(context, '会员', record.memberId, query: memberQuery),
+                    _kv(context, '单号', record.orderNo),
                   ],
                 ),
-                const SizedBox(height: 4),
-                _kv('时间', timeStr),
+                SizedBox(height: scale.height(4)),
+                _kv(context, '时间', timeStr),
               ],
             ),
           ),
           // 右：金额 + 状态
+          SizedBox(width: scale.width(8)),
           Column(
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
-              Text('¥$amountYuan',
-                  style: const TextStyle(
-                      color: Color(0xFFFFD8A6),
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold)),
-              const SizedBox(height: 6),
+              Text(
+                '¥$amountYuan',
+                style: TextStyle(
+                  color: colors.primary,
+                  fontSize: scale.font(16),
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              SizedBox(height: scale.height(6)),
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                padding: EdgeInsets.symmetric(
+                  horizontal: scale.width(8),
+                  vertical: scale.height(2),
+                ),
                 decoration: BoxDecoration(
-                  color: statusColor.withValues(alpha: .12),
-                  borderRadius: BorderRadius.circular(999),
-                  border: Border.all(color: statusColor, width: .8),
+                  color: statusBackground,
+                  borderRadius: BorderRadius.circular(scale.radius(999)),
+                  border: Border.all(
+                    color: statusColor,
+                    width: scale.radius(.8),
+                  ),
                 ),
                 child: Text(
                   record.status == BetStatus.success ? '成功' : '失败',
-                  style: TextStyle(color: statusColor, fontSize: 12, fontWeight: FontWeight.w600),
+                  style: TextStyle(
+                    color: statusColor,
+                    fontSize: scale.font(12),
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
               ),
             ],
@@ -537,16 +610,25 @@ class BetRecordTile extends StatelessWidget {
     );
   }
 
-  Widget _kv(String k, String v) => RichText(
-        text: TextSpan(
-          children: [
-            TextSpan(
-                text: '$k：',
-                style: const TextStyle(color: Color(0xFF9AA3B2), fontSize: 12)),
-            TextSpan(
-                text: v,
-                style: const TextStyle(color: Colors.white, fontSize: 12)),
-          ],
-        ),
-      );
+  Widget _kv(BuildContext context, String k, String v, {String query = ''}) {
+    final scale = JobsDemoScale.of(context);
+    final colors = Theme.of(context).colorScheme;
+    return Text.rich(
+      TextSpan(
+        children: [
+          TextSpan(
+            text: '$k：',
+            style: TextStyle(color: colors.onSurfaceVariant),
+          ),
+          jobsSearchHighlight(
+            context,
+            v,
+            query,
+            style: TextStyle(color: colors.onSurface),
+          ),
+        ],
+      ),
+      style: TextStyle(fontSize: scale.font(12)),
+    );
+  }
 }

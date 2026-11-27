@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:jobs_runners/jobs_runners.dart';
 
 void main() {

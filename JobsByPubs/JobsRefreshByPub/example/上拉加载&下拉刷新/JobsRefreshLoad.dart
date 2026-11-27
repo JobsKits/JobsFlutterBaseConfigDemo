@@ -1,9 +1,9 @@
-import 'package:flutter/material.dart';
+import 'package:jobs_demo_foundation/jobs_demo_foundation.dart';
 import 'package:jobs_refresh_load/jobs_refresh_load.dart';
-import 'package:jobs_runners/jobs_runners.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() =>
-    runApp(JobsGetRunner(const DemoPage(), title: 'JobsRefreshLoad'));
+    runApp(const JobsDemoApp(title: 'JobsRefreshLoad', home: DemoPage()));
 
 class DemoPage extends StatefulWidget {
   const DemoPage({super.key});
@@ -13,7 +13,7 @@ class DemoPage extends StatefulWidget {
 }
 
 class _DemoPageState extends State<DemoPage> {
-  late JobsRefreshLoadController<String> controller;
+  late final JobsRefreshLoadController<String> controller;
 
   @override
   void initState() {
@@ -30,15 +30,29 @@ class _DemoPageState extends State<DemoPage> {
   }
 
   @override
+  void dispose() {
+    controller.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return JobsRefreshLoadList<String>(
-      controller: controller,
-      zebra: true, // ✅ 开启斑马纹
-      itemBuilder: (ctx, item, index) {
-        return ListTile(
-          title: Text(item),
-        );
-      },
+    return Scaffold(
+      appBar: JobsDemoAppBar(title: const Text('JobsRefreshLoad')),
+      body: SafeArea(
+        child: JobsRefreshLoadList<String>(
+          controller: controller,
+          zebra: true,
+          itemBuilder: (ctx, item, index) {
+            final scale = JobsDemoScale.of(ctx);
+            return ListTile(
+              contentPadding: EdgeInsets.symmetric(horizontal: scale.width(16)),
+              minTileHeight: scale.height(56),
+              title: Text(item, style: TextStyle(fontSize: scale.font(16))),
+            );
+          },
+        ),
+      ),
     );
   }
 }

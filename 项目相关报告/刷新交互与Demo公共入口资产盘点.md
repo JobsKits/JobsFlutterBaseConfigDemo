@@ -33,7 +33,7 @@
 | [Foundation边缘协议](../JobsByPubs/JobsDemoFoundationByPub/lib/jobs_edge_refresh.dart) | 横纵leading／trailing，阈值64，idle／pulling／ready／running，自定义指示器 | 无成功失败／无更多／时间／音震；浮层覆盖内容；未完整处理AxisDirection |
 | [全局适配](../JobsByPubs/JobsDemoFoundationByPub/lib/src/adaptive_refresh.dart) | 全局Flutter／Jobs样式；已有有界Bouncing，最大越界120 | Jobs只Axis.vertical且末端禁用；只有双球状态，无历史时间 |
 | [分页包](../JobsByPubs/JobsRefreshByPub/lib/src/jobs_refresh_load_list.dart)／[控制器](../JobsByPubs/JobsRefreshByPub/lib/src/jobs_refresh_load_controller.dart) | 另一个独立包，Material RefreshIndicator＋竖ListView，底部200像素自动加载 | 未接全局样式，未横向；refresh可与loadMore竞争，失败页码和销毁后通知边界待修；无音震／时间 |
-| [横纵组合示例](../lib/demos/横纵刷新与加载组合/横纵刷新与加载组合.dart) | 现有横纵双端请求、七种教学动效、API短超时及本地回退 | 不等于普通Jobs适配和分页包已支持同等体验；原七动效保留 |
+| [横纵组合示例](../lib/demos/Demo@横纵刷新与加载组合/横纵刷新与加载组合.dart) | 现有横纵双端请求、七种教学动效、API短超时及本地回退 | 不等于普通Jobs适配和分页包已支持同等体验；原七动效保留 |
 | [Demo应用壳](../JobsByPubs/JobsDemoFoundationByPub/lib/src/demo_app.dart) | 十语、白天／黑夜／系统持久设置；仅外层壳，页面内各自建AppBar | 无全Demo统一AppBar；已有业务actions须逐类保留，不能只加外层第二导航条 |
 | 原生参考 | Swift JobsSwiftRefresher支持四边、角色配置、开始时本地Sound.wav及haptic、0.25秒inset动效；OC首页有触觉 | Swift时间只refresh／内存，部分失败结束也写时间；其RTL／角色热切换边界不可照搬为Flutter正确实现；第三方不修改 |
 
@@ -119,5 +119,9 @@ Flutter浮钟也按当前路由、前台及完成的转场决定显示和计时�
 最后冷包冻为`flutter-final-height-true-sdk.app`：实际产物来自`build/ios/Debug-iphonesimulator/Runner.app`，已核对新Kernel与46项通过源码SHA，三个WAV与已解码字节一致；真实Rust资源bundle及`jobs_ocr_recognize_file／rgba／version`符号在包。直接Xcode构建不会替换此前Flutter命令留下的`build/ios/iphonesimulator/Runner.app`旧副本，未使用旧副本做最后验收。没有执行attach或热重启；最新冷包实际持有画面按下方最终结果收口。
 
 **最终冷包限定UI通过**：A3／iPhone18Pro／iOS27.2，1项零失败、62.438秒。两次真实横向刷新与两次加载、原更多菜单的清空回调、Flutter默认样式／跟随系统／首组展开恢复及最后冷启首页通过。Root与UI代理均逐张实看ready持有原图：leading约87逻辑像素、显示完整20:19:22；trailing约79逻辑像素、显示完整20:19:41，状态为“松开刷新／松开加载”，不是用运行时112宽留区替代。状态及时间没有被首卡或自身高度裁掉，之前75像素缺字帧保留为失败历史。包与source／Kernel／音频SHA对应，热重启方案仅曾准备、未执行；设备保留新包首页，正常最近／搜索／刷新历史未清除。上述不代替全部reverse／RTL、语言／设备实画或真机音震矩阵。
+
+## 四、<span id="demo-actions-20261121">Demo 公共动作当前状态</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+2026-11-21 更新 DEMO-01：每个已登记入口使用两个直达按钮，右侧切全局明暗，左邻问号将当前 Demo 的源码说明推入可滚动路由。业务菜单位于问号左侧，保持原回调和禁用状态。主题复用 `jobs_demo_theme`，设置仍可选择跟随系统。公共动作宿主的路由注册随页面回退和销毁更新。[三组教学资产与当期验证](./Demo源码目录整理.md#teaching-catalog-20261121)记录两键覆盖范围，主应用统一入口及各 Demo 独立调试见[启动资产](./Demo源码目录整理.md#single-app-entry)。
 
 <a id="🔚" href="#前言">返回首页</a>

@@ -1,4 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:jobs_demo_foundation/jobs_demo_foundation.dart'
+    show JobsDemoScale;
+import 'package:material_ui/material_ui.dart';
 
 import 'ui_parity_strings.dart';
 
@@ -9,10 +11,10 @@ Widget uiEmpty(BuildContext context, VoidCallback reload) => Center(
   child: Column(
     mainAxisSize: MainAxisSize.min,
     children: [
-      const Icon(Icons.inbox_outlined, size: 48),
-      const SizedBox(height: 16),
+      Icon(Icons.inbox_outlined, size: JobsDemoScale.of(context).radius(48)),
+      SizedBox(height: JobsDemoScale.of(context).height(16)),
       Text(uiTr(context, '暂无数据')),
-      const SizedBox(height: 16),
+      SizedBox(height: JobsDemoScale.of(context).height(16)),
       FilledButton(onPressed: reload, child: Text(uiTr(context, '重新加载'))),
     ],
   ),

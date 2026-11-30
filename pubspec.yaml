@@ -26,6 +26,12 @@ dependencies:
     path: ./JobsByPubs/JobsPlatformLabByPub
   jobs_rust_ocr:
     path: ./JobsByPubs/JobsRustOCRByPub
+  jobs_profile_interactions:
+    path: ./JobsByPubs/JobsProfileInteractionsByPub
+  jobs_advanced_list:
+    path: ./JobsByPubs/JobsAdvancedListByPub
+  jobs_contact_index:
+    path: ./JobsByPubs/JobsContactIndexByPub
   jobs_demo_foundation:
     path: ./JobsByPubs/JobsDemoFoundationByPub
   jobs_interactive_geometry:
@@ -42,7 +48,7 @@ dependencies:
   oktoast: any # 轻量级toast
   extended_tabs: any # 扩展TabBar
   cupertino_icons: any
-  device_preview: any # 多设备模拟器（外部包裹）
+  device_preview: 1.3.1 # 保留路由内的设备预览工具栏，3.x 使用全局绑定和 DevTools。
   easy_localization: any # 国际化根容器（外部包裹）
   flutter_phoenix: any # 热重启容器（外部包裹）
   screenshot: any # 截屏操作
@@ -56,7 +62,7 @@ dependencies:
   lunar: ^1.7.9
   flutter_inappwebview: ^6.1.5 # 用于显示网页 (iOS)
   flutter_fortune_wheel: any # 用于显示抽奖转盘
-  flutter_easyloading: any #
+  flutter_easyloading: 3.0.5 # 保留独立 Demo 对宿主提示层的接管、辨识和恢复。
   # google_mobile_ads: any # 用于显示广告。初始化的时候必须要带 Key 否则程序崩溃
   cached_network_image: any # 用于显示网络图片
   transparent_image: ^2.0.1 # 网络图片加载时使用的透明占位
@@ -162,6 +168,8 @@ flutter:
   # For details regarding adding assets from package dependencies, see
   # https://flutter.dev/assets-and-images/#from-packages
   assets:
+    - lib/demos/Demo@头像历史/history-sample.gif
+    - lib/demos/Demo@头像历史/history-sample.mp4
     - assets/
     - assets/Fonts/
     - assets/HTML/

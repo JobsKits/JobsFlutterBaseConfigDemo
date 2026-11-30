@@ -31,13 +31,12 @@ class _PDFDocumentLabDemoState extends State<PDFDocumentLabDemo> {
   int index = 0;
   Uint8List? raster;
   Future<void> open() async {
-    final selection = await FilePicker.platform.pickFiles(
+    final file = await FilePicker.pickFile(
       type: FileType.custom,
       allowedExtensions: ['pdf'],
-      withData: true,
     );
-    final bytes = selection?.files.first.bytes;
-    if (bytes == null) return;
+    final bytes = await file?.readAsBytes();
+    if (!mounted || bytes == null) return;
     final value = await state.run('pdf.open', {
       'bytes': bytes,
       'password': password.text,

@@ -6,14 +6,17 @@ import 'package:material_ui/material_ui.dart';
 import 'package:jobs_runners/jobs_runners.dart';
 import 'package:jobs_demo_foundation/jobs_demo_foundation.dart';
 
-const demoDescription =
-    '操作首页和子页的联动入口，观察页索引与显示内容如何同步。';
+const demoDescription = '操作首页和子页的联动入口，观察页索引与显示内容如何同步。';
 
 /// 独立运行与目录预览共用同一份原始教学逻辑。
-void main() => launchLegacyStandalone(legacyOriginalMain, description: demoDescription, title: '首页联动子页面');
+void main() => launchLegacyStandalone(
+  legacyOriginalMain,
+  description: demoDescription,
+  title: '首页联动子页面',
+);
 
 void legacyOriginalMain() =>
-    legacyCaptureApp(const JobsMaterialRunner(MainPage(), title: '安全加载图片'));
+    legacyCaptureApp(const JobsMaterialRunner(MainPage(), title: '首页联动子页面'));
 
 class MainPage extends StatefulWidget {
   const MainPage({super.key});
@@ -33,6 +36,12 @@ class _MainPageState extends State<MainPage> with TickerProviderStateMixin {
   }
 
   @override
+  void dispose() {
+    _mainTabController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
     return DefaultTabController(
@@ -45,7 +54,8 @@ class _MainPageState extends State<MainPage> with TickerProviderStateMixin {
             isScrollable: true,
             indicatorColor: colors.primary,
             labelColor: colors.primary,
-            unselectedLabelColor: colors.onSurfaceVariant,
+            unselectedLabelColor: colors.onSurface,
+            labelStyle: Theme.of(context).textTheme.titleSmall,
             tabs: topTabs.map((e) => Tab(text: e)).toList(),
           ),
           backgroundColor: colors.surface,
@@ -116,7 +126,7 @@ class _SubPageState extends State<SubPage> {
         // 左侧菜单
         Container(
           width: demoScale.width(80),
-          color: colors.surfaceContainer,
+          color: colors.surfaceContainerLow,
           child: ListView.builder(
             itemCount: menuList.length,
             itemBuilder: (context, index) {
@@ -124,14 +134,15 @@ class _SubPageState extends State<SubPage> {
               return GestureDetector(
                 onTap: () => setState(() => selectedIndex = index),
                 child: Container(
-                  padding: EdgeInsets.symmetric(vertical: demoScale.height(14)),
+                  padding: EdgeInsets.symmetric(
+                    horizontal: demoScale.width(5),
+                    vertical: demoScale.height(12),
+                  ),
                   decoration: BoxDecoration(
-                    color: selected
-                        ? colors.primaryContainer
-                        : Colors.transparent,
+                    color: selected ? colors.primary : Colors.transparent,
                     border: Border(
                       left: BorderSide(
-                        color: selected ? colors.primary : Colors.transparent,
+                        color: selected ? colors.onPrimary : Colors.transparent,
                         width: demoScale.width(4),
                       ),
                     ),
@@ -140,18 +151,17 @@ class _SubPageState extends State<SubPage> {
                     children: [
                       Icon(
                         Icons.star,
-                        color: selected
-                            ? colors.onPrimaryContainer
-                            : colors.onSurfaceVariant,
+                        size: demoScale.radius(18),
+                        color: selected ? colors.onPrimary : colors.onSurface,
                       ),
                       SizedBox(height: demoScale.height(4)),
                       LegacyText(
                         menuList[index],
+                        textAlign: TextAlign.center,
+                        softWrap: true,
                         style: TextStyle(
                           fontSize: demoScale.font(12),
-                          color: selected
-                              ? colors.onPrimaryContainer
-                              : colors.onSurfaceVariant,
+                          color: selected ? colors.onPrimary : colors.onSurface,
                         ),
                       ),
                     ],
@@ -197,48 +207,34 @@ class _ActivityCard extends StatelessWidget {
     final colors = Theme.of(context).colorScheme;
     return Card(
       margin: EdgeInsets.only(bottom: demoScale.height(12)),
-      elevation: demoScale.radius(3),
-      child: Container(
-        padding: EdgeInsets.all(demoScale.radius(16)),
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            colors: [
-              colors.secondaryContainer,
-              Color.lerp(
-                colors.secondaryContainer,
-                colors.onSecondaryContainer,
-                .06,
-              )!,
-            ],
-          ),
-          borderRadius: BorderRadius.circular(demoScale.radius(12)),
-        ),
+      color: colors.surfaceContainerHigh,
+      elevation: 0,
+      child: Padding(
+        padding: EdgeInsets.all(demoScale.radius(12)),
         child: Row(
           children: [
-            Icon(
-              icon,
-              size: demoScale.radius(48),
-              color: colors.onSecondaryContainer,
-            ),
-            SizedBox(width: demoScale.width(16)),
+            Icon(icon, size: demoScale.radius(24), color: colors.primary),
+            SizedBox(width: demoScale.width(10)),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   LegacyText(
                     title,
+                    softWrap: true,
                     style: TextStyle(
                       fontSize: demoScale.font(16),
                       fontWeight: FontWeight.bold,
-                      color: colors.onSecondaryContainer,
+                      color: colors.onSurface,
                     ),
                   ),
                   SizedBox(height: demoScale.height(4)),
                   LegacyText(
                     subtitle,
+                    softWrap: true,
                     style: TextStyle(
                       fontSize: demoScale.font(14),
-                      color: colors.onSecondaryContainer,
+                      color: colors.onSurfaceVariant,
                     ),
                   ),
                 ],

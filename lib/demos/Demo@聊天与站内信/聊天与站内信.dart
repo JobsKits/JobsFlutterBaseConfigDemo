@@ -3,25 +3,64 @@
 
 import 'dart:async';
 
+import 'package:jobs_advanced_list/jobs_advanced_list.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:jobs_demo_foundation/jobs_demo_foundation.dart';
 
 import '../../demo_hub/ui_parity_strings.dart';
 import '../../demo_hub/ui_parity_support.dart';
 
-const demoDescription =
-    '切换聊天和站内信视图，试用发送、回复、标记已读及删除消息，观察列表同步更新。';
+const demoDescription = '一般站内信消息保留聊天交互。进阶系统消息可批量管理、左滑和置顶，并切换列表与网格。';
 
-void main() =>
-    runApp(const JobsDemoApp(home: ChatInboxDemo(), title: '聊天与站内信'));
+void main() => runApp(const JobsDemoApp(home: ChatInboxDemo(), title: '消息'));
 
-class ChatInboxDemo extends StatefulWidget {
+class ChatInboxDemo extends StatelessWidget {
   const ChatInboxDemo({super.key});
+
   @override
-  State<ChatInboxDemo> createState() => _ChatInboxState();
+  Widget build(BuildContext context) => Scaffold(
+    appBar: JobsDemoAppBar(
+      description: demoDescription,
+      title: Text(uiTr(context, '消息')),
+    ),
+    body: ListView(
+      children: [
+        ListTile(
+          title: Text(uiTr(context, '一般站内信消息')),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () => _showPanel(context, const _OrdinaryChatInbox(), .66),
+        ),
+        ListTile(
+          title: Text(uiTr(context, '进阶系统消息页面')),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () => _showPanel(context, const _AdvancedChatInbox(), .90),
+        ),
+      ],
+    ),
+  );
+
+  void _showPanel(BuildContext context, Widget panel, double heightFactor) {
+    unawaited(
+      showModalBottomSheet<void>(
+        context: context,
+        useSafeArea: true,
+        isScrollControlled: true,
+        showDragHandle: true,
+        builder: (context) =>
+            FractionallySizedBox(heightFactor: heightFactor, child: panel),
+      ),
+    );
+  }
 }
 
-class _ChatInboxState extends State<ChatInboxDemo> {
+class _OrdinaryChatInbox extends StatefulWidget {
+  const _OrdinaryChatInbox();
+
+  @override
+  State<_OrdinaryChatInbox> createState() => _ChatInboxState();
+}
+
+class _ChatInboxState extends State<_OrdinaryChatInbox> {
   final input = TextEditingController();
   final scroll = ScrollController();
   List<Map<String, dynamic>> messages = [
@@ -37,22 +76,24 @@ class _ChatInboxState extends State<ChatInboxDemo> {
 
   Future<void> reload() async {
     final value = await UiDemoStore.read('chat', messages);
-    if (mounted && value is List)
+    if (mounted && value is List) {
       setState(
         () => messages = value
             .map((v) => Map<String, dynamic>.from(v as Map))
             .toList(),
       );
+    }
   }
 
   Future<void> save() async {
     final result = await UiDemoStore.write('chat', messages);
-    if (mounted && result is List && !identical(result, messages))
+    if (mounted && result is List && !identical(result, messages)) {
       setState(
         () => messages = result
             .map((item) => Map<String, dynamic>.from(item as Map))
             .toList(),
       );
+    }
   }
 
   void send() {
@@ -69,12 +110,13 @@ class _ChatInboxState extends State<ChatInboxDemo> {
     input.clear();
     save();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted && scroll.hasClients)
+      if (mounted && scroll.hasClients) {
         scroll.animateTo(
           scroll.position.maxScrollExtent,
           duration: const Duration(milliseconds: 200),
           curve: Curves.easeOut,
         );
+      }
     });
   }
 
@@ -89,7 +131,7 @@ class _ChatInboxState extends State<ChatInboxDemo> {
   Widget build(BuildContext context) => Scaffold(
     appBar: JobsDemoAppBar(
       description: demoDescription,
-      title: Text(uiTr(context, '聊天与站内信')),
+      title: Text(uiTr(context, '一般站内信消息')),
       actions: [
         IconButton(
           tooltip: uiTr(context, '消息'),
@@ -127,8 +169,9 @@ class _ChatInboxState extends State<ChatInboxDemo> {
                     itemCount: messages.length,
                     itemBuilder: (context, i) {
                       final m = messages[i];
-                      if (inbox)
+                      if (inbox) {
                         return CheckboxListTile(
+                          dense: true,
                           value: selection.contains(m['id']),
                           onChanged: (v) => setState(
                             () => v!
@@ -147,6 +190,7 @@ class _ChatInboxState extends State<ChatInboxDemo> {
                             icon: const Icon(Icons.mark_email_read),
                           ),
                         );
+                      }
                       return Align(
                         alignment: m['mine'] == true
                             ? Alignment.centerRight
@@ -237,4 +281,122 @@ class _ChatInboxState extends State<ChatInboxDemo> {
       ],
     ),
   );
+}
+
+class _AdvancedChatInbox extends StatefulWidget {
+  const _AdvancedChatInbox();
+
+  @override
+  State<_AdvancedChatInbox> createState() => _AdvancedChatInboxState();
+}
+
+class _AdvancedChatInboxState extends State<_AdvancedChatInbox> {
+  final _model = JobsAdvancedListModel<int>().byEntries(
+    List.generate(12, (index) => JobsListEntry(id: index, value: index + 1)),
+  );
+  bool _grid = false;
+  bool _checkboxes = true;
+
+  @override
+  void dispose() {
+    _model.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final labels = JobsListLabels(
+      edit: uiTr(context, '编辑'),
+      done: uiTr(context, '完成'),
+      delete: uiTr(context, '删除'),
+      cancel: uiTr(context, '取消'),
+      confirmDelete: uiTr(context, '删除选中的条目？'),
+      pin: tr(context, '置顶'),
+      unpin: tr(context, '取消置顶'),
+      empty: tr(context, '暂无记录'),
+    );
+    final config = JobsAdvancedListConfig<int>()
+        .byCheckboxes(_checkboxes)
+        .byGrid(
+          _grid
+              ? const SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 2,
+                  mainAxisExtent: 88,
+                  crossAxisSpacing: 4,
+                  mainAxisSpacing: 4,
+                )
+              : null,
+        )
+        .bySwipeActions(
+          (context, entry, delete) => [
+            JobsListAction(
+              label: entry.pinned ? labels.unpin : labels.pin,
+              icon: Icons.push_pin_outlined,
+              onTap: (entry) => _model.byPinning(entry.id, !entry.pinned),
+            ),
+            delete,
+          ],
+        );
+    return SafeArea(
+      top: false,
+      child: Column(
+        children: [
+          Expanded(
+            child:
+                JobsAdvancedList<int>(
+                      model: _model,
+                      labels: labels,
+                      title: Text(
+                        uiTr(context, '进阶系统消息页面'),
+                        maxLines: 2,
+                        textAlign: TextAlign.center,
+                      ),
+                      onOpen: (entry) => unawaited(
+                        showDialog<void>(
+                          context: context,
+                          builder: (context) => AlertDialog(
+                            title: Text(
+                              '${uiTr(context, '消息')} ${entry.value}',
+                            ),
+                            content: const Text('Flutter / iOS'),
+                            actions: [
+                              TextButton(
+                                onPressed: () => Navigator.pop(context),
+                                child: Text(tr(context, '关闭')),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    )
+                    .byConfig(config)
+                    .byCellBuilder(
+                      (context, entry) => ListTile(
+                        dense: true,
+                        title: Text('${uiTr(context, '消息')} ${entry.value}'),
+                        subtitle: const Text('Flutter / iOS'),
+                      ),
+                    ),
+          ),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              IconButton(
+                tooltip: uiTr(context, _grid ? '列表' : '网格'),
+                icon: Icon(_grid ? Icons.view_list : Icons.grid_view),
+                onPressed: () => setState(() => _grid = !_grid),
+              ),
+              IconButton(
+                tooltip: uiTr(context, '多选'),
+                isSelected: _checkboxes,
+                selectedIcon: const Icon(Icons.check_box),
+                icon: const Icon(Icons.check_box_outline_blank),
+                onPressed: () => setState(() => _checkboxes = !_checkboxes),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
 }

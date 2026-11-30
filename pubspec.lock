@@ -433,6 +433,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "0.8.1"
+  device_frame:
+    dependency: transitive
+    description:
+      name: device_frame
+      sha256: "7b2ebb2a09d6cc0f086b51bd1412d7be83e0170056a7290349169be41164c86a"
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.4.0"
   device_info_plus:
     dependency: transitive
     description:
@@ -453,10 +461,10 @@ packages:
     dependency: "direct main"
     description:
       name: device_preview
-      sha256: cb2bdf7d368154106173fdd61dd15ee2e185e6130490a6b232d1d957dc4c406f
+      sha256: "88aa1cc73ee9a8ec771b309dcbc4000cc66b5d8456b825980997640ab1195bf5"
       url: "https://pub.dev"
     source: hosted
-    version: "3.0.0"
+    version: "1.3.1"
   dio:
     dependency: "direct main"
     description:
@@ -666,10 +674,10 @@ packages:
     dependency: "direct main"
     description:
       name: flutter_easyloading
-      sha256: "764e83a3537c8bf00353750ec90cf42967949c47225d222277c218ca5f200ae8"
+      sha256: ba21a3c883544e582f9cc455a4a0907556714e1e9cf0eababfcb600da191d17c
       url: "https://pub.dev"
     source: hosted
-    version: "4.0.2"
+    version: "3.0.5"
   flutter_fortune_wheel:
     dependency: "direct main"
     description:
@@ -885,6 +893,14 @@ packages:
     description: flutter
     source: sdk
     version: "0.0.0"
+  freezed_annotation:
+    dependency: transitive
+    description:
+      name: freezed_annotation
+      sha256: "7294967ff0a6d98638e7acb774aac3af2550777accd8149c90af5b014e6d44d8"
+      url: "https://pub.dev"
+    source: hosted
+    version: "3.1.0"
   get:
     dependency: "direct main"
     description:
@@ -1053,6 +1069,20 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.0.0"
+  jobs_advanced_list:
+    dependency: "direct main"
+    description:
+      path: "JobsByPubs/JobsAdvancedListByPub"
+      relative: true
+    source: path
+    version: "1.0.0"
+  jobs_contact_index:
+    dependency: "direct main"
+    description:
+      path: "JobsByPubs/JobsContactIndexByPub"
+      relative: true
+    source: path
+    version: "1.0.0"
   jobs_demo_foundation:
     dependency: "direct main"
     description:
@@ -1074,6 +1104,13 @@ packages:
       relative: true
     source: path
     version: "0.1.0"
+  jobs_media_source_sheet:
+    dependency: transitive
+    description:
+      path: "JobsByPubs/JobsMediaSourceSheetByPub"
+      relative: true
+    source: path
+    version: "1.0.0"
   jobs_platform_lab:
     dependency: "direct main"
     description:
@@ -1081,6 +1118,13 @@ packages:
       relative: true
     source: path
     version: "0.1.0"
+  jobs_profile_interactions:
+    dependency: "direct main"
+    description:
+      path: "JobsByPubs/JobsProfileInteractionsByPub"
+      relative: true
+    source: path
+    version: "1.0.0"
   jobs_refresh_load:
     dependency: "direct main"
     description:
@@ -1762,6 +1806,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.3.0"
+  unorm_dart:
+    dependency: transitive
+    description:
+      name: unorm_dart
+      sha256: aed23e9145c2998dfeafc2a0aa6d8d4a44e97427a826db80b587a2d6688f69a8
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.3.4"
   url_launcher:
     dependency: "direct main"
     description:

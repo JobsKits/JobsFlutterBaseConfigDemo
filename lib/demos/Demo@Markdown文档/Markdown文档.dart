@@ -49,12 +49,11 @@ class _MarkdownDocumentsState extends State<MarkdownDocumentsDemo> {
   }
 
   Future<void> open() async {
-    final result = await FilePicker.platform.pickFiles(
+    final file = await FilePicker.pickFile(
       type: FileType.custom,
       allowedExtensions: ['md', 'markdown', 'txt'],
-      withData: true,
     );
-    final Uint8List? bytes = result?.files.single.bytes;
+    final Uint8List? bytes = await file?.readAsBytes();
     if (!mounted || bytes == null) return;
     try {
       setState(() => source.text = utf8.decode(bytes));

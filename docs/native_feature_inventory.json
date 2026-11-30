@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "scope": "四个原生首页注册表的385条注册记录、245个独立目标类型；以实际子功能映射到Flutter独立演示。",
+  "scope": "四个原生首页注册表的384条登记记录、244个独立目标类型；以实际子功能映射到Flutter独立演示。",
   "sources": {
     "swift": {
       "project": "../JobsBaseConfig@JobsSwiftBaseConfigDemo",
@@ -5600,24 +5600,9 @@
       "entry": "JobsSwiftRefresherDemoVC",
       "catalog_line": 424,
       "conditional": null,
-      "source": "JobsSwiftBaseConfigDemo/主业务流程/VC/SubVC/Demo@JobsSwiftRefresher/Demo@JobsSwiftRefresher.swift",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@JobsSwiftRefresher/Demo@JobsSwiftRefresher.swift",
       "project": "swift",
       "portability": "可跨端实现或复用现有Flutter组件",
-      "flutter_candidate": "legacy-extra-refresh",
-      "alignment_status": "已实现对应功能入口",
-      "alignment_notes": "在对应 Flutter 页面提供实际可操作演示；语言及界面框架使用本端实现。",
-      "flutter_ids": [
-        "legacy-extra-refresh"
-      ]
-    },
-    {
-      "project": "swift",
-      "title": "🧹 JobsSwiftRefresher（非正式协议闭包化）",
-      "group": "实用工具集",
-      "entry": "JobsSwiftRefresherBy非正式协议闭包化DemoVC",
-      "catalog_line": 425,
-      "source": "JobsSwiftBaseConfigDemo/主业务流程/VC/SubVC/Demo@JobsSwiftRefresher/Demo@JobsSwiftRefresherBy非正式协议闭包化.swift",
-      "portability": "按Dart生态提供等价能力，不能照搬原生框架",
       "flutter_candidate": "legacy-extra-refresh",
       "alignment_status": "已实现对应功能入口",
       "alignment_notes": "在对应 Flutter 页面提供实际可操作演示；语言及界面框架使用本端实现。",

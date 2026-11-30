@@ -154,14 +154,13 @@ class _State extends State<PhotoFiltersLabDemo> {
       final image = await boundary.toImage(pixelRatio: 2);
       final data = await image.toByteData(format: ui.ImageByteFormat.png);
       image.dispose();
-      final path = await FilePicker.platform.saveFile(
+      final savedFile = await FilePicker.saveFile(
         dialogTitle: extraTr(context, '保存滤镜图片'),
         fileName: 'Jobs-filter.png',
-        type: FileType.custom,
-        allowedExtensions: ['png'],
-        bytes: data!.buffer.asUint8List(),
+        mimeType: 'image/png',
+        bytes: data!.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes),
       );
-      if (mounted && path != null)
+      if (mounted && savedFile != null)
         ScaffoldMessenger.of(context)
             .showSnackBar(SnackBar(content: Text(extraTr(context, '保存成功'))));
     } catch (e) {

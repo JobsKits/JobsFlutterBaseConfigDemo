@@ -10,8 +10,7 @@ import 'package:jobs_demo_foundation/jobs_demo_foundation.dart';
 import '../../demo_hub/ui_parity_strings.dart';
 import '../../demo_hub/ui_parity_support.dart';
 
-const demoDescription =
-    '选择菜单分类并观察内容联动，比较固定菜单宽、固定内容宽和比例宽度三种布局。';
+const demoDescription = '选择菜单分类并观察内容联动，比较固定菜单宽、固定内容宽和比例宽度三种布局。';
 
 void main() =>
     runApp(const JobsDemoApp(home: LinkedMenuDemo(), title: '联动分类菜单'));
@@ -104,15 +103,53 @@ class _LinkedMenuState extends State<LinkedMenuDemo> {
       ),
       for (var row = 0; row < 5; row++)
         Card(
+          elevation: 0,
+          color: Theme.of(context).colorScheme.surfaceContainerHigh,
           child: ListTile(
-            leading: const Icon(Icons.mail_outline),
-            title: Text('Dart ${index + 1}.${row + 1}'),
-            subtitle: Text(uiTr(context, '条目')),
+            contentPadding: const EdgeInsets.symmetric(horizontal: 10),
+            horizontalTitleGap: 8,
+            minLeadingWidth: 18,
+            leading: const Icon(Icons.mail_outline, size: 18),
+            iconColor: Theme.of(context).colorScheme.primary,
+            title: Text('Dart ${index + 1}.${row + 1}', softWrap: true),
+            subtitle: Text(uiTr(context, '条目'), softWrap: true),
             onTap: () => uiNotice(context, '已选择'),
           ),
         ),
     ],
   );
+
+  Widget menuTile({
+    required Key key,
+    required String title,
+    required double height,
+    required VoidCallback onTap,
+    bool active = false,
+    IconData? icon,
+  }) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    return ListTile(
+      key: key,
+      minTileHeight: height,
+      minVerticalPadding: 8,
+      contentPadding: const EdgeInsets.symmetric(horizontal: 6),
+      selected: active,
+      textColor: colors.onSurface,
+      selectedColor: colors.onPrimary,
+      selectedTileColor: colors.primary,
+      titleTextStyle: theme.textTheme.bodyMedium,
+      title: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (icon != null) Icon(icon, size: 18, color: colors.primary),
+          Text(title, textAlign: TextAlign.center, softWrap: true),
+        ],
+      ),
+      onTap: onTap,
+    );
+  }
+
   @override
   void dispose() {
     scroll.dispose();
@@ -122,7 +159,10 @@ class _LinkedMenuState extends State<LinkedMenuDemo> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: JobsDemoAppBar(description: demoDescription, title: Text(uiTr(context, '联动分类菜单'))),
+    appBar: JobsDemoAppBar(
+      description: demoDescription,
+      title: Text(uiTr(context, '联动分类菜单')),
+    ),
     body: groups.isEmpty
         ? uiEmpty(context, reload)
         : Column(
@@ -170,39 +210,46 @@ class _LinkedMenuState extends State<LinkedMenuDemo> {
                       1 => math.max(72.0, constraints.maxWidth - 260),
                       _ => constraints.maxWidth * .26,
                     };
+                    final maxMenuWidth = math.max(
+                      0.0,
+                      constraints.maxWidth - 100,
+                    );
                     return Row(
                       children: [
                         SizedBox(
-                          width: left.clamp(64, constraints.maxWidth - 100),
-                          child: ListView(
-                            controller: menuScroll,
-                            children: [
-                              for (
-                                var index = 0;
-                                index < groups.length;
-                                index++
-                              )
-                                ListTile(
-                                  key: menuKeys[index],
-                                  minTileHeight: index == 4 ? 96 : 78,
-                                  selected: index == selected,
-                                  selectedColor: Theme.of(context)
-                                      .colorScheme
-                                      .onPrimaryContainer,
-                                  selectedTileColor: Theme.of(context)
-                                      .colorScheme
-                                      .primaryContainer,
-                                  title: Text(groups[index]),
-                                  onTap: () => jump(index),
+                          width: left.clamp(
+                            math.min(64.0, maxMenuWidth),
+                            maxMenuWidth,
+                          ),
+                          child: Material(
+                            color: Theme.of(context)
+                                .colorScheme
+                                .surfaceContainerLow,
+                            child: ListView(
+                              controller: menuScroll,
+                              children: [
+                                for (
+                                  var index = 0;
+                                  index < groups.length;
+                                  index++
+                                )
+                                  menuTile(
+                                    key: menuKeys[index],
+                                    height: index == 4 ? 96 : 78,
+                                    active: index == selected,
+                                    title: groups[index],
+                                    onTap: () => jump(index),
+                                  ),
+                                menuTile(
+                                  key: const ValueKey('menu-no-content'),
+                                  height: 56,
+                                  icon: Icons.link,
+                                  title: uiTr(context, '无内容菜单'),
+                                  onTap: () =>
+                                      setState(() => callback = '无内容菜单已点击'),
                                 ),
-                              ListTile(
-                                key: const ValueKey('menu-no-content'),
-                                leading: const Icon(Icons.link),
-                                title: Text(uiTr(context, '无内容菜单')),
-                                onTap: () =>
-                                    setState(() => callback = '无内容菜单已点击'),
-                              ),
-                            ],
+                              ],
+                            ),
                           ),
                         ),
                         Expanded(

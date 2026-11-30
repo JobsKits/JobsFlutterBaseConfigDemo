@@ -1,0 +1,11 @@
+name: jobs_contact_index
+description: Touch and accessibility index for grouped Flutter contact lists.
+version: 1.0.0
+publish_to: none
+environment:
+  sdk: '>=3.14.0 <4.0.0'
+  flutter: '>=3.50.0'
+dependencies:
+  flutter:
+    sdk: flutter
+  unorm_dart: ^0.3.3

@@ -2,6 +2,11 @@ part of 'demo_hub_app.dart';
 
 enum HubFilter { all, recent }
 
+String? _entrySubtitle(LegacyDemoEntry entry) =>
+    !entry.showsCatalogSubtitle || entry.tags.isEmpty
+    ? null
+    : entry.tags.take(2).join(' · ');
+
 class DemoHome extends StatefulWidget {
   const DemoHome({
     super.key,
@@ -696,6 +701,7 @@ class _DemoHomeState extends State<DemoHome> {
     final pinned = layout.pinned.contains(entry.id);
     final pinLabel = tr(context, pinned ? '取消置顶' : '置顶');
     final theme = Theme.of(context);
+    final subtitle = _entrySubtitle(entry);
     return ListTile(
       key: ValueKey('demo-${entry.id}'),
       contentPadding: const EdgeInsets.symmetric(horizontal: 16),
@@ -706,13 +712,9 @@ class _DemoHomeState extends State<DemoHome> {
         fontSize: 17,
         color: theme.colorScheme.onSurface,
       ),
-      subtitle: entry.tags.isEmpty
+      subtitle: subtitle == null
           ? null
-          : Text(
-              entry.tags.take(2).join(' · '),
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-            ),
+          : Text(subtitle, maxLines: 1, overflow: TextOverflow.ellipsis),
       subtitleTextStyle: theme.textTheme.bodySmall?.copyWith(
         fontSize: 12,
         color: theme.colorScheme.onSurfaceVariant,
@@ -896,6 +898,29 @@ class _DemoSearchPageState extends State<_DemoSearchPage> {
     widget.saveHistory();
   }
 
+  Future<void> _clearHistory() async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(tr(dialogContext, '清空历史')),
+        actionsAlignment: MainAxisAlignment.spaceBetween,
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: Text(tr(dialogContext, '清空')),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: Text(tr(dialogContext, '取消')),
+          ),
+        ],
+      ),
+    );
+    if (!mounted || confirmed != true) return;
+    setState(widget.history.clear);
+    widget.saveHistory();
+  }
+
   @override
   void dispose() {
     search.dispose();
@@ -967,10 +992,7 @@ class _DemoSearchPageState extends State<_DemoSearchPage> {
                         ListTile(
                           title: Text(tr(context, '搜索历史')),
                           trailing: TextButton(
-                            onPressed: () {
-                              setState(widget.history.clear);
-                              widget.saveHistory();
-                            },
+                            onPressed: _clearHistory,
                             child: Text(tr(context, '清空历史')),
                           ),
                         ),
@@ -980,8 +1002,8 @@ class _DemoSearchPageState extends State<_DemoSearchPage> {
                             title: Text(word),
                             onTap: () => search.text = word,
                             trailing: IconButton(
-                              tooltip: tr(context, '清空搜索'),
-                              icon: const Icon(Icons.close),
+                              tooltip: '${tr(context, '删除')} $word',
+                              icon: const Icon(Icons.delete_outline),
                               onPressed: () {
                                 setState(() => widget.history.remove(word));
                                 widget.saveHistory();
@@ -1006,30 +1028,41 @@ class _DemoSearchPageState extends State<_DemoSearchPage> {
                 itemCount: results.length,
                 keyboardDismissBehavior:
                     ScrollViewKeyboardDismissBehavior.onDrag,
-                itemBuilder: (context, index) => ListTile(
-                  title: Text.rich(
-                    jobsSearchHighlight(
-                      context,
-                      tr(context, results[index].title),
-                      query,
-                    ),
-                  ),
-                  subtitle: Text.rich(
-                    jobsSearchHighlight(
-                      context,
-                      tr(
+                itemBuilder: (context, index) {
+                  final entry = results[index];
+                  final subtitle = _entrySubtitle(entry);
+                  final theme = Theme.of(context);
+                  return ListTile(
+                    minTileHeight: 56,
+                    minVerticalPadding: 8,
+                    title: Text.rich(
+                      jobsSearchHighlight(
                         context,
-                        demoDirectoryGroup(results[index]) ??
-                            previousUiExamples,
+                        tr(context, entry.title),
+                        query,
                       ),
-                      query,
                     ),
-                  ),
-                  onTap: () {
-                    remember();
-                    widget.onOpen(results[index], context);
-                  },
-                ),
+                    titleTextStyle: theme.textTheme.titleMedium?.copyWith(
+                      fontSize: 17,
+                      color: theme.colorScheme.onSurface,
+                    ),
+                    subtitle: subtitle == null
+                        ? null
+                        : Text.rich(
+                            jobsSearchHighlight(context, subtitle, query),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                    subtitleTextStyle: theme.textTheme.bodySmall?.copyWith(
+                      fontSize: 12,
+                      color: theme.colorScheme.onSurfaceVariant,
+                    ),
+                    onTap: () {
+                      remember();
+                      widget.onOpen(entry, context);
+                    },
+                  );
+                },
               ),
       ),
     );

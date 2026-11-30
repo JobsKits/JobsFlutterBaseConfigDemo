@@ -67,7 +67,7 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('搜索高亮标题和分组的匹配文字，并跟随当前主题', (tester) async {
+  testWidgets('搜索高亮标题并跟随主题，结果沿用目录副标题', (tester) async {
     final settings = JobsDemoSettings(themeMode: ThemeMode.light);
     addTearDown(settings.dispose);
     tester.platformDispatcher.platformBrightnessTestValue = Brightness.dark;
@@ -112,10 +112,19 @@ void main() {
 
     await tester.enterText(field, '原生控件');
     await settle(tester);
-    final subtitle = tester.widget<Text>(find.text('Flutter 原生控件').first);
-    final matched = (subtitle.textSpan as TextSpan).children!.last as TextSpan;
-    expect(matched.text, '原生控件');
-    expect(matched.style?.backgroundColor, const Color(0xFF927000));
+    expect(find.byType(ListTile), findsWidgets);
+    expect(find.text('Flutter 原生控件'), findsNothing);
+    await tester.enterText(field, '个人资料编辑');
+    await settle(tester);
+    expect(
+      find.descendant(
+        of: find.widgetWithText(ListTile, '个人资料编辑'),
+        matching: find.text(
+          'LGOEditProfileDemoVC · JobsSwiftParityEditProfileDemoVC',
+        ),
+      ),
+      findsOneWidget,
+    );
     await tester.tap(find.byTooltip('清空搜索'));
     await settle(tester);
     expect(find.text('没有搜索历史'), findsOneWidget);
@@ -326,6 +335,44 @@ void main() {
     await settle(tester);
     expectCentered('没有搜索历史');
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('搜索历史逐条图标删除，清空须经左侧按钮确认', (tester) async {
+    SharedPreferences.setMockInitialValues({
+      'hub.history': ['Flutter', 'UIKit'],
+    });
+    await launch(tester);
+    await tester.tap(find.byKey(const ValueKey('hub-menu')));
+    await settle(tester);
+    await tester.tap(find.text('搜索Demo'));
+    await settle(tester);
+
+    final delete = find.descendant(
+      of: find.widgetWithText(ListTile, 'UIKit'),
+      matching: find.widgetWithIcon(IconButton, Icons.delete_outline),
+    );
+    expect(tester.widget<IconButton>(delete).tooltip, '删除 UIKit');
+    await tester.tap(delete);
+    await settle(tester);
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.getStringList('hub.history'), ['Flutter']);
+
+    final dialog = find.byType(AlertDialog);
+    final clear = find.descendant(of: dialog, matching: find.text('清空'));
+    final cancel = find.descendant(of: dialog, matching: find.text('取消'));
+    await tester.tap(find.widgetWithText(TextButton, '清空历史'));
+    await settle(tester);
+    expect(tester.getCenter(clear).dx, lessThan(tester.getCenter(cancel).dx));
+    await tester.tap(cancel);
+    await settle(tester);
+    expect(prefs.getStringList('hub.history'), ['Flutter']);
+
+    await tester.tap(find.widgetWithText(TextButton, '清空历史'));
+    await settle(tester);
+    await tester.tap(clear);
+    await settle(tester);
+    expect(prefs.getStringList('hub.history'), isEmpty);
+    expect(find.text('没有搜索历史'), findsOneWidget);
   });
 
   testWidgets('侧滑菜单设置半开全开，最近空态可恢复且移除收藏', (tester) async {

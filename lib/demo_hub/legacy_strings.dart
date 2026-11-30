@@ -142,6 +142,18 @@ InputDecoration legacyInputDecorationFallback(InputDecoration value) =>
     );
 
 const legacyTranslations = <String, List<String>>{
+  "动画插件": [
+    "动画插件",
+    "動畫插件",
+    "འགུལ་རིས་ཀྱི་སྣོན་ཆས།",
+    "Animation style",
+    "アニメーションの種類",
+    "Style d’animation",
+    "Estilo de animación",
+    "Animationsstil",
+    "Стиль анимации",
+    "애니메이션 스타일",
+  ],
   "关闭": [
     "关闭",
     "關閉",

@@ -1,4 +1,6 @@
 import 'legacy_catalog.dart';
+import '../demos/Demo@头像历史/头像历史.dart' as avatar_history;
+import '../demos/Demo@联系人字母索引/联系人字母索引.dart' as contact_index;
 import '../demos/Demo@朋友圈浏览/朋友圈浏览.dart' as ui0;
 import '../demos/Demo@个人资料编辑/个人资料编辑.dart' as ui1;
 import '../demos/Demo@发帖草稿/发帖草稿.dart' as ui2;
@@ -36,6 +38,24 @@ import '../demos/Demo@播放器实验室/播放器实验室.dart' as ui33;
 
 final uiParityDemos = <LegacyDemoEntry>[
   LegacyDemoEntry(
+    id: 'ui-contact-index',
+    title: '联系人字母索引',
+    group: '原生能力对齐',
+    sourcePath: 'lib/demos/Demo@联系人字母索引/联系人字母索引.dart',
+    description: contact_index.demoDescription,
+    tags: const ['JobsContactIndex'],
+    builder: (_) => const contact_index.ContactIndexDemo(),
+  ),
+  LegacyDemoEntry(
+    id: 'ui-avatar-history',
+    title: avatar_history.avatarHistoryTitle,
+    group: '原生能力对齐',
+    sourcePath: 'lib/demos/Demo@头像历史/头像历史.dart',
+    description: avatar_history.demoDescription,
+    tags: const ['JobsAvatarHistoryDemoVC'],
+    builder: (_) => const avatar_history.AvatarHistoryDemo(),
+  ),
+  LegacyDemoEntry(
     id: 'ui-parity-0',
     title: '朋友圈浏览',
     group: '原生能力对齐',
@@ -68,7 +88,7 @@ final uiParityDemos = <LegacyDemoEntry>[
   ),
   LegacyDemoEntry(
     id: 'ui-parity-3',
-    title: '聊天与站内信',
+    title: '消息',
     group: '原生能力对齐',
     sourcePath: 'lib/demos/Demo@聊天与站内信/聊天与站内信.dart',
     description: ui3.demoDescription,
@@ -77,6 +97,7 @@ final uiParityDemos = <LegacyDemoEntry>[
       "JobsIMShowVC",
       "MessageListDemoVC",
       "UITableViewCellEditorVC",
+      "聊天与站内信",
     ],
     builder: (_) => const ui3.ChatInboxDemo(),
   ),
@@ -198,6 +219,7 @@ final uiParityDemos = <LegacyDemoEntry>[
     sourcePath: 'lib/demos/Demo@联动分类菜单/联动分类菜单.dart',
     description: ui15.demoDescription,
     tags: const ["JobsVerticalMenuMainVC", "JobsLinkageMenuViewDemoVC"],
+    showsCatalogSubtitle: false,
     builder: (_) => const ui15.LinkedMenuDemo(),
   ),
   LegacyDemoEntry(

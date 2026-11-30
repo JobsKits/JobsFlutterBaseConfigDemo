@@ -4,6 +4,7 @@
 import 'package:jobs_flutter_base_config/demo_hub/legacy_launch.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/legacy.dart' show StateNotifier, StateNotifierProvider;
 import 'package:jobs_demo_foundation/jobs_demo_foundation.dart';
 
 const demoDescription =

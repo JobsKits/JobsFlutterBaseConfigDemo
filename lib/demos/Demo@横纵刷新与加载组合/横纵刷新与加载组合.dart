@@ -11,8 +11,7 @@ import 'package:lottie/lottie.dart';
 
 import '../../demo_hub/legacy_strings.dart';
 
-const demoDescription =
-    '切换横向与纵向列表，拖动首尾观察刷新、追加分页和完成时的反馈。';
+const demoDescription = '切换横向与纵向列表，拖动首尾观察刷新、追加分页和完成时的反馈。';
 
 void main() {
   registerLegacyTranslations();
@@ -187,16 +186,27 @@ class _EdgeRefreshCombinationDemoState
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Wrap(
-            spacing: JobsDemoScale.of(context).width(6),
-            runSpacing: JobsDemoScale.of(context).height(4),
+          ExpansionTile(
+            key: const ValueKey('refresh-animation-options'),
+            tilePadding: EdgeInsets.zero,
+            title: Text(
+              '${legacyUiText(context, '动画插件')} · '
+              '${legacyUiText(context, styles[style])}',
+            ),
+            expandedCrossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              for (var i = 0; i < styles.length; i++)
-                ChoiceChip(
-                  label: LegacyText(styles[i]),
-                  selected: style == i,
-                  onSelected: (_) => setState(() => style = i),
-                ),
+              Wrap(
+                spacing: JobsDemoScale.of(context).width(6),
+                runSpacing: JobsDemoScale.of(context).height(4),
+                children: [
+                  for (var i = 0; i < styles.length; i++)
+                    ChoiceChip(
+                      label: LegacyText(styles[i]),
+                      selected: style == i,
+                      onSelected: (_) => setState(() => style = i),
+                    ),
+                ],
+              ),
             ],
           ),
           SizedBox(height: JobsDemoScale.of(context).height(8)),

@@ -19,9 +19,13 @@ subprojects {
 }
 subprojects {
     plugins.withId("com.android.library") {
+        if (name == "camera_android_camerax") {
+            // CameraX 1.6.0 exposes this type to javac. Remove after upgrading to 1.6.2.
+            dependencies.add("compileOnly", "androidx.concurrent:concurrent-futures:1.2.0")
+        }
         extensions.configure<LibraryAndroidComponentsExtension> {
-            // Keep retained plugins on the host SDK without editing vendor sources.
-            finalizeDsl { it.compileSdk = 36 }
+            // Some plugins target newer APIs than the Flutter SDK default.
+            finalizeDsl { it.compileSdk = maxOf(it.compileSdk ?: 37, 37) }
         }
     }
 }

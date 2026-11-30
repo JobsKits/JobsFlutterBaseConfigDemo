@@ -133,21 +133,34 @@ void main() {
       await tester.pump(const Duration(seconds: 1));
       await tester.enterText(find.byType(TextField).at(0), 'Jobs');
       await tester.enterText(find.byType(TextField).at(1), 'demo-password');
-      await tester.tap(find.widgetWithText(TextButton, '注册'));
+      await tester.tap(find.widgetWithText(TextButton, '新用户注册'));
       await tester.pumpAndSettle();
       expect(find.byType(TextField), findsNWidgets(5));
       expect(
         tester.widget<TextField>(find.byType(TextField).first).controller!.text,
         'Jobs',
       );
+      await tester.enterText(find.byType(TextField).at(1), 'demo-password');
       await tester.enterText(find.byType(TextField).at(2), 'different');
       await tester.enterText(find.byType(TextField).at(3), '13800138000');
       await tester.enterText(find.byType(TextField).at(4), '123456');
       await tester.ensureVisible(find.widgetWithText(FilledButton, '注册'));
       await tester.pumpAndSettle();
-      await tester.tap(find.widgetWithText(FilledButton, '注册'));
+      expect(
+        tester
+            .widget<FilledButton>(find.widgetWithText(FilledButton, '注册'))
+            .onPressed,
+        isNull,
+      );
+      expect(find.text('两次输入内容不一致'), findsOneWidget);
+      await tester.enterText(find.byType(TextField).at(2), 'demo-password');
       await tester.pump();
-      expect(find.text('密码不匹配'), findsOneWidget);
+      expect(
+        tester
+            .widget<FilledButton>(find.widgetWithText(FilledButton, '注册'))
+            .onPressed,
+        isNotNull,
+      );
     },
   );
   test('UI data rejects malformed response and automatically recovers on a later read', () async {

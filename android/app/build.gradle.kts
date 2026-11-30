@@ -7,7 +7,8 @@ plugins {
 
 android {
     namespace = "com.example.jobs_flutter_base_config_demo"
-    compileSdk = flutter.compileSdkVersion
+    // flutter_local_notifications requires API 37 for compilation.
+    compileSdk = maxOf(flutter.compileSdkVersion, 37)
     // ndkVersion = flutter.ndkVersion
     ndkVersion = flutter.ndkVersion
 

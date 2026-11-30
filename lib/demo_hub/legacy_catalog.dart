@@ -208,6 +208,7 @@ class LegacyDemoEntry {
     required this.sourcePath,
     required this.builder,
     this.tags = const [],
+    this.showsCatalogSubtitle = true,
     this.implementationPath,
     this.description,
     String? entryPath,
@@ -222,6 +223,7 @@ class LegacyDemoEntry {
   String get entryPath => _entryPath ?? sourcePath;
   final WidgetBuilder builder;
   final List<String> tags;
+  final bool showsCatalogSubtitle;
 
   Widget buildPage(BuildContext context) {
     final text = description;

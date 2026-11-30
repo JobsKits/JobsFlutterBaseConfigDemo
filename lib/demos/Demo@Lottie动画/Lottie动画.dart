@@ -138,14 +138,14 @@ class _LottieAnimationState extends State<LottieAnimationDemo>
   }
 
   Future<void> open() async {
-    final result = await FilePicker.platform.pickFiles(
+    final file = await FilePicker.pickFile(
       type: FileType.custom,
       allowedExtensions: ['json'],
-      withData: true,
     );
-    if (mounted && result?.files.single.bytes != null) {
+    final bytes = await file?.readAsBytes();
+    if (mounted && bytes != null) {
       controller.stop();
-      setState(() => custom = result!.files.single.bytes);
+      setState(() => custom = bytes);
     }
   }
 

@@ -134,6 +134,12 @@ void main() {
     await tester.pumpAndSettle();
     expect(requests, 4);
     expect(find.textContaining('横向刷新 1 / 加载 1'), findsOneWidget);
+    final animationOptions = find.byKey(
+      const ValueKey('refresh-animation-options'),
+    );
+    expect(find.byType(ChoiceChip), findsNothing);
+    await tester.tap(animationOptions);
+    await tester.pumpAndSettle();
     for (final name in ['头条', '抖音', '单图', '多图', 'GIF', 'Lottie', '系统指示器']) {
       final chip = find.ancestor(
         of: find.text(name),
@@ -148,8 +154,20 @@ void main() {
       if (name == 'Lottie') expect(find.byType(Lottie), findsOneWidget);
       await tester.pump(const Duration(milliseconds: 200));
       await tester.pumpAndSettle();
+      if (name == 'Lottie') {
+        await tester.tap(find.byKey(const ValueKey('横向refresh')));
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 30));
+        expect(find.byType(Lottie), findsOneWidget);
+        await tester.pump(const Duration(milliseconds: 200));
+        await tester.pumpAndSettle();
+      }
       expect(tester.takeException(), isNull);
     }
+    await tester.tap(animationOptions);
+    await tester.pumpAndSettle();
+    expect(find.byType(ChoiceChip), findsNothing);
+    expect(find.textContaining('动画插件 · 系统指示器'), findsOneWidget);
     await tester.pumpWidget(const SizedBox());
     client.close();
   });

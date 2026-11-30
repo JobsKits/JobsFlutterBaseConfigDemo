@@ -565,7 +565,7 @@ ocr_usage() {
   printf '%s\n' '      [--project Flutter工程] [--output 证据目录] [--build-root 独立构建目录]'
   printf '%s\n' '      [--derived-data 现有或独立DerivedData目录] [--timeout 秒] [--list]'
   printf '%s\n' '--simulator 只选iOS模拟器；--device只选iOS真机。--auto显式声明自动样本验收。'
-  printf '%s\n' '单个匹配设备自动使用；多个用fzf，或用--name精确过滤；不要求抄UDID。'
+  printf '%s\n' '在设备列表选择目标或刷新设备；也可用 --name 精确筛选，无需抄写 UDID。'
   printf '%s\n' '--yes跳过脚本确认，适用于已授权自动化；--list只读列出匹配设备。'
 }
 
@@ -678,13 +678,7 @@ JXA
   return "$result"
 }
 
-ocr_devices() {
-  (cd "$OCR_PROJECT" && "$OCR_FLUTTER" devices --machine --device-timeout 20) > "$OCR_RUN_DIR/devices.json" 2> "$OCR_RUN_DIR/device-query.log"
-  local device_code=$?
-  if (( device_code != 0 )); then
-    ocr_receipt failed device_query_failed '设备查询失败；不能据此认定没有真机。'
-    return "$device_code"
-  fi
+ocr_parse_devices() {
   /usr/bin/osascript -l JavaScript - "$OCR_RUN_DIR/devices.json" "$OCR_MODE" "$OCR_DEVICE_NAME" <<'JXA' > "$OCR_RUN_DIR/devices.tsv"
 ObjC.import('Foundation');
 function run(a) {
@@ -696,27 +690,62 @@ function run(a) {
     .map(d=>[d.id,d.name,d.sdk].map(x=>String(x || '').replace(/[\t\r\n]/g,' ')).join('\t')).join('\n');
 }
 JXA
-  if (( $? != 0 )); then
-    ocr_receipt failed device_response_invalid '无法解析设备清单。'
-    return 65
-  fi
-  (( OCR_LIST )) && { /bin/cat "$OCR_RUN_DIR/devices.tsv"; ocr_receipt not_run list_only '只读设备列表，未构建或启动。'; return 10; }
+  (( $? == 0 )) || return 65
+}
+
+ocr_devices() {
+  local scan_code scan_reason scan_message selected=''
+  local show_menu=0 refresh_row=$'__jobs_refresh__\t刷新设备\t'
   local -a rows
-  rows=("${(@f)$(/bin/cat "$OCR_RUN_DIR/devices.tsv")}")
-  [[ -n "${rows[1]:-}" ]] || {
-    ocr_receipt not_run no_matching_device '没有匹配的现有设备；未进行此模式验收。'
-    return 2
-  }
-  local selected=''
-  if (( ${#rows} == 1 )); then
-    selected="${rows[1]}"
-  else
-    command -v fzf >/dev/null || { ocr_receipt not_run fzf_missing '多个设备需要fzf；尚未选择或启动。'; return 69; }
-    [[ -t 0 ]] || { ocr_receipt not_run device_selection_required '多个设备请交互选择，或用--name精确筛选。'; return 2; }
-    selected="$(printf '%s\n' "${rows[@]}" | fzf --height=45% --delimiter=$'\t' --with-nth=2,3 --header='↑↓选择；回车或空格确认；Esc取消' --bind='space:accept')" || {
-      ocr_receipt not_run selection_cancelled '已取消设备选择。'; return 130
-    }
+  if [[ -t 0 && -z "$OCR_DEVICE_NAME" ]] && (( ! OCR_LIST )) && command -v fzf >/dev/null; then
+    show_menu=1
   fi
+  while true; do
+    rows=()
+    scan_reason=device_query_failed
+    scan_message='设备查询失败。'
+    (cd "$OCR_PROJECT" && "$OCR_FLUTTER" devices --machine --device-timeout 20) > "$OCR_RUN_DIR/devices.json" 2> "$OCR_RUN_DIR/device-query.log"
+    scan_code=$?
+    if (( scan_code == 0 )) && ! ocr_parse_devices; then
+      scan_code=65
+      scan_reason=device_response_invalid
+      scan_message='无法解析设备清单。'
+    fi
+    if (( scan_code != 0 )); then
+      if (( ! show_menu )); then
+        ocr_receipt failed "$scan_reason" "$scan_message"
+        return "$scan_code"
+      fi
+      printf '%s 可选择「刷新设备」重试。\n' "$scan_message" >&2
+    elif (( OCR_LIST )); then
+      /bin/cat "$OCR_RUN_DIR/devices.tsv"
+      ocr_receipt not_run list_only '只读设备列表，未构建或启动。'
+      return 10
+    elif [[ -s "$OCR_RUN_DIR/devices.tsv" ]]; then
+      rows=("${(@f)$(/bin/cat "$OCR_RUN_DIR/devices.tsv")}")
+      [[ -n "${rows[1]}" ]] || rows=()
+    fi
+
+    if (( show_menu )); then
+      if (( scan_code == 0 && ${#rows} == 0 )); then
+        printf '%s\n' '没有匹配的设备。可选择「刷新设备」重新扫描。' >&2
+      fi
+      selected="$(printf '%s\n' "${rows[@]}" "$refresh_row" | FZF_DEFAULT_OPTS= FZF_DEFAULT_OPTS_FILE= fzf --height=45% --delimiter=$'\t' --with-nth=2,3 --header='↑↓选择；回车或空格确认；Esc取消' --bind='space:accept')" || {
+        ocr_receipt not_run selection_cancelled '已取消设备选择。'
+        return 130
+      }
+      [[ "$selected" == "$refresh_row" ]] && continue
+    elif (( ${#rows} == 1 )); then
+      selected="${rows[1]}"
+    elif (( ${#rows} == 0 )); then
+      ocr_receipt not_run no_matching_device '没有匹配的现有设备；未进行此模式验收。'
+      return 2
+    else
+      ocr_receipt not_run device_selection_required '找到多个设备。请使用 fzf 交互选择，或用 --name 精确筛选。'
+      return 2
+    fi
+    break
+  done
   IFS=$'\t' read -r OCR_DEVICE_ID OCR_DEVICE_LABEL _ <<< "$selected"
   printf '目标：%s（%s）\n' "$OCR_DEVICE_LABEL" "$OCR_MODE"
 }

@@ -37,6 +37,7 @@
 - [十四、应用间跳转](#inter-app-launch-20261123)
 - [十五、网络图片透明占位](#network-image-placeholder-20261124)
 - [十六、iOS WebSocket 双向通信](#ios-websocket-demo-20261125)
+- [十七、头像与认证复用](#avatar-auth-demo-20261128)
 
 </details>
 <!-- jobs-toc:end -->
@@ -60,6 +61,28 @@
 2026-11-21 新增八个主题列表入口。首页和搜索先打开列表，再由整行进入子示例。主题及子示例的源码统一按 `Demo@名字` 定位。当前结构与本批验证见[主题列表资产盘点](./Demo源码目录整理.md#demo-collections-20261121)。
 
 2026-11-23 应用间跳转增量覆盖 FL-S02、FL-S05 与 FL-S13。基线已有单个 Flutter App 内的原生宿主往返，以及桌面组件使用的 `jobsflutter:///widget` 入口。新增独立的 iOS 跨 App 跳转 Demo，见[应用间跳转](#inter-app-launch-20261123)。
+
+2026-11-28「原生能力对齐」新增[联系人字母索引](../JobsByPubs/JobsContactIndexByPub/README.md)。可用字母响应轻点、拖动与读屏，当前字母放大 1.15 倍，列表滚动后更新。状态仅留当前页面。[头像历史](../JobsByPubs/JobsProfileInteractionsByPub/README.md)接收宿主的视频下载、进度与取消回调，播放默认静音，Demo 用随包样片模拟第一次加载和再次命中。Flutter 3.50.1 静态分析及三个 Widget 用例通过，原生视频的物理听感另验。
+
+移动端构建回归保留两个 Demo 的独立 Dart 入口。Android 编译 SDK 满足通知依赖的 API 37 要求。现有录像测试固定使用 `camera_platform_interface 2.12.0`，由宿主 Gradle 为 CameraX 1.6.0 的相机插件补齐 Java 编译类路径。[AndroidX 编译故障记录](https://issuetracker.google.com/issues/543937345)
+
+2026-11-28 使用 Flutter 3.50.1 从当前源码完成 iOS Simulator Debug 和 Android Debug APK 构建。两个 Demo 分别通过独立入口构建 Flutter bundle。85 项相关回归通过，随后完整 `flutter test` 复跑为 754 项通过、2 项按现有条件跳过。
+
+2026-11-29 联系人索引巡检更新。「原生能力对齐 → 联系人字母索引」及独立 `main()` 共用 [ContactIndexDemo](../lib/demos/Demo@联系人字母索引/联系人字母索引.dart)。列表与右侧 A–Z/# 索引位于导航栏下方安全区内，索引竖直居中并适应可用高度，默认选中 A 并随滚动更新。圆形头像显示姓名首个完整字符，支持组合 Emoji、汉字和数字。点按头像或整行共用提示与可选的 `onContactTap` 回调。提示、滚动与索引状态均随页面释放，无持久化。索引和字符提取归 [JobsContactIndexByPub](../JobsByPubs/JobsContactIndexByPub/lib/jobs_contact_index.dart)。专项用例和目录回归共 17 项通过。Flutter 3.50.0 iOS Simulator Debug 独立入口构建通过，iPhone 17 Pro／iOS 27.2 实屏核对明暗主题下 A、#、安全区和圆形头像。
+
+同日验证包含联系人索引、头像轮播和目录的最新组合回归共 21 项通过。真实 `lib/main.dart` iOS Simulator Debug 应用构建并启动到首页。搜索历史测试覆盖图标删除、左右按钮位置、取消保留和确认持久化。
+
+「消息」分为一般站内信消息和进阶系统消息页面。一般站内信沿用聊天记录、已读、回复和刷新，放在较小的弹层。进阶样本在独立弹层使用本地 [JobsAdvancedListByPub](../JobsByPubs/JobsAdvancedListByPub/README.md)，支持列表、网格、自定义单元格、编辑多选、确认删除、可覆盖的可滚动左滑菜单和可关闭的长按置顶／删除。普通消息沿用本地持久化，进阶样本与选中状态随弹层释放。专项 3 项覆盖了删除两键位置、一键取消、默认左滑、置顶、弹层和网格。 [入口源码](../lib/demos/Demo@聊天与站内信/聊天与站内信.dart) · [专项测试](../test/advanced_message_list_test.dart)
+
+消息变更通过定向 Dart 分析、3 项组件测试和 iOS Simulator Debug 构建。构建产物已在 iOS 27.2 模拟器启动到首页。
+
+联系人头像沿用原生工程的 10 色盘。姓名规范化后以 UTF-8 计算 FNV-1a，白色字形在浅色和深色主题保持一致，空姓名使用最后一色。不写入持久化。Dart VM 和 Chrome 分别通过 3 项联系人测试，覆盖中英文、组合 Emoji、数字、规范等价字符、带点 I、希腊词尾 Sigma、空名称和点按行为，定向 Dart 分析通过。
+
+「横纵刷新与加载组合」的动画插件默认折叠，标题显示当前样式。展开可选择原有 7 种动效，两个轴的刷新和追加共用样式，并分别管理请求和条目。选择保留在本次页面，页面释放时取消对应控制器与客户端。6 项相关测试通过，覆盖展开与折叠、Lottie 在两个轴上的反馈、拖动触发以及十语和手机窗口。[Demo](../lib/demos/Demo@横纵刷新与加载组合/横纵刷新与加载组合.dart)
+
+「首页联动子页面」保留顶部标签、左栏与右侧活动卡片，左栏以主题主色和对应前景色区分选中项，活动文字按可用宽度换行。「联动分类菜单」保留三种布局宽度、滚动定位和空分类回调，目录和搜索行统一隐藏其副标题，控制器搜索标签与页内说明继续使用。左右列表采用语义配色，图标让出文字空间。选择与本地读写沿用既有流程。[首页联动子页面](../lib/demos/Demo@首页联动子页面/SwitchSubPagesDemo.dart) · [联动分类菜单](../lib/demos/Demo@联动分类菜单/联动分类菜单.dart)
+
+联动专项和既有控件回归共 19 项通过，覆盖 320pt 窄屏、1.7 倍字号、浅色与深色对比和滚动联动。主入口 `lib/main.dart` 的 Flutter bundle 构建通过。
 
 ## 一、<span id="scope">范围与证据口径</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
@@ -109,8 +132,8 @@
 | 首页右按钮 | `PopupMenuButton`，`CupertinoIcons.ellipsis_circle`，尺寸 32；菜单位置 `under` | 是本轮调整；形态和条目顺序仍需按原生截图验收 |
 | 搜索入口 | 首页「更多」中的「搜索Demo」和「既有界面示例」共用 `_DemoSearchPage` | 默认搜索词为空。「搜索Demo」显示历史或空态，「既有界面示例」显示其可浏览的条目 |
 | 搜索范围 | 译后标题、原始标题、组名、tags、源码路径的本地大小写无关包含匹配 | 搜索全部随包注册项，不受首页最近使用筛选限制；没有服务端检索 API |
-| 匹配高亮 | 结果标题、分组名称中的每处字面匹配均以白字显示。有效白天主题用深黄色 `#927000`，黑夜用灰色 `#616161` | 删除或清空搜索词时随结果刷新。配色随有效主题更新，跟随系统沿用全局设置。高亮由当前页面查询生成，退出释放搜索控制器，沿用原搜索历史存储 |
-| 历史 | 输入提交或打开结果时写入；最近在前、去重、上限 20；可逐条删除或清空 | 空输入展示历史；历史不是搜索建议服务 |
+| 匹配高亮 | 结果采用目录行的标题和既有标签副标题。标题和标签中的字面匹配均以白字显示。有效白天主题用深黄色 `#927000`，黑夜用灰色 `#616161` | 分组名称仍用于检索。配色随有效主题更新，跟随系统沿用全局设置。高亮由当前页面查询生成，退出释放搜索控制器，沿用原搜索历史存储 |
+| 历史 | 输入提交或打开结果时写入；最近在前、去重、上限 20；逐行用带读屏名称的图标删除。清空需确认，左为清空、右为取消 | 空输入展示历史。确认后保存空列表，取消保留原历史 |
 | 搜索空态 | 无历史和无结果均使用公共空态；占满可用宽度，图标／标题／说明／操作共用水平中心轴；无结果可清空搜索，取消返回原首页 | 键盘挤压或内容超出高度时可滚动；重新加载当前仅请求目录排序，搜索列表仍是传入的本地注册项 |
 | 行内附加动作 | 源码位置弹窗、复制独立运行命令 | 小于 400 逻辑像素时，「更多」也提供置顶和取消置顶。行正文和右箭头保持可点 |
 
@@ -384,5 +407,14 @@ Dart 主入口和 Demo 定向分析无诊断，iOS arm64 模拟器构建通过�
 「功能实验室 → 网络与存储 → 双向网络通信」与独立运行共用 `WebSocketLabDemo`。iOS 固定显示并连接 `ws://192.168.1.15:8765`，握手成功且消息非空白时启用发送，通过同一连接写入消息与接收终端消息。连接状态、输入框、按钮与日志沿用宿主生效主题。初始消息为 `Jobs Flutter`，地址、正文、连接与日志均不写入磁盘，结束、失败或离页时清理会话。其他平台沿用可编辑的 `ws://localhost:18080/ws` 与本地回显。 [入口](../lib/demo_hub/data_parity_catalog.dart) · [实现](../lib/demos/Demo@双向网络通信/双向网络通信.dart) · [联调指引](../docs/功能实验室.md)
 
 Runner 已声明本地网络用途。客户端使用 Dart 原生 socket，沿用工程的 ATS 配置。定向分析无诊断，Runner plist 校验通过。Mac 回环上用同版本 `web_socket_channel` 验证了握手、中文双向收发和服务端断开。iOS 页面实触、真机局域网互发与系统权限弹窗待验。 [Runner 配置](../ios/Runner/Info.plist) · [Flutter 网络策略说明](https://docs.flutter.dev/release/breaking-changes/network-policy-ios-android)
+
+## 十七、<span id="avatar-auth-demo-20261128">头像与认证复用</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+| 入口 | 行为与状态 | 验收 |
+| --- | --- | --- |
+| 原生能力对齐 → 下拉头像为轮播图 | 导航栏下方是当前头像。点按从底部滑出[相册和照相菜单](../JobsByPubs/JobsMediaSourceSheetByPub/README.md)，取消红底白字并独立分组。相册可选图片或视频，照相使用系统相机。下拉限高并反馈一次，含视频关闭自动翻页，上推收起。播放器默认静音，右上角切换，下载、初始化、缓冲在中央显示旋转指示。媒体会话内保留，离页或切后台停止。 | [Demo](../lib/demos/Demo@头像历史/头像历史.dart)、[轮播组件](../JobsByPubs/JobsProfileInteractionsByPub/README.md)、[专项回归](../test/avatar_history_interaction_test.dart)。专项 3 项通过，iOS Simulator Debug 独立入口成功启动，实屏核对导航与头像。真机拍照、相册取图和声音待验。 |
+| 目录 → 双风格认证 | 两种卡片共享登录、注册、找回、行内验证、密码显示、聚焦清除和历史建议。Demo 账号与密码留在页面，保留本地验证码路径。 | UI 专项 79 项通过。实体设备音画与触感待实测。 |
+
+[本地包](../JobsByPubs/JobsProfileInteractionsByPub/README.md)
 
 <a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

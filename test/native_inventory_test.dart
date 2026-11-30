@@ -39,7 +39,13 @@ void main() {
         File('docs/native_feature_inventory.json').readAsStringSync(),
       ) as Map<String, dynamic>;
       final entries = inventory['entries'] as List;
-      expect(entries.length, greaterThanOrEqualTo(385));
+      expect(entries.length, greaterThanOrEqualTo(384));
+      expect(
+        entries.cast<Map<String, dynamic>>().any(
+          (row) => row['entry'] == 'JobsSwiftRefresherBy非正式协议闭包化DemoVC',
+        ),
+        isFalse,
+      );
       for (final row in entries.cast<Map<String, dynamic>>()) {
         final targets = (row['flutter_ids'] as List).cast<String>();
         expect(

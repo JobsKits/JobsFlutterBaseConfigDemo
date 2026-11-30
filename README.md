@@ -620,6 +620,7 @@ flutter run --dart-define=JOBS_APP_HOST=get
 - [四库功能与 UI 蒸馏盘点](./项目相关报告/四库功能与UI蒸馏盘点.md)：18 个新增入口、公共交互几何包、播放器诊断恢复、来源依赖与取舍；每项记录默认值、持久化、生命周期及验证边界。
 - [App 骨架资产对照与补齐清单](./项目相关报告/App骨架对照与补齐清单.md)：OC 两工程／Swift UIKit／SwiftUI 与 Flutter 的入口、行为、默认值、持久化、实现差异及验证边界；SwiftUI按增量范围盘点，每次修改 App 同步维护。
 - [原生功能逐项对照](./docs/原生功能对照.md)：OC／Swift 首页真实清单与移植范围，不能把目录接入当成全部功能已达成 1:1。
+- 「原生能力对齐」包含[联系人字母索引](./JobsByPubs/JobsContactIndexByPub/README.md)、[下拉头像为轮播图](./JobsByPubs/JobsProfileInteractionsByPub/README.md)和[消息](./JobsByPubs/JobsAdvancedListByPub/README.md)。头像点按使用[相册与照相底部菜单](./JobsByPubs/JobsMediaSourceSheetByPub/README.md)。
 - [机器可读原生清单](./docs/native_feature_inventory.json)：保留来源路径、入口和分组。
 
 ```shell
@@ -629,6 +630,7 @@ flutter run -t lib/demos/Demo@异形按钮/异形按钮.dart
 flutter run -t 'lib/demos/Demo@GetX/collection_demo.dart'
 flutter test
 flutter build ios --simulator --debug
+flutter build apk --debug
 ```
 
 [**VS Code**](https://code.visualstudio.com/) 直接打开 `lib/demos/` 下的实际实现源码，文件头注给出 `flutter run -t` 命令，选择“运行当前 Demo 文件”即可调试。首页每行“更多”的源码定位与复制运行命令指向同一实际文件；已删除175个纯转发 `入口.dart`，46个带实现的入口按功能命名，175个 `源码/` 中间目录的内容已上移。`lib/demos` 是应用唯一的 Demo 源码目录，实际入口、专属辅助代码与资源放在各自的 `Demo@名字/` 中。通用辅助库位于 `lib/utils` 及相应本地包。从首页进入和独立运行同一个 Demo 时使用同一个页面 Widget。独立调试使用自己的 `-t` 目标，主应用从 `lib/main.dart` 统一启动；公共主题入口与十语设置保持响应式，代码名、教学数据和控制台输出保留教学含义。

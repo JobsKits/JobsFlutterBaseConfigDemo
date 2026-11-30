@@ -20,6 +20,7 @@
 - [八、唯一主应用入口与配套源码归位](#single-app-main-20261121)
 - [九、主题列表与 Demo 目录命名](#demo-collections-20261121)
 - [十、启动能力的运行时迁移](#runtime-capabilities-20261122)
+- [十一、依赖兼容与回归](#demo-dependency-compatibility-20261127)
 
 </details>
 <!-- jobs-toc:end -->
@@ -237,5 +238,18 @@ Android Debug APK 在 API 37 模拟器完成冷启动，读取设备沙箱确认
 - 主工程 731 项和 Foundation 25 项测试通过，另有两个既有截图用例跳过。注册回归打开全部 422 个入口。启动专项拦截真实系统通道请求，逐项对照原白底六参数。系统栏路由测试验证合成参数及返回恢复。
 - Android API 37、应用 target SDK 36，在 Pixel 模拟器三键导航下安装 APK 实测。真实状态栏和导航条白底都采得 `#FFFFFF`，黑底都采得 `#0F1115`，返回首页恢复明亮系统栏。加载提示实测显示 65% 进度，常亮实测写入和退出清除 Android 窗口标志。三键方案的底色由应用铺设，分隔线和图标由系统支持情况决定。[Flutter 系统栏 API](https://api.flutter.dev/flutter/services/SystemChrome/setSystemUIOverlayStyle.html)
 - 可运行成品在 `build/app/outputs/flutter-apk/app-debug.apk`、`build/demo-hub-runtime-web/` 和 `build/demo-system-bars-web/`。独立 Web 包复制改名后，从无关工作目录启动并在 Chrome 实点切换黑底。iOS 实屏待验。
+
+## 十一、<span id="demo-dependency-compatibility-20261127">依赖兼容与回归</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+2026-11-27，按 [Actions #9 的分析日志](https://github.com/JobsKits/JobsFlutterBaseConfigDemo/actions/runs/46007834610/job/140535402142) 核对目录与独立源码使用的依赖接口。
+
+| 资产 | 入口与依赖适配 | 默认值、持久化与生命周期 |
+| --- | --- | --- |
+| 文档与动画导入 | [Lottie](../lib/demos/Demo@Lottie动画/Lottie动画.dart)、[Markdown](../lib/demos/Demo@Markdown文档/Markdown文档.dart)和 [PDF](../lib/demos/Demo@PDF文档浏览/PDF文档浏览.dart)使用 FilePicker 单选并读取文件字节。扩展名依次为 `json`、`md/markdown/txt` 和 `pdf`。 | Lottie 默认显示样例。Markdown 默认显示样例或上次保存内容，仍由原保存动作写入。PDF 初始无文档。用户取消选择时保留当前内容。 |
+| 滤镜图片导出 | [相册与照片滤镜](../lib/demos/Demo@相册与照片滤镜/相册与照片滤镜.dart)将渲染结果以 `image/png` 交给 FilePicker 的保存入口。 | 初始无照片。默认文件名 `Jobs-filter.png`，导出位置由平台保存入口决定。 |
+| Riverpod 状态管理 | [计数与主题 Demo](../lib/demos/Demo@Riverpod/Demo@Riverpod状态管理/Riverpod.dart)通过 Riverpod 3.x 公开的 `legacy.dart` 导入 `StateNotifier` 及其 Provider。 | 计数从 0 开始，示例初始为浅色。状态归所属 ProviderScope，无持久化。 |
+| 设备预览与加载提示 | [设备尺寸预览容器](../lib/demos/Demo@设备尺寸预览容器/DevicePreviewAppDemo.dart)保留 DevicePreview 1.3.1 的页内工具栏。[加载提示](../lib/demos/Demo@加载提示/loading_feedback_demo.dart)保留 EasyLoading 3.0.5 的宿主提示层接管与恢复。 | 预览工具栏在示例内启用，偏好由库持久化。加载提示沿用本节前述主题、关闭方式和退出恢复。 |
+
+隔离检出使用 Flutter 3.50.1 与 Dart 3.14.0，严格锁文件解析通过，CI 的 21 个分析目标、772 项回归用例和 Web Release 构建均通过，2 项既有截图用例跳过。各平台的真实文件选择与保存对话框、iOS 构建及远端运行待验。
 
 <a id="🔚" href="#前言">返回前言</a>

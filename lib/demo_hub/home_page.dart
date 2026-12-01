@@ -23,7 +23,7 @@ class _DemoHomeState extends State<DemoHome> {
   final menu = JobsSideMenuController();
   final scroll = ScrollController();
   final floating = HomeFloatingController();
-  final layout = HomeLayout()..collapsed.addAll(demoGroups);
+  final layout = HomeLayout();
   final List<String> recent = [];
   final List<String> history = [];
   final demos = hubDirectoryDemos;
@@ -32,6 +32,7 @@ class _DemoHomeState extends State<DemoHome> {
   bool pushMenu = true;
   bool moreOpen = false;
   bool showClock = true;
+  bool fuseAtEnd = false;
   bool homeActive = true;
   int loadGeneration = 0;
   int layoutRevision = 0;
@@ -71,13 +72,13 @@ class _DemoHomeState extends State<DemoHome> {
 
   void resetLayout() {
     layout.restore({});
-    layout.groups.addAll(demoGroups);
-    layout.collapsed.addAll(demoGroups);
+    restoreDemoDirectoryLayout(layout);
   }
 
   @override
   void initState() {
     super.initState();
+    restoreDemoDirectoryLayout(layout);
     unawaited(loadPreferences().then((_) => mounted ? reload() : null));
   }
 
@@ -110,14 +111,7 @@ class _DemoHomeState extends State<DemoHome> {
             ],
         });
       }
-      layout.groups.removeWhere((group) => !demoGroups.contains(group));
-      layout.collapsed.removeWhere(
-        (group) => group != '@pinned' && !demoGroups.contains(group),
-      );
-      if (layout.groups.isEmpty) {
-        layout.groups.addAll(demoGroups);
-        layout.collapsed.addAll(demoGroups);
-      }
+      restoreDemoDirectoryLayout(layout);
     });
   }
 
@@ -173,6 +167,7 @@ class _DemoHomeState extends State<DemoHome> {
     final navigator = Navigator.of(context);
     final route = widget.host.page(builder, name: routeName);
     menu.close();
+    closeMoreMenu();
     setState(() => homeActive = false);
     try {
       await navigator.push(route);
@@ -203,7 +198,7 @@ class _DemoHomeState extends State<DemoHome> {
   void searchDemos({bool browsePreviousUI = false}) => visit(
     (_) => _DemoSearchPage(
       demos: browsePreviousUI
-          ? demos.where((entry) => demoDirectoryGroup(entry) == null).toList()
+          ? demos.where(isPreviousUiExample).toList()
           : demos,
       browsePreviousUI: browsePreviousUI,
       history: history,
@@ -211,6 +206,57 @@ class _DemoHomeState extends State<DemoHome> {
       saveHistory: () => persist('history', history),
       onOpen: open,
     ),
+  );
+
+  void closeMoreMenu() {
+    if (moreOpen) setState(() => moreOpen = false);
+  }
+
+  Widget withMoreMenu(
+    Widget child,
+    List<String> groups,
+    bool anyExpanded,
+    JobsDemoSettings settings,
+  ) => Stack(
+    fit: StackFit.expand,
+    children: [
+      ExcludeSemantics(excluding: moreOpen, child: child),
+      if (moreOpen)
+        _HomeFunctionMenu(
+          dismiss: closeMoreMenu,
+          actions: [
+            (
+              icon: CupertinoIcons.search,
+              label: tr(context, '搜索Demo'),
+              onTap: () => searchDemos(),
+            ),
+            (
+              icon: anyExpanded
+                  ? CupertinoIcons.chevron_up
+                  : CupertinoIcons.chevron_down,
+              label: tr(context, anyExpanded ? '全部收缩' : '全部展开'),
+              onTap: filter == HubFilter.all
+                  ? () {
+                      setState(() {
+                        moreOpen = false;
+                        if (anyExpanded) {
+                          layout.collapsed.addAll(groups);
+                        } else {
+                          layout.collapsed.clear();
+                        }
+                      });
+                      saveLayout();
+                    }
+                  : null,
+            ),
+            (
+              icon: CupertinoIcons.gear_alt,
+              label: tr(context, '设置'),
+              onTap: () => showSettings(settings),
+            ),
+          ],
+        ),
+    ],
   );
 
   void pin(LegacyDemoEntry entry) {
@@ -237,8 +283,7 @@ class _DemoHomeState extends State<DemoHome> {
   List<LegacyDemoEntry> get visible => demos
       .where(
         (e) => switch (filter) {
-          HubFilter.all =>
-            demoDirectoryGroup(e) != null || layout.pinned.contains(e.id),
+          HubFilter.all => true,
           HubFilter.recent => recent.contains(e.id),
         },
       )
@@ -272,7 +317,7 @@ class _DemoHomeState extends State<DemoHome> {
     } else {
       if (pinned.isNotEmpty) grouped['@pinned'] = pinned;
       for (final id in ids.where((id) => !layout.pinned.contains(id))) {
-        grouped.putIfAbsent(demoDirectoryGroup(byId[id]!)!, () => []).add(id);
+        grouped.putIfAbsent(demoDirectoryGroup(byId[id]!), () => []).add(id);
       }
     }
     final groups = [
@@ -284,14 +329,14 @@ class _DemoHomeState extends State<DemoHome> {
       ],
     ];
     final anyExpanded = groups.any((key) => !layout.collapsed.contains(key));
-    return JobsSideMenu(
+    final home = JobsSideMenu(
       controller: menu,
       fullWidth: fullMenu,
       widthFactor: .5,
       presentation: pushMenu
           ? JobsSideMenuPresentation.push
           : JobsSideMenuPresentation.overlay,
-      enabled: homeActive,
+      enabled: homeActive && !moreOpen,
       menu: Material(
         color: colors.surface,
         child: SafeArea(
@@ -326,6 +371,11 @@ class _DemoHomeState extends State<DemoHome> {
                 onTap: () => showSettings(settings),
               ),
               ListTile(
+                leading: const Icon(Icons.widgets_outlined),
+                title: Text(tr(context, previousUiExamples)),
+                onTap: () => searchDemos(browsePreviousUI: true),
+              ),
+              ListTile(
                 leading: const Icon(Icons.play_circle_outline),
                 title: Text(tr(context, '开屏演示')),
                 onTap: () => visit(
@@ -339,354 +389,326 @@ class _DemoHomeState extends State<DemoHome> {
           ),
         ),
       ),
-      child: HomeFloatingControls(
-        controller: floating,
-        active: homeActive,
-        showClock: showClock,
-        onOpenClock: () => visit(
-          (_) => WorldClockPage(
-            onFormatChanged: (value) => unawaited(
-              widget.repository.savePreference('worldClock12Hour', value),
+      child: withMoreMenu(
+        HomeFloatingControls(
+          controller: floating,
+          active: homeActive,
+          navigationBarHeight: _homeToolbarHeight,
+          showClock: showClock,
+          onOpenClock: () => visit(
+            (_) => WorldClockPage(
+              onFormatChanged: (value) => unawaited(
+                widget.repository.savePreference('worldClock12Hour', value),
+              ),
             ),
           ),
-        ),
-        onClockVisibilityChanged: (value) {
-          setState(() => showClock = value);
-          setFlag('showClock', value);
-        },
-        onPress: () {
-          if (!scroll.hasClients) return;
-          scroll.animateTo(
-            scroll.offset > scroll.position.maxScrollExtent / 2
-                ? 0
-                : scroll.position.maxScrollExtent,
-            duration: const Duration(milliseconds: 320),
-            curve: Curves.easeOutCubic,
-          );
-        },
-        child: Scaffold(
-          key: const ValueKey('demo-home'),
-          backgroundColor: JobsDemoColors.homeBackground(context),
-          appBar: AppBar(
-            centerTitle: true,
-            systemOverlayStyle: systemBars,
-            backgroundColor: systemBars.statusBarColor,
-            leading: IconButton(
-              tooltip: tr(context, '打开菜单'),
-              onPressed: menu.toggle,
-              icon: const Icon(Icons.menu),
-            ),
-            title: Column(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  tr(context, '功能实验室'),
-                  style: const TextStyle(
-                    fontSize: 17,
-                    fontWeight: FontWeight.w600,
-                  ),
+          onClockVisibilityChanged: (value) {
+            setState(() => showClock = value);
+            setFlag('showClock', value);
+          },
+          onPress: () {
+            if (!scroll.hasClients) return;
+            fuseAtEnd = !fuseAtEnd;
+            unawaited(
+              scroll.animateTo(
+                fuseAtEnd ? scroll.position.maxScrollExtent : 0,
+                duration: const Duration(milliseconds: 320),
+                curve: Curves.easeOutCubic,
+              ),
+            );
+          },
+          child: Scaffold(
+            key: const ValueKey('demo-home'),
+            backgroundColor: JobsDemoColors.homeBackground(context),
+            appBar: AppBar(
+              centerTitle: true,
+              toolbarHeight: _homeToolbarHeight,
+              leadingWidth: 90,
+              systemOverlayStyle: systemBars,
+              backgroundColor: JobsDemoColors.homeBackground(context),
+              surfaceTintColor: Colors.transparent,
+              leading: AnimatedBuilder(
+                animation: menu,
+                builder: (context, _) => _HomeNavigationButton(
+                  tooltip: tr(context, '打开菜单'),
+                  icon: CupertinoIcons.list_bullet,
+                  onPressed: menu.toggle,
+                  expanded: menu.isOpen,
+                  isDrawer: true,
                 ),
-                Text(
-                  'JobsFlutterBaseConfigDemo',
-                  key: const ValueKey('home-project-source'),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontSize: 10,
-                    color: colors.onSurfaceVariant,
+              ),
+              title: const _HomeNavigationTitle(),
+              actions: [
+                Padding(
+                  padding: const EdgeInsetsDirectional.only(
+                    end: _homeMenuEndPadding,
+                  ),
+                  child: _HomeNavigationButton(
+                    buttonKey: const ValueKey('hub-menu'),
+                    tooltip: tr(context, '更多'),
+                    icon: moreOpen
+                        ? CupertinoIcons.ellipsis_circle_fill
+                        : CupertinoIcons.ellipsis_circle,
+                    onPressed: () => setState(() => moreOpen = !moreOpen),
+                    expanded: moreOpen,
                   ),
                 ),
               ],
             ),
-            actions: [
-              PopupMenuButton<String>(
-                key: const ValueKey('hub-menu'),
-                tooltip: tr(context, '更多'),
-                icon: Icon(
-                  moreOpen
-                      ? CupertinoIcons.ellipsis_circle_fill
-                      : CupertinoIcons.ellipsis_circle,
-                  size: 32,
-                ),
-                onOpened: () => setState(() => moreOpen = true),
-                onCanceled: () => setState(() => moreOpen = false),
-                position: PopupMenuPosition.under,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                onSelected: (action) {
-                  setState(() => moreOpen = false);
-                  if (action == 'search') searchDemos();
-                  if (action == 'previous-ui')
-                    searchDemos(browsePreviousUI: true);
-                  if (action == 'settings') showSettings(settings);
-                  if (action == 'collapse') {
-                    setState(() {
-                      if (anyExpanded) {
-                        layout.collapsed.addAll(groups);
-                      } else {
-                        layout.collapsed.clear();
-                      }
-                    });
-                    saveLayout();
-                  }
-                },
-                itemBuilder: (_) => [
-                  PopupMenuItem(
-                    value: 'search',
-                    child: Text(tr(context, '搜索Demo')),
-                  ),
-                  PopupMenuItem(
-                    value: 'previous-ui',
-                    child: Text(tr(context, previousUiExamples)),
-                  ),
-                  PopupMenuItem(
-                    value: 'collapse',
-                    enabled: filter == HubFilter.all,
-                    child: Text(tr(context, anyExpanded ? '全部收缩' : '全部展开')),
-                  ),
-                  PopupMenuItem(
-                    value: 'settings',
-                    child: Text(tr(context, '设置')),
+            body: SafeArea(
+              top: false,
+              child: Column(
+                children: [
+                  if (filter == HubFilter.recent)
+                    Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 20,
+                        vertical: 8,
+                      ),
+                      child: Row(
+                        children: [
+                          Text(tr(context, filterName(filter))),
+                          const Spacer(),
+                          Text('${entries.length}'),
+                        ],
+                      ),
+                    ),
+                  Expanded(
+                    child: entries.isEmpty
+                        ? JobsEmptyState(
+                            title: tr(context, '尚无浏览记录'),
+                            message: tr(context, '选择一个功能开始探索'),
+                            onReload: reload,
+                            action: FilledButton(
+                              onPressed: () =>
+                                  setState(() => filter = HubFilter.all),
+                              child: Text(tr(context, '全部功能')),
+                            ),
+                          )
+                        : JobsAdaptiveRefresh(
+                            historyKey: 'demo-hub.${filter.name}',
+                            onRefresh: reload,
+                            child: ReorderableListView.builder(
+                              key: const PageStorageKey('demo-list'),
+                              scrollController: scroll,
+                              padding: const EdgeInsets.fromLTRB(
+                                16,
+                                8,
+                                16,
+                                100,
+                              ),
+                              physics: const JobsRefreshScrollPhysics(
+                                parent: AlwaysScrollableScrollPhysics(),
+                              ),
+                              buildDefaultDragHandles: false,
+                              itemCount: groups.length,
+                              onReorderItem: (from, to) {
+                                if (to > from) to++;
+                                if (filter == HubFilter.recent ||
+                                    groups[from] == '@pinned') {
+                                  return;
+                                }
+                                final movable = groups
+                                    .where((g) => g != '@pinned')
+                                    .toList();
+                                final offset = pinned.isEmpty ? 0 : 1;
+                                setState(
+                                  () => layout.reorder(
+                                    movable,
+                                    layout.groups,
+                                    from - offset,
+                                    (to - offset).clamp(0, movable.length),
+                                  ),
+                                );
+                                saveLayout();
+                              },
+                              itemBuilder: (context, index) {
+                                final group = groups[index];
+                                final collapsed =
+                                    group != '@recent' &&
+                                    layout.collapsed.contains(group);
+                                final groupIds = grouped[group]!;
+                                return Padding(
+                                  key: ValueKey('group-$group'),
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 10,
+                                    vertical: 8,
+                                  ),
+                                  child: Material(
+                                    color: JobsDemoColors.homeGroupSurface(
+                                      context,
+                                    ),
+                                    borderRadius: BorderRadius.circular(14),
+                                    clipBehavior: Clip.antiAlias,
+                                    child: Column(
+                                      children: [
+                                        _HomeGroupHeader(
+                                          group: group,
+                                          index: index,
+                                          count: groupIds.length,
+                                          collapsed: collapsed,
+                                          onToggle: group == '@recent'
+                                              ? null
+                                              : () {
+                                                  setState(() {
+                                                    if (!layout.collapsed
+                                                        .remove(group)) {
+                                                      layout.collapsed.add(
+                                                        group,
+                                                      );
+                                                    }
+                                                  });
+                                                  saveLayout();
+                                                },
+                                        ),
+                                        AnimatedSwitcher(
+                                          duration: const Duration(
+                                            milliseconds: 350,
+                                          ),
+                                          switchInCurve: Curves.easeOutCubic,
+                                          switchOutCurve: Curves.easeInCubic,
+                                          transitionBuilder:
+                                              (child, animation) =>
+                                                  SizeTransition(
+                                                    sizeFactor: animation,
+                                                    alignment:
+                                                        Alignment.topCenter,
+                                                    child: FadeTransition(
+                                                      opacity: animation,
+                                                      child: child,
+                                                    ),
+                                                  ),
+                                          child: collapsed
+                                              ? const SizedBox.shrink()
+                                              : ReorderableListView.builder(
+                                                  padding:
+                                                      const EdgeInsets.symmetric(
+                                                        vertical: 10,
+                                                      ),
+                                                  shrinkWrap: true,
+                                                  primary: false,
+                                                  physics:
+                                                      const NeverScrollableScrollPhysics(),
+                                                  buildDefaultDragHandles:
+                                                      false,
+                                                  itemCount: groupIds.length,
+                                                  onReorderItem: (from, to) {
+                                                    if (filter ==
+                                                        HubFilter.recent) {
+                                                      return;
+                                                    }
+                                                    if (to > from) to++;
+                                                    setState(
+                                                      () => layout.reorder(
+                                                        groupIds,
+                                                        group == '@pinned'
+                                                            ? layout.pinned
+                                                            : filter ==
+                                                                  HubFilter
+                                                                      .recent
+                                                            ? recent
+                                                            : layout.entries,
+                                                        from,
+                                                        to,
+                                                      ),
+                                                    );
+                                                    saveLayout();
+                                                    if (filter ==
+                                                        HubFilter.recent) {
+                                                      persist('recent', recent);
+                                                    }
+                                                  },
+                                                  itemBuilder: (context, row) {
+                                                    final entry =
+                                                        byId[groupIds[row]]!;
+                                                    final section =
+                                                        group.startsWith('@')
+                                                        ? null
+                                                        : demoDirectorySection(
+                                                            entry,
+                                                          );
+                                                    final previous = row == 0
+                                                        ? null
+                                                        : demoDirectorySection(
+                                                            byId[groupIds[row -
+                                                                1]]!,
+                                                          );
+                                                    return Column(
+                                                      key: ValueKey(
+                                                        'entry-row-${entry.id}',
+                                                      ),
+                                                      crossAxisAlignment:
+                                                          CrossAxisAlignment
+                                                              .stretch,
+                                                      children: [
+                                                        if (section != null &&
+                                                            section != previous)
+                                                          Padding(
+                                                            padding:
+                                                                const EdgeInsets.symmetric(
+                                                                  horizontal:
+                                                                      16,
+                                                                  vertical: 6,
+                                                                ),
+                                                            child: Text(
+                                                              tr(
+                                                                context,
+                                                                section,
+                                                              ),
+                                                              style: _homeTextStyle(
+                                                                context,
+                                                                theme
+                                                                    .textTheme
+                                                                    .bodySmall
+                                                                    ?.copyWith(
+                                                                      fontSize:
+                                                                          13,
+                                                                      color: colors
+                                                                          .onSurfaceVariant,
+                                                                    ),
+                                                              ),
+                                                            ),
+                                                          ),
+                                                        entryTile(entry, row),
+                                                        if (row <
+                                                            groupIds.length - 1)
+                                                          Divider(
+                                                            height: 1,
+                                                            thickness: .5,
+                                                            indent: 58,
+                                                            endIndent: 8,
+                                                            color: colors
+                                                                .outlineVariant,
+                                                          ),
+                                                      ],
+                                                    );
+                                                  },
+                                                ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                );
+                              },
+                            ),
+                          ),
                   ),
                 ],
               ),
-            ],
-          ),
-          body: SafeArea(
-            top: false,
-            child: Column(
-              children: [
-                Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 20,
-                    vertical: 8,
-                  ),
-                  child: Row(
-                    children: [
-                      Text(tr(context, filterName(filter))),
-                      const Spacer(),
-                      Text('${entries.length}'),
-                    ],
-                  ),
-                ),
-                Expanded(
-                  child: entries.isEmpty
-                      ? JobsEmptyState(
-                          title: tr(context, '尚无浏览记录'),
-                          message: tr(context, '选择一个功能开始探索'),
-                          onReload: reload,
-                          action: FilledButton(
-                            onPressed: () =>
-                                setState(() => filter = HubFilter.all),
-                            child: Text(tr(context, '全部功能')),
-                          ),
-                        )
-                      : JobsAdaptiveRefresh(
-                          historyKey: 'demo-hub.${filter.name}',
-                          onRefresh: reload,
-                          child: ReorderableListView.builder(
-                            key: const PageStorageKey('demo-list'),
-                            scrollController: scroll,
-                            padding: const EdgeInsets.fromLTRB(16, 8, 16, 100),
-                            physics: const JobsRefreshScrollPhysics(
-                              parent: AlwaysScrollableScrollPhysics(),
-                            ),
-                            buildDefaultDragHandles: false,
-                            itemCount: groups.length,
-                            onReorderItem: (from, to) {
-                              if (to > from) to++;
-                              if (filter == HubFilter.recent ||
-                                  groups[from] == '@pinned')
-                                return;
-                              final movable = groups
-                                  .where((g) => g != '@pinned')
-                                  .toList();
-                              final offset = pinned.isEmpty ? 0 : 1;
-                              setState(
-                                () => layout.reorder(
-                                  movable,
-                                  layout.groups,
-                                  from - offset,
-                                  (to - offset).clamp(0, movable.length),
-                                ),
-                              );
-                              saveLayout();
-                            },
-                            itemBuilder: (context, index) {
-                              final group = groups[index];
-                              final collapsed =
-                                  group != '@recent' &&
-                                  layout.collapsed.contains(group);
-                              final groupIds = grouped[group]!;
-                              return Padding(
-                                key: ValueKey('group-$group'),
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 10,
-                                  vertical: 8,
-                                ),
-                                child: Material(
-                                  color: JobsDemoColors.homeGroupSurface(
-                                    context,
-                                  ),
-                                  borderRadius: BorderRadius.circular(14),
-                                  clipBehavior: Clip.antiAlias,
-                                  child: Column(
-                                    children: [
-                                      Row(
-                                        children: [
-                                          Expanded(
-                                            child: ListTile(
-                                              key: ValueKey(
-                                                'group-toggle-$group',
-                                              ),
-                                              minTileHeight: 64,
-                                              minVerticalPadding: 10,
-                                              contentPadding:
-                                                  const EdgeInsets.only(
-                                                    left: 16,
-                                                    right: 10,
-                                                  ),
-                                              title: Wrap(
-                                                spacing: 6,
-                                                crossAxisAlignment:
-                                                    WrapCrossAlignment.center,
-                                                children: [
-                                                  Text(
-                                                    tr(
-                                                      context,
-                                                      group == '@pinned'
-                                                          ? '置顶'
-                                                          : group == '@recent'
-                                                          ? '最近使用'
-                                                          : group,
-                                                    ),
-                                                  ),
-                                                  Text('(${groupIds.length})'),
-                                                ],
-                                              ),
-                                              titleTextStyle: theme
-                                                  .textTheme
-                                                  .titleMedium
-                                                  ?.copyWith(
-                                                    fontSize: 17,
-                                                    fontWeight: FontWeight.w500,
-                                                    color: colors.onSurface,
-                                                  ),
-                                              subtitle: Text(
-                                                '${groupIds.length} Demo · ${tr(context, collapsed ? '点击展开' : '已展开')}',
-                                              ),
-                                              subtitleTextStyle: theme
-                                                  .textTheme
-                                                  .bodySmall
-                                                  ?.copyWith(
-                                                    fontSize: 13,
-                                                    color:
-                                                        colors.onSurfaceVariant,
-                                                  ),
-                                              trailing: Icon(
-                                                group == '@recent'
-                                                    ? Icons.history
-                                                    : collapsed
-                                                    ? Icons.chevron_right
-                                                    : Icons.expand_more,
-                                                size: 16,
-                                                color: colors.onSurfaceVariant,
-                                              ),
-                                              onTap: () {
-                                                if (group == '@recent') return;
-                                                setState(() {
-                                                  if (!layout.collapsed.remove(
-                                                    group,
-                                                  ))
-                                                    layout.collapsed.add(group);
-                                                });
-                                                saveLayout();
-                                              },
-                                            ),
-                                          ),
-                                          if (!group.startsWith('@'))
-                                            ReorderableDragStartListener(
-                                              index: index,
-                                              child: Padding(
-                                                padding: const EdgeInsets.all(
-                                                  12,
-                                                ),
-                                                child: Tooltip(
-                                                  message: tr(context, '拖动排序'),
-                                                  child: const Icon(
-                                                    Icons.drag_handle,
-                                                  ),
-                                                ),
-                                              ),
-                                            ),
-                                        ],
-                                      ),
-                                      if (!collapsed)
-                                        ReorderableListView.builder(
-                                          padding: const EdgeInsets.symmetric(
-                                            vertical: 10,
-                                          ),
-                                          shrinkWrap: true,
-                                          primary: false,
-                                          physics:
-                                              const NeverScrollableScrollPhysics(),
-                                          buildDefaultDragHandles: false,
-                                          itemCount: groupIds.length,
-                                          onReorderItem: (from, to) {
-                                            if (filter == HubFilter.recent)
-                                              return;
-                                            if (to > from) to++;
-                                            setState(
-                                              () => layout.reorder(
-                                                groupIds,
-                                                group == '@pinned'
-                                                    ? layout.pinned
-                                                    : filter == HubFilter.recent
-                                                    ? recent
-                                                    : layout.entries,
-                                                from,
-                                                to,
-                                              ),
-                                            );
-                                            saveLayout();
-                                            if (filter == HubFilter.recent)
-                                              persist('recent', recent);
-                                          },
-                                          itemBuilder: (context, row) => Column(
-                                            key: ValueKey(
-                                              'entry-row-${groupIds[row]}',
-                                            ),
-                                            children: [
-                                              entryTile(
-                                                byId[groupIds[row]]!,
-                                                row,
-                                              ),
-                                              if (row < groupIds.length - 1)
-                                                Divider(
-                                                  height: 1,
-                                                  thickness: .5,
-                                                  indent: 16,
-                                                  endIndent: 16,
-                                                  color: colors.outlineVariant,
-                                                ),
-                                            ],
-                                          ),
-                                        ),
-                                    ],
-                                  ),
-                                ),
-                              );
-                            },
-                          ),
-                        ),
-                ),
-              ],
             ),
           ),
         ),
+        groups,
+        anyExpanded,
+        settings,
       ),
+    );
+    return PopScope(
+      canPop: !moreOpen,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) closeMoreMenu();
+      },
+      child: home,
     );
   }
 
@@ -702,17 +724,41 @@ class _DemoHomeState extends State<DemoHome> {
     final pinLabel = tr(context, pinned ? '取消置顶' : '置顶');
     final theme = Theme.of(context);
     final subtitle = _entrySubtitle(entry);
+    final swiftStyle = demoDirectoryGroup(entry) != flutterOnlyDemoGroup;
+    final glyph = _homeEntryGlyphs[entry.id];
+    final chevron = Icon(
+      CupertinoIcons.chevron_right,
+      size: 15,
+      color: theme.colorScheme.onSurfaceVariant,
+    );
     return ListTile(
       key: ValueKey('demo-${entry.id}'),
       contentPadding: const EdgeInsets.symmetric(horizontal: 16),
       minTileHeight: 56,
       minVerticalPadding: 8,
-      title: Text(tr(context, entry.title)),
-      titleTextStyle: theme.textTheme.titleMedium?.copyWith(
-        fontSize: 17,
-        color: theme.colorScheme.onSurface,
+      leading: glyph == null
+          ? null
+          : ExcludeSemantics(
+              child: SizedBox.square(
+                dimension: 30,
+                child: Center(
+                  child: glyph.build(size: 22, color: const Color(0xFF0098FF)),
+                ),
+              ),
+            ),
+      title: Text(
+        tr(context, demoDirectoryTitle(entry)),
+        maxLines: swiftStyle ? 1 : null,
+        overflow: swiftStyle ? TextOverflow.ellipsis : null,
       ),
-      subtitle: subtitle == null
+      titleTextStyle: _homeTextStyle(
+        context,
+        theme.textTheme.titleMedium?.copyWith(
+          fontSize: 17,
+          color: theme.colorScheme.onSurface,
+        ),
+      ),
+      subtitle: subtitle == null || swiftStyle
           ? null
           : Text(subtitle, maxLines: 1, overflow: TextOverflow.ellipsis),
       subtitleTextStyle: theme.textTheme.bodySmall?.copyWith(
@@ -720,68 +766,118 @@ class _DemoHomeState extends State<DemoHome> {
         color: theme.colorScheme.onSurfaceVariant,
       ),
       onTap: () => open(entry),
-      trailing: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          if (!compactActions)
-            IconButton(
-              tooltip: pinLabel,
-              icon: Icon(pinned ? Icons.push_pin : Icons.push_pin_outlined),
-              onPressed: () => pin(entry),
-            ),
-          PopupMenuButton<String>(
-            tooltip: tr(context, '更多'),
-            onSelected: (action) {
-              if (action == 'pin') pin(entry);
-              if (action == 'source')
-                showDialog<void>(
-                  context: context,
-                  builder: (_) => AlertDialog(
-                    title: Text(tr(context, '源码位置')),
-                    content: SelectableText(entry.sourcePath),
-                    actions: [
-                      TextButton(
-                        onPressed: () => Navigator.pop(context),
-                        child: Text(tr(context, '取消')),
-                      ),
-                    ],
+      onLongPress: swiftStyle ? () => _showHomeEntryActions(entry) : null,
+      trailing: swiftStyle
+          ? (filter == HubFilter.recent
+                ? chevron
+                : ReorderableDelayedDragStartListener(
+                    index: index,
+                    child: chevron,
+                  ))
+          : Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (!compactActions)
+                  IconButton(
+                    tooltip: pinLabel,
+                    icon: Icon(
+                      pinned ? Icons.push_pin : Icons.push_pin_outlined,
+                    ),
+                    onPressed: () => pin(entry),
                   ),
-                );
-              if (action == 'run') {
-                Clipboard.setData(
-                  ClipboardData(text: 'flutter run -t "${entry.entryPath}"'),
-                );
-                ScaffoldMessenger.of(
-                  context,
-                ).showSnackBar(SnackBar(content: Text(tr(context, '复制运行命令'))));
-              }
-            },
-            itemBuilder: (_) => [
-              if (compactActions)
-                PopupMenuItem(value: 'pin', child: Text(pinLabel)),
-              PopupMenuItem(value: 'source', child: Text(tr(context, '源码位置'))),
-              PopupMenuItem(value: 'run', child: Text(tr(context, '复制运行命令'))),
-            ],
-          ),
-          if (filter != HubFilter.recent)
-            ReorderableDragStartListener(
-              index: index,
-              child: Tooltip(
-                message: tr(context, '拖动排序'),
-                child: const Padding(
-                  padding: EdgeInsets.all(8),
-                  child: Icon(Icons.drag_handle),
+                PopupMenuButton<String>(
+                  tooltip: tr(context, '更多'),
+                  onSelected: (action) => _handleHomeEntryAction(entry, action),
+                  itemBuilder: (_) => [
+                    if (compactActions)
+                      PopupMenuItem(value: 'pin', child: Text(pinLabel)),
+                    PopupMenuItem(
+                      value: 'source',
+                      child: Text(tr(context, '源码位置')),
+                    ),
+                    PopupMenuItem(
+                      value: 'run',
+                      child: Text(tr(context, '复制运行命令')),
+                    ),
+                  ],
                 ),
-              ),
+                if (filter != HubFilter.recent)
+                  ReorderableDragStartListener(
+                    index: index,
+                    child: Tooltip(
+                      message: tr(context, '拖动排序'),
+                      child: const Padding(
+                        padding: EdgeInsets.all(8),
+                        child: Icon(Icons.drag_handle),
+                      ),
+                    ),
+                  ),
+                chevron,
+              ],
             ),
-          Icon(
-            Icons.chevron_right,
-            size: 16,
-            color: Theme.of(context).colorScheme.onSurfaceVariant,
-          ),
-        ],
+    );
+  }
+
+  Future<void> _showHomeEntryActions(LegacyDemoEntry entry) async {
+    final action = await showModalBottomSheet<String>(
+      context: context,
+      builder: (context) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ListTile(
+              leading: const Icon(Icons.push_pin_outlined),
+              title: Text(
+                tr(context, layout.pinned.contains(entry.id) ? '取消置顶' : '置顶'),
+              ),
+              onTap: () => Navigator.pop(context, 'pin'),
+            ),
+            ListTile(
+              leading: const Icon(Icons.code),
+              title: Text(tr(context, '源码位置')),
+              onTap: () => Navigator.pop(context, 'source'),
+            ),
+            ListTile(
+              leading: const Icon(Icons.copy),
+              title: Text(tr(context, '复制运行命令')),
+              onTap: () => Navigator.pop(context, 'run'),
+            ),
+          ],
+        ),
       ),
     );
+    if (!mounted) return;
+    _handleHomeEntryAction(entry, action);
+  }
+
+  void _handleHomeEntryAction(LegacyDemoEntry entry, String? action) {
+    if (action == 'pin') pin(entry);
+    if (action == 'source') {
+      unawaited(
+        showDialog<void>(
+          context: context,
+          builder: (context) => AlertDialog(
+            title: Text(tr(context, '源码位置')),
+            content: SelectableText(entry.sourcePath),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(context),
+                child: Text(tr(context, '取消')),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
+    if (action == 'run') {
+      unawaited(
+        Clipboard.setData(
+          ClipboardData(text: 'flutter run -t "${entry.entryPath}"'),
+        ),
+      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(tr(context, '复制运行命令'))));
+    }
   }
 
   void showSettings(JobsDemoSettings settings) => visit(
@@ -934,8 +1030,10 @@ class _DemoSearchPageState extends State<_DemoSearchPage> {
         .where(
           (entry) => [entry, ...?demoCollections[entry.id]?.members].any(
             (item) =>
-                '${tr(context, item.title)} ${item.title} ${item.group} '
-                        '${tr(context, demoDirectoryGroup(entry) ?? previousUiExamples)} '
+                '${tr(context, demoDirectoryTitle(item))} ${demoDirectoryTitle(item)} '
+                        '${tr(context, item.title)} ${item.title} ${item.group} '
+                        '${demoDirectorySwiftID(item) ?? ''} '
+                        '${tr(context, demoDirectoryGroup(entry))} '
                         '${item.tags.join(' ')} ${item.sourcePath}'
                     .toLowerCase()
                     .contains(query),
@@ -1038,7 +1136,7 @@ class _DemoSearchPageState extends State<_DemoSearchPage> {
                     title: Text.rich(
                       jobsSearchHighlight(
                         context,
-                        tr(context, entry.title),
+                        tr(context, demoDirectoryTitle(entry)),
                         query,
                       ),
                     ),

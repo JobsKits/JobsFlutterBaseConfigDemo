@@ -38,7 +38,7 @@ void main() {
 
       await tester.tap(find.byKey(const ValueKey('hub-menu')));
       await finishRoute(tester);
-      await tester.tap(find.text(strings.text('设置')).last);
+      await tester.tap(find.text(strings.text('设置')).hitTestable());
       await finishRoute(tester);
 
       final routeList = find.byKey(const ValueKey('hub-settings-list'));

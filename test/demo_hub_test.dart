@@ -46,9 +46,41 @@ void main() {
       isFalse,
     );
     expect(find.byKey(const ValueKey('hub-search')), findsNothing);
-    await tester.tap(find.byKey(const ValueKey('hub-menu')));
+    expect(find.byKey(const ValueKey('home-jobs-icon')), findsOneWidget);
+    final more = find.byKey(const ValueKey('hub-menu'));
+    await tester.tap(more);
     await settle(tester);
-    await tester.tap(find.text('搜索Demo'));
+    final panel = find.byKey(const ValueKey('hub-function-panel'));
+    expect(
+      tester.getRect(panel).right,
+      closeTo(tester.getRect(more).right, .01),
+    );
+    expect(
+      tester.getRect(panel).top,
+      closeTo(tester.getRect(more).bottom + 4, .01),
+    );
+    for (final key in ['floating-clock', 'floating-press', 'floating-spin']) {
+      expect(find.byKey(ValueKey(key)), findsOneWidget);
+    }
+    expect(
+      find.descendant(of: panel, matching: find.byType(InkWell)),
+      findsNWidgets(3),
+    );
+    final semantics = tester.ensureSemantics();
+    try {
+      await tester.pump();
+      for (final title in ['搜索 Demo', '全部收缩', '设置']) {
+        expect(find.bySemanticsLabel(title), findsOneWidget);
+      }
+    } finally {
+      semantics.dispose();
+    }
+    await tester.binding.handlePopRoute();
+    await settle(tester);
+    expect(panel, findsNothing);
+    await tester.tap(more);
+    await settle(tester);
+    await tester.tap(find.text('搜索 Demo'));
     await settle(tester);
     await tester.enterText(
       find.byKey(const ValueKey('hub-search')),
@@ -75,7 +107,7 @@ void main() {
     await launch(tester, settings: settings);
     await tester.tap(find.byKey(const ValueKey('hub-menu')));
     await settle(tester);
-    await tester.tap(find.text('搜索Demo'));
+    await tester.tap(find.text('搜索 Demo'));
     await settle(tester);
 
     final field = find.byKey(const ValueKey('hub-search'));
@@ -132,12 +164,41 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('Swift Label 两个入口打开各自独立预览', (tester) async {
+    await launch(tester);
+    await tester.tap(find.byKey(const ValueKey('hub-menu')));
+    await settle(tester);
+    await tester.tap(find.text('搜索 Demo'));
+    await settle(tester);
+    final search = find.byKey(const ValueKey('hub-search'));
+    await tester.enterText(search, 'JobsLabelRotationDemoVC');
+    await settle(tester);
+    await tester.tap(find.widgetWithText(ListTile, 'UILabel 文字旋转'));
+    await settle(tester);
+    final rotated = tester.widget<RotatedBox>(
+      find.byKey(const ValueKey('label-rotation-preview')),
+    );
+    expect(rotated.quarterTurns, -1);
+    await tester.binding.handlePopRoute();
+    await settle(tester);
+    await tester.enterText(search, 'JobsBulletTextDemoVC');
+    await settle(tester);
+    await tester.tap(find.widgetWithText(ListTile, '带小圆点文本及对齐'));
+    await settle(tester);
+    expect(find.textContaining('Your deposit'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('功能组打开状态管理，既有界面示例仍可浏览', (tester) async {
     final settings = JobsDemoSettings(themeMode: ThemeMode.light);
     await launch(tester, settings: settings);
-    await tester.tap(find.byKey(const ValueKey('group-toggle-功能 Demo')));
+    await tester.tap(find.byKey(const ValueKey('hub-menu')));
     await settle(tester);
-    await tester.tap(find.byKey(const ValueKey('demo-state-management')));
+    await tester.tap(find.text('搜索 Demo'));
+    await settle(tester);
+    await tester.enterText(find.byKey(const ValueKey('hub-search')), '状态管理');
+    await settle(tester);
+    await tester.tap(find.widgetWithText(ListTile, '状态管理').first);
     await settle(tester);
     await tester.tap(find.byKey(const ValueKey('demo-theme-action')));
     await settle(tester);
@@ -148,13 +209,17 @@ void main() {
     await settle(tester);
     await tester.binding.handlePopRoute();
     await settle(tester);
+    await tester.binding.handlePopRoute();
+    await settle(tester);
     final home = find.byKey(const ValueKey('demo-home'));
     expect(Theme.of(tester.element(home)).brightness, Brightness.dark);
-    await tester.tap(find.byKey(const ValueKey('hub-menu')));
+    await tester.tap(find.byTooltip('打开菜单'));
     await settle(tester);
     await tester.tap(find.text('既有界面示例'));
     await settle(tester);
-    await tester.tap(find.widgetWithText(ListTile, '侧滑菜单'));
+    await tester.enterText(find.byKey(const ValueKey('hub-search')), '侧滑菜单');
+    await settle(tester);
+    await tester.tap(find.widgetWithText(ListTile, '侧滑菜单').first);
     await settle(tester);
     expect(find.text('菜单宽度'), findsOneWidget);
     expect(tester.takeException(), isNull);
@@ -177,7 +242,10 @@ void main() {
     await settle(tester);
     final child = find.byKey(const ValueKey('collection-$firstChild'));
     expect(find.byKey(list), findsOneWidget);
-    expect(find.descendant(of: child, matching: find.text('1')), findsOneWidget);
+    expect(
+      find.descendant(of: child, matching: find.text('1')),
+      findsOneWidget,
+    );
     await tester.tap(child);
     await settle(tester);
     expect(find.byKey(list), findsNothing);
@@ -195,7 +263,7 @@ void main() {
 
     await tester.tap(find.byKey(const ValueKey('hub-menu')));
     await settle(tester);
-    await tester.tap(find.text('搜索Demo'));
+    await tester.tap(find.text('搜索 Demo'));
     await settle(tester);
     await tester.enterText(
       find.byKey(const ValueKey('hub-search')),
@@ -212,8 +280,9 @@ void main() {
     expect(find.text('JobsFlutterBaseConfigDemo'), findsOneWidget);
     final clock = find.byKey(const ValueKey('floating-clock'));
     final position = tester.getTopLeft(clock);
-    final lastGroup = find.byKey(const ValueKey('group-功能 Demo'));
-    expect(position.dy, greaterThan(tester.getBottomLeft(lastGroup).dy));
+    final firstGroup = find.byKey(const ValueKey('group-微应用与容器技术学习'));
+    expect(position.dx, 15);
+    expect(position.dy, lessThanOrEqualTo(tester.getTopLeft(firstGroup).dy));
     await tester.tap(clock);
     await settle(tester);
     expect(find.byKey(const ValueKey('world-clock-page')), findsOneWidget);
@@ -232,6 +301,9 @@ void main() {
   });
 
   testWidgets('窄屏目录、置顶和最近使用都能进入 Demo', (tester) async {
+    SharedPreferences.setMockInitialValues({
+      'hub.layout.groups': ['Flutter 专属 Demo'],
+    });
     tester.view.devicePixelRatio = 1;
     tester.view.physicalSize = const Size(320, 700);
     addTearDown(tester.view.resetDevicePixelRatio);
@@ -257,12 +329,10 @@ void main() {
       expect(destination, findsNothing);
     }
 
-    await tester.tap(find.byKey(const ValueKey('group-toggle-Flutter 原生控件')));
-    await settle(tester);
     await openAndReturn(row);
     expect(pinned, findsNothing);
     await openAndReturn(
-      find.descendant(of: row, matching: find.byIcon(Icons.chevron_right)),
+      find.descendant(of: row, matching: find.byType(Icon)).last,
     );
     await tester.tap(
       find.descendant(of: row, matching: find.byType(PopupMenuButton<String>)),
@@ -292,7 +362,7 @@ void main() {
     await launch(tester);
     await tester.tap(find.byKey(const ValueKey('hub-menu')));
     await settle(tester);
-    await tester.tap(find.text('搜索Demo'));
+    await tester.tap(find.text('搜索 Demo'));
     await settle(tester);
 
     void expectCentered(String title) {
@@ -344,7 +414,7 @@ void main() {
     await launch(tester);
     await tester.tap(find.byKey(const ValueKey('hub-menu')));
     await settle(tester);
-    await tester.tap(find.text('搜索Demo'));
+    await tester.tap(find.text('搜索 Demo'));
     await settle(tester);
 
     final delete = find.descendant(
@@ -386,7 +456,7 @@ void main() {
     expect(find.byKey(const ValueKey('hub-search')), findsNothing);
     await tester.tap(find.byKey(const ValueKey('hub-menu')));
     await settle(tester);
-    await tester.tap(find.text('搜索Demo'));
+    await tester.tap(find.text('搜索 Demo'));
     await settle(tester);
     await tester.enterText(
       find.byKey(const ValueKey('hub-search')),
@@ -401,7 +471,7 @@ void main() {
     await settle(tester);
     await tester.tap(find.byKey(const ValueKey('hub-menu')));
     await settle(tester);
-    await tester.tap(find.text('设置').last);
+    await tester.tap(find.text('设置').hitTestable());
     await settle(tester);
     await tester.scrollUntilVisible(
       find.widgetWithText(SwitchListTile, '侧滑菜单'),
@@ -460,7 +530,7 @@ void main() {
           .descendant(of: list, matching: find.byType(Scrollable))
           .first;
       final position = tester.state<ScrollableState>(scrollable).position;
-      final header = find.byKey(const ValueKey('group-toggle-Flutter 原生控件'));
+      final header = find.byKey(const ValueKey('group-toggle-微应用与容器技术学习'));
       final originalTop = tester.getTopLeft(header).dy;
       final drag = await tester.startGesture(
         tester.getTopLeft(list) + const Offset(100, 160),
@@ -489,7 +559,7 @@ void main() {
     Future<void> openCalendar() async {
       await tester.tap(find.byKey(const ValueKey('hub-menu')));
       await settle(tester);
-      await tester.tap(find.text('搜索Demo'));
+      await tester.tap(find.text('搜索 Demo'));
       await settle(tester);
       await tester.enterText(
         find.byKey(const ValueKey('hub-search')),
@@ -516,12 +586,7 @@ void main() {
     await tester.tap(find.widgetWithText(ListTile, '最近使用'));
     await settle(tester);
     expect(find.text('日历选择'), findsOneWidget);
-    await tester.tap(
-      find.descendant(
-        of: find.byKey(const ValueKey('demo-calendar')),
-        matching: find.byType(PopupMenuButton<String>),
-      ),
-    );
+    await tester.longPress(find.byKey(const ValueKey('demo-calendar')));
     await settle(tester);
     expect(find.text('收藏'), findsNothing);
     expect(find.text('源码位置'), findsOneWidget);
@@ -532,20 +597,10 @@ void main() {
 
   testWidgets('置顶进入独立顶部组，取消置顶返回原组且搜索不暴露悬浮层', (tester) async {
     await launch(tester);
-    await tester.tap(find.byKey(const ValueKey('group-toggle-Flutter 原生控件')));
+    const key = ValueKey('demo-parity-micro-bridge');
+    await tester.longPress(find.byKey(key));
     await settle(tester);
-    final initial = tester.widget<ListTile>(
-      find
-          .byWidgetPredicate(
-            (widget) =>
-                widget is ListTile &&
-                widget.key is ValueKey<String> &&
-                (widget.key! as ValueKey<String>).value.startsWith('demo-'),
-          )
-          .first,
-    );
-    final key = initial.key!;
-    await tester.tap(find.byTooltip('置顶').first);
+    await tester.tap(find.text('置顶').last);
     await settle(tester);
     expect(find.byKey(const ValueKey('group-@pinned')), findsOneWidget);
     expect(
@@ -559,7 +614,7 @@ void main() {
     expect(prefs.getStringList('hub.layout.pinned'), isNotEmpty);
     await tester.tap(find.byKey(const ValueKey('hub-menu')));
     await settle(tester);
-    await tester.tap(find.text('搜索Demo'));
+    await tester.tap(find.text('搜索 Demo'));
     await settle(tester);
     expect(
       tester
@@ -571,17 +626,22 @@ void main() {
     );
     await tester.binding.handlePopRoute();
     await settle(tester);
-    await tester.tap(find.byTooltip('取消置顶').first);
+    await tester.longPress(find.byKey(key));
+    await settle(tester);
+    await tester.tap(find.text('取消置顶').last);
     await settle(tester);
     expect(find.byKey(const ValueKey('group-@pinned')), findsNothing);
     expect(find.byKey(key), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('组头仅保留拖动柄，拖动保留落点，关闭记忆后重启恢复', (tester) async {
+  testWidgets('长按组头拖动保留落点，关闭记忆后重启恢复', (tester) async {
+    SharedPreferences.setMockInitialValues({
+      'hub.layout.groups': ['微应用与容器技术学习', '数据库'],
+      'hub.layout.collapsed': ['微应用与容器技术学习', '数据库'],
+    });
     await launch(tester);
-    final list = find.byKey(const PageStorageKey('demo-list'));
-    final firstGroup = find.byKey(const ValueKey('group-Flutter 原生控件'));
+    final firstGroup = find.byKey(const ValueKey('group-微应用与容器技术学习'));
     expect(
       find.descendant(
         of: firstGroup,
@@ -592,18 +652,18 @@ void main() {
     expect(
       find.descendant(
         of: firstGroup,
-        matching: find.byType(ReorderableDragStartListener),
+        matching: find.byType(ReorderableDelayedDragStartListener),
       ),
       findsOneWidget,
     );
-    final handles = find.descendant(
-      of: list,
-      matching: find.byType(ReorderableDragStartListener),
+    final first = tester.getCenter(
+      find.byKey(const ValueKey('group-reorder-微应用与容器技术学习')),
     );
-    final first = tester.getCenter(handles.at(0));
-    final second = tester.getCenter(handles.at(1));
+    final second = tester.getCenter(
+      find.byKey(const ValueKey('group-reorder-数据库')),
+    );
     final drag = await tester.startGesture(first);
-    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 600));
     await drag.moveBy(const Offset(0, 12));
     await tester.pump(const Duration(milliseconds: 100));
     await drag.moveTo(second + const Offset(0, 65));
@@ -615,7 +675,7 @@ void main() {
     expect(saved, isNotEmpty);
     await tester.tap(find.byKey(const ValueKey('hub-menu')));
     await settle(tester);
-    await tester.tap(find.text('设置').last);
+    await tester.tap(find.text('设置').hitTestable());
     await settle(tester);
     await tester.scrollUntilVisible(
       find.widgetWithText(SwitchListTile, '记住列表布局'),
@@ -638,7 +698,7 @@ void main() {
     await tester.pumpWidget(const SizedBox());
     await launch(tester);
     expect(find.byTooltip('置顶'), findsNothing);
-    expect(find.byKey(const ValueKey('group-Flutter 原生控件')), findsOneWidget);
+    expect(find.byKey(const ValueKey('group-微应用与容器技术学习')), findsOneWidget);
     expect(prefs.getBool('hub.rememberLayout'), isFalse);
     expect(tester.takeException(), isNull);
   });

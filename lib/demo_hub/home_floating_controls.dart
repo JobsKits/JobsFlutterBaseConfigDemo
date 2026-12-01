@@ -24,6 +24,7 @@ class HomeFloatingControls extends StatefulWidget {
     this.onPress,
     this.onOpenDebug,
     this.onOpenClock,
+    this.navigationBarHeight,
   });
 
   final Widget child;
@@ -34,6 +35,7 @@ class HomeFloatingControls extends StatefulWidget {
   final VoidCallback? onPress;
   final VoidCallback? onOpenDebug;
   final VoidCallback? onOpenClock;
+  final double? navigationBarHeight;
 
   @override
   State<HomeFloatingControls> createState() => _HomeFloatingControlsState();
@@ -256,7 +258,7 @@ class _HomeFloatingControlsState extends State<HomeFloatingControls>
     );
     final painter = TextPainter(
       // 预留完整时分秒，避免每秒数字变化牵动控件边界。
-      text: TextSpan(text: '${text('当前时间')}\n88:88:88', style: style),
+      text: clockText('88:88:88', style),
       textAlign: TextAlign.center,
       textDirection: Directionality.of(context),
       textScaler: MediaQuery.textScalerOf(context),
@@ -275,6 +277,17 @@ class _HomeFloatingControlsState extends State<HomeFloatingControls>
     painter.dispose();
     return (size: Size(width, height), padding: padding);
   }
+
+  TextSpan clockText(String clock, TextStyle style) => TextSpan(
+    style: style,
+    children: [
+      TextSpan(
+        text: '${text('当前时间')}\n',
+        style: const TextStyle(fontSize: 16, fontWeight: FontWeight.normal),
+      ),
+      TextSpan(text: clock),
+    ],
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -295,9 +308,9 @@ class _HomeFloatingControlsState extends State<HomeFloatingControls>
               builder: (context, bounds) {
                 final insets = MediaQuery.paddingOf(context);
                 final area = Rect.fromLTRB(
-                  8,
+                  insets.left + 8,
                   insets.top + 8,
-                  math.max(8, bounds.maxWidth - 8),
+                  math.max(insets.left + 8, bounds.maxWidth - insets.right - 8),
                   math.max(
                     insets.top + 8,
                     bounds.maxHeight - insets.bottom - 8,
@@ -318,17 +331,24 @@ class _HomeFloatingControlsState extends State<HomeFloatingControls>
                       fontFeatures: const [FontFeature.tabularFigures()],
                     );
                 final clockGeometry = clockLayout(clockArea, clockStyle);
+                final navigationBarHeight = widget.navigationBarHeight;
                 return Stack(
                   children: [
                     _Dockable(
                       key: const ValueKey('floating-clock-position'),
                       area: clockArea,
                       size: clockGeometry.size,
-                      initial: Offset(
-                        clockArea.center.dx - clockGeometry.size.width / 2,
-                        clockArea.bottom -
-                            math.max(86, clockGeometry.size.height),
-                      ),
+                      initial: navigationBarHeight != null
+                          ? Offset(
+                              insets.left + 15,
+                              clockArea.top + navigationBarHeight,
+                            )
+                          : Offset(
+                              clockArea.center.dx -
+                                  clockGeometry.size.width / 2,
+                              clockArea.bottom -
+                                  math.max(86, clockGeometry.size.height),
+                            ),
                       keepDockedOnResize: true,
                       longPressToDrag: true,
                       onTap: widget.onOpenClock,
@@ -345,13 +365,12 @@ class _HomeFloatingControlsState extends State<HomeFloatingControls>
                             primary: false,
                             physics: const ClampingScrollPhysics(),
                             padding: clockGeometry.padding,
-                            child: Text(
-                              '${text('当前时间')}\n$clock',
+                            child: Text.rich(
+                              clockText(clock, clockStyle),
                               key: const ValueKey('floating-clock-text'),
                               textAlign: TextAlign.center,
                               textHeightBehavior: DefaultTextStyle.of(context)
                                   .textHeightBehavior,
-                              style: clockStyle,
                             ),
                           ),
                         ),
@@ -361,7 +380,7 @@ class _HomeFloatingControlsState extends State<HomeFloatingControls>
                       key: const ValueKey('floating-press-position'),
                       area: area,
                       size: const Size(50, 50),
-                      initial: Offset(15, area.bottom - 86),
+                      initial: Offset(insets.left + 15, area.bottom - 50),
                       child: _FloatingAction(
                         label: text('按'),
                         onTap: () => unawaited(press()),
@@ -377,7 +396,11 @@ class _HomeFloatingControlsState extends State<HomeFloatingControls>
                             child: Material(
                               key: const ValueKey('floating-press'),
                               shape: const CircleBorder(),
-                              color: JobsDemoColors.holdControl(context),
+                              color:
+                                  Theme.of(context).brightness ==
+                                      Brightness.dark
+                                  ? const Color(0xFFAA18BC)
+                                  : const Color(0xFFDD11E8),
                               child: Stack(
                                 fit: StackFit.expand,
                                 children: [
@@ -386,8 +409,7 @@ class _HomeFloatingControlsState extends State<HomeFloatingControls>
                                       text('按'),
                                       style: const TextStyle(
                                         color: Colors.white,
-                                        fontSize: 12,
-                                        fontWeight: FontWeight.bold,
+                                        fontSize: 17,
                                       ),
                                     ),
                                   ),
@@ -412,7 +434,7 @@ class _HomeFloatingControlsState extends State<HomeFloatingControls>
                       key: const ValueKey('floating-spin-position'),
                       area: area,
                       size: const Size(50, 50),
-                      initial: Offset(area.right - 58, area.bottom - 86),
+                      initial: Offset(area.right - 52, area.bottom - 50),
                       child: _FloatingAction(
                         label: text(spinning ? '暂停旋转与计时' : '继续旋转与计时'),
                         onTap: toggleSpin,
@@ -422,14 +444,22 @@ class _HomeFloatingControlsState extends State<HomeFloatingControls>
                           child: Material(
                             key: const ValueKey('floating-spin'),
                             shape: const CircleBorder(),
-                            color: JobsDemoColors.debugControl(context),
+                            color:
+                                Theme.of(context).brightness == Brightness.dark
+                                ? const Color(0xFFD76B00)
+                                : const Color(0xFFFF8500),
                             child: Center(
-                              child: Text(
-                                '${elapsed.elapsed.inSeconds}',
-                                style: const TextStyle(
-                                  color: Colors.white,
-                                  fontSize: 22,
-                                  fontWeight: FontWeight.bold,
+                              child: Padding(
+                                padding: const EdgeInsets.all(6),
+                                child: Text(
+                                  '${elapsed.elapsed.inSeconds}',
+                                  maxLines: 1,
+                                  softWrap: false,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: const TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 18,
+                                  ),
                                 ),
                               ),
                             ),

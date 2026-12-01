@@ -1,4 +1,11 @@
+import 'dart:io' show Platform;
+
+import 'package:flutter/foundation.dart';
+
 import 'legacy_catalog.dart';
+import '../demos/Demo@原生数据库/原生数据库.dart';
+import '../demos/Demo@Toast提示/Toast提示.dart' as toast;
+import '../demos/Demo@统一打开外部地址/统一打开外部地址.dart' as open;
 import '../demos/Demo@身份证校验/身份证校验.dart';
 import '../demos/Demo@二维码条形码/二维码条形码.dart';
 import '../demos/Demo@字符串压缩/字符串压缩.dart';
@@ -18,6 +25,46 @@ import '../demos/Demo@微应用平台容器/微应用平台容器.dart';
 import '../demos/Demo@PWA离线容器/PWA离线容器.dart';
 
 final dataParityDemos = <LegacyDemoEntry>[
+  LegacyDemoEntry(
+    id: 'parity-toast',
+    title: 'Toast',
+    group: '实用工具集',
+    sourcePath: 'lib/demos/Demo@Toast提示/Toast提示.dart',
+    description: toast.toastDemoDescription,
+    tags: const ['Toast', '撤销', '提示'],
+    builder: (_) => const toast.ToastExamplesDemo(),
+  ),
+  LegacyDemoEntry(
+    id: 'parity-open-url',
+    title: open.openAddressTitle,
+    group: '实用工具集',
+    sourcePath: 'lib/demos/Demo@统一打开外部地址/统一打开外部地址.dart',
+    description: open.openAddressDescription,
+    tags: const ['JobsOpen', 'URL', '浏览器'],
+    builder: (_) => const open.ExternalAddressDemo(),
+  ),
+  if (!kIsWeb && defaultTargetPlatform == TargetPlatform.iOS)
+    LegacyDemoEntry(
+      id: 'platform-core-data',
+      title: 'Core Data 本地数据库示例',
+      group: '数据库',
+      sourcePath: 'lib/demos/Demo@原生数据库/原生数据库.dart',
+      description: '通过 Flutter 调用 iOS Swift Core Data，新增、编辑、查询和删除本地记录。',
+      tags: const ['iOS', 'Core Data', 'Swift', 'CRUD'],
+      builder: (_) =>
+          const NativeDatabaseDemo(engine: NativeDatabaseEngine.coreData),
+    ),
+  if (!kIsWeb && const {'ohos', 'harmonyos'}.contains(Platform.operatingSystem))
+    LegacyDemoEntry(
+      id: 'platform-harmony-rdb',
+      title: '鸿蒙关系型数据库',
+      group: '数据库',
+      sourcePath: 'lib/demos/Demo@原生数据库/原生数据库.dart',
+      description: '通过 Flutter 调用鸿蒙 ArkTS relationalStore，新增、编辑、查询和删除本地记录。',
+      tags: const ['HarmonyOS', 'ArkTS', 'relationalStore', 'CRUD'],
+      builder: (_) =>
+          const NativeDatabaseDemo(engine: NativeDatabaseEngine.harmonyRdb),
+    ),
   LegacyDemoEntry(
     id: 'parity-micro-bridge',
     title: '微应用白名单桥接',

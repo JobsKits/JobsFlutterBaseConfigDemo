@@ -1,0 +1,166 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+
+const _native = MethodChannel('com.jobs.demo/flutter_calls_native');
+const _database = MethodChannel('com.jobs.demo/native_database');
+
+void main() => runApp(const MaterialApp(home: _HarmonyDemo()));
+
+class _HarmonyDemo extends StatefulWidget {
+  const _HarmonyDemo();
+
+  @override
+  State<_HarmonyDemo> createState() => _HarmonyDemoState();
+}
+
+class _HarmonyDemoState extends State<_HarmonyDemo> {
+  final _text = TextEditingController(text: 'Flutter 和 ArkTS');
+  final _name = TextEditingController();
+  final _age = TextEditingController();
+  List<Map<Object?, Object?>> _rows = [];
+  String? _selected;
+  String _reply = '';
+  String _error = '';
+  bool _busy = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _run(_load);
+  }
+
+  @override
+  void dispose() {
+    _text.dispose();
+    _name.dispose();
+    _age.dispose();
+    super.dispose();
+  }
+
+  Future<void> _run(Future<void> Function() action) async {
+    if (_busy) return;
+    setState(() {
+      _busy = true;
+      _error = '';
+    });
+    try {
+      await action();
+    } catch (error) {
+      if (mounted) setState(() => _error = error.toString());
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  Future<void> _load() async {
+    final rows = await _database.invokeListMethod<Map<Object?, Object?>>(
+      'list',
+    );
+    if (!mounted) return;
+    setState(() => _rows = rows ?? []);
+  }
+
+  void _callArkTS() => _run(() async {
+    final result = await _native.invokeMapMethod<String, Object?>(
+      'processText',
+      {'implementation': 'arkts', 'text': _text.text},
+    );
+    if (!mounted || result == null) return;
+    setState(() {
+      _reply =
+          '${result['language']} · ${result['system']}\n'
+          '${result['uppercase']}\nUTF-8 字节数 · ${result['utf8Bytes']}';
+    });
+  });
+
+  void _change(String method) => _run(() async {
+    final attributes = {
+      if (_selected != null) 'id': _selected,
+      if (method == 'update' || method == 'add') ...{
+        'name': _name.text,
+        'age': int.tryParse(_age.text),
+      },
+    };
+    await _database.invokeMethod<void>(method, attributes);
+    if (!mounted) return;
+    if (method == 'delete' || method == 'clear') {
+      setState(() => _selected = null);
+    }
+    await _load();
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Flutter 调用 ArkTS')),
+      body: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          TextField(
+            controller: _text,
+            decoration: const InputDecoration(labelText: '传入文本'),
+          ),
+          FilledButton(
+            onPressed: _busy ? null : _callArkTS,
+            child: const Text('Flutter → ArkTS'),
+          ),
+          if (_reply.isNotEmpty) SelectableText(_reply),
+          const Divider(),
+          Text('原生 RDB · ${_rows.length} 条记录'),
+          TextField(
+            controller: _name,
+            decoration: const InputDecoration(labelText: '姓名'),
+          ),
+          TextField(
+            controller: _age,
+            keyboardType: TextInputType.number,
+            decoration: const InputDecoration(labelText: '年龄'),
+          ),
+          Wrap(
+            spacing: 8,
+            children: [
+              TextButton(
+                onPressed: _busy ? null : () => _change('add'),
+                child: const Text('新增'),
+              ),
+              TextButton(
+                onPressed: _busy || _selected == null
+                    ? null
+                    : () => _change('update'),
+                child: const Text('修改选中项'),
+              ),
+              TextButton(
+                onPressed: _busy || _selected == null
+                    ? null
+                    : () => _change('delete'),
+                child: const Text('删除选中项'),
+              ),
+              TextButton(
+                onPressed: _busy ? null : () => _run(_load),
+                child: const Text('查询全部'),
+              ),
+              TextButton(
+                onPressed: _busy ? null : () => _change('clear'),
+                child: const Text('清空'),
+              ),
+            ],
+          ),
+          if (_error.isNotEmpty) SelectableText(_error),
+          for (final row in _rows)
+            ListTile(
+              selected: row['id'] == _selected,
+              title: Text('${row['name']}'),
+              subtitle: Text('${row['age']}'),
+              onTap: _busy
+                  ? null
+                  : () {
+                      setState(() => _selected = row['id'] as String);
+                      _name.text = row['name'] as String;
+                      _age.text = '${row['age']}';
+                    },
+            ),
+        ],
+      ),
+    );
+  }
+}

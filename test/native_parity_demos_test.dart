@@ -181,9 +181,12 @@ void main() {
     await tester.enterText(field, 'account A');
     await tester.tap(find.text('保存'));
     await tester.pumpAndSettle();
+    await tester.tap(find.text('+1'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('会话 B'));
     await tester.pumpAndSettle();
     expect(tester.widget<TextField>(field).controller!.text, isEmpty);
+    expect(find.text('原生计数：0'), findsOneWidget);
     await tester.enterText(field, 'account B');
     await tester.tap(find.text('保存'));
     await tester.pumpAndSettle();
@@ -192,6 +195,9 @@ void main() {
     expect(tester.widget<TextField>(field).controller!.text, 'account A');
     final preferences = await SharedPreferences.getInstance();
     expect(preferences.getString('jobs_demo_session.B.note'), 'account B');
+    expect(preferences.getInt('jobs_demo_session.A.count'), 1);
+    expect(preferences.getInt('jobs_demo_session.B.count'), isNull);
+    expect(find.text('原生计数：1'), findsOneWidget);
   });
 
   testWidgets(

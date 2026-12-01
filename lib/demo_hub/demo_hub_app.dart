@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 import 'package:cupertino_ui/cupertino_ui.dart'
@@ -37,16 +38,19 @@ import 'render_strings.dart';
 import '../demos/Demo@离线文字识别/识别文案.dart';
 import '../demos/Demo@状态管理/state_management_demo.dart'
     show registerStateManagementStrings;
-import '../demos/Demo@应用间跳转/应用间跳转.dart'
-    show registerInterAppLaunchStrings;
+import '../demos/Demo@应用间跳转/应用间跳转.dart' show registerInterAppLaunchStrings;
 import '../demos/Demo@启动与路由演示/startup_routing_demo.dart'
     show registerStartupRoutingStrings;
 import '../demos/Demo@系统栏样式/系统栏样式.dart'
     show registerSystemUiOverlayStyleTranslations;
 import '../demos/Demo@加载提示/loading_feedback_demo.dart'
     show registerLoadingFeedbackStrings;
+import '../demos/Demo@UILabel文字旋转/UILabel文字旋转.dart'
+    show registerLabelRotationStrings;
+import '../demos/Demo@带小圆点文本及对齐/带小圆点文本及对齐.dart' show registerBulletTextStrings;
 
 part 'home_page.dart';
+part 'home_navigation.dart';
 
 /// 三种 App 宿主共用页面和设置。启动时选定宿主以保留单一导航树。
 enum JobsAppHost {
@@ -85,6 +89,9 @@ void registerDemoHubTranslations() {
   registerSystemUiOverlayStyleTranslations();
   registerLoadingFeedbackStrings();
   registerDemoCollectionStrings();
+  registerLabelRotationStrings();
+  registerBulletTextStrings();
+  registerDemoDirectoryStrings();
   JobsDemoStrings.registerTranslations(homeTranslations);
   JobsDemoStrings.registerTranslations(homeFloatingTranslations);
   JobsDemoStrings.registerTranslations(labTranslations);

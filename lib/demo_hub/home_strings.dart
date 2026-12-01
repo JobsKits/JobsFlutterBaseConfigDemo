@@ -72,8 +72,8 @@ const homeTranslations = <String, List<String>>{
     '펼쳐짐',
   ],
   '搜索Demo': [
-    '搜索Demo',
-    '搜尋Demo',
+    '搜索 Demo',
+    '搜尋 Demo',
     'Demo འཚོལ་བ་',
     'Search demos',
     'デモを検索',

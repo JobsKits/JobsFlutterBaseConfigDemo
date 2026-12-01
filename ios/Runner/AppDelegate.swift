@@ -29,7 +29,9 @@ import UIKit
   }
 
   private static func registerPlugins(in registry: FlutterPluginRegistry) {
+    JobsNativeCallBridge.register(with: registry)
     GeneratedPluginRegistrant.register(with: registry)
+    DemoCoreDataChannel.register(in: registry)
     registry.registrar(forPlugin: "JobsAppLaunchSceneHandler")?
       .addSceneDelegate(appLaunchHandler)
   }

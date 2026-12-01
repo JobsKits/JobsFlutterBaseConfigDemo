@@ -37,11 +37,11 @@ final nativeDemos = <LegacyDemoEntry>[
   ),
   LegacyDemoEntry(
     id: 'session-isolation',
-    title: '多会话隔离',
+    title: sessionIsolationTitle,
     group: '网络与存储',
     sourcePath: 'lib/demos/Demo@多会话隔离/session_isolation_demo.dart',
     description: sessionIsolationDescription,
-    tags: const ['Session', '命名空间', 'SharedPreferences'],
+    tags: const ['Session', '多会话隔离', 'WebView', 'SharedPreferences'],
     builder: (_) => const SessionIsolationDemo(),
   ),
   LegacyDemoEntry(

@@ -35,8 +35,26 @@ import '../demos/Demo@并发通知队列/并发通知队列.dart' as ui30;
 import '../demos/Demo@数字标签与按钮动效/数字标签与按钮动效.dart' as ui31;
 import '../demos/Demo@布局节点实验/布局节点实验.dart' as ui32;
 import '../demos/Demo@播放器实验室/播放器实验室.dart' as ui33;
+import '../demos/Demo@UILabel文字旋转/UILabel文字旋转.dart' as label_rotation;
+import '../demos/Demo@带小圆点文本及对齐/带小圆点文本及对齐.dart' as label_bullets;
 
 final uiParityDemos = <LegacyDemoEntry>[
+  LegacyDemoEntry(
+    id: 'label-bullets',
+    title: label_bullets.bulletTextTitle,
+    group: 'Label',
+    sourcePath: 'lib/demos/Demo@带小圆点文本及对齐/带小圆点文本及对齐.dart',
+    description: label_bullets.bulletTextDescription,
+    builder: (_) => const label_bullets.BulletTextDemo(),
+  ),
+  LegacyDemoEntry(
+    id: 'label-rotation',
+    title: label_rotation.labelRotationTitle,
+    group: 'Label',
+    sourcePath: 'lib/demos/Demo@UILabel文字旋转/UILabel文字旋转.dart',
+    description: label_rotation.labelRotationDescription,
+    builder: (_) => const label_rotation.LabelRotationDemo(),
+  ),
   LegacyDemoEntry(
     id: 'ui-contact-index',
     title: '联系人字母索引',

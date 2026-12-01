@@ -1,4 +1,8 @@
+import 'package:flutter/foundation.dart'
+    show TargetPlatform, defaultTargetPlatform, kIsWeb;
 import 'package:flutter/widgets.dart';
+import 'package:jobs_demo_foundation/jobs_demo_foundation.dart'
+    show JobsDemoStrings;
 
 import '../demos/Demo@状态管理/state_management_demo.dart';
 import '../demos/Demo@应用间跳转/应用间跳转.dart';
@@ -10,6 +14,7 @@ import 'curated_catalog.dart';
 import 'data_parity_catalog.dart';
 import 'demo_collections.dart';
 import 'extra_catalog.dart';
+import 'home_layout.dart';
 import 'interop_catalog.dart';
 import 'legacy_catalog.dart';
 import 'legacy_widget_teaching_catalog.dart';
@@ -17,14 +22,21 @@ import 'native_catalog.dart';
 import 'native_widget_teaching_catalog.dart';
 import 'parallel_catalog.dart';
 import 'platform_catalog.dart';
+import 'swift_catalog.dart';
+import 'swift_catalog_strings.dart';
 import 'ui_parity_catalog.dart';
 import 'wrapped_widget_teaching_catalog.dart';
+
+export 'swift_catalog.dart' show flutterOnlyDemoGroup;
 
 const nativeWidgetGroup = 'Flutter 原生控件';
 const wrappedWidgetGroup = 'Jobs 封装控件';
 const functionalDemoGroup = '功能 Demo';
 const previousUiExamples = '既有界面示例';
-const demoGroups = [nativeWidgetGroup, wrappedWidgetGroup, functionalDemoGroup];
+final demoGroups = List<String>.unmodifiable([
+  ...swiftDemoGroups.keys,
+  flutterOnlyDemoGroup,
+]);
 
 final hubDemos = <LegacyDemoEntry>[
   ...nativeWidgetTeachingDemos,
@@ -121,21 +133,82 @@ final hubDemos = <LegacyDemoEntry>[
   ...curatedDemos,
 ];
 
-final hubDirectoryDemos = hubDemos
-    .where((entry) => !demoCollectionParentByChild.containsKey(entry.id))
-    .toList(growable: false);
+final _directoryEntryById = {
+  for (final entry in hubDemos)
+    if (!demoCollectionParentByChild.containsKey(entry.id) &&
+        _supportsDirectoryEntry(entry.id))
+      entry.id: entry,
+};
+
+bool _supportsDirectoryEntry(String id) =>
+    id != 'legacy-complete-4' ||
+    (!kIsWeb &&
+        const {
+          TargetPlatform.iOS,
+          TargetPlatform.android,
+        }.contains(defaultTargetPlatform));
+
+final _swiftDirectoryByFlutterId = {
+  for (final group in swiftDemoGroups.entries)
+    for (final route in group.value)
+      route.flutterID: (group: group.key, swiftID: route.swiftID),
+};
+
+final hubDirectoryDemos = List<LegacyDemoEntry>.unmodifiable([
+  for (final group in swiftDemoGroups.values)
+    for (final route in group) ?_directoryEntryById[route.flutterID],
+  for (final subgroup in _flutterOnlySubgroups.values) ...subgroup,
+]);
+
+final _flutterOnlySubgroups = _directoryEntryById.values
+    .where((entry) => !_swiftDirectoryByFlutterId.containsKey(entry.id))
+    .fold(<String, List<LegacyDemoEntry>>{}, (groups, entry) {
+      groups.putIfAbsent(entry.group, () => []).add(entry);
+      return groups;
+    });
+
+void registerDemoDirectoryStrings() =>
+    JobsDemoStrings.registerTranslations(swiftCatalogTranslations);
 
 Widget _stateManagement(BuildContext context) => const StateManagementPage();
 
-String? demoDirectoryGroup(LegacyDemoEntry entry) => switch (entry.group) {
-  nativeWidgetGroup => nativeWidgetGroup,
-  wrappedWidgetGroup => wrappedWidgetGroup,
-  _ =>
+String demoDirectoryGroup(LegacyDemoEntry entry) =>
+    _swiftDirectoryByFlutterId[entry.id]?.group ?? flutterOnlyDemoGroup;
+
+String? demoDirectorySwiftID(LegacyDemoEntry entry) =>
+    _swiftDirectoryByFlutterId[entry.id]?.swiftID;
+
+String demoDirectoryTitle(LegacyDemoEntry entry) =>
+    swiftCatalogRowTitles[entry.id] ?? entry.title;
+
+String? demoDirectorySection(LegacyDemoEntry entry) =>
+    switch (demoDirectoryGroup(entry)) {
+      '数据库' => nativeDatabaseDemoSection,
+      flutterOnlyDemoGroup => entry.group,
+      _ => null,
+    };
+
+void restoreDemoDirectoryLayout(HomeLayout layout) {
+  final restoredGroups = layout.groups.where(demoGroups.contains).toSet();
+  layout.groups
+    ..clear()
+    ..addAll([
+      ...restoredGroups,
+      ...demoGroups.where((group) => !restoredGroups.contains(group)),
+    ]);
+  layout.collapsed.removeWhere(
+    (group) => group != '@pinned' && !demoGroups.contains(group),
+  );
+  for (final group in demoGroups) {
+    if (group != demoGroups.first && !restoredGroups.contains(group)) {
+      layout.collapsed.add(group);
+    }
+  }
+}
+
+bool isPreviousUiExample(LegacyDemoEntry entry) =>
     _previousUiExamples.contains(entry.id) ||
-            const {'基础与布局', '几何与粒子', '交互与阅读'}.contains(entry.group)
-        ? null
-        : functionalDemoGroup,
-};
+    const {'基础与布局', '几何与粒子', '交互与阅读'}.contains(entry.group);
 
 // 仍可从「既有界面示例」、搜索、置顶或最近进入这些组合与历史控件用法。
 const _previousUiExamples = {

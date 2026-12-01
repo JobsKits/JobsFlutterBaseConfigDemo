@@ -4275,13 +4275,14 @@
       "entry": "FlutterDemoVC",
       "catalog_line": 303,
       "conditional": null,
-      "source": "JobsSwiftBaseConfigDemo/主业务流程/VC/TODO/Demo@Flutter/Demo@Flutter.swift",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/TODO/Demo@Flutter/Demo@Flutter.swift",
       "project": "swift",
       "portability": "可跨端实现或复用现有Flutter组件",
-      "flutter_candidate": "interop-native-flutter",
+      "flutter_candidate": "interop-flutter-calls-native",
       "alignment_status": "已实现对应功能入口",
-      "alignment_notes": "iOS原生宿主实际创建独立FlutterEngine，传入requestId/prefill，第二引擎通过MethodChannel读取、编辑并回传；关闭时销毁引擎，取消也完成会话。Android/Web明确平台条件。",
+      "alignment_notes": "Flutter 主动调用 iOS Swift 或 Android Kotlin／Java；鸿蒙使用独立验证宿主所接的 ArkTS 通道。原有 iOS 第二 FlutterEngine 入口保留在 Flutter 专属分组。",
       "flutter_ids": [
+        "interop-flutter-calls-native",
         "interop-native-flutter"
       ]
     },
@@ -4903,15 +4904,16 @@
       "title": "• 带小圆点文本及对齐",
       "group": "Label",
       "entry": "JobsBulletTextDemoVC",
-      "catalog_line": 367,
+      "catalog_line": 396,
       "conditional": null,
-      "source": "JobsSwiftBaseConfigDemo/主业务流程/VC/SubVC/Demo@双端功能对齐/JobsOCParityBulletTextDemoVC/JobsOCParityBulletTextDemoVC.swift",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@双端功能对齐/JobsOCParityBulletTextDemoVC/JobsOCParityBulletTextDemoVC.swift",
       "project": "swift",
       "portability": "可跨端实现或复用现有Flutter组件",
-      "flutter_candidate": "ui-parity-17",
+      "flutter_candidate": "label-bullets",
       "alignment_status": "已实现对应功能入口",
-      "alignment_notes": "按原生入口实际动作对齐；参见 UI功能平行说明及页面源码。",
+      "alignment_notes": "首页增加独立入口，原有组合示例继续可用。按原生入口实际动作对齐；参见 UI功能平行说明及页面源码。",
       "flutter_ids": [
+        "label-bullets",
         "ui-parity-17"
       ]
     },
@@ -4919,15 +4921,16 @@
       "title": "🔄 UILabel 文字旋转",
       "group": "Label",
       "entry": "JobsLabelRotationDemoVC",
-      "catalog_line": 368,
+      "catalog_line": 397,
       "conditional": null,
-      "source": "JobsSwiftBaseConfigDemo/主业务流程/VC/SubVC/Demo@双端功能对齐/JobsOCParityLabelRotationDemoVC/JobsOCParityLabelRotationDemoVC.swift",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@双端功能对齐/JobsOCParityLabelRotationDemoVC/JobsOCParityLabelRotationDemoVC.swift",
       "project": "swift",
       "portability": "可跨端实现或复用现有Flutter组件",
-      "flutter_candidate": "ui-parity-16",
+      "flutter_candidate": "label-rotation",
       "alignment_status": "已实现对应功能入口",
-      "alignment_notes": "按原生入口实际动作对齐；参见 UI功能平行说明及页面源码。",
+      "alignment_notes": "首页增加独立入口，原有组合示例继续可用。按原生入口实际动作对齐；参见 UI功能平行说明及页面源码。",
       "flutter_ids": [
+        "label-rotation",
         "ui-parity-16"
       ]
     },
@@ -5811,15 +5814,16 @@
       "title": "🏷️ Toast",
       "group": "实用工具集",
       "entry": "ToastDemoVC",
-      "catalog_line": 438,
+      "catalog_line": 467,
       "conditional": null,
-      "source": "JobsSwiftBaseConfigDemo/主业务流程/VC/SubVC/Demo@其他/Demo@弹出提示.swift",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@其他/Demo@弹出提示.swift",
       "project": "swift",
       "portability": "可跨端实现或复用现有Flutter组件",
-      "flutter_candidate": "legacy-overlay",
+      "flutter_candidate": "parity-toast",
       "alignment_status": "已实现对应功能入口",
-      "alignment_notes": "在对应 Flutter 页面提供实际可操作演示；语言及界面框架使用本端实现。",
+      "alignment_notes": "首页增加独立入口，原有组合示例继续可用。在对应 Flutter 页面提供实际可操作演示；语言及界面框架使用本端实现。",
       "flutter_ids": [
+        "parity-toast",
         "legacy-overlay"
       ]
     },
@@ -5891,15 +5895,16 @@
       "title": "🚀 JobsOpen",
       "group": "实用工具集",
       "entry": "JobsOpenDemoVC",
-      "catalog_line": 443,
+      "catalog_line": 472,
       "conditional": null,
-      "source": "JobsSwiftBaseConfigDemo/主业务流程/VC/SubVC/Demo@其他/Demo@打开模块.swift",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@其他/Demo@打开模块.swift",
       "project": "swift",
       "portability": "可跨端实现或复用现有Flutter组件",
-      "flutter_candidate": "platform-system",
+      "flutter_candidate": "parity-open-url",
       "alignment_status": "已实现对应功能入口",
-      "alignment_notes": "在对应 Flutter 页面提供实际可操作演示；语言及界面框架使用本端实现。 涉及硬件、签名权限或操作系统能力时按实际运行平台检测，设备条件不满足时有明确反馈。",
+      "alignment_notes": "首页增加独立入口，原有组合示例继续可用。在对应 Flutter 页面提供实际可操作演示；语言及界面框架使用本端实现。 涉及硬件、签名权限或操作系统能力时按实际运行平台检测，设备条件不满足时有明确反馈。",
       "flutter_ids": [
+        "parity-open-url",
         "platform-system"
       ]
     },

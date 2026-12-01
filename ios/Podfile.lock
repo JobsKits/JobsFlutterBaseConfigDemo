@@ -56,7 +56,7 @@ DEPENDENCIES:
   - umeng_common_sdk (from `.symlinks/plugins/umeng_common_sdk/ios`)
 
 SPEC REPOS:
-  https://github.com/CocoaPods/Specs.git:
+  trunk:
     - HaishinKit
     - Logboard
     - MTPush

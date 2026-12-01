@@ -50,6 +50,7 @@
         "http",
         "image_picker",
         "intl",
+        "jobs_advanced_list",
         "jobs_contact_index",
         "jobs_demo_foundation",
         "jobs_interactive_geometry",
@@ -908,7 +909,16 @@
       "name": "jobs_contact_index",
       "version": "1.0.0",
       "dependencies": [
-        "flutter"
+        "flutter",
+        "unorm_dart"
+      ]
+    },
+    {
+      "name": "jobs_advanced_list",
+      "version": "1.0.0",
+      "dependencies": [
+        "flutter",
+        "material_ui"
       ]
     },
     {
@@ -917,6 +927,7 @@
       "dependencies": [
         "audioplayers",
         "flutter",
+        "jobs_media_source_sheet",
         "material_ui",
         "video_player"
       ]
@@ -2241,6 +2252,19 @@
         "flutter",
         "http",
         "vector_graphics_codec"
+      ]
+    },
+    {
+      "name": "unorm_dart",
+      "version": "0.3.4",
+      "dependencies": []
+    },
+    {
+      "name": "jobs_media_source_sheet",
+      "version": "1.0.0",
+      "dependencies": [
+        "flutter",
+        "material_ui"
       ]
     },
     {

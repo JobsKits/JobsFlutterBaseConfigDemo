@@ -10,26 +10,27 @@
 - [🔥 前言](#%E5%89%8D%E8%A8%80)
 - [一、范围与证据口径](#scope)
 - [二、骨架资产总表](#asset-map)
+  - [2026-11-30 Swift UIKit 首页与平台目录回归](#jobs-toc-heading-4)
 - [三、启动、导航、菜单与搜索](#navigation-assets)
-  - [3.1、启动与独占页面](#jobs-toc-heading-5)
-  - [3.2、右上菜单与搜索契约](#jobs-toc-heading-6)
-  - [3.3、侧栏呈现矩阵](#jobs-toc-heading-7)
+  - [3.1、启动与独占页面](#jobs-toc-heading-6)
+  - [3.2、右上菜单与搜索契约](#jobs-toc-heading-7)
+  - [3.3、侧栏呈现矩阵](#jobs-toc-heading-8)
 - [四、目录折叠、拖放、置顶与记忆](#layout-assets)
-  - [4.1、当前布局模型](#jobs-toc-heading-9)
-  - [4.2、需要保留的验收缺口](#jobs-toc-heading-10)
+  - [4.1、当前布局模型](#jobs-toc-heading-10)
+  - [4.2、需要保留的验收缺口](#jobs-toc-heading-11)
 - [五、首页悬浮控件](#floating-assets)
   - [5.1、世界时钟骨架新需求（2026-11-16）](#world-clock-contract)
 - [六、设置、十语言、主题与持久化键](#settings-assets)
-  - [6.1、设置资产](#jobs-toc-heading-14)
-  - [6.2、实际键与默认值](#jobs-toc-heading-15)
+  - [6.1、设置资产](#jobs-toc-heading-15)
+  - [6.2、实际键与默认值](#jobs-toc-heading-16)
   - [6.3、公共 Demo 主题与业务动作入口](#demo-actions)
 - [七、三份刷新资产来源核查](#refresh-assets)
-  - [7.1、现有封装与当前新增适配的差别](#jobs-toc-heading-18)
-  - [7.2、当前自适应控件的边界](#jobs-toc-heading-19)
+  - [7.1、现有封装与当前新增适配的差别](#jobs-toc-heading-19)
+  - [7.2、当前自适应控件的边界](#jobs-toc-heading-20)
 - [八、API 回退与生命周期边界](#api-lifecycle)
 - [九、验证记录与后续对齐清单](#validation)
-  - [9.1、已完成的限定验证](#jobs-toc-heading-22)
-  - [9.2、依据盘点继续处理的顺序](#jobs-toc-heading-23)
+  - [9.1、已完成的限定验证](#jobs-toc-heading-23)
+  - [9.2、依据盘点继续处理的顺序](#jobs-toc-heading-24)
 - [十、中英混排核心与源码状态](#mixed-script-source-20261117)
 - [十一、教学目录和导航当前状态](#teaching-home-20261121)
 - [十二、主入口收口](#single-app-startup-20261121)
@@ -114,9 +115,27 @@
 | FL-S14 | 世界时钟与首页标识 | 无世界时钟骨架页；Flutter 首页仅主标题 | 时间按钮短按push世界时钟、长按拖动；当前时区与全球代表地区、日期星期和12／24小时开关；首页副标题项目来源；详见下文 | [模型](../lib/demo_hub/world_clock.dart)、[页面](../lib/demo_hub/world_clock_page.dart)、[十语](../lib/demo_hub/world_clock_strings.dart)；源码／全仓／构建通过，限定实际导航及开关已验 |
 | FL-S15 | 公共Demo动作入口 | 各页自行创建AppBar或嵌套容器，主题入口不统一 | 每个已注册Demo仅一个可见右上动作入口：无业务动作直接切换明暗，有业务动作收进同一菜单并保留原回调／禁用态；嵌套Material／Cupertino／GetX和源码独立运行共用设置，提示显示下一行为 | [JobsDemoAppBar／Actions／Host](../JobsByPubs/JobsDemoFoundationByPub/lib/src/demo_app_bar.dart)、[全目录实际主题测试](../test/demo_toolbar_coverage_test.dart)；当前300 builder逐项通过，原299 ID基线保留，OCR仅验公共入口 |
 
+### <span id="jobs-toc-heading-4" data-jobs-toc="v2">2026-11-30 Swift UIKit 首页与平台目录回归</span><!-- jobs-toc:heading-end -->
+
+本轮首页以 Swift UIKit 为基准。Swift 注册表核对 144 个一级入口，114 个有独立 Flutter 入口映射。首组五项按原顺序展示。原有 426 个注册 ID 全部保留，含 37 个专题子项。旧三组主目录有 244 项，另有 145 项从原示例库或搜索进入。当前 iOS 注册 432 项、主目录可见 395 项，Android 注册 431 项、主目录可见 394 项，两端均有 279 项收在「Flutter 专属 Demo」。数量来自 Dart 历次运行态目录对比，具体页面验收另记。[目录及排序](../lib/demo_hub/swift_catalog.dart) · [路由零丢失回归](../test/swift_demo_directory_test.dart)
+
+| 资产 | 入口与行为 | 默认值、持久化与生命周期 | 实现、差异与验证 |
+| --- | --- | --- | --- |
+| 首页导航与功能菜单 | 标题前显示 Jobs 图标。右上锚定菜单提供搜索 Demo、全部展开／收缩和设置。既有界面示例从左侧仍可进入。 | 菜单默认收起，点外侧、返回或执行操作后收起。菜单与首页同路由，浮层只在首页有效。 | [首页](../lib/demo_hub/home_page.dart) · [导航控件](../lib/demo_hub/home_navigation.dart) |
+| 分组、入口和定位 | 仍复用原 Demo，按 Swift 分组及组内登记顺序显示，组头显示圈号。Swift 控制器名和 Flutter 原名称均可用于搜索。 | 首次默认展开首组。保留旧收藏、最近使用和稳定 ID，废旧组名在恢复时过滤。已有排序按现行分组归并。 | [目录映射](../lib/demo_hub/swift_catalog.dart) · [主目录](../lib/demo_hub/hub_catalog.dart) |
+| 三个悬浮控件 | 左上当前时间可短按进入世界时钟并长按拖动。左下「按」短按切首尾，长按播放导火索。右下旋转计数可点按暂停和恢复。 | 当前时间显隐沿用设置，菜单打开时保留三个控件。离开首页或进入后台暂停，返回按已有生命周期恢复。 | [悬浮层](../lib/demo_hub/home_floating_controls.dart) |
+| 应用多开／会话隔离 | 原入口 `session-isolation` 增加按账号计数、独立 WebView 草稿、确认后清空当前账号。 | A 初始显示。A、B、C 的原文本键保留，计数按账号持久化，Web 框架内草稿存于本次页面。 | [多会话隔离](../lib/demos/Demo@多会话隔离/session_isolation_demo.dart) |
+| 按端数据库 | iOS 显示 Swift Core Data 用户 CRUD 与 SQLite。Android 展示 sqflite 系统 SQLite。鸿蒙入口以 ArkTS relationalStore 提供同一 CRUD 页面。 | SQLite 文件及旧记录继续沿用。Core Data 与 ArkTS 各用独立演示文件，空表启动，保存后恢复。 | [Flutter 数据库页](../lib/demos/Demo@原生数据库/原生数据库.dart) · [Swift Core Data](../ios/Runner/DemoCoreDataChannel.swift) · [鸿蒙宿主](../Tools/HarmonyHost/README.md) |
+| Flutter 主动调用原生 | Swift 的 Flutter 入口映射到此页面，从跨平台框架组或搜索打开。原有 iOS 宿主开启第二个 Flutter 引擎的演示归入 Flutter 专属分组。同一 Flutter 页面调用该端原生入口，并显示平台、实现语言、文本变换和 UTF-8 长度。 | 初始示例文本仅为页内状态。iOS 调 Swift，Android 可分别调用 Kotlin／Java，鸿蒙宿主调用 ArkTS。 | [Flutter 调用页](../lib/demos/Demo@Flutter调用原生代码/Flutter调用原生代码.dart) · [鸿蒙宿主](../Tools/HarmonyHost/README.md) |
+| 新增独立子 Demo | 增加 Swift 对照的项目符号对齐、文字旋转、Toast 与外部 URL。 | 页面内状态随销毁释放。测试过的实际平台见本节记录。 | [逐组条目](../lib/demo_hub/swift_catalog.dart) · [原生功能盘点](../docs/native_feature_inventory.json) |
+
+Flutter 3.50.1 的 iOS Simulator Debug 与 Android Debug APK 从隔离副本构建通过。iOS 27.2 模拟器实看标题图标、分组、菜单和同时显示的三个浮控，实测 Flutter 调用 Swift 返回大写文本，以及 Core Data 新增、重载回读和删除。Android API 37 模拟器确认数据库分组展示 SQLite，分别从 Flutter 调用 Kotlin 和 Java 并看到两次独立回执。首页专项 33 项通过，目录与原生盘点专项通过，数据库通道夹具通过新增、更新、查询及删除。鸿蒙使用 Flutter for OpenHarmony `3.41.10-ohos-1.0.0` 与 DevEco CLI 6.1.1.280／API 24 编译独立 ArkTS 验收宿主并生成 arm64 Debug 未签名 HAP，确认含实际 ArkTS 模块、Flutter bundle 与引擎。当前可用鸿蒙 SDK 的 Dart 3.11.5 低于主 App 的 Dart 3.14 下限，完整 Flutter 工程的鸿蒙打包及设备运行待验。
+
+独立 Flutter 页面尚缺 30 项。数据库中 FMDB、Realm、WCDB、ObjectBox 的引擎入口，以及 Core Text、部分系统权限演示、网络库专用示例、直播和部分 UIKit 动效仍有独立差异。已有组合页的对应操作继续沿用，能力覆盖和目标平台见[原生功能盘点](../docs/native_feature_inventory.json)。
+
 ## 三、<span id="navigation-assets">启动、导航、菜单与搜索</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
-### <span id="jobs-toc-heading-5" data-jobs-toc="v2">3.1、启动与独占页面 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-6" data-jobs-toc="v2">3.1、启动与独占页面 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - `main()` 先等待 `JobsDemoSettings.init()`，再 `runApp`；设置读取在首帧之前完成。
 - `DemoSplash` 默认 `2s`，`leave()` 用 `leaving` 防重复跳转，取消 Timer 后执行 `pushReplacement`；开屏销毁也取消 Timer。
@@ -125,7 +144,7 @@
 - 搜索结果进入功能页使用搜索页自己的 `BuildContext` 推入导航栈；返回先回搜索，取消搜索才回原首页筛选上下文。
 - 当前容器未建立多 Tab／多导航栈，也未统一处理外部深链、账户登录拦截或全局恢复导航栈；不能从功能子页的演示推断这些已成为骨架能力。
 
-### <span id="jobs-toc-heading-6" data-jobs-toc="v2">3.2、右上菜单与搜索契约 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-7" data-jobs-toc="v2">3.2、右上菜单与搜索契约 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 | 项目 | 当前可核验行为 | 默认／限制 |
 | --- | --- | --- |
@@ -139,7 +158,7 @@
 
 Flutter 的 [搜索历史](../lib/demos/Demo@搜索历史/搜索历史.dart)、[区号](../lib/demos/Demo@国家地区区号/国家地区区号.dart)、[对象数据存储](../lib/demos/Demo@对象数据存储/对象数据存储.dart)、[图标字体](../lib/demos/Demo@图标字体实验/图标字体实验.dart)、[蓝牙实验室](../lib/demos/Demo@蓝牙实验室/蓝牙实验室.dart)、[代码变更审阅](../lib/demos/Demo@代码变更审阅/代码变更审阅.dart)和[独立分页示例](<../JobsByPubs/JobsRefreshByPub/example/上拉加载&下拉刷新/Refresh.dart>)的可见搜索结果也复用同一渲染逻辑。各入口沿用原有过滤、提交及页面状态。
 
-### <span id="jobs-toc-heading-7" data-jobs-toc="v2">3.3、侧栏呈现矩阵 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-8" data-jobs-toc="v2">3.3、侧栏呈现矩阵 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 | 宽度 | 覆盖 `overlay` | 平移 `push` |
 | --- | --- | --- |
@@ -152,7 +171,7 @@ Flutter 的 [搜索历史](../lib/demos/Demo@搜索历史/搜索历史.dart)、[
 
 ## 四、<span id="layout-assets">目录折叠、拖放、置顶与记忆</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
-### <span id="jobs-toc-heading-9" data-jobs-toc="v2">4.1、当前布局模型 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-10" data-jobs-toc="v2">4.1、当前布局模型 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 `HomeLayout` 保存稳定 ID，分别持有 `groups / entries / pinned / collapsed`；原始注册分组关系仍由本地条目决定，不因为拖动改变功能归属。
 
@@ -167,7 +186,7 @@ Flutter 的 [搜索历史](../lib/demos/Demo@搜索历史/搜索历史.dart)、[
 - 最近使用独立为 `@recent` 列表，始终展开；按 `hub.recent` 的最近 ID 顺序显示，不按原分组拆开，不将置顶项提前，也不受服务端目录排序影响。最近列表中的置顶操作仍修改全部功能目录的布局，最近列表顺序保持按打开时间。
 - 普通目录、搜索结果和最近列表共用 `open()`：稳定 ID 前插去重、最多 30 项并本地保存及 PUT；启动恢复忽略不再注册的 ID。打开功能后返回原目录或搜索来源；最近为空时使用公共完整空态与重新加载，重新加载请求目录，不制造浏览记录。
 
-### <span id="jobs-toc-heading-10" data-jobs-toc="v2">4.2、需要保留的验收缺口 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-11" data-jobs-toc="v2">4.2、需要保留的验收缺口 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - **跨组拖动没有实现。** 当前是普通组排序、同组条目排序、置顶组三套局部顺序；不能宣传为把任意功能拖进其它组。
 - **长组跨屏拖动需实测。** 内层列表不可滚动，外层才持有滚动控制器；条目拖到屏幕边缘时是否能带动外层自动滚动，尚无实际手势验收证据。
@@ -214,7 +233,7 @@ Flutter 的 [搜索历史](../lib/demos/Demo@搜索历史/搜索历史.dart)、[
 
 ## 六、<span id="settings-assets">设置、十语言、主题与持久化键</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
-### <span id="jobs-toc-heading-14" data-jobs-toc="v2">6.1、设置资产 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-15" data-jobs-toc="v2">6.1、设置资产 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - `JobsDemoSettings` 是 `ChangeNotifier`，通过 `JobsDemoScope` 向主 App 和子路由传播。主 App 用 `GetMaterialApp` 响应设置，独立预览用 `JobsDemoApp`。
 - 主设置从首页右上菜单或侧栏进入，Material、Cupertino、GetX 三个宿主共用同一设置页。顶栏显示返回和标题，右侧为空。主题行显示当前模式，每次点击切到下一项，黑夜之后回到跟随系统，全程在当前页完成。默认跟随系统，已打开页面随设置刷新；开启跟随系统后响应设备外观变化。公共主题使用语义 `ColorScheme`，同时提供藏文字体回退资源。
@@ -224,7 +243,7 @@ Flutter 的 [搜索历史](../lib/demos/Demo@搜索历史/搜索历史.dart)、[
 - 首页新增文案在 `home_strings.dart`、悬浮文案在 `home_floating_strings.dart`、世界页文案与代表城市在 `world_clock_strings.dart`；公共刷新阶段、结果及时间记录在 Foundation `refresh_strings.dart`，由公共词库注册。每条均十列，术语译法仍需母语人员校对。
 - 2026-11-24 [三宿主设置 Widget 测试](../test/jobs_app_hosts_test.dart)与[首页回归](../test/demo_hub_test.dart)合计 21 项通过。设置用例覆盖从首页进入、顶栏右侧无动作、三态单击循环、当前页保持打开、偏好键写入、跟随系统外观和返回首页。[启动测试](../test/app_startup_test.dart)另有 8 项通过，覆盖模拟偏好存储的恢复、旧键迁移和无效值回退，并经生产 `main()` 验证首页实际主题。Flutter 3.50.0 隔离 Web Release 构建通过，`main.dart.js` 的 SHA-256 为 `f93f04c85a4acabd1158a24fc08e784d8e6bea9fd662bc6f3be4eed1d0db6064`。Web 成品启动和交互、设备冷启动及实屏验证待补。
 
-### <span id="jobs-toc-heading-15" data-jobs-toc="v2">6.2、实际键与默认值 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-16" data-jobs-toc="v2">6.2、实际键与默认值 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 | 存储键 | 内容／默认 | 写入与恢复 |
 | --- | --- | --- |
@@ -256,7 +275,7 @@ Flutter 的 [搜索历史](../lib/demos/Demo@搜索历史/搜索历史.dart)、[
 
 ## 七、<span id="refresh-assets">三份刷新资产来源核查</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
-### <span id="jobs-toc-heading-18" data-jobs-toc="v2">7.1、现有封装与当前新增适配的差别 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-19" data-jobs-toc="v2">7.1、现有封装与当前新增适配的差别 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 | 资产 | 原有内容与真实实现 | 当前状态 |
 | --- | --- | --- |
@@ -268,7 +287,7 @@ Flutter 的 [搜索历史](../lib/demos/Demo@搜索历史/搜索历史.dart)、[
 
 来源结论仍保留：旧 `JobsRefresh.dart` 只作为导出入口，不能以包名推断原先自带双球或七种动画。当前实现将原来分离的分页包接入Foundation；全局样式由Foundation负责，分页状态由JobsRefreshByPub负责，不复制来源不明的MJRefresh音频或其它资源。跨端参考、合同和本轮范围见[刷新交互与Demo公共入口资产盘点](./刷新交互与Demo公共入口资产盘点.md)。
 
-### <span id="jobs-toc-heading-19" data-jobs-toc="v2">7.2、当前自适应控件的边界 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-20" data-jobs-toc="v2">7.2、当前自适应控件的边界 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - API 保留 `JobsAdaptiveRefresh(onRefresh:, child:)` 并追加轴、加载、历史键、外借控制器及角色映射；默认纵向／leading刷新，trailing仅在提供加载回调时启用；没有scope仍按默认样式。借用controller不由控件dispose。
 - 首页列表与公共适配器使用 `JobsRefreshScrollPhysics`，在两种刷新样式下都让列表随手势移动、逐渐增加阻尼，并将越界位移限制在最大120逻辑像素；松手后弹簧回到边界，短列表同样可下拉。Material 默认刷新圈和 Jobs 双球／阶段文案均保留。
@@ -300,7 +319,7 @@ Flutter 的 [搜索历史](../lib/demos/Demo@搜索历史/搜索历史.dart)、[
 
 ## 九、<span id="validation">验证记录与后续对齐清单</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
-### <span id="jobs-toc-heading-22" data-jobs-toc="v2">9.1、已完成的限定验证 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-23" data-jobs-toc="v2">9.1、已完成的限定验证 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 下表按代码批次保留证据；2026-11-16各阶段分别记账，其它行保留各自当时范围，不自动覆盖当前滚动物理或源码入口。
 
@@ -348,7 +367,7 @@ Flutter 的 [搜索历史](../lib/demos/Demo@搜索历史/搜索历史.dart)、[
 
 此前骨架批次限定结果见[验收记录](./验收记录/2026-11-15.json)：当批全仓静态分析无 error／warning，保留 819 项 info（主要为 SDK 导入弃用提示）；测试 556＋15 共 571 项通过。当批末次 UI 细化后重新构建 iOS 主入口；Android 构建包含原生独立 shake。2026-11-15最近使用、收藏移除和旧下拉边界另列限定31项回归、iOS构建与启动观察；2026-11-16组头简化与跟手刷新另计，实触结果见上方最终包记录，不沿用此前结果作为当前全批结论。
 
-### <span id="jobs-toc-heading-23" data-jobs-toc="v2">9.2、依据盘点继续处理的顺序 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-24" data-jobs-toc="v2">9.2、依据盘点继续处理的顺序 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - 对照三份原生资产，确定右上按钮／菜单项目、搜索页、侧栏联动、置顶和悬浮控件的实际共同合同。
 - Foundation与分页包现已统一模型，后续仍按组件角色区分：继续验证真实音量／静音／触觉、横向两端与大字实际画面，不以29项专项或模拟器通道调用外推真机感受。

@@ -33,10 +33,10 @@ void main() {
       await tester.pump(const Duration(milliseconds: 500));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 500));
-      for (final title in ['Flutter 原生控件', 'Jobs 封装控件', '功能 Demo']) {
+      for (final title in ['微应用与容器技术学习', '数据库', '系统能力与硬件通信']) {
         expect(find.byKey(ValueKey('group-$title')), findsOneWidget);
       }
-      final group = find.byKey(const ValueKey('group-Flutter 原生控件'));
+      final group = find.byKey(const ValueKey('group-微应用与容器技术学习'));
       final surface = find.descendant(
         of: group,
         matching: find.byWidgetPredicate(
@@ -49,14 +49,13 @@ void main() {
       expect(tester.getTopLeft(surface).dx, 26);
       expect(tester.getSize(surface).width, 350);
       expect(tester.widget<Material>(surface).color, const Color(0xfff2f2f7));
-      final header = find.byKey(const ValueKey('group-toggle-Flutter 原生控件'));
+      final header = find.byKey(const ValueKey('group-toggle-微应用与容器技术学习'));
       final headerWidget = tester.widget<ListTile>(header);
       expect(headerWidget.minTileHeight, 64);
       expect(headerWidget.titleTextStyle!.fontSize, 17);
       expect(headerWidget.subtitleTextStyle!.fontSize, 13);
-      await tester.tap(header);
-      await tester.pump();
-      final row = find.byKey(const ValueKey('demo-native-widget-center'));
+      final row = find.byKey(const ValueKey('demo-parity-micro-bridge'));
+      expect(row, findsOneWidget);
       final tile = tester.widget<ListTile>(row);
       expect(tile.minTileHeight, 56);
       expect(tile.titleTextStyle!.fontSize, 17);
@@ -67,6 +66,8 @@ void main() {
       );
       await tester.tap(header);
       await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
+      await tester.pump();
       expect(row, findsNothing);
       settings.setThemeMode(ThemeMode.dark);
       await tester.pump();
@@ -74,6 +75,7 @@ void main() {
       expect(tester.widget<Material>(surface).color, const Color(0xff191b20));
       await tester.tap(header);
       await tester.pump();
+      await tester.pump(const Duration(milliseconds: 350));
       expect(row, findsOneWidget);
       expect(tester.takeException(), isNull);
       await tester.pumpWidget(const SizedBox());

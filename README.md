@@ -2,6 +2,8 @@
 
 OCR 自建核心按源码交付，入口为 [Source/JobsOCR](<./JobsByPubs/JobsRustOCRByPub/ios/JobsRustOCR/Source/JobsOCR/README.md>)；首次使用及修改源码后运行 [本地构建器](<./JobsByPubs/JobsRustOCRByPub/ios/JobsRustOCR/Scripts/README.md>)，再执行原有依赖安装和 App 构建。自建 `libJobsOCRCore.a` 只在本机生成，不提交到仓库；第三方运行时及模型来源、参数和验证见[源码交付盘点](<./项目相关报告/Rust-OCR集成资产盘点.md#source-delivery>)。
 
+「功能实验室 → 网络与存储 → 双向网络通信」支持与电脑终端收发 WebSocket 文本。自动巡检使用真实回环 WebSocket，记录握手、发送、接收和断开。[局域网操作与巡检](./docs/功能实验室.md#websocket-inspection)
+
 > **项目定位：** `JobsFlutterBaseConfigDemo`，面向 Flutter / Dart 开发者的跨平台基础工程与独立实验示例集；默认入口为开屏 → 可搜索分组目录 → 独立功能 Demo，原有实验与学习资料继续保留。
 >
 > **状态与维护：** 维护中（本地提交历史见统计章节）；负责人 Jobs，未登记独立维护团队。运行 / 硬件 / 生产功能须按对应证据验收。

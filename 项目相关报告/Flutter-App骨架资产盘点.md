@@ -427,6 +427,8 @@ Dart 主入口和 Demo 定向分析无诊断，iOS arm64 模拟器构建通过�
 
 Runner 已声明本地网络用途。客户端使用 Dart 原生 socket，沿用工程的 ATS 配置。定向分析无诊断，Runner plist 校验通过。Mac 回环上用同版本 `web_socket_channel` 验证了握手、中文双向收发和服务端断开。iOS 页面实触、真机局域网互发与系统权限弹窗待验。 [Runner 配置](../ios/Runner/Info.plist) · [Flutter 网络策略说明](https://docs.flutter.dev/release/breaking-changes/network-policy-ios-android)
 
+2026-12-01 新增实际界面专项。自动巡检使用设备临时回环端口，点击现有页面连接、收发后断开，保留步骤、结果和三张截图；正常运行初始地址和持久化行为沿用上表。macOS Debug/Profile 和 Release 为沙盒 App 声明出站网络权限。本机 macOS 巡检已通过，iOS／Android 设备运行待验。[巡检脚本与命令](../docs/功能实验室.md#websocket-inspection) · [测试源码](../integration_test/websocket_inspection_test.dart)
+
 ## 十七、<span id="avatar-auth-demo-20261128">头像与认证复用</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 | 入口 | 行为与状态 | 验收 |

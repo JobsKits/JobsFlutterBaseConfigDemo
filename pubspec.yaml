@@ -150,6 +150,8 @@ dev_dependencies:
   camera_platform_interface: 2.12.0 # Recorder integration tests use the existing camera protocol.
   flutter_test:
     sdk: flutter
+  integration_test:
+    sdk: flutter
   flutter_lints: any # Flutter代码规范
   build_runner: any
   json_serializable: any

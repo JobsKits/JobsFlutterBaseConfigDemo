@@ -22,3 +22,4 @@ JobsByPubs/JobsLabRuntimeByPub/lib
 JobsByPubs/JobsLabRuntimeByPub/bin
 JobsByPubs/JobsPlatformLabByPub/lib
 test
+integration_test

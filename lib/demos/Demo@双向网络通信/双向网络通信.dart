@@ -27,7 +27,10 @@ void main() => runApp(
 );
 
 class WebSocketLabDemo extends StatefulWidget {
-  const WebSocketLabDemo({super.key});
+  const WebSocketLabDemo({super.key, this.initialAddress});
+
+  final String? initialAddress;
+
   @override
   State<WebSocketLabDemo> createState() => _State();
 }
@@ -35,9 +38,10 @@ class WebSocketLabDemo extends StatefulWidget {
 class _State extends State<WebSocketLabDemo> {
   late final usesIOSLan =
       !kIsWeb && defaultTargetPlatform == TargetPlatform.iOS;
-  late final address = TextEditingController(
-    text: usesIOSLan ? _iosLanAddress : _experimentalAddress,
-  );
+  late final preferredAddress =
+      widget.initialAddress ??
+      (usesIOSLan ? _iosLanAddress : _experimentalAddress);
+  late final address = TextEditingController(text: preferredAddress);
   final message = TextEditingController(text: 'Jobs Flutter');
   WebSocketChannel? channel;
   StreamSubscription<dynamic>? subscription;
@@ -61,7 +65,9 @@ class _State extends State<WebSocketLabDemo> {
       online = false;
     });
     try {
-      final url = Uri.parse(usesIOSLan ? _iosLanAddress : address.text.trim());
+      final url = Uri.parse(
+        usesIOSLan ? preferredAddress : address.text.trim(),
+      );
       if (!{'ws', 'wss'}.contains(url.scheme) ||
           url.host.isEmpty ||
           url.userInfo.isNotEmpty) {

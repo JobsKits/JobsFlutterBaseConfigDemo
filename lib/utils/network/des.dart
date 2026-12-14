@@ -1,5 +1,7 @@
 import 'int32.dart';
 
+// 作用：生成并处理 DES 加密例程所需的轮密钥与数据块。
+
 List<int> desCreateKeys(String key) {
   // Declaring this locally speeds things up a bit
   List<int> pc2bytes0 = [
@@ -18,7 +20,7 @@ List<int> desCreateKeys(String key) {
     0x10200,
     0x10204,
     0x20010200,
-    0x20010204
+    0x20010204,
   ];
   List<int> pc2bytes1 = [
     0,
@@ -36,7 +38,7 @@ List<int> desCreateKeys(String key) {
     0x4000100,
     0x4000101,
     0x4100100,
-    0x4100101
+    0x4100101,
   ];
   List<int> pc2bytes2 = [
     0,
@@ -54,7 +56,7 @@ List<int> desCreateKeys(String key) {
     0x1000000,
     0x1000008,
     0x1000800,
-    0x1000808
+    0x1000808,
   ];
   List<int> pc2bytes3 = [
     0,
@@ -72,7 +74,7 @@ List<int> desCreateKeys(String key) {
     0x22000,
     0x222000,
     0x8022000,
-    0x8222000
+    0x8222000,
   ];
   List<int> pc2bytes4 = [
     0,
@@ -90,7 +92,7 @@ List<int> desCreateKeys(String key) {
     0x1000,
     0x41000,
     0x1010,
-    0x41010
+    0x41010,
   ];
   List<int> pc2bytes5 = [
     0,
@@ -108,7 +110,7 @@ List<int> desCreateKeys(String key) {
     0x2000000,
     0x2000400,
     0x2000020,
-    0x2000420
+    0x2000420,
   ];
   List<int> pc2bytes6 = [
     0,
@@ -126,7 +128,7 @@ List<int> desCreateKeys(String key) {
     0x2,
     0x10000002,
     0x80002,
-    0x10080002
+    0x10080002,
   ];
   List<int> pc2bytes7 = [
     0,
@@ -144,7 +146,7 @@ List<int> desCreateKeys(String key) {
     0x20020000,
     0x20030000,
     0x20020800,
-    0x20030800
+    0x20030800,
   ];
   List<int> pc2bytes8 = [
     0,
@@ -162,7 +164,7 @@ List<int> desCreateKeys(String key) {
     0x2000002,
     0x2040002,
     0x2000002,
-    0x2040002
+    0x2040002,
   ];
   List<int> pc2bytes9 = [
     0,
@@ -180,7 +182,7 @@ List<int> desCreateKeys(String key) {
     0x400,
     0x10000400,
     0x408,
-    0x10000408
+    0x10000408,
   ];
   List<int> pc2bytes10 = [
     0,
@@ -198,7 +200,7 @@ List<int> desCreateKeys(String key) {
     0x102000,
     0x102020,
     0x102000,
-    0x102020
+    0x102020,
   ];
   List<int> pc2bytes11 = [
     0,
@@ -216,7 +218,7 @@ List<int> desCreateKeys(String key) {
     0x4200000,
     0x5200000,
     0x4200200,
-    0x5200200
+    0x5200200,
   ];
   List<int> pc2bytes12 = [
     0,
@@ -234,7 +236,7 @@ List<int> desCreateKeys(String key) {
     0x80010,
     0x81010,
     0x8080010,
-    0x8081010
+    0x8081010,
   ];
   List<int> pc2bytes13 = [
     0,
@@ -252,13 +254,16 @@ List<int> desCreateKeys(String key) {
     0x1,
     0x5,
     0x101,
-    0x105
+    0x105,
   ];
 
   // How many iterations (1 for DES, 3 for Triple DES)
   int iterations = key.length > 8 ? 3 : 1; // Use Triple DES for 9+ byte keys
   // Stores the return keys
-  List<int> keys = List<int>.filled(32 * iterations, 0);
+  List<int> keys = List<int>.filled(
+    32 * iterations,
+    0,
+  );
   // Now define the left shifts which need to be done
   List<int> shifts = [0, 0, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 0];
   // Other variables
@@ -268,14 +273,18 @@ List<int> desCreateKeys(String key) {
   Int32 temp = Int32(0);
   for (int j = 0; j < iterations; j++) {
     // Either 1 or 3 iterations
-    Int32 left = Int32((key.codeUnitAt(m++) << 24) |
-        (key.codeUnitAt(m++) << 16) |
-        (key.codeUnitAt(m++) << 8) |
-        key.codeUnitAt(m++));
-    Int32 right = Int32((key.codeUnitAt(m++) << 24) |
-        (key.codeUnitAt(m++) << 16) |
-        (key.codeUnitAt(m++) << 8) |
-        key.codeUnitAt(m++));
+    Int32 left = Int32(
+      (key.codeUnitAt(m++) << 24) |
+          (key.codeUnitAt(m++) << 16) |
+          (key.codeUnitAt(m++) << 8) |
+          key.codeUnitAt(m++),
+    );
+    Int32 right = Int32(
+      (key.codeUnitAt(m++) << 24) |
+          (key.codeUnitAt(m++) << 16) |
+          (key.codeUnitAt(m++) << 8) |
+          key.codeUnitAt(m++),
+    );
     temp = ((left >>> 4) ^ right) & 0x0f0f0f0f;
     right ^= temp;
     left ^= (temp << 4);
@@ -300,7 +309,8 @@ List<int> desCreateKeys(String key) {
     // The right side needs to be shifted and to get the last four bits of the left side
     temp = (left << 8) | ((right >>> 20) & 0x000000f0);
     // Left needs to be put upside down
-    left = (right << 24) |
+    left =
+        (right << 24) |
         ((right << 8) & 0xff0000) |
         ((right >>> 8) & 0xff00) |
         ((right >>> 24) & 0xf0);
@@ -324,21 +334,25 @@ List<int> desCreateKeys(String key) {
       // This conversion will look like PC-2 except only the last 6 bits of each byte are used
       // Rather than 48 consecutive bits and the order of lines will be according to
       // How the S selection functions will be applied: S2, S4, S6, S8, S1, S3, S5, S7
-      leftTemp = Int32(pc2bytes0[(left >>> 28).value] |
-          pc2bytes1[((left >>> 24).value) & 0xf] |
-          pc2bytes2[((left >>> 20).value) & 0xf] |
-          pc2bytes3[((left >>> 16).value) & 0xf] |
-          pc2bytes4[((left >>> 12).value) & 0xf] |
-          pc2bytes5[((left >>> 8).value) & 0xf] |
-          pc2bytes6[((left >>> 4).value) & 0xf]);
+      leftTemp = Int32(
+        pc2bytes0[(left >>> 28).value] |
+            pc2bytes1[((left >>> 24).value) & 0xf] |
+            pc2bytes2[((left >>> 20).value) & 0xf] |
+            pc2bytes3[((left >>> 16).value) & 0xf] |
+            pc2bytes4[((left >>> 12).value) & 0xf] |
+            pc2bytes5[((left >>> 8).value) & 0xf] |
+            pc2bytes6[((left >>> 4).value) & 0xf],
+      );
 
-      rightTemp = Int32(pc2bytes7[(right >>> 28).value] |
-          pc2bytes8[((right >>> 24).value) & 0xf] |
-          pc2bytes9[((right >>> 20).value) & 0xf] |
-          pc2bytes10[((right >>> 16).value) & 0xf] |
-          pc2bytes11[((right >>> 12).value) & 0xf] |
-          pc2bytes12[((right >>> 8).value) & 0xf] |
-          pc2bytes13[((right >>> 4).value) & 0xf]);
+      rightTemp = Int32(
+        pc2bytes7[(right >>> 28).value] |
+            pc2bytes8[((right >>> 24).value) & 0xf] |
+            pc2bytes9[((right >>> 20).value) & 0xf] |
+            pc2bytes10[((right >>> 16).value) & 0xf] |
+            pc2bytes11[((right >>> 12).value) & 0xf] |
+            pc2bytes12[((right >>> 8).value) & 0xf] |
+            pc2bytes13[((right >>> 4).value) & 0xf],
+      );
       temp = ((rightTemp >>> 16) ^ leftTemp) & 0x0000ffff;
       keys[n++] = (leftTemp ^ temp).value;
       keys[n++] = (rightTemp ^ (temp << 16)).value;
@@ -349,15 +363,27 @@ List<int> desCreateKeys(String key) {
 }
 
 String unescape(String input) {
-  return input.replaceAllMapped(RegExp(r'%([0-9A-Fa-f]{2})'), (match) {
-    final hexCode = match.group(1);
-    final intValue = int.parse(hexCode!, radix: 16);
-    return String.fromCharCode(intValue);
-  });
+  return input.replaceAllMapped(
+    RegExp(r'%([0-9A-Fa-f]{2})'),
+    (match) {
+      final hexCode = match.group(1);
+      final intValue = int.parse(
+        hexCode!,
+        radix: 16,
+      );
+      return String.fromCharCode(intValue);
+    },
+  );
 }
 
-String des(String key, String message, bool encrypt, int mode, String iv,
-    int padding) {
+String des(
+  String key,
+  String message,
+  bool encrypt,
+  int mode,
+  String iv,
+  int padding,
+) {
   if (encrypt) {
     // 如果是加密的话，首先转换编码
     message = unescape(Uri.encodeComponent(message));
@@ -427,7 +453,7 @@ String des(String key, String message, bool encrypt, int mode, String iv,
     0x10004,
     0x10400,
     0,
-    0x1010004
+    0x1010004,
   ];
   List<int> spfunction2 = [
     -0x7fef7fe0,
@@ -493,7 +519,7 @@ String des(String key, String message, bool encrypt, int mode, String iv,
     -0x80000000,
     -0x7fefffe0,
     -0x7fef7fe0,
-    0x108000
+    0x108000,
   ];
   List<int> spfunction3 = [
     0x208,
@@ -559,7 +585,7 @@ String des(String key, String message, bool encrypt, int mode, String iv,
     0x20208,
     0x8,
     0x8020008,
-    0x20200
+    0x20200,
   ];
   List<int> spfunction4 = [
     0x802001,
@@ -625,7 +651,7 @@ String des(String key, String message, bool encrypt, int mode, String iv,
     0x80,
     0x800000,
     0x2000,
-    0x802080
+    0x802080,
   ];
   List<int> spfunction5 = [
     0x100,
@@ -691,7 +717,7 @@ String des(String key, String message, bool encrypt, int mode, String iv,
     0,
     0x40080000,
     0x2080100,
-    0x40000100
+    0x40000100,
   ];
   List<int> spfunction6 = [
     0x20000010,
@@ -757,7 +783,7 @@ String des(String key, String message, bool encrypt, int mode, String iv,
     0x20404000,
     0x20000000,
     0x400010,
-    0x20004010
+    0x20004010,
   ];
   List<int> spfunction7 = [
     0x200000,
@@ -823,7 +849,7 @@ String des(String key, String message, bool encrypt, int mode, String iv,
     0x4000002,
     0x4000800,
     0x800,
-    0x200002
+    0x200002,
   ];
   List<int> spfunction8 = [
     0x10001040,
@@ -889,7 +915,7 @@ String des(String key, String message, bool encrypt, int mode, String iv,
     0x1040,
     0x40040,
     0x10000000,
-    0x10041000
+    0x10041000,
   ];
 
   // Create the 16 or 48 subkeys we will need
@@ -927,11 +953,13 @@ String des(String key, String message, bool encrypt, int mode, String iv,
 
   int cbcleft = 0, cbcleft2 = 0, cbcright = 0, cbcright2 = 0;
   if (mode == 1) {
-    cbcleft = (iv.codeUnitAt(m++) << 24) |
+    cbcleft =
+        (iv.codeUnitAt(m++) << 24) |
         (iv.codeUnitAt(m++) << 16) |
         (iv.codeUnitAt(m++) << 8) |
         iv.codeUnitAt(m++);
-    cbcright = (iv.codeUnitAt(m++) << 24) |
+    cbcright =
+        (iv.codeUnitAt(m++) << 24) |
         (iv.codeUnitAt(m++) << 16) |
         (iv.codeUnitAt(m++) << 8) |
         iv.codeUnitAt(m++);
@@ -940,14 +968,18 @@ String des(String key, String message, bool encrypt, int mode, String iv,
 
   // Loop through each 64-bit chunk of the message
   while (m < len) {
-    Int32 left = Int32((message.codeUnitAt(m++) << 24) |
-        (message.codeUnitAt(m++) << 16) |
-        (message.codeUnitAt(m++) << 8) |
-        message.codeUnitAt(m++));
-    Int32 right = Int32((message.codeUnitAt(m++) << 24) |
-        (message.codeUnitAt(m++) << 16) |
-        (message.codeUnitAt(m++) << 8) |
-        message.codeUnitAt(m++));
+    Int32 left = Int32(
+      (message.codeUnitAt(m++) << 24) |
+          (message.codeUnitAt(m++) << 16) |
+          (message.codeUnitAt(m++) << 8) |
+          message.codeUnitAt(m++),
+    );
+    Int32 right = Int32(
+      (message.codeUnitAt(m++) << 24) |
+          (message.codeUnitAt(m++) << 16) |
+          (message.codeUnitAt(m++) << 8) |
+          message.codeUnitAt(m++),
+    );
 
     // For Cipher Block Chaining mode, xor the message with the previous result
     if (mode == 1) {
@@ -992,7 +1024,8 @@ String des(String key, String message, bool encrypt, int mode, String iv,
         Int32 right2 = ((right >>> 4) | (right << 28)) ^ keys[i + 1];
         temp = left;
         left = right;
-        right = temp ^
+        right =
+            temp ^
             (spfunction2[((right1 >>> 24) & 0x3f).value] |
                 spfunction4[((right1 >>> 16) & 0x3f).value] |
                 spfunction6[((right1 >>> 8) & 0x3f).value] |
@@ -1060,7 +1093,10 @@ String des(String key, String message, bool encrypt, int mode, String iv,
   result.write(tempResult.toString());
   String res = result.toString();
   if (!encrypt) {
-    res = res.replaceAll(RegExp(r'\0*$'), '');
+    res = res.replaceAll(
+      RegExp(r'\0*$'),
+      '',
+    );
 
     if (padding == 1) {
       int len = res.length;
@@ -1069,7 +1105,10 @@ String des(String key, String message, bool encrypt, int mode, String iv,
         paddingChars = res.codeUnitAt(len - 1);
       }
       if (paddingChars <= 8) {
-        res = res.substring(0, len - paddingChars);
+        res = res.substring(
+          0,
+          len - paddingChars,
+        );
       }
     }
     res = Uri.decodeComponent(escape(res));

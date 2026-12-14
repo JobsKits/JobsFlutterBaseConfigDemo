@@ -1,0 +1,26 @@
+# <span id="前言">模型字典解析教学</span>
+
+![Jobs出品，必属精品](https://picsum.photos/1500/400)
+
+<!-- jobs-toc:start -->
+<!-- jobs-toc:source {"v":2,"token":"[toc]"} -->
+<details>
+<summary>📚 目录（点击展开 / 收起）</summary>
+
+- [一、目录内容](#jobs-toc-heading-1)
+
+</details>
+<!-- jobs-toc:end -->
+
+---
+
+「模型字典解析教学」的示例源码和配套资源。标有独立运行命令的 Dart 文件可直接作为 Flutter 入口。
+
+## <span id="jobs-toc-heading-1" data-jobs-toc="v2">一、目录内容 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+
+- [category_model.dart](<category_model.dart>) 定义「模型字典解析教学」使用的 CategoryModel 数据字段及 JSON 转换。
+- [game_model.dart](<game_model.dart>) 定义「模型字典解析教学」使用的 GameModel 数据字段及 JSON 转换。
+- [main.dart](<main.dart>) 从字典构造模型，查看可选字段和数据转换结果。
+- [MJModel.dart](<MJModel.dart>) 定义「模型字典解析教学」使用的 MJModel 数据字段及 JSON 转换。
+
+<a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

@@ -2,6 +2,8 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
+// 作用：存读 Demo 公共设置并加载可复用的演示数据。
+
 /// UI 教学数据也正常访问服务端；离线时只保存本地演示状态。
 class UiDemoStore {
   static const _base = String.fromEnvironment(
@@ -10,7 +12,14 @@ class UiDemoStore {
   );
   static final _versions = <String, int>{};
   static final _readVersions = <String, int>{};
-  static final _pendingWrites = <String, ({int version, Object? value})>{};
+  static final _pendingWrites =
+      <
+        String,
+        ({
+          int version,
+          Object? value,
+        })
+      >{};
   static final _memoryValues = <String, Object?>{};
   static Duration get apiTimeout => Duration(
     milliseconds: const int.fromEnvironment(
@@ -33,7 +42,10 @@ class UiDemoStore {
     String encoded,
   ) async {
     try {
-      await prefs?.setString('ui.$key', encoded);
+      await prefs?.setString(
+        'ui.$key',
+        encoded,
+      );
     } catch (_) {
       // 持久化不可用时继续通过内存与 API 完成本轮交互。
     }
@@ -50,7 +62,10 @@ class UiDemoStore {
           expected.entries.every(
             (entry) =>
                 value.containsKey(entry.key) &&
-                _compatible(value[entry.key], entry.value),
+                _compatible(
+                  value[entry.key],
+                  entry.value,
+                ),
           );
     if (expected is num) return value is num;
     if (expected is bool) return value is bool;
@@ -78,7 +93,10 @@ class UiDemoStore {
         return pending.value;
       }
       if (_memoryValues.containsKey(key) &&
-          _compatible(_memoryValues[key], fallback)) {
+          _compatible(
+            _memoryValues[key],
+            fallback,
+          )) {
         return _memoryValues[key];
       }
       try {
@@ -103,10 +121,17 @@ class UiDemoStore {
         final value = jsonDecode(response.body);
         if (value is Map &&
             value.containsKey('value') &&
-            _compatible(value['value'], fallback) &&
+            _compatible(
+              value['value'],
+              fallback,
+            ) &&
             current()) {
           _memoryValues[key] = value['value'];
-          await _cache(prefs, key, jsonEncode(value['value']));
+          await _cache(
+            prefs,
+            key,
+            jsonEncode(value['value']),
+          );
           return current() ? value['value'] : local();
         }
       }
@@ -122,18 +147,33 @@ class UiDemoStore {
     final version = (_versions[key] ?? 0) + 1;
     _versions[key] = version;
     final encoded = jsonEncode(value);
-    _pendingWrites[key] = (version: version, value: value);
+    _pendingWrites[key] = (
+      version: version,
+      value: value,
+    );
     _memoryValues[key] = value;
     try {
       final prefs = await _preferences();
       await _cache(prefs, key, encoded);
       try {
         final uri = Uri.parse(_base).resolve('api/ui-demos/$key');
-        final headers = {'Content-Type': 'application/json'};
-        final body = jsonEncode({'value': value});
+        final headers = {
+          'Content-Type': 'application/json',
+        };
+        final body = jsonEncode({
+          'value': value,
+        });
         final response =
-            await (client?.put(uri, headers: headers, body: body) ??
-                    http.put(uri, headers: headers, body: body))
+            await (client?.put(
+                      uri,
+                      headers: headers,
+                      body: body,
+                    ) ??
+                    http.put(
+                      uri,
+                      headers: headers,
+                      body: body,
+                    ))
                 .timeout(apiTimeout);
         if (response.statusCode >= 200 &&
             response.statusCode < 300 &&
@@ -141,11 +181,21 @@ class UiDemoStore {
           final remote = jsonDecode(response.body);
           if (remote is Map &&
               remote.containsKey('value') &&
-              _compatible(remote['value'], value) &&
+              _compatible(
+                remote['value'],
+                value,
+              ) &&
               _versions[key] == version) {
-            _pendingWrites[key] = (version: version, value: remote['value']);
+            _pendingWrites[key] = (
+              version: version,
+              value: remote['value'],
+            );
             _memoryValues[key] = remote['value'];
-            await _cache(prefs, key, jsonEncode(remote['value']));
+            await _cache(
+              prefs,
+              key,
+              jsonEncode(remote['value']),
+            );
             return remote['value'];
           }
         }

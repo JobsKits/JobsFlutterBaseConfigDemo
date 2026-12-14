@@ -16,7 +16,6 @@ import 'package:flutter/material.dart'
 import 'package:flutter_localizations/flutter_localizations.dart'
     as legacy_localizations;
 import 'package:shared_preferences/shared_preferences.dart';
-
 import 'demo_colors.dart';
 import 'demo_description.dart';
 import 'demo_scale.dart';
@@ -24,9 +23,14 @@ import 'demo_strings.dart';
 import 'demo_system_ui.dart';
 import 'refresh_strings.dart';
 
+// 作用：定义独立 Demo 应用壳、公共设置和主题入口。
+
 const jobsDemoLocales = <Locale>[
   Locale('zh'),
-  Locale.fromSubtags(languageCode: 'zh', scriptCode: 'Hant'),
+  Locale.fromSubtags(
+    languageCode: 'zh',
+    scriptCode: 'Hant',
+  ),
   Locale('bo'),
   Locale('en'),
   Locale('ja'),
@@ -120,7 +124,12 @@ class JobsDemoSettings extends ChangeNotifier {
       themeMode = ThemeMode.values[mode];
     } else if (fallbackThemeMode != null) {
       themeMode = fallbackThemeMode;
-      migrations.add(prefs.setInt('jobs_demo_theme', themeMode.index));
+      migrations.add(
+        prefs.setInt(
+          'jobs_demo_theme',
+          themeMode.index,
+        ),
+      );
     }
     final language = prefs.get('jobs_demo_locale');
     final savedLocale = jobsDemoLocales
@@ -131,7 +140,10 @@ class JobsDemoSettings extends ChangeNotifier {
     } else if (fallbackLocale != null) {
       locale = fallbackLocale;
       migrations.add(
-        prefs.setString('jobs_demo_locale', locale.toLanguageTag()),
+        prefs.setString(
+          'jobs_demo_locale',
+          locale.toLanguageTag(),
+        ),
       );
     } else if (language is String) {
       locale = const Locale('zh');
@@ -163,19 +175,28 @@ class JobsDemoSettings extends ChangeNotifier {
 
   void setLocale(Locale value) {
     locale = value;
-    _prefs?.setString('jobs_demo_locale', value.toLanguageTag());
+    _prefs?.setString(
+      'jobs_demo_locale',
+      value.toLanguageTag(),
+    );
     notifyListeners();
   }
 
   void setRefreshStyle(JobsRefreshStyle value) {
     refreshStyle = value;
-    _prefs?.setString('jobs_demo_refresh_style', value.name);
+    _prefs?.setString(
+      'jobs_demo_refresh_style',
+      value.name,
+    );
     notifyListeners();
   }
 
   void setRefreshHaptics(bool value) {
     refreshHaptics = value;
-    _prefs?.setBool('jobs_demo_refresh_haptics', value);
+    _prefs?.setBool(
+      'jobs_demo_refresh_haptics',
+      value,
+    );
     notifyListeners();
   }
 
@@ -191,7 +212,9 @@ class JobsDemoScope extends InheritedNotifier<JobsDemoSettings> {
     super.key,
     required JobsDemoSettings settings,
     required super.child,
-  }) : super(notifier: settings);
+  }) : super(
+         notifier: settings,
+       );
 
   static JobsDemoSettings? maybeOf(BuildContext context) =>
       context.dependOnInheritedWidgetOfExactType<JobsDemoScope>()?.notifier;
@@ -204,7 +227,10 @@ const _demoFontFallbacks = [
   'packages/jobs_demo_foundation/NotoTibetan',
 ];
 
-ThemeData jobsDemoTheme(Brightness brightness, {JobsDemoScale? scale}) {
+ThemeData jobsDemoTheme(
+  Brightness brightness, {
+  JobsDemoScale? scale,
+}) {
   final colors = ColorScheme.fromSeed(
     seedColor: JobsDemoColors.themeSeed,
     brightness: brightness,
@@ -228,15 +254,23 @@ ThemeData jobsDemoTheme(Brightness brightness, {JobsDemoScale? scale}) {
         vertical: scale?.height(16) ?? 16,
       ),
     ),
-    cardTheme: const CardThemeData(margin: EdgeInsets.zero),
+    cardTheme: const CardThemeData(
+      margin: EdgeInsets.zero,
+    ),
   );
   if (scale == null || scale.factor == 1) return theme;
   final typography = theme.typography;
   return theme.copyWith(
     typography: typography.copyWith(
-      englishLike: typography.englishLike.apply(fontSizeFactor: scale.factor),
-      dense: typography.dense.apply(fontSizeFactor: scale.factor),
-      tall: typography.tall.apply(fontSizeFactor: scale.factor),
+      englishLike: typography.englishLike.apply(
+        fontSizeFactor: scale.factor,
+      ),
+      dense: typography.dense.apply(
+        fontSizeFactor: scale.factor,
+      ),
+      tall: typography.tall.apply(
+        fontSizeFactor: scale.factor,
+      ),
     ),
   );
 }
@@ -321,10 +355,15 @@ Widget jobsModernGetBuilder(
   return Theme(
     data:
         (brightness == Brightness.dark ? dark : light) ??
-        jobsDemoTheme(brightness, scale: JobsDemoScale.of(context)),
+        jobsDemoTheme(
+          brightness,
+          scale: JobsDemoScale.of(context),
+        ),
     child: AnnotatedRegion(
       value: jobsDemoSystemOverlayStyle(brightness),
-      child: ScaffoldMessenger(child: child ?? const SizedBox.shrink()),
+      child: ScaffoldMessenger(
+        child: child ?? const SizedBox.shrink(),
+      ),
     ),
   );
 }
@@ -393,37 +432,40 @@ class _JobsDemoAppState extends State<JobsDemoApp> {
           );
         },
         home: Builder(
-          builder: (context) => Scaffold(
-            body: widget.description == null
-                ? widget.home
-                : JobsDemoDescription(
-                    text: widget.description!,
-                    child: widget.home,
-                  ),
-            bottomNavigationBar: widget.showSettings
-                ? SafeArea(
-                    top: false,
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 16,
-                        vertical: 6,
-                      ),
-                      child: TextButton.icon(
-                        onPressed: () => showModalBottomSheet<void>(
-                          context: context,
-                          isScrollControlled: true,
-                          builder: (_) => JobsDemoScope(
-                            settings: settings,
-                            child: const JobsDemoSettingsPanel(),
-                          ),
-                        ),
-                        icon: const Icon(Icons.tune),
-                        label: Text(tr(context, '演示设置')),
-                      ),
+          builder: (context) {
+            final scale = JobsDemoScale.of(context);
+            return Scaffold(
+              body: widget.description == null
+                  ? widget.home
+                  : JobsDemoDescription(
+                      text: widget.description!,
+                      child: widget.home,
                     ),
-                  )
-                : null,
-          ),
+              bottomNavigationBar: widget.showSettings
+                  ? SafeArea(
+                      top: false,
+                      child: Padding(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: scale.width(16),
+                          vertical: scale.height(6),
+                        ),
+                        child: TextButton.icon(
+                          onPressed: () => showModalBottomSheet<void>(
+                            context: context,
+                            isScrollControlled: true,
+                            builder: (_) => JobsDemoScope(
+                              settings: settings,
+                              child: const JobsDemoSettingsPanel(),
+                            ),
+                          ),
+                          icon: const Icon(Icons.tune),
+                          label: Text(tr(context, '演示设置')),
+                        ),
+                      ),
+                    )
+                  : null,
+            );
+          },
         ),
       ),
     ),
@@ -431,22 +473,29 @@ class _JobsDemoAppState extends State<JobsDemoApp> {
 }
 
 class JobsDemoSettingsPanel extends StatelessWidget {
-  const JobsDemoSettingsPanel({super.key, this.scrollable = true});
+  const JobsDemoSettingsPanel({
+    super.key,
+    this.scrollable = true,
+  });
   final bool scrollable;
   @override
   Widget build(BuildContext context) {
     final settings = JobsDemoScope.of(context);
+    final scale = JobsDemoScale.of(context);
     return SafeArea(
       child: ListView(
         shrinkWrap: true,
         physics: scrollable ? null : const NeverScrollableScrollPhysics(),
-        padding: const EdgeInsets.all(20),
+        padding: EdgeInsets.all(scale.radius(20)),
         children: [
           ListTile(
             contentPadding: EdgeInsets.zero,
             title: Text(tr(context, '主题')),
             subtitle: Text(
-              tr(context, ['跟随系统', '白天', '黑夜'][settings.themeMode.index]),
+              tr(
+                context,
+                ['跟随系统', '白天', '黑夜'][settings.themeMode.index],
+              ),
             ),
             trailing: const Icon(Icons.swap_horiz),
             onTap: () {
@@ -455,15 +504,19 @@ class JobsDemoSettingsPanel extends StatelessWidget {
               settings.setThemeMode(modes[nextIndex]);
             },
           ),
-          const SizedBox(height: 24),
+          SizedBox(
+            height: scale.height(24),
+          ),
           Text(
             tr(context, '语言'),
             style: Theme.of(context).textTheme.titleLarge,
           ),
-          const SizedBox(height: 12),
+          SizedBox(
+            height: scale.height(12),
+          ),
           Wrap(
-            spacing: 8,
-            runSpacing: 8,
+            spacing: scale.width(8),
+            runSpacing: scale.height(8),
             children: List.generate(
               jobsDemoLocales.length,
               (index) => ChoiceChip(
@@ -473,7 +526,9 @@ class JobsDemoSettingsPanel extends StatelessWidget {
               ),
             ),
           ),
-          const SizedBox(height: 24),
+          SizedBox(
+            height: scale.height(24),
+          ),
           const JobsControlStyleSettings(),
         ],
       ),
@@ -488,6 +543,7 @@ class JobsControlStyleSettings extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final settings = JobsDemoScope.of(context);
+    final scale = JobsDemoScale.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -495,12 +551,16 @@ class JobsControlStyleSettings extends StatelessWidget {
           tr(context, '全局控件样式'),
           style: Theme.of(context).textTheme.titleLarge,
         ),
-        const SizedBox(height: 12),
+        SizedBox(
+          height: scale.height(12),
+        ),
         Text(tr(context, '下拉刷新')),
-        const SizedBox(height: 8),
+        SizedBox(
+          height: scale.height(8),
+        ),
         Wrap(
-          spacing: 8,
-          runSpacing: 8,
+          spacing: scale.width(8),
+          runSpacing: scale.height(8),
           children: [
             for (final style in JobsRefreshStyle.values)
               ChoiceChip(

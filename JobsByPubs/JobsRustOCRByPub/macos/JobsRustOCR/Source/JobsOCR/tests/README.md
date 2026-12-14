@@ -1,0 +1,27 @@
+# <span id="前言">JobsRustOCRByPub/macos/JobsRustOCR/Source/JobsOCR/tests</span>
+
+![Jobs出品，必属精品](https://picsum.photos/1500/400)
+
+<!-- jobs-toc:start -->
+<!-- jobs-toc:source {"v":2,"token":"[toc]"} -->
+<details>
+<summary>📚 目录（点击展开 / 收起）</summary>
+
+- [一、目录内容](#jobs-toc-heading-1)
+
+</details>
+<!-- jobs-toc:end -->
+
+---
+
+放布局、多语种和核心接口的契约测试与回归用例。
+
+## <span id="jobs-toc-heading-1" data-jobs-toc="v2">一、目录内容 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+
+- [`core_contract.rs`](./core_contract.rs)
+- [`layout_contract.rs`](./layout_contract.rs)
+- [`layout_reference.json`](./layout_reference.json)
+- [`lm_contract.rs`](./lm_contract.rs)
+- [`mixed_script_e2e.rs`](./mixed_script_e2e.rs)
+
+<a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

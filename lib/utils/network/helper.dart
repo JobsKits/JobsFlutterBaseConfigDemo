@@ -1,13 +1,17 @@
 import 'dart:convert';
 import 'dart:typed_data';
 import 'package:jobs_flutter_base_config/utils/network/des.dart';
-import 'package:jobs_flutter_base_config/utils/extensions/onNum.dart';
+import 'package:jobs_flutter_utils/jobs_flutter_utils.dart' show JobsNumX;
 import 'package:pointycastle/export.dart';
 import 'package:crypto/crypto.dart';
 import 'package:encrypt/encrypt.dart' as encrypt;
 
+// 作用：提供旧网络接口需要的参数处理和请求辅助函数。
+
 Map<String, dynamic> finalHeaders(
-    Map<String, dynamic> inHeaders, String signature) {
+  Map<String, dynamic> inHeaders,
+  String signature,
+) {
   Map<String, dynamic> headers = {};
   // let tid = 0;
   // const tenantState = useTenantStore();
@@ -46,35 +50,77 @@ Map<String, dynamic> getNormalHeaders(int cmdId) {
   return finalHeaders(headers, signature);
 }
 
-String enP(String rk, String vk, int t) {
-  String enc = des(vk, '$rk$t', true, 0, '', 1);
+String enP(
+  String rk,
+  String vk,
+  int t,
+) {
+  String enc = des(
+    vk,
+    '$rk$t',
+    true,
+    0,
+    '',
+    1,
+  );
   return base64Encode(latin1.encode(enc));
 }
 
 String dnP(String vk, String str) {
   String s = latin1.decode(base64Decode(str));
-  return des(vk, s, false, 0, '', 1);
+  return des(
+    vk,
+    s,
+    false,
+    0,
+    '',
+    1,
+  );
 }
 
 String enD(String rk, String str) {
-  String enc = des(rk, str, true, 0, '', 1);
+  String enc = des(
+    rk,
+    str,
+    true,
+    0,
+    '',
+    1,
+  );
   return base64Encode(latin1.encode(enc));
 }
 
 String dnD(String rk, String str) {
   String s = latin1.decode(base64Decode(str));
-  return des(rk, s, false, 0, '', 1);
+  return des(
+    rk,
+    s,
+    false,
+    0,
+    '',
+    1,
+  );
 }
 
-String enC(String rk, String vk, String m) {
+String enC(
+  String rk,
+  String vk,
+  String m,
+) {
   var combinedMessage = utf8.encode(m + rk);
-  var hmac = Hmac(md5, utf8.encode(vk));
+  var hmac = Hmac(
+    md5,
+    utf8.encode(vk),
+  );
   var digest = hmac.convert(combinedMessage);
   var base64Str = base64.encode(digest.bytes);
   return base64Str;
 }
 
-String formatSendData(dynamic data, [int type = 0]) {
+String formatSendData(
+  dynamic data, [
+  int type = 0,
+]) {
   if (type == 0) {
     if (data is! Map<String, dynamic>) {
       throw ArgumentError('Type 0 requires a Map<String, dynamic> as input.');
@@ -103,7 +149,10 @@ String formatSendData(dynamic data, [int type = 0]) {
 }
 
 String getP(String p) {
-  var hmac = Hmac(md5, utf8.encode('7NEkojNzfkk='));
+  var hmac = Hmac(
+    md5,
+    utf8.encode('7NEkojNzfkk='),
+  );
   var digest = hmac.convert(utf8.encode(p));
   return digest.toString();
 }
@@ -118,7 +167,10 @@ int ensureInt(dynamic value) {
   }
 }
 
-String formatDoubleToThreeDecimals(double value, {int fixed = 3}) {
+String formatDoubleToThreeDecimals(
+  double value, {
+  int fixed = 3,
+}) {
   // 使用 truncateToFixed 保留最多 3 位小数
   if (value.abs() < 0.001) {
     return "0";
@@ -128,7 +180,9 @@ String formatDoubleToThreeDecimals(double value, {int fixed = 3}) {
   // 移除无意义的尾随零
   if (formatted.contains('.')) {
     formatted = formatted.replaceAllMapped(
-        RegExp(r'(\.\d*?[1-9])0+$|\.0+$'), (match) => match.group(1) ?? '');
+      RegExp(r'(\.\d*?[1-9])0+$|\.0+$'),
+      (match) => match.group(1) ?? '',
+    );
   }
   return formatted;
 }
@@ -163,8 +217,14 @@ String decrypt3DES(String cipherText) {
 
 String decryptDomain(String data) {
   final key = encrypt.Key.fromUtf8('djskenrmchdjwksl');
-  final encrypter =
-      encrypt.Encrypter(encrypt.AES(key, mode: encrypt.AESMode.ecb));
-  return encrypter.decrypt(encrypt.Encrypted.from64(data),
-      iv: encrypt.IV.fromLength(16));
+  final encrypter = encrypt.Encrypter(
+    encrypt.AES(
+      key,
+      mode: encrypt.AESMode.ecb,
+    ),
+  );
+  return encrypter.decrypt(
+    encrypt.Encrypted.from64(data),
+    iv: encrypt.IV.fromLength(16),
+  );
 }

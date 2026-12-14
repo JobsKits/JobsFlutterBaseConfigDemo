@@ -9,7 +9,6 @@
 import 'package:audioplayers_web/audioplayers_web.dart';
 import 'package:camera_web/camera_web.dart';
 import 'package:connectivity_plus/src/connectivity_plus_web.dart';
-import 'package:device_info_plus/src/device_info_plus_web.dart';
 import 'package:file_picker_web/file_picker_web.dart';
 import 'package:flutter_inappwebview_web/web/main.dart';
 import 'package:flutter_local_notifications_web/flutter_local_notifications_web.dart';
@@ -26,7 +25,6 @@ void registerPlugins([final Registrar? pluginRegistrar]) {
   AudioplayersPlugin.registerWith(registrar);
   CameraPlugin.registerWith(registrar);
   ConnectivityPlusWebPlugin.registerWith(registrar);
-  DeviceInfoPlusWebPlugin.registerWith(registrar);
   FilePickerWeb.registerWith(registrar);
   InAppWebViewFlutterPlugin.registerWith(registrar);
   WebFlutterLocalNotificationsPlugin.registerWith(registrar);

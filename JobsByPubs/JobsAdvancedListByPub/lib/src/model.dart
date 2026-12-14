@@ -1,5 +1,7 @@
 import 'package:flutter/foundation.dart';
 
+// 作用：保存列表项、置顶和选中状态，并通知界面刷新。
+
 @immutable
 class JobsListEntry<T> {
   const JobsListEntry({
@@ -12,8 +14,11 @@ class JobsListEntry<T> {
   final T value;
   final bool pinned;
 
-  JobsListEntry<T> byPinned(bool pinned) =>
-      JobsListEntry(id: id, value: value, pinned: pinned);
+  JobsListEntry<T> byPinned(bool pinned) => JobsListEntry(
+    id: id,
+    value: value,
+    pinned: pinned,
+  );
 }
 
 class JobsAdvancedListModel<T> extends ChangeNotifier {

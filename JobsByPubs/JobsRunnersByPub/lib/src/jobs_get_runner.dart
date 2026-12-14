@@ -5,6 +5,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
+// 作用：设置 GetX 应用的公共配置和页面入口。
+
 /// 通用组件测试器（GetX 版本）
 /// 支持 child 和 builder 两种方式
 class JobsGetRunner extends StatelessWidget {
@@ -65,7 +67,9 @@ class JobsGetRunner extends StatelessWidget {
         builder: (context, _) => GetMaterialApp(
           debugShowCheckedModeBanner: false,
           title: title ?? 'GetX Demo'.tr,
-          theme: legacy.ThemeData(primarySwatch: legacy.Colors.blue),
+          theme: legacy.ThemeData(
+            primarySwatch: legacy.Colors.blue,
+          ),
           localizationsDelegates: const [
             GlobalMaterialLocalizations.delegate,
             GlobalCupertinoLocalizations.delegate,
@@ -77,7 +81,9 @@ class JobsGetRunner extends StatelessWidget {
                 brightness: legacy.Theme.of(context).brightness,
               ),
             ),
-            child: ScaffoldMessenger(child: child ?? const SizedBox.shrink()),
+            child: ScaffoldMessenger(
+              child: child ?? const SizedBox.shrink(),
+            ),
           ),
           initialBinding: bindings,
           navigatorObservers: navigatorObservers ?? const [],
@@ -93,7 +99,9 @@ class JobsGetRunner extends StatelessWidget {
                   builder: (safeContext) =>
                       builder?.call(safeContext) ??
                       child ??
-                      Center(child: Text('请传入 child 或 builder'.tr)),
+                      Center(
+                        child: Text('请传入 child 或 builder'.tr),
+                      ),
                 ),
               ),
             ),

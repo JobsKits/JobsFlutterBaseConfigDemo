@@ -1,0 +1,25 @@
+# <span id="前言">全局路由观察</span>
+
+![Jobs出品，必属精品](https://picsum.photos/1500/400)
+
+<!-- jobs-toc:start -->
+<!-- jobs-toc:source {"v":2,"token":"[toc]"} -->
+<details>
+<summary>📚 目录（点击展开 / 收起）</summary>
+
+- [一、目录内容](#jobs-toc-heading-1)
+
+</details>
+<!-- jobs-toc:end -->
+
+---
+
+「全局路由观察」的示例源码和配套资源。标有独立运行命令的 Dart 文件可直接作为 Flutter 入口。
+
+## <span id="jobs-toc-heading-1" data-jobs-toc="v2">一、目录内容 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+
+- [JobsRouteObserver.dart](<JobsRouteObserver.dart>) 切换路由并查看全局 RouteObserver 对页面进出事件的观察结果。
+- [Pages.dart](<Pages.dart>) 提供「全局路由观察」的 PageA 界面与交互。
+- [RouteAwareBase.dart](<RouteAwareBase.dart>) 定义路由感知页面基类，并在离开页面时退出路由观察。
+
+<a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

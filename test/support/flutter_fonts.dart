@@ -1,5 +1,7 @@
 import 'dart:io';
 
+// 作用：供测试从当前 Flutter SDK 定位实际使用的字体文件。
+
 // The official Flutter launcher exports its active SDK, including outside FVM.
 File flutterMaterialFont(String name) {
   final flutterRoot = Platform.environment['FLUTTER_ROOT'];

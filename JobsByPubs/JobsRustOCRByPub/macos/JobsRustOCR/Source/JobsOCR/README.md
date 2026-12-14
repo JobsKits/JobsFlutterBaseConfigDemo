@@ -62,4 +62,6 @@ Windows 使用配套 DLL，Linux 使用 `.so`；系统是否实际跑通以验�
 
 `strip=false` 用于避开当前 Apple 工具链下 rust-objcopy 处理动态宏库导致 LINKEDIT 不对齐的问题，不通过修改第三方宏源码解决构建。
 
+目录说明见 [include/](./include/README.md)、[src/](./src/README.md)、[tests/](./tests/README.md)。
+
 <a id="🔚" href="#前言">我是有底线的➤点我回到首页</a>

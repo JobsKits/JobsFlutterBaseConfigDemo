@@ -1,19 +1,37 @@
 import 'dart:math' as math;
-
 import 'package:flutter/painting.dart';
 import 'package:vector_math/vector_math_64.dart' show Matrix4, Vector3;
+
+// 作用：计算圆弧、螺旋和三维曲面等交互图形的坐标。
 
 const _tau = math.pi * 2;
 double _wrap(double angle) => (angle % _tau + _tau) % _tau;
 
 class ArcGeometry {
-  const ArcGeometry({this.gap = math.pi * 2 / 3, this.rotation = math.pi / 2});
+  const ArcGeometry({
+    this.gap = math.pi * 2 / 3,
+    this.rotation = math.pi / 2,
+  });
   final double gap, rotation;
-  double get sweep => _tau - gap.clamp(0, math.pi * 1.8);
+  double get sweep =>
+      _tau -
+      gap.clamp(
+        0,
+        math.pi * 1.8,
+      );
   double get start => rotation + (_tau - sweep) / 2;
-  Offset pointAt(double value, Offset center, double radius) {
+  Offset pointAt(
+    double value,
+    Offset center,
+    double radius,
+  ) {
     final angle = start + sweep * value.clamp(0, 1);
-    return center + Offset(math.cos(angle), math.sin(angle)) * radius;
+    return center +
+        Offset(
+              math.cos(angle),
+              math.sin(angle),
+            ) *
+            radius;
   }
 
   double valueAt(Offset point, Offset center) {
@@ -26,8 +44,10 @@ class ArcGeometry {
 }
 
 class HysteresisGate {
-  HysteresisGate({this.trigger = .99, this.resetBelow = .90})
-    : assert(trigger > resetBelow && trigger <= 1 && resetBelow >= 0);
+  HysteresisGate({
+    this.trigger = .99,
+    this.resetBelow = .90,
+  }) : assert(trigger > resetBelow && trigger <= 1 && resetBelow >= 0);
   final double trigger, resetBelow;
   bool armed = true;
   int count = 0;
@@ -49,7 +69,11 @@ class HysteresisGate {
 }
 
 class Point3 {
-  const Point3(this.x, this.y, this.z);
+  const Point3(
+    this.x,
+    this.y,
+    this.z,
+  );
   final double x, y, z;
   bool get finite => x.isFinite && y.isFinite && z.isFinite;
   Point3 lerp(Point3 other, double t) => Point3(
@@ -72,8 +96,15 @@ class Point3 {
 class Projection3 {
   const Projection3({this.camera = 5});
   final double camera;
-  Offset project(Point3 point, Size size, {double scale = .32}) {
-    final z = point.z.clamp(-camera * 2, camera - .1);
+  Offset project(
+    Point3 point,
+    Size size, {
+    double scale = .32,
+  }) {
+    final z = point.z.clamp(
+      -camera * 2,
+      camera - .1,
+    );
     final factor = camera / (camera - z);
     final radius = math.min(size.width, size.height) * scale;
     return Offset(
@@ -84,7 +115,11 @@ class Projection3 {
 }
 
 class SpiralTile {
-  SpiralTile(this.index, this.depth, this.corners);
+  SpiralTile(
+    this.index,
+    this.depth,
+    this.corners,
+  );
   final int index;
   final double depth;
   final List<Offset> corners;
@@ -100,7 +135,11 @@ class SpiralGeometry {
     this.perspective = 700,
   });
   final double radius, pitch, twist, perspective;
-  List<SpiralTile> layout(Size size, double offset, {int count = 30}) {
+  List<SpiralTile> layout(
+    Size size,
+    double offset, {
+    int count = 30,
+  }) {
     final tiles = <SpiralTile>[];
     final safePitch = pitch.clamp(40, 200).toDouble();
     for (var i = 0; i < count; i++) {
@@ -120,7 +159,12 @@ class SpiralGeometry {
       ]) {
         final px = x + p.dx * math.cos(rotation);
         final pz = z - p.dx * math.sin(rotation);
-        final factor = perspective / math.max(50, perspective - pz);
+        final factor =
+            perspective /
+            math.max(
+              50,
+              perspective - pz,
+            );
         corners.add(
           Offset(
             size.width / 2 + px * factor,
@@ -151,7 +195,13 @@ class CanvasTransform {
   final Offset translation;
   final double scale, rotation;
   Matrix4 get matrix => Matrix4.identity()
-    ..translateByVector3(Vector3(translation.dx, translation.dy, 0))
+    ..translateByVector3(
+      Vector3(
+        translation.dx,
+        translation.dy,
+        0,
+      ),
+    )
     ..rotateZ(rotation)
     ..scaleByVector3(Vector3(scale, scale, 1));
   Offset toScreen(Offset local, Offset center) =>
@@ -160,7 +210,10 @@ class CanvasTransform {
     if (scale.abs() < 1e-8 || !scale.isFinite) return null;
     final inverse = Matrix4.copy(matrix);
     if (inverse.invert().abs() < 1e-12) return null;
-    final result = MatrixUtils.transformPoint(inverse, screen - center);
+    final result = MatrixUtils.transformPoint(
+      inverse,
+      screen - center,
+    );
     return result.dx.isFinite && result.dy.isFinite ? result : null;
   }
 }
@@ -198,67 +251,81 @@ class ParticleSystem {
     final random = math.Random(seed);
     final n = quality.count;
     final side = math.sqrt(n).ceil();
-    _base = List.generate(n, (i) => _sphere(i, n, random));
-    _points = List.generate(n, (i) {
-      final u = ordered ? (i % side) / side * _tau : random.nextDouble() * _tau;
-      switch (mode) {
-        case ParticleMode.cube:
-          final faceSide = math.sqrt(n / 6).ceil();
-          final a = ordered
-              ? ((i ~/ 6) % faceSide) / (faceSide - 1) * 2 - 1
-              : random.nextDouble() * 2 - 1;
-          final b = ordered
-              ? ((i ~/ 6) ~/ faceSide) / (faceSide - 1) * 2 - 1
-              : random.nextDouble() * 2 - 1;
-          return switch (i % 6) {
-            0 => Point3(-1, a, b),
-            1 => Point3(1, a, b),
-            2 => Point3(a, -1, b),
-            3 => Point3(a, 1, b),
-            4 => Point3(a, b, -1),
-            _ => Point3(a, b, 1),
-          };
-        case ParticleMode.torus:
-          final v = ordered
-              ? (i ~/ side) / (n / side).ceil() * _tau
-              : random.nextDouble() * _tau;
-          return Point3(
-            (.8 + .32 * math.cos(v)) * math.cos(u),
-            .32 * math.sin(v),
-            (.8 + .32 * math.cos(v)) * math.sin(u),
-          );
-        case ParticleMode.heart:
-          final angle = ordered ? i / n * _tau : u;
-          final x = 16 * math.pow(math.sin(angle), 3) / 18;
-          final y =
-              -(13 * math.cos(angle) -
-                  5 * math.cos(2 * angle) -
-                  2 * math.cos(3 * angle) -
-                  math.cos(4 * angle)) /
-              18;
-          return Point3(
-            x,
-            y,
-            ordered
-                ? math.sin(angle * 7) * .2
-                : (random.nextDouble() - .5) * .5,
-          );
-        case ParticleMode.lorenz:
-          return Point3(
-            .1 + random.nextDouble(),
-            random.nextDouble(),
-            1 + random.nextDouble(),
-          );
-        case ParticleMode.aizawa:
-          return Point3(
-            .1 + random.nextDouble() * .1,
-            random.nextDouble() * .1,
-            random.nextDouble() * .1,
-          );
-        default:
-          return _base[i];
-      }
-    });
+    _base = List.generate(
+      n,
+      (i) => _sphere(i, n, random),
+    );
+    _points = List.generate(
+      n,
+      (i) {
+        final u = ordered
+            ? (i % side) / side * _tau
+            : random.nextDouble() * _tau;
+        switch (mode) {
+          case ParticleMode.cube:
+            final faceSide = math.sqrt(n / 6).ceil();
+            final a = ordered
+                ? ((i ~/ 6) % faceSide) / (faceSide - 1) * 2 - 1
+                : random.nextDouble() * 2 - 1;
+            final b = ordered
+                ? ((i ~/ 6) ~/ faceSide) / (faceSide - 1) * 2 - 1
+                : random.nextDouble() * 2 - 1;
+            return switch (i % 6) {
+              0 => Point3(-1, a, b),
+              1 => Point3(1, a, b),
+              2 => Point3(a, -1, b),
+              3 => Point3(a, 1, b),
+              4 => Point3(a, b, -1),
+              _ => Point3(a, b, 1),
+            };
+          case ParticleMode.torus:
+            final v = ordered
+                ? (i ~/ side) / (n / side).ceil() * _tau
+                : random.nextDouble() * _tau;
+            return Point3(
+              (.8 + .32 * math.cos(v)) * math.cos(u),
+              .32 * math.sin(v),
+              (.8 + .32 * math.cos(v)) * math.sin(u),
+            );
+          case ParticleMode.heart:
+            final angle = ordered ? i / n * _tau : u;
+            final x =
+                16 *
+                math.pow(
+                  math.sin(angle),
+                  3,
+                ) /
+                18;
+            final y =
+                -(13 * math.cos(angle) -
+                    5 * math.cos(2 * angle) -
+                    2 * math.cos(3 * angle) -
+                    math.cos(4 * angle)) /
+                18;
+            return Point3(
+              x,
+              y,
+              ordered
+                  ? math.sin(angle * 7) * .2
+                  : (random.nextDouble() - .5) * .5,
+            );
+          case ParticleMode.lorenz:
+            return Point3(
+              .1 + random.nextDouble(),
+              random.nextDouble(),
+              1 + random.nextDouble(),
+            );
+          case ParticleMode.aizawa:
+            return Point3(
+              .1 + random.nextDouble() * .1,
+              random.nextDouble() * .1,
+              random.nextDouble() * .1,
+            );
+          default:
+            return _base[i];
+        }
+      },
+    );
     if (attractor) {
       for (var i = 0; i < 240; i++) {
         _integrate(.005);
@@ -266,7 +333,11 @@ class ParticleSystem {
     }
   }
 
-  Point3 _sphere(int i, int n, math.Random random) {
+  Point3 _sphere(
+    int i,
+    int n,
+    math.Random random,
+  ) {
     if (ordered && mode != ParticleMode.fibonacci) {
       final columns = math.sqrt(n * 2).ceil();
       final rows = (n / columns).ceil();
@@ -285,8 +356,17 @@ class ParticleSystem {
     final angle = ordered || golden
         ? i * math.pi * (3 - math.sqrt(5))
         : random.nextDouble() * _tau;
-    final radius = math.sqrt(math.max(0, 1 - y * y));
-    return Point3(math.cos(angle) * radius, y, math.sin(angle) * radius);
+    final radius = math.sqrt(
+      math.max(
+        0,
+        1 - y * y,
+      ),
+    );
+    return Point3(
+      math.cos(angle) * radius,
+      y,
+      math.sin(angle) * radius,
+    );
   }
 
   void step(double dt) {
@@ -294,7 +374,10 @@ class ParticleSystem {
       return;
     }
     final time = dt.clamp(0, .05).toDouble();
-    final steps = math.max(1, (time / .005).ceil());
+    final steps = math.max(
+      1,
+      (time / .005).ceil(),
+    );
     for (var i = 0; i < steps; i++) {
       _integrate(time / steps);
     }
@@ -318,12 +401,20 @@ class ParticleSystem {
             (p.x * p.x + p.y * p.y) * (1 + .25 * p.z) +
             .1 * p.z * math.pow(p.x, 3);
       }
-      final next = Point3(p.x + dx * dt, p.y + dy * dt, p.z + dz * dt);
+      final next = Point3(
+        p.x + dx * dt,
+        p.y + dy * dt,
+        p.z + dz * dt,
+      );
       if (!next.finite ||
           next.x.abs() > 1000 ||
           next.y.abs() > 1000 ||
           next.z.abs() > 1000) {
-        _points[i] = Point3(.1 + (i % 20) * .001, .1, .1);
+        _points[i] = Point3(
+          .1 + (i % 20) * .001,
+          .1,
+          .1,
+        );
         divergenceResets++;
       } else {
         _points[i] = next;
@@ -331,20 +422,37 @@ class ParticleSystem {
     }
   }
 
-  List<Point3> displayPoints({double morph = 1}) => List.generate(count, (i) {
-    final p = _points[i];
-    if (mode == ParticleMode.lorenz) {
-      return Point3(p.x / 25, -p.y / 25, (p.z - 25) / 25);
-    }
-    if (mode == ParticleMode.aizawa) {
-      return Point3(p.x / 2, -p.z / 2, p.y / 2);
-    }
-    return _base[i].lerp(p, morph.clamp(0, 1));
-  });
+  List<Point3> displayPoints({double morph = 1}) => List.generate(
+    count,
+    (i) {
+      final p = _points[i];
+      if (mode == ParticleMode.lorenz) {
+        return Point3(
+          p.x / 25,
+          -p.y / 25,
+          (p.z - 25) / 25,
+        );
+      }
+      if (mode == ParticleMode.aizawa) {
+        return Point3(
+          p.x / 2,
+          -p.z / 2,
+          p.y / 2,
+        );
+      }
+      return _base[i].lerp(
+        p,
+        morph.clamp(0, 1),
+      );
+    },
+  );
 }
 
 class SurfaceMesh {
-  const SurfaceMesh(this.vertices, this.faces);
+  const SurfaceMesh(
+    this.vertices,
+    this.faces,
+  );
   final List<Point3> vertices;
   final List<List<int>> faces;
 }
@@ -363,7 +471,11 @@ class SurfaceGeometry {
         final px = x / n * 2 - 1, py = y / n * 2 - 1;
         final d = (Offset(px, py) - focus).distance;
         points.add(
-          Point3(px, py, math.sin(d * 7 - time * 2) * math.exp(-d) * strength),
+          Point3(
+            px,
+            py,
+            math.sin(d * 7 - time * 2) * math.exp(-d) * strength,
+          ),
         );
       }
     }
@@ -399,7 +511,11 @@ class SurfaceGeometry {
                 math.exp(-distance * distance * 5) *
                 math.sin(time * 3 + longitude);
         points.add(
-          Point3(px * radius, py * radius, pz * radius).rotateY(time * .3),
+          Point3(
+            px * radius,
+            py * radius,
+            pz * radius,
+          ).rotateY(time * .3),
         );
       }
     }

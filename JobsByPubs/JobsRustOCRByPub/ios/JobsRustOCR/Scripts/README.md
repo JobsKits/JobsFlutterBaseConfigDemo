@@ -43,6 +43,9 @@
 # CI／已授权自动化显式跳过确认。
 /bin/zsh ./Scripts/BuildRustOCR.command --yes
 
+# iOS CI 按同版 NuGet 原始包构建真机 ARM64 与模拟器 ARM64/x86_64。
+/bin/zsh ./Scripts/BuildRustOCR.command --yes --ios-only
+
 # 只检查源码、工具和已安装 targets，不下载或构建。
 /bin/zsh ./Scripts/BuildRustOCR.command --yes --check-only
 
@@ -71,6 +74,8 @@ f7100a992d2a8135168c8afd831e6a58b465349101982aa58b3e11d36e600b54
 
 Cargo 依赖按 `Cargo.lock` 与 `--locked` 获取；离线模式使用 `--offline`。模型仍是 `Resource` 内的独立模型资产，许可与源码许可分别保留。
 
-环境变量仅覆盖本次构建，不持久化配置：`JOBS_OCR_CACHE_DIR` 选择缓存目录；`JOBS_OCR_ORT_ARCHIVE` 显式指定可校验的官方 ZIP；`JOBS_OCR_CARGO_TARGET_DIR` 复用 Cargo 目标缓存。相对覆盖路径以 SDK 根解析，不依赖终端工作目录。共享缓存以 `Build.lock` 互斥，遇到锁保留并停止，不杀其它构建进程。日志使用系统临时目录 `JobsOCR-SourceBuild.*`，本次实际路径在输出中显示。
+`--ios-only` 按 [归档清单](../Source/ONNXRuntime.json) 校验 [Microsoft 官方同版本 NuGet 包](https://www.nuget.org/packages/Microsoft.ML.OnnxRuntime/1.24.2) 的原始 SHA256，再提取 iOS 真机和模拟器静态库。此模式生成仅供 iOS 消费的 XCFramework，按照独立归档摘要和目标集合核对复用回执。
+
+环境变量仅覆盖本次构建，不持久化配置：`JOBS_OCR_CACHE_DIR` 选择缓存目录；`JOBS_OCR_ORT_ARCHIVE` 显式指定当前模式对应的原始 Apple ZIP 或 NuGet 包；`JOBS_OCR_CARGO_TARGET_DIR` 复用 Cargo 目标缓存。相对覆盖路径以 SDK 根解析，不依赖终端工作目录。共享缓存以 `Build.lock` 互斥，遇到锁保留并停止，不杀其它构建进程。日志使用系统临时目录 `JobsOCR-SourceBuild.*`，本次实际路径在输出中显示。
 
 <a id="🔚" href="#前言">我是有底线的➤点我回到首页</a>

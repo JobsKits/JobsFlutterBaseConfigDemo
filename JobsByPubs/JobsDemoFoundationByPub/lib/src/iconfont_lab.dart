@@ -4,6 +4,9 @@ import 'dart:ui' as ui;
 import 'package:material_ui/material_ui.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
+import 'demo_scale.dart';
+
+// 作用：加载图标字体和映射，供示例浏览并查找图标。
 
 /// 与 JobsIconfont 原生目录对应，Unicode 和文件族名只在公共层维护。
 enum JobsIconfontGlyph {
@@ -23,12 +26,26 @@ enum JobsIconfontGlyph {
   String get character => String.fromCharCode(codePoint);
   static const fontFamily = 'packages/jobs_demo_foundation/JobsIconfontSample';
   static const textFontFamily = 'packages/jobs_demo_foundation/JobsAlimamaText';
-  Widget build({double size = 32, Color? color}) => Text(
-    character,
-    semanticsLabel: name,
-    textAlign: TextAlign.center,
-    style: TextStyle(fontFamily: fontFamily, fontSize: size, color: color),
-  );
+  Widget build({
+    double? size,
+    Color? color,
+  }) {
+    Widget glyph(double fontSize) => Text(
+      character,
+      semanticsLabel: name,
+      textAlign: TextAlign.center,
+      style: TextStyle(
+        fontFamily: fontFamily,
+        fontSize: fontSize,
+        color: color,
+      ),
+    );
+    return size == null
+        ? Builder(
+            builder: (context) => glyph(JobsDemoScale.of(context).font(32)),
+          )
+        : glyph(size);
+  }
 
   Future<Uint8List> rasterize({
     double size = 96,
@@ -52,7 +69,10 @@ enum JobsIconfontGlyph {
     )..layout();
     painter.paint(
       canvas,
-      Offset((logical - painter.width) / 2, (logical - painter.height) / 2),
+      Offset(
+        (logical - painter.width) / 2,
+        (logical - painter.height) / 2,
+      ),
     );
     painter.dispose();
     final picture = recorder.endRecording();
@@ -61,7 +81,9 @@ enum JobsIconfontGlyph {
       (logical * ratio).ceil(),
     );
     picture.dispose();
-    final data = await image.toByteData(format: ui.ImageByteFormat.png);
+    final data = await image.toByteData(
+      format: ui.ImageByteFormat.png,
+    );
     image.dispose();
     if (data == null) throw StateError('PNG encoder returned no data');
     return data.buffer.asUint8List();
@@ -90,7 +112,11 @@ enum JobsIconfontAsset {
     JobsIconfontGlyph.picture,
   );
 
-  const JobsIconfontAsset(this.url, this.localFile, this.fallbackGlyph);
+  const JobsIconfontAsset(
+    this.url,
+    this.localFile,
+    this.fallbackGlyph,
+  );
   final String url, localFile;
   final JobsIconfontGlyph fallbackGlyph;
   String get localPath =>
@@ -100,7 +126,10 @@ enum JobsIconfontAsset {
 enum JobsIconfontCacheSource { memory, disk, network }
 
 class JobsIconfontImageResult {
-  const JobsIconfontImageResult(this.bytes, this.source);
+  const JobsIconfontImageResult(
+    this.bytes,
+    this.source,
+  );
   final Uint8List bytes;
   final JobsIconfontCacheSource source;
 }
@@ -138,7 +167,10 @@ class JobsIconfontCache {
   Future<void> _diskMutation = Future<void>.value();
   Future<void> _mutateDisk(Future<void> Function() action) {
     final operation = _diskMutation.then((_) => action());
-    _diskMutation = operation.then((_) {}, onError: (Object _) {});
+    _diskMutation = operation.then(
+      (_) {},
+      onError: (Object _) {},
+    );
     return operation;
   }
 
@@ -148,12 +180,18 @@ class JobsIconfontCache {
   }) {
     final request = JobsIconfontImageRequest._(_clientFactory());
     _requests.add(request);
-    request.future = _load(request, asset, forceRefresh, _epoch).whenComplete(
-      () {
-        _requests.remove(request);
-        request._client.close();
-      },
-    );
+    request.future =
+        _load(
+          request,
+          asset,
+          forceRefresh,
+          _epoch,
+        ).whenComplete(
+          () {
+            _requests.remove(request);
+            request._client.close();
+          },
+        );
     return request;
   }
 
@@ -182,7 +220,10 @@ class JobsIconfontCache {
           request._check();
           if (epoch != _epoch) throw const JobsIconfontCancelled();
           _memory[asset] = bytes;
-          return JobsIconfontImageResult(bytes, JobsIconfontCacheSource.disk);
+          return JobsIconfontImageResult(
+            bytes,
+            JobsIconfontCacheSource.disk,
+          );
         } on JobsIconfontCancelled {
           rethrow;
         } catch (_) {
@@ -192,7 +233,11 @@ class JobsIconfontCache {
     }
     final response = await request._client
         .get(Uri.parse(asset.url))
-        .timeout(const Duration(seconds: 4));
+        .timeout(
+          const Duration(
+            seconds: 4,
+          ),
+        );
     request._check();
     if (response.statusCode < 200 || response.statusCode >= 300)
       throw http.ClientException(
@@ -207,13 +252,19 @@ class JobsIconfontCache {
       request._check();
       if (epoch != _epoch) throw const JobsIconfontCancelled();
       try {
-        await prefs.setString(key, base64Encode(bytes));
+        await prefs.setString(
+          key,
+          base64Encode(bytes),
+        );
       } catch (_) {}
     });
     request._check();
     if (epoch != _epoch) throw const JobsIconfontCancelled();
     _memory[asset] = bytes;
-    return JobsIconfontImageResult(bytes, JobsIconfontCacheSource.network);
+    return JobsIconfontImageResult(
+      bytes,
+      JobsIconfontCacheSource.network,
+    );
   }
 
   Future<void> _validate(Uint8List bytes) async {
@@ -315,8 +366,14 @@ class _JobsIconfontImageState extends State<JobsIconfontImage> {
     width: widget.width,
     height: widget.height,
     fit: widget.fit,
-    errorBuilder: (_, __, ___) =>
-        widget.asset.fallbackGlyph.build(size: widget.width ?? 40),
+    errorBuilder:
+        (
+          context,
+          __,
+          ___,
+        ) => widget.asset.fallbackGlyph.build(
+          size: widget.width ?? JobsDemoScale.of(context).font(40),
+        ),
   );
   @override
   Widget build(BuildContext context) => bytes == null
@@ -332,6 +389,11 @@ class _JobsIconfontImageState extends State<JobsIconfontImage> {
               : (widget.width! * MediaQuery.devicePixelRatioOf(context))
                     .round()
                     .clamp(1, 2048),
-          errorBuilder: (_, __, ___) => fallback(),
+          errorBuilder:
+              (
+                _,
+                __,
+                ___,
+              ) => fallback(),
         );
 }

@@ -526,7 +526,7 @@ jobs_terminal_style_bootstrap "$0" "$@"
 # <<< Jobs terminal style protection v1 <<<
 
 OCR_SCRIPT_DIR="${0:A:h}"
-readonly OCR_DEMO_TARGET='lib/demos/Demo@离线文字识别/验收入口.dart'
+readonly OCR_DEMO_TARGET='lib/pages/demos/Section@系统能力与硬件通信/Demo@离线文字识别/验收入口.dart'
 OCR_PROJECT=''
 OCR_FLUTTER=''
 OCR_MODE=''

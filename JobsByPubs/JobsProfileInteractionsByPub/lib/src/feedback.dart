@@ -1,7 +1,8 @@
 import 'dart:async';
-
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/services.dart';
+
+// 作用：为资料相关操作提供声音和触感反馈。
 
 class JobsInteractionFeedback {
   final AudioPlayer _sound = AudioPlayer();

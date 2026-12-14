@@ -1,6 +1,7 @@
 import 'dart:ui' show Color;
-
 import 'package:jobs_demo_foundation/jobs_demo_foundation.dart';
+
+// 作用：把十六进制颜色字符串转换为 Flutter Color 对象。
 
 Color JobsColor(String hexColor) {
   hexColor = hexColor.toUpperCase().replaceAll("#", "");

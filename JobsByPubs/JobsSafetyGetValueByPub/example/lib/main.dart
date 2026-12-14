@@ -1,6 +1,7 @@
 import 'dart:io';
-
 import 'package:jobs_safety_get_value/jobs_safety_get_value.dart';
+
+// 作用：在命令行演示安全读取 Map、类型判断及默认值。
 
 void main() {
   final user = <String, dynamic>{

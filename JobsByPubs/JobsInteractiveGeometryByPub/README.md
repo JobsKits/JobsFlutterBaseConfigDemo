@@ -31,3 +31,5 @@ JobsArcSlider(
 ```sh
 ./.fvm/flutter_sdk/bin/flutter test --no-pub JobsByPubs/JobsInteractiveGeometryByPub/test/geometry_models_test.dart test/geometry_curated_test.dart
 ```
+
+目录说明见 [lib/](./lib/README.md)、[test/](./test/README.md)。

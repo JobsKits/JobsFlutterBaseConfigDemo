@@ -14,7 +14,7 @@
             "command": "echo hello"
             // 如需运行相机 Demo，替换上方 command。-t 指定入口，-v 打印详细日志。
             // -d 指定设备。可先运行 fvm flutter devices，查询可用设备 ID。
-            // "command": "fvm flutter run -t lib/demos/Demo@相机照片与视频采集/CameraPicAndVideoDemo.dart -v -d <设备ID>"
+            // "command": "fvm flutter run -t lib/pages/demos/Section@Flutter专属Demo/Section@媒体与设备/Demo@相机照片与视频采集/CameraPicAndVideoDemo.dart -v -d <设备ID>"
         }
     ]
 }

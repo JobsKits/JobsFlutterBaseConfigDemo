@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+// 作用：显示拍摄或相册菜单，并返回用户选择的媒体来源。
+
 enum JobsMediaSource { gallery, camera }
 
 /// Returns the selected source, or null when dismissed. Permissions and media
@@ -18,11 +20,18 @@ Future<JobsMediaSource?> showJobsMediaSourceSheet(
     final colors = Theme.of(context).colorScheme;
     return SafeArea(
       top: false,
-      minimum: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+      minimum: const EdgeInsets.fromLTRB(
+        16,
+        8,
+        16,
+        8,
+      ),
       child: SingleChildScrollView(
         child: Center(
           child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 480),
+            constraints: const BoxConstraints(
+              maxWidth: 480,
+            ),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -40,7 +49,9 @@ Future<JobsMediaSource?> showJobsMediaSourceSheet(
                         onTap: () =>
                             Navigator.pop(context, JobsMediaSource.gallery),
                       ),
-                      const Divider(height: 1),
+                      const Divider(
+                        height: 1,
+                      ),
                       ListTile(
                         leading: const Icon(Icons.photo_camera_outlined),
                         title: Text(cameraLabel),
@@ -50,7 +61,9 @@ Future<JobsMediaSource?> showJobsMediaSourceSheet(
                     ],
                   ),
                 ),
-                const SizedBox(height: 8),
+                const SizedBox(
+                  height: 8,
+                ),
                 FilledButton(
                   style: FilledButton.styleFrom(
                     backgroundColor: const Color(0xFFB3261E),

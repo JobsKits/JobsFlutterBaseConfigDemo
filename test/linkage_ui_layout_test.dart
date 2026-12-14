@@ -1,14 +1,15 @@
 import 'dart:math' as math;
-
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jobs_demo_foundation/jobs_demo_foundation.dart';
-import 'package:jobs_flutter_base_config/demo_hub/legacy_strings.dart';
-import 'package:jobs_flutter_base_config/demo_hub/ui_parity_catalog.dart';
-import 'package:jobs_flutter_base_config/demos/Demo@联动分类菜单/联动分类菜单.dart';
-import 'package:jobs_flutter_base_config/demos/Demo@首页联动子页面/SwitchSubPagesDemo.dart';
+import 'package:jobs_flutter_base_config/pages/demo_hub/legacy_strings.dart';
+import 'package:jobs_flutter_base_config/pages/demo_hub/ui_parity_catalog.dart';
+import 'package:jobs_flutter_base_config/pages/demos/Section@一些常见功能模块页面/Demo@联动分类菜单/联动分类菜单.dart';
+import 'package:jobs_flutter_base_config/pages/demos/Section@一些常见功能模块页面/Demo@首页联动子页面/SwitchSubPagesDemo.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+// 作用：验证联动布局页面的尺寸和界面呈现。
 
 void main() {
   setUp(() {
@@ -22,8 +23,14 @@ void main() {
       final entry = uiParityDemos.singleWhere(
         (entry) => entry.id == 'ui-parity-15',
       );
-      expect(entry.showsCatalogSubtitle, isFalse);
-      expect(entry.tags, contains('JobsLinkageMenuViewDemoVC'));
+      expect(
+        entry.showsCatalogSubtitle,
+        isFalse,
+      );
+      expect(
+        entry.tags,
+        contains('JobsLinkageMenuViewDemoVC'),
+      );
       expect(entry.description, isNotEmpty);
     },
   );
@@ -57,7 +64,10 @@ void main() {
           tester.renderObject<RenderParagraph>(cardTitle).didExceedMaxLines,
           isFalse,
         );
-        expect(tester.takeException(), isNull);
+        expect(
+          tester.takeException(),
+          isNull,
+        );
 
         await tester.pumpWidget(
           JobsDemoApp(
@@ -84,7 +94,10 @@ void main() {
         );
         await tester.tap(find.widgetWithText(ChoiceChip, '内容固定宽'));
         await tester.pumpAndSettle();
-        expect(tester.takeException(), isNull);
+        expect(
+          tester.takeException(),
+          isNull,
+        );
         await tester.pumpWidget(const SizedBox.shrink());
       },
     );

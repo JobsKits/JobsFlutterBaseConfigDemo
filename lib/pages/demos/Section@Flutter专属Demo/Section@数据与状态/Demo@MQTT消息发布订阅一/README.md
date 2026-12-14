@@ -1,0 +1,25 @@
+# <span id="前言">MQTT消息发布订阅一</span>
+
+![Jobs出品，必属精品](https://picsum.photos/1500/400)
+
+<!-- jobs-toc:start -->
+<!-- jobs-toc:source {"v":2,"token":"[toc]"} -->
+<details>
+<summary>📚 目录（点击展开 / 收起）</summary>
+
+- [一、目录内容](#jobs-toc-heading-1)
+
+</details>
+<!-- jobs-toc:end -->
+
+---
+
+「MQTT消息发布订阅一」的示例源码和配套资源。标有独立运行命令的 Dart 文件可直接作为 Flutter 入口。
+
+## <span id="jobs-toc-heading-1" data-jobs-toc="v2">一、目录内容 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+
+- [mqtt_demo1.dart](<mqtt_demo1.dart>) 连接 MQTT 并订阅主题，查看发布和接收的消息。
+- [mqtt_manager.dart](<mqtt_manager.dart>) 用 MqttManager 封装「MQTT消息发布订阅一」的连接、收发及错误处理。
+- [mqtt_service.dart](<mqtt_service.dart>) 用 MqttService 封装「MQTT消息发布订阅一」的连接、收发及错误处理。
+
+<a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

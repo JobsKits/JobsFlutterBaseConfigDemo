@@ -3,6 +3,8 @@ import 'package:intl/intl.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'dart:convert';
 
+// 作用：将网络请求失败转换为可读的错误说明。
+
 class NetworkError {
   String tag;
   String key;

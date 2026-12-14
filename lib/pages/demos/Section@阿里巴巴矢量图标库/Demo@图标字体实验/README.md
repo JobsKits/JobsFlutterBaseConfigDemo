@@ -1,0 +1,26 @@
+# <span id="前言">图标字体实验</span>
+
+![Jobs出品，必属精品](https://picsum.photos/1500/400)
+
+<!-- jobs-toc:start -->
+<!-- jobs-toc:source {"v":2,"token":"[toc]"} -->
+<details>
+<summary>📚 目录（点击展开 / 收起）</summary>
+
+- [一、目录内容](#jobs-toc-heading-1)
+
+</details>
+<!-- jobs-toc:end -->
+
+---
+
+「图标字体实验」的示例源码和配套资源。标有独立运行命令的 Dart 文件可直接作为 Flutter 入口。
+
+## <span id="jobs-toc-heading-1" data-jobs-toc="v2">一、目录内容 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+
+- [分享平台.dart](<分享平台.dart>) 根据运行平台选择分享实现，给图标字体示例提供统一调用入口。
+- [分享平台浏览器.dart](<分享平台浏览器.dart>) 在浏览器中提供图标字体示例使用的文本分享。
+- [分享平台默认.dart](<分享平台默认.dart>) 提供浏览器之外的文本分享实现。
+- [图标字体实验.dart](<图标字体实验.dart>) 浏览图标与字体样例，比较图片缓存效果，并查看本地资源和系统分享的接入方式。
+
+<a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

@@ -15,4 +15,6 @@ final list = JobsAdvancedList<String>(model: model)
   .byCellBuilder((context, item) => ListTile(title: Text(item.value)));
 ```
 
-[消息 Demo](../../lib/demos/Demo@聊天与站内信/聊天与站内信.dart)
+[消息 Demo](../../lib/pages/demos/Section@一些常见功能模块页面/Demo@聊天与站内信/聊天与站内信.dart)
+
+目录说明见 [lib/](./lib/README.md)。

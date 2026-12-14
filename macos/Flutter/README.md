@@ -1,0 +1,25 @@
+# <span id="前言">macOS Flutter 构建配置</span>
+
+![Jobs出品，必属精品](https://picsum.photos/1500/400)
+
+<!-- jobs-toc:start -->
+<!-- jobs-toc:source {"v":2,"token":"[toc]"} -->
+<details>
+<summary>📚 目录（点击展开 / 收起）</summary>
+
+- [一、目录内容](#contents)
+
+</details>
+<!-- jobs-toc:end -->
+
+---
+
+保存调试和发布配置，以及工具链生成的插件注册入口。
+
+## 一、<span id="contents">目录内容</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+- [Flutter-Debug.xcconfig](./Flutter-Debug.xcconfig) · 调试配置
+- [Flutter-Release.xcconfig](./Flutter-Release.xcconfig) · 发布配置
+- [GeneratedPluginRegistrant.swift](./GeneratedPluginRegistrant.swift) · 工具链生成的注册代码
+
+<a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

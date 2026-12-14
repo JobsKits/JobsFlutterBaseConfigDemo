@@ -125,3 +125,13 @@ graphify-out/
 .fvm/
 # Flutter build and hook caches (tracked files are unaffected).
 .dart_tool/
+
+# ScriptsByAI — 本机项目级 Codex Skills
+/skills-lock.json
+/.agents/.jobs-skills-sync.lock
+/.agents/skills/jobs-github-actions/
+/.agents/skills/jobs-git-repository/
+/.agents/skills/jobs-markdown-docs/
+/.agents/skills/jobs-macos-shell/
+/.agents/skills/jobs-dart-flutter/
+/.agents/skills/jobs-podspec/

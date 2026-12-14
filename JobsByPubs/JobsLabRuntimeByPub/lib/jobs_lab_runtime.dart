@@ -2,11 +2,12 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:math';
 import 'dart:typed_data';
-
 import 'package:archive/archive.dart';
 import 'package:crypto/crypto.dart';
 import 'package:encrypt/encrypt.dart' as cipher;
 import 'package:shared_preferences/shared_preferences.dart';
+
+// 作用：提供实验室本地数据、消息分发、计时器和编码工具。
 
 /// 命名空间是安全边界；拒绝解码后的越界路径，不依赖宿主当前目录。
 class JobsLabSandbox {
@@ -60,7 +61,10 @@ class JobsLabSandbox {
           ? <String, String>{}
           : Map<String, String>.from(jsonDecode(encoded) as Map);
       action(items);
-      if (!await prefs.setString(storageKey, jsonEncode(items)))
+      if (!await prefs.setString(
+        storageKey,
+        jsonEncode(items),
+      ))
         throw StateError('Storage write failed');
     });
     _queues[storageKey] = operation.then<void>(
@@ -102,9 +106,17 @@ class JobsLabBridge {
       final result = await capabilities[method]!(
         Map<String, dynamic>.from(parameters),
       );
-      return {'id': id, 'ok': true, 'result': result};
+      return {
+        'id': id,
+        'ok': true,
+        'result': result,
+      };
     } catch (error) {
-      return {'id': id, 'ok': false, 'error': error.toString()};
+      return {
+        'id': id,
+        'ok': false,
+        'error': error.toString(),
+      };
     }
   }
 }
@@ -132,12 +144,18 @@ class JobsLabPatchRegistry {
 }
 
 class JobsCNIDResult {
-  const JobsCNIDResult(this.valid, this.checks);
+  const JobsCNIDResult(
+    this.valid,
+    this.checks,
+  );
   final bool valid;
   final Map<String, bool> checks;
 }
 
-JobsCNIDResult validateCNID(String input, {DateTime? now}) {
+JobsCNIDResult validateCNID(
+  String input, {
+  DateTime? now,
+}) {
   final text = input.trim().toUpperCase();
   final format = RegExp(r'^\d{17}[\dX]$').hasMatch(text);
   final checks = <String, bool>{
@@ -197,12 +215,19 @@ JobsCNIDResult validateCNID(String input, {DateTime? now}) {
       !date.isAfter(now ?? DateTime.now());
   checks['sequence'] = text.substring(14, 17) != '000';
   const weights = [7, 9, 10, 5, 8, 4, 2, 1, 6, 3, 7, 9, 10, 5, 8, 4, 2];
-  final sum = List.generate(
-    17,
-    (i) => int.parse(text[i]) * weights[i],
-  ).fold<int>(0, (a, b) => a + b);
+  final sum =
+      List.generate(
+        17,
+        (i) => int.parse(text[i]) * weights[i],
+      ).fold<int>(
+        0,
+        (a, b) => a + b,
+      );
   checks['checksum'] = '10X98765432'[sum % 11] == text[17];
-  return JobsCNIDResult(checks.values.every((value) => value), checks);
+  return JobsCNIDResult(
+    checks.values.every((value) => value),
+    checks,
+  );
 }
 
 class JobsLabCodec {
@@ -212,16 +237,26 @@ class JobsLabCodec {
       utf8.decode(GZipDecoder().decodeBytes(base64Decode(encoded)));
   static String sealImage(Uint8List bytes, String passphrase) {
     if (passphrase.isEmpty) throw ArgumentError('Passphrase required');
-    final salt = List<int>.generate(16, (_) => Random.secure().nextInt(256));
+    final salt = List<int>.generate(
+      16,
+      (_) => Random.secure().nextInt(256),
+    );
     final key = cipher.Key(
       Uint8List.fromList(
         sha256.convert([...salt, ...utf8.encode(passphrase)]).bytes,
       ),
     );
     final iv = cipher.IV.fromSecureRandom(12);
-    final encrypted = cipher.Encrypter(
-      cipher.AES(key, mode: cipher.AESMode.gcm),
-    ).encryptBytes(bytes, iv: iv);
+    final encrypted =
+        cipher.Encrypter(
+          cipher.AES(
+            key,
+            mode: cipher.AESMode.gcm,
+          ),
+        ).encryptBytes(
+          bytes,
+          iv: iv,
+        );
     return jsonEncode({
       'v': 1,
       'salt': base64Encode(salt),
@@ -240,7 +275,12 @@ class JobsLabCodec {
       ),
     );
     return Uint8List.fromList(
-      cipher.Encrypter(cipher.AES(key, mode: cipher.AESMode.gcm)).decryptBytes(
+      cipher.Encrypter(
+        cipher.AES(
+          key,
+          mode: cipher.AESMode.gcm,
+        ),
+      ).decryptBytes(
         cipher.Encrypted.fromBase64(envelope['ciphertext'] as String),
         iv: cipher.IV.fromBase64(envelope['iv'] as String),
       ),
@@ -267,13 +307,18 @@ class JobsLabRecordStore {
           )
           .toList()
         ..sort((a, b) => (a['id'] as String).compareTo(b['id'] as String));
-  Future<void> put(String id, Map<String, dynamic> fields) =>
-      sandbox.write(id, jsonEncode(fields));
+  Future<void> put(String id, Map<String, dynamic> fields) => sandbox.write(
+    id,
+    jsonEncode(fields),
+  );
   Future<void> delete(String id) => sandbox.remove(id);
 }
 
 class JobsLabTimer {
-  JobsLabTimer(this.id, this.duration);
+  JobsLabTimer(
+    this.id,
+    this.duration,
+  );
   final String id;
   final Duration duration;
   final Stopwatch watch = Stopwatch();
@@ -300,16 +345,21 @@ class JobsLabTimerHub {
     final timer = timers[id]!;
     if (timer.complete) timer.watch.reset();
     timer.watch.start();
-    _ticker ??= Timer.periodic(const Duration(milliseconds: 50), (_) {
-      for (final timer in timers.values) {
-        if (timer.complete) timer.watch.stop();
-      }
-      _emit();
-      if (timers.values.every((item) => !item.watch.isRunning)) {
-        _ticker?.cancel();
-        _ticker = null;
-      }
-    });
+    _ticker ??= Timer.periodic(
+      const Duration(
+        milliseconds: 50,
+      ),
+      (_) {
+        for (final timer in timers.values) {
+          if (timer.complete) timer.watch.stop();
+        }
+        _emit();
+        if (timers.values.every((item) => !item.watch.isRunning)) {
+          _ticker?.cancel();
+          _ticker = null;
+        }
+      },
+    );
     _emit();
   }
 

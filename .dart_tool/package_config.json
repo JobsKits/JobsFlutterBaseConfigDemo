@@ -15,7 +15,7 @@
     },
     {
       "name": "android_file_picker",
-      "rootUri": "file:///Users/jobs/.pub-cache/hosted/pub.dev/android_file_picker-2.2.1",
+      "rootUri": "file:///Users/jobs/.pub-cache/hosted/pub.dev/android_file_picker-2.4.0",
       "packageUri": "lib/",
       "languageVersion": "3.10"
     },
@@ -33,7 +33,7 @@
     },
     {
       "name": "asn1lib",
-      "rootUri": "file:///Users/jobs/.pub-cache/hosted/pub.dev/asn1lib-1.6.8",
+      "rootUri": "file:///Users/jobs/.pub-cache/hosted/pub.dev/asn1lib-1.6.9",
       "packageUri": "lib/",
       "languageVersion": "3.0"
     },
@@ -105,9 +105,9 @@
     },
     {
       "name": "bloc",
-      "rootUri": "file:///Users/jobs/.pub-cache/hosted/pub.dev/bloc-9.2.1",
+      "rootUri": "file:///Users/jobs/.pub-cache/hosted/pub.dev/bloc-9.2.3",
       "packageUri": "lib/",
-      "languageVersion": "2.14"
+      "languageVersion": "3.14"
     },
     {
       "name": "boolean_selector",
@@ -147,9 +147,9 @@
     },
     {
       "name": "built_value",
-      "rootUri": "file:///Users/jobs/.pub-cache/hosted/pub.dev/built_value-8.13.0",
+      "rootUri": "file:///Users/jobs/.pub-cache/hosted/pub.dev/built_value-8.13.1",
       "packageUri": "lib/",
-      "languageVersion": "3.0"
+      "languageVersion": "3.5"
     },
     {
       "name": "built_value_generator",
@@ -159,7 +159,7 @@
     },
     {
       "name": "cached_network_image",
-      "rootUri": "file:///Users/jobs/.pub-cache/hosted/pub.dev/cached_network_image-4.0.7",
+      "rootUri": "file:///Users/jobs/.pub-cache/hosted/pub.dev/cached_network_image-4.1.1",
       "packageUri": "lib/",
       "languageVersion": "3.12"
     },
@@ -231,7 +231,7 @@
     },
     {
       "name": "cli_util",
-      "rootUri": "file:///Users/jobs/.pub-cache/hosted/pub.dev/cli_util-0.6.1",
+      "rootUri": "file:///Users/jobs/.pub-cache/hosted/pub.dev/cli_util-0.6.2",
       "packageUri": "lib/",
       "languageVersion": "3.7"
     },
@@ -297,7 +297,7 @@
     },
     {
       "name": "cupertino_ui",
-      "rootUri": "file:///Users/jobs/.pub-cache/hosted/pub.dev/cupertino_ui-1.1.7",
+      "rootUri": "file:///Users/jobs/.pub-cache/hosted/pub.dev/cupertino_ui-1.1.8",
       "packageUri": "lib/",
       "languageVersion": "3.13"
     },
@@ -330,18 +330,6 @@
       "rootUri": "file:///Users/jobs/.pub-cache/hosted/pub.dev/device_frame-1.4.0",
       "packageUri": "lib/",
       "languageVersion": "3.4"
-    },
-    {
-      "name": "device_info_plus",
-      "rootUri": "file:///Users/jobs/.pub-cache/hosted/pub.dev/device_info_plus-13.3.0",
-      "packageUri": "lib/",
-      "languageVersion": "3.10"
-    },
-    {
-      "name": "device_info_plus_platform_interface",
-      "rootUri": "file:///Users/jobs/.pub-cache/hosted/pub.dev/device_info_plus_platform_interface-8.1.0",
-      "packageUri": "lib/",
-      "languageVersion": "3.10"
     },
     {
       "name": "device_preview",
@@ -429,31 +417,31 @@
     },
     {
       "name": "file_picker",
-      "rootUri": "file:///Users/jobs/.pub-cache/hosted/pub.dev/file_picker-13.4.1",
+      "rootUri": "file:///Users/jobs/.pub-cache/hosted/pub.dev/file_picker-13.6.1",
       "packageUri": "lib/",
-      "languageVersion": "3.10"
+      "languageVersion": "3.11"
     },
     {
       "name": "file_picker_darwin",
-      "rootUri": "file:///Users/jobs/.pub-cache/hosted/pub.dev/file_picker_darwin-2.5.2",
+      "rootUri": "file:///Users/jobs/.pub-cache/hosted/pub.dev/file_picker_darwin-2.7.0",
       "packageUri": "lib/",
       "languageVersion": "3.11"
     },
     {
       "name": "file_picker_linux",
-      "rootUri": "file:///Users/jobs/.pub-cache/hosted/pub.dev/file_picker_linux-2.0.5",
+      "rootUri": "file:///Users/jobs/.pub-cache/hosted/pub.dev/file_picker_linux-2.1.0",
       "packageUri": "lib/",
       "languageVersion": "3.10"
     },
     {
       "name": "file_picker_platform_interface",
-      "rootUri": "file:///Users/jobs/.pub-cache/hosted/pub.dev/file_picker_platform_interface-4.3.0",
+      "rootUri": "file:///Users/jobs/.pub-cache/hosted/pub.dev/file_picker_platform_interface-4.5.0",
       "packageUri": "lib/",
       "languageVersion": "3.10"
     },
     {
       "name": "file_picker_web",
-      "rootUri": "file:///Users/jobs/.pub-cache/hosted/pub.dev/file_picker_web-4.2.2",
+      "rootUri": "file:///Users/jobs/.pub-cache/hosted/pub.dev/file_picker_web-4.3.0",
       "packageUri": "lib/",
       "languageVersion": "3.10"
     },
@@ -495,15 +483,21 @@
     },
     {
       "name": "flutter_bloc",
-      "rootUri": "file:///Users/jobs/.pub-cache/hosted/pub.dev/flutter_bloc-9.1.1",
+      "rootUri": "file:///Users/jobs/.pub-cache/hosted/pub.dev/flutter_bloc-9.1.3",
       "packageUri": "lib/",
-      "languageVersion": "2.14"
+      "languageVersion": "3.14"
     },
     {
       "name": "flutter_cache_manager",
-      "rootUri": "file:///Users/jobs/.pub-cache/hosted/pub.dev/flutter_cache_manager-3.5.0",
+      "rootUri": "file:///Users/jobs/.pub-cache/hosted/pub.dev/flutter_cache_manager-3.6.0",
       "packageUri": "lib/",
-      "languageVersion": "3.8"
+      "languageVersion": "3.12"
+    },
+    {
+      "name": "flutter_driver",
+      "rootUri": "file:///Users/jobs/fvm/versions/stable/packages/flutter_driver",
+      "packageUri": "lib/",
+      "languageVersion": "3.13"
     },
     {
       "name": "flutter_easyloading",
@@ -621,9 +615,9 @@
     },
     {
       "name": "flutter_markdown_plus",
-      "rootUri": "file:///Users/jobs/.pub-cache/hosted/pub.dev/flutter_markdown_plus-1.0.12",
+      "rootUri": "file:///Users/jobs/.pub-cache/hosted/pub.dev/flutter_markdown_plus-1.1.0",
       "packageUri": "lib/",
-      "languageVersion": "3.4"
+      "languageVersion": "3.9"
     },
     {
       "name": "flutter_phoenix",
@@ -663,7 +657,7 @@
     },
     {
       "name": "flutter_svg",
-      "rootUri": "file:///Users/jobs/.pub-cache/hosted/pub.dev/flutter_svg-2.5.0",
+      "rootUri": "file:///Users/jobs/.pub-cache/hosted/pub.dev/flutter_svg-2.6.0",
       "packageUri": "lib/",
       "languageVersion": "3.12"
     },
@@ -684,6 +678,12 @@
       "rootUri": "file:///Users/jobs/.pub-cache/hosted/pub.dev/freezed_annotation-3.1.0",
       "packageUri": "lib/",
       "languageVersion": "3.0"
+    },
+    {
+      "name": "fuchsia_remote_debug_protocol",
+      "rootUri": "file:///Users/jobs/fvm/versions/stable/packages/fuchsia_remote_debug_protocol",
+      "packageUri": "lib/",
+      "languageVersion": "3.13"
     },
     {
       "name": "get",
@@ -711,7 +711,7 @@
     },
     {
       "name": "html",
-      "rootUri": "file:///Users/jobs/.pub-cache/hosted/pub.dev/html-0.15.7",
+      "rootUri": "file:///Users/jobs/.pub-cache/hosted/pub.dev/html-0.15.8",
       "packageUri": "lib/",
       "languageVersion": "3.6"
     },
@@ -729,7 +729,7 @@
     },
     {
       "name": "http_parser",
-      "rootUri": "file:///Users/jobs/.pub-cache/hosted/pub.dev/http_parser-4.1.2",
+      "rootUri": "file:///Users/jobs/.pub-cache/hosted/pub.dev/http_parser-4.1.3",
       "packageUri": "lib/",
       "languageVersion": "3.4"
     },
@@ -782,6 +782,12 @@
       "languageVersion": "3.6"
     },
     {
+      "name": "integration_test",
+      "rootUri": "file:///Users/jobs/fvm/versions/stable/packages/integration_test",
+      "packageUri": "lib/",
+      "languageVersion": "3.13"
+    },
+    {
       "name": "intl",
       "rootUri": "file:///Users/jobs/.pub-cache/hosted/pub.dev/intl-0.20.3",
       "packageUri": "lib/",
@@ -812,6 +818,12 @@
       "languageVersion": "3.3"
     },
     {
+      "name": "jobs_adaptive_ui",
+      "rootUri": "../JobsByPubs/JobsAdaptiveUIByPub",
+      "packageUri": "lib/",
+      "languageVersion": "3.14"
+    },
+    {
       "name": "jobs_advanced_list",
       "rootUri": "../JobsByPubs/JobsAdvancedListByPub",
       "packageUri": "lib/",
@@ -830,6 +842,12 @@
       "languageVersion": "3.10"
     },
     {
+      "name": "jobs_flutter_utils",
+      "rootUri": "../JobsByPubs/JobsFlutterUtilsByPub",
+      "packageUri": "lib/",
+      "languageVersion": "3.14"
+    },
+    {
       "name": "jobs_interactive_geometry",
       "rootUri": "../JobsByPubs/JobsInteractiveGeometryByPub",
       "packageUri": "lib/",
@@ -838,6 +856,12 @@
     {
       "name": "jobs_lab_runtime",
       "rootUri": "../JobsByPubs/JobsLabRuntimeByPub",
+      "packageUri": "lib/",
+      "languageVersion": "3.14"
+    },
+    {
+      "name": "jobs_media_grid",
+      "rootUri": "../JobsByPubs/JobsMediaGridByPub",
       "packageUri": "lib/",
       "languageVersion": "3.14"
     },
@@ -945,13 +969,13 @@
     },
     {
       "name": "lunar",
-      "rootUri": "file:///Users/jobs/.pub-cache/hosted/pub.dev/lunar-1.7.9",
+      "rootUri": "file:///Users/jobs/.pub-cache/hosted/pub.dev/lunar-1.8.0",
       "packageUri": "lib/",
       "languageVersion": "3.5"
     },
     {
       "name": "markdown",
-      "rootUri": "file:///Users/jobs/.pub-cache/hosted/pub.dev/markdown-7.3.1",
+      "rootUri": "file:///Users/jobs/.pub-cache/hosted/pub.dev/markdown-7.4.0",
       "packageUri": "lib/",
       "languageVersion": "3.9"
     },
@@ -969,7 +993,7 @@
     },
     {
       "name": "material_ui",
-      "rootUri": "file:///Users/jobs/.pub-cache/hosted/pub.dev/material_ui-1.11.1",
+      "rootUri": "file:///Users/jobs/.pub-cache/hosted/pub.dev/material_ui-1.13.0",
       "packageUri": "lib/",
       "languageVersion": "3.13"
     },
@@ -1011,9 +1035,9 @@
     },
     {
       "name": "octo_image",
-      "rootUri": "file:///Users/jobs/.pub-cache/hosted/pub.dev/octo_image-2.1.5",
+      "rootUri": "file:///Users/jobs/.pub-cache/hosted/pub.dev/octo_image-2.3.0",
       "packageUri": "lib/",
-      "languageVersion": "3.0"
+      "languageVersion": "3.12"
     },
     {
       "name": "oktoast",
@@ -1095,9 +1119,9 @@
     },
     {
       "name": "petitparser",
-      "rootUri": "file:///Users/jobs/.pub-cache/hosted/pub.dev/petitparser-7.1.0",
+      "rootUri": "file:///Users/jobs/.pub-cache/hosted/pub.dev/petitparser-7.3.0",
       "packageUri": "lib/",
-      "languageVersion": "3.13"
+      "languageVersion": "3.14"
     },
     {
       "name": "platform",
@@ -1130,10 +1154,16 @@
       "languageVersion": "3.0"
     },
     {
-      "name": "provider",
-      "rootUri": "file:///Users/jobs/.pub-cache/hosted/pub.dev/provider-6.1.5+1",
+      "name": "process",
+      "rootUri": "file:///Users/jobs/.pub-cache/hosted/pub.dev/process-5.0.6",
       "packageUri": "lib/",
-      "languageVersion": "2.12"
+      "languageVersion": "3.5"
+    },
+    {
+      "name": "provider",
+      "rootUri": "file:///Users/jobs/.pub-cache/hosted/pub.dev/provider-6.1.6",
+      "packageUri": "lib/",
+      "languageVersion": "3.0"
     },
     {
       "name": "pub_semver",
@@ -1251,7 +1281,7 @@
     },
     {
       "name": "source_helper",
-      "rootUri": "file:///Users/jobs/.pub-cache/hosted/pub.dev/source_helper-1.4.0",
+      "rootUri": "file:///Users/jobs/.pub-cache/hosted/pub.dev/source_helper-1.6.0",
       "packageUri": "lib/",
       "languageVersion": "3.9"
     },
@@ -1263,19 +1293,19 @@
     },
     {
       "name": "sqflite",
-      "rootUri": "file:///Users/jobs/.pub-cache/hosted/pub.dev/sqflite-2.4.6",
+      "rootUri": "file:///Users/jobs/.pub-cache/hosted/pub.dev/sqflite-2.4.7",
       "packageUri": "lib/",
       "languageVersion": "3.12"
     },
     {
       "name": "sqflite_android",
-      "rootUri": "file:///Users/jobs/.pub-cache/hosted/pub.dev/sqflite_android-2.4.6",
+      "rootUri": "file:///Users/jobs/.pub-cache/hosted/pub.dev/sqflite_android-2.4.7",
       "packageUri": "lib/",
       "languageVersion": "3.12"
     },
     {
       "name": "sqflite_common",
-      "rootUri": "file:///Users/jobs/.pub-cache/hosted/pub.dev/sqflite_common-2.5.17",
+      "rootUri": "file:///Users/jobs/.pub-cache/hosted/pub.dev/sqflite_common-2.5.18",
       "packageUri": "lib/",
       "languageVersion": "3.12"
     },
@@ -1287,7 +1317,7 @@
     },
     {
       "name": "sqflite_platform_interface",
-      "rootUri": "file:///Users/jobs/.pub-cache/hosted/pub.dev/sqflite_platform_interface-2.4.4",
+      "rootUri": "file:///Users/jobs/.pub-cache/hosted/pub.dev/sqflite_platform_interface-2.4.4+1",
       "packageUri": "lib/",
       "languageVersion": "3.12"
     },
@@ -1322,6 +1352,12 @@
       "languageVersion": "3.1"
     },
     {
+      "name": "sync_http",
+      "rootUri": "file:///Users/jobs/.pub-cache/hosted/pub.dev/sync_http-0.3.2",
+      "packageUri": "lib/",
+      "languageVersion": "3.7"
+    },
+    {
       "name": "sync_scroll_library",
       "rootUri": "file:///Users/jobs/.pub-cache/hosted/pub.dev/sync_scroll_library-1.1.0",
       "packageUri": "lib/",
@@ -1329,7 +1365,7 @@
     },
     {
       "name": "synchronized",
-      "rootUri": "file:///Users/jobs/.pub-cache/hosted/pub.dev/synchronized-3.6.1+1",
+      "rootUri": "file:///Users/jobs/.pub-cache/hosted/pub.dev/synchronized-3.6.1+3",
       "packageUri": "lib/",
       "languageVersion": "3.12"
     },
@@ -1425,21 +1461,21 @@
     },
     {
       "name": "url_launcher_windows",
-      "rootUri": "file:///Users/jobs/.pub-cache/hosted/pub.dev/url_launcher_windows-3.1.6",
+      "rootUri": "file:///Users/jobs/.pub-cache/hosted/pub.dev/url_launcher_windows-3.1.7",
       "packageUri": "lib/",
-      "languageVersion": "3.10"
+      "languageVersion": "3.12"
     },
     {
       "name": "uuid",
-      "rootUri": "file:///Users/jobs/.pub-cache/hosted/pub.dev/uuid-4.6.0",
+      "rootUri": "file:///Users/jobs/.pub-cache/hosted/pub.dev/uuid-4.7.0",
       "packageUri": "lib/",
       "languageVersion": "3.0"
     },
     {
       "name": "vector_graphics",
-      "rootUri": "file:///Users/jobs/.pub-cache/hosted/pub.dev/vector_graphics-1.3.1",
+      "rootUri": "file:///Users/jobs/.pub-cache/hosted/pub.dev/vector_graphics-1.3.2",
       "packageUri": "lib/",
-      "languageVersion": "3.11"
+      "languageVersion": "3.12"
     },
     {
       "name": "vector_graphics_codec",
@@ -1449,7 +1485,7 @@
     },
     {
       "name": "vector_graphics_compiler",
-      "rootUri": "file:///Users/jobs/.pub-cache/hosted/pub.dev/vector_graphics_compiler-1.3.7",
+      "rootUri": "file:///Users/jobs/.pub-cache/hosted/pub.dev/vector_graphics_compiler-1.3.8",
       "packageUri": "lib/",
       "languageVersion": "3.12"
     },
@@ -1461,13 +1497,13 @@
     },
     {
       "name": "vibration",
-      "rootUri": "file:///Users/jobs/.pub-cache/hosted/pub.dev/vibration-3.2.1",
+      "rootUri": "file:///Users/jobs/.pub-cache/hosted/pub.dev/vibration-3.3.0",
       "packageUri": "lib/",
       "languageVersion": "3.11"
     },
     {
       "name": "vibration_platform_interface",
-      "rootUri": "file:///Users/jobs/.pub-cache/hosted/pub.dev/vibration_platform_interface-0.1.2",
+      "rootUri": "file:///Users/jobs/.pub-cache/hosted/pub.dev/vibration_platform_interface-0.2.0",
       "packageUri": "lib/",
       "languageVersion": "3.0"
     },
@@ -1485,7 +1521,7 @@
     },
     {
       "name": "video_player_avfoundation",
-      "rootUri": "file:///Users/jobs/.pub-cache/hosted/pub.dev/video_player_avfoundation-2.12.4",
+      "rootUri": "file:///Users/jobs/.pub-cache/hosted/pub.dev/video_player_avfoundation-2.12.6",
       "packageUri": "lib/",
       "languageVersion": "3.13"
     },
@@ -1544,6 +1580,12 @@
       "languageVersion": "3.3"
     },
     {
+      "name": "webdriver",
+      "rootUri": "file:///Users/jobs/.pub-cache/hosted/pub.dev/webdriver-3.2.0",
+      "packageUri": "lib/",
+      "languageVersion": "3.4"
+    },
+    {
       "name": "webview_flutter",
       "rootUri": "file:///Users/jobs/.pub-cache/hosted/pub.dev/webview_flutter-4.14.1",
       "packageUri": "lib/",
@@ -1574,14 +1616,8 @@
       "languageVersion": "3.10"
     },
     {
-      "name": "win32_registry",
-      "rootUri": "file:///Users/jobs/.pub-cache/hosted/pub.dev/win32_registry-3.0.3",
-      "packageUri": "lib/",
-      "languageVersion": "3.10"
-    },
-    {
       "name": "windows_file_picker",
-      "rootUri": "file:///Users/jobs/.pub-cache/hosted/pub.dev/windows_file_picker-2.0.2",
+      "rootUri": "file:///Users/jobs/.pub-cache/hosted/pub.dev/windows_file_picker-2.2.0",
       "packageUri": "lib/",
       "languageVersion": "3.10"
     },
@@ -1611,8 +1647,8 @@
     }
   ],
   "generator": "pub",
-  "generatorVersion": "3.14.0",
+  "generatorVersion": "3.14.3",
   "flutterRoot": "file:///Users/jobs/fvm/versions/stable",
-  "flutterVersion": "3.50.0",
+  "flutterVersion": "3.50.3",
   "pubCache": "file:///Users/jobs/.pub-cache"
 }

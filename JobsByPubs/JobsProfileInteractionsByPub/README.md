@@ -16,4 +16,6 @@ Flutter 项目通过本地 path 依赖接入 `jobs_profile_interactions`。从 `
 
 基础工程目录里的「下拉头像为轮播图」「双风格认证」调用包的公开接口。轮播 Demo 可从相册选择图片或视频、用相机拍照，页面会话内保留所选素材，并用随包样片模拟视频分块加载。认证示例账号和密码保留在页面会话内。
 
+目录说明见 [assets/](./assets/README.md)、[lib/](./lib/README.md)。
+
 <a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

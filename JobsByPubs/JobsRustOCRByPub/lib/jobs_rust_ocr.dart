@@ -1,5 +1,7 @@
 import 'package:flutter/services.dart';
 
+// 作用：发起原生 OCR 调用并解析文字、位置和识别结果。
+
 /// OCR coordinates use the upright image's pixel space.
 class JobsOCRLine {
   const JobsOCRLine({
@@ -104,7 +106,11 @@ class JobsRustOCR implements JobsOCRClient {
   Future<JobsOCRResult> recognize({Uint8List? image}) async {
     final value = await channel.invokeMapMethod<Object?, Object?>(
       image == null ? 'recognizeSample' : 'recognizeImage',
-      image == null ? null : {'bytes': image},
+      image == null
+          ? null
+          : {
+              'bytes': image,
+            },
     );
     if (value == null) throw const FormatException('OCR returned no result');
     return JobsOCRResult.fromMap(value);

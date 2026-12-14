@@ -1,6 +1,5 @@
 import 'dart:io';
 import 'dart:ui' as ui;
-
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
@@ -8,16 +7,17 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:jobs_demo_foundation/jobs_demo_foundation.dart';
-import 'package:jobs_flutter_base_config/demo_hub/interaction_support.dart';
-import 'package:jobs_flutter_base_config/demos/Demo@可拖面板吸顶列表/可拖面板吸顶列表.dart';
-import 'package:jobs_flutter_base_config/demos/Demo@同轴滚动接力/同轴滚动接力.dart';
-import 'package:jobs_flutter_base_config/demos/Demo@礼物双槽连击/礼物双槽连击.dart';
-import 'package:jobs_flutter_base_config/demos/Demo@聊天阅读锚点/聊天阅读锚点.dart';
-import 'package:jobs_flutter_base_config/demos/Demo@麦位互动与声浪/麦位互动与声浪.dart';
+import 'package:jobs_flutter_base_config/pages/demo_hub/interaction_support.dart';
+import 'package:jobs_flutter_base_config/pages/demos/Section@Flutter专属Demo/Section@交互与阅读/Demo@可拖面板吸顶列表/可拖面板吸顶列表.dart';
+import 'package:jobs_flutter_base_config/pages/demos/Section@Flutter专属Demo/Section@交互与阅读/Demo@同轴滚动接力/同轴滚动接力.dart';
+import 'package:jobs_flutter_base_config/pages/demos/Section@Flutter专属Demo/Section@交互与阅读/Demo@礼物双槽连击/礼物双槽连击.dart';
+import 'package:jobs_flutter_base_config/pages/demos/Section@Flutter专属Demo/Section@交互与阅读/Demo@聊天阅读锚点/聊天阅读锚点.dart';
+import 'package:jobs_flutter_base_config/pages/demos/Section@Flutter专属Demo/Section@交互与阅读/Demo@麦位互动与声浪/麦位互动与声浪.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-
 import 'support/demo_toolbar.dart';
 import 'support/flutter_fonts.dart';
+
+// 作用：为互动 Demo 生成浅色和深色界面截图。
 
 // Opt-in artifacts. Explicit system fonts replace Ahem; no font enters the app.
 void main() {
@@ -66,7 +66,9 @@ void main() {
             ),
           );
         await icons.load();
-        await output.create(recursive: true);
+        await output.create(
+          recursive: true,
+        );
       });
       final repo = InteractionRepository(
         client: MockClient((_) async => http.Response('{}', 503)),
@@ -84,7 +86,9 @@ void main() {
           final relay = ScrollHandoffController();
           final seat = VoiceSeatController();
           final gift = GiftComboController(
-            duration: const Duration(seconds: 20),
+            duration: const Duration(
+              seconds: 20,
+            ),
           );
           final settings = JobsDemoSettings(
             locale: const Locale('zh'),
@@ -92,16 +96,47 @@ void main() {
           );
           if (name == '麦位互动与声浪') seat.join();
           if (name == '礼物双槽连击') {
-            gift.add(const GiftComboEvent('capture-1', 'star', count: 5));
-            gift.add(const GiftComboEvent('capture-2', 'heart', count: 3));
-            gift.add(const GiftComboEvent('capture-3', 'rocket', count: 2));
+            gift.add(
+              const GiftComboEvent(
+                'capture-1',
+                'star',
+                count: 5,
+              ),
+            );
+            gift.add(
+              const GiftComboEvent(
+                'capture-2',
+                'heart',
+                count: 3,
+              ),
+            );
+            gift.add(
+              const GiftComboEvent(
+                'capture-3',
+                'rocket',
+                count: 2,
+              ),
+            );
           }
           final page = switch (name) {
-            '聊天阅读锚点' => ChatReadingAnchorDemo(repository: repo),
-            '同轴滚动接力' => ScrollHandoffDemo(repository: repo, controller: relay),
-            '可拖面板吸顶列表' => DraggablePinnedSheetDemo(repository: repo),
-            '麦位互动与声浪' => VoiceSeatDemo(repository: repo, controller: seat),
-            _ => GiftComboDemo(repository: repo, controller: gift),
+            '聊天阅读锚点' => ChatReadingAnchorDemo(
+              repository: repo,
+            ),
+            '同轴滚动接力' => ScrollHandoffDemo(
+              repository: repo,
+              controller: relay,
+            ),
+            '可拖面板吸顶列表' => DraggablePinnedSheetDemo(
+              repository: repo,
+            ),
+            '麦位互动与声浪' => VoiceSeatDemo(
+              repository: repo,
+              controller: seat,
+            ),
+            _ => GiftComboDemo(
+              repository: repo,
+              controller: gift,
+            ),
           };
           await tester.pumpWidget(
             JobsDemoApp(
@@ -119,14 +154,21 @@ void main() {
                         fontFamily: 'JobsInteractionCapture',
                       ),
                     ),
-                    child: RepaintBoundary(key: key, child: page),
+                    child: RepaintBoundary(
+                      key: key,
+                      child: page,
+                    ),
                   );
                 },
               ),
             ),
           );
           for (var i = 0; i < 12; i++) {
-            await tester.pump(const Duration(milliseconds: 50));
+            await tester.pump(
+              const Duration(
+                milliseconds: 50,
+              ),
+            );
           }
           if (name == '聊天阅读锚点') {
             final scroll = tester
@@ -145,7 +187,9 @@ void main() {
               find.byKey(const ValueKey('receive-message')),
             );
           } else if (name == '同轴滚动接力') {
-            relay.begin(inside: true);
+            relay.begin(
+              inside: true,
+            );
             relay.move(relay.inner.position.maxScrollExtent + 60);
           } else if (name == '可拖面板吸顶列表') {
             await tester.tap(find.byKey(const ValueKey('sheet-expand')));
@@ -158,13 +202,25 @@ void main() {
             controller.jumpTo(130);
           }
           await tester.pump();
-          await tester.pump(const Duration(milliseconds: 100));
-          expect(tester.takeException(), isNull, reason: name);
+          await tester.pump(
+            const Duration(
+              milliseconds: 100,
+            ),
+          );
+          expect(
+            tester.takeException(),
+            isNull,
+            reason: name,
+          );
           final boundary =
               key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
           await tester.runAsync(() async {
-            final image = await boundary.toImage(pixelRatio: 2);
-            final data = await image.toByteData(format: ui.ImageByteFormat.png);
+            final image = await boundary.toImage(
+              pixelRatio: 2,
+            );
+            final data = await image.toByteData(
+              format: ui.ImageByteFormat.png,
+            );
             await File('${output.path}/$name-${dark ? '深色' : '浅色'}.png')
                 .writeAsBytes(data!.buffer.asUint8List());
             image.dispose();

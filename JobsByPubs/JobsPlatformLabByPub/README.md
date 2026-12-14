@@ -30,7 +30,7 @@
 | 动态运行时 | `runtime.inspect/define/patch/rollback` | iOS Objective-C真实动态类、方法、属性元数据、IMP替换与恢复；限定本Lab创建的JobsLabRuntime类。Android真实Class方法／字段检查 |
 | Unity | `unity.status/open/message/close` | iOS 真机 `UnityFramework` 动态嵌入及消息，Android已嵌入 UnityPlayer 的公开消息接口 |
 
-业务页面在宿主的中文功能目录，注册表为 `../../lib/demo_hub/platform_catalog.dart`；主 App 和每个文件的 `main()` 使用同一页面。
+业务页面在宿主的中文功能目录，注册表为 `../../lib/pages/demo_hub/platform_catalog.dart`；主 App 和每个文件的 `main()` 使用同一页面。
 
 ## 二、接入与调用 <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
 
@@ -54,7 +54,7 @@ await subscription.cancel();
 
 RTMP 输入为完整 `rtmp(s)://host/app/stream-key`，需要用户可用的真实服务地址。不要把推流密钥写进源码、README或共享日志。本包保留的 `video.streamStart` 是单独的 iOS WebSocket-JPEG 帧演示，不代替 RTMP，也不声称包含音频。
 
-长按视频场景位于宿主 `lib/demos/Demo@视频录制直播/长按视频录制.dart`，沿用`platform-video`入口，不增加重复目录条目。录前选择滤镜，松手后`video.import`才渲染成片；返回真实文件的`name/path/duration/bytes/filter`后预览及保存。`player.command(load,path)`仅接受本App沙盒视频，可避免通过通道复制整段视频；`video.discard(path)`仅清理临时／cache录制，已导入文件用`video.delete(name)`清理。
+长按视频场景位于宿主 `lib/pages/demos/Section@直播项目相关/Demo@视频录制直播/Demo@长按视频录制/长按视频录制.dart`，沿用`platform-video`入口，不增加重复目录条目。录前选择滤镜，松手后`video.import`才渲染成片；返回真实文件的`name/path/duration/bytes/filter`后预览及保存。`player.command(load,path)`仅接受本App沙盒视频，可避免通过通道复制整段视频；`video.discard(path)`仅清理临时／cache录制，已导入文件用`video.delete(name)`清理。
 
 ## 三、Widget 与 Unity 宿主资源 <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
 
@@ -75,5 +75,7 @@ Android宿主的依赖解析仓库需包含 `https://jitpack.io`，供 `com.gith
 - [Apple ARKit](https://developer.apple.com/documentation/arkit)、[CoreBluetooth](https://developer.apple.com/documentation/corebluetooth)、[WidgetKit](https://developer.apple.com/documentation/widgetkit)：系统框架。
 
 本工程的通道／协议／页面测试位于 `../../test/platform_lab_test.dart`。硬件调用的测试替身不能代替蓝牙外设、真实AR、麦克风、RTMP服务器及Unity真机运行验收。编译、测试与设备观察分别记录在宿主验证证据中。
+
+目录说明见 [android/](./android/README.md)、[host_integration/](./host_integration/README.md)、[ios/](./ios/README.md)、[lib/](./lib/README.md)。
 
 <a id="🔚" href="#前言">返回首页</a>

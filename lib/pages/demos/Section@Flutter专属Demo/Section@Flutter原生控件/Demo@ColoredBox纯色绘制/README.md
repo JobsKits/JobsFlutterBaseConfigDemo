@@ -1,0 +1,23 @@
+# <span id="前言">ColoredBox纯色绘制</span>
+
+![Jobs出品，必属精品](https://picsum.photos/1500/400)
+
+<!-- jobs-toc:start -->
+<!-- jobs-toc:source {"v":2,"token":"[toc]"} -->
+<details>
+<summary>📚 目录（点击展开 / 收起）</summary>
+
+- [一、目录内容](#jobs-toc-heading-1)
+
+</details>
+<!-- jobs-toc:end -->
+
+---
+
+「ColoredBox纯色绘制」的示例源码和配套资源。标有独立运行命令的 Dart 文件可直接作为 Flutter 入口。
+
+## <span id="jobs-toc-heading-1" data-jobs-toc="v2">一、目录内容 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+
+- [colored_box_demo.dart](<colored_box_demo.dart>) 用最精简的控件绘制矩形背景，子组件的尺寸决定绘制面积。切换主题可以比较同一语义色的明暗取值。
+
+<a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

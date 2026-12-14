@@ -1,5 +1,7 @@
 import 'package:flutter/widgets.dart';
 
+// 作用：定义可在演示源码和说明页共用的内容。
+
 /// 为复用公共骨架的 Demo 提供源码里的说明。
 class JobsDemoDescription extends InheritedWidget {
   const JobsDemoDescription({

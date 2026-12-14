@@ -1,3 +1,5 @@
+// 作用：集中保存刷新、加载和设置所需的多语言文案。
+
 /// 顺序与jobsDemoLocales一致，刷新状态与设置共用。
 const jobsRefreshTranslations = <String, List<String>>{
   '无数据': ['无数据', '無資料', 'གཞི་གྲངས་མེད།', 'No data', 'データがありません', 'Aucune donnée', 'Sin datos', 'Keine Daten', 'Нет данных', '데이터 없음'],

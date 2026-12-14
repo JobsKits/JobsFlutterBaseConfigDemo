@@ -2,6 +2,8 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:typed_data';
 
+// 作用：定义蓝牙消息格式，负责分包、重组及传输进度。
+
 /// Serial execution keeps one ATT operation pending per peripheral.
 class JobsBleCommandQueue {
   Future<void> _tail = Future.value();
@@ -9,7 +11,9 @@ class JobsBleCommandQueue {
   Future<T> enqueue<T>(
     Future<T> Function() operation, {
     int retries = 0,
-    Duration timeout = const Duration(seconds: 8),
+    Duration timeout = const Duration(
+      seconds: 8,
+    ),
   }) {
     final completion = Completer<T>();
     final generation = _generation;
@@ -71,7 +75,12 @@ class JobsBleCodec {
     if (frame.length != length + 4) {
       throw const FormatException('Frame length mismatch');
     }
-    final payload = Uint8List.fromList(frame.sublist(2, length + 2));
+    final payload = Uint8List.fromList(
+      frame.sublist(
+        2,
+        length + 2,
+      ),
+    );
     if (crc16(payload) != ((frame[length + 2] << 8) | frame[length + 3])) {
       throw const FormatException('CRC mismatch');
     }
@@ -83,7 +92,10 @@ class JobsBleCodec {
     return [
       for (var offset = 0; offset < bytes.length; offset += mtu)
         Uint8List.fromList(
-          bytes.sublist(offset, (offset + mtu).clamp(0, bytes.length)),
+          bytes.sublist(
+            offset,
+            (offset + mtu).clamp(0, bytes.length),
+          ),
         ),
     ];
   }
@@ -92,7 +104,10 @@ class JobsBleCodec {
 class JobsBleTrace {
   final events = <Map<String, dynamic>>[];
   void append(String operation, Object? value) {
-    events.add({'operation': operation, 'value': value});
+    events.add({
+      'operation': operation,
+      'value': value,
+    });
     if (events.length > 200) events.removeAt(0);
   }
 
@@ -130,12 +145,24 @@ class JobsMockBlePeripheral {
     'mock': true,
   };
   Future<dynamic> handle(String method, Map<String, dynamic> args) async {
-    await Future<void>.delayed(const Duration(milliseconds: 30));
+    await Future<void>.delayed(
+      const Duration(
+        milliseconds: 30,
+      ),
+    );
     switch (method) {
       case 'ble.state':
-        return {'state': 5, 'authorization': 3, 'mock': true};
+        return {
+          'state': 5,
+          'authorization': 3,
+          'mock': true,
+        };
       case 'ble.scan':
-        onEvent({'event': 'discovered', 'device': device, 'mock': true});
+        onEvent({
+          'event': 'discovered',
+          'device': device,
+          'mock': true,
+        });
         return true;
       case 'ble.stopScan':
         return true;
@@ -143,11 +170,19 @@ class JobsMockBlePeripheral {
         return [device];
       case 'ble.connect':
         connected = true;
-        onEvent({'event': 'connected', 'device': device, 'mock': true});
+        onEvent({
+          'event': 'connected',
+          'device': device,
+          'mock': true,
+        });
         return device;
       case 'ble.disconnect':
         connected = false;
-        onEvent({'event': 'disconnected', 'id': id, 'mock': true});
+        onEvent({
+          'event': 'disconnected',
+          'id': id,
+          'mock': true,
+        });
         return true;
     }
     if (!connected) throw StateError('Mock peripheral disconnected');
@@ -168,21 +203,40 @@ class JobsMockBlePeripheral {
           },
         ];
       case 'ble.read':
-        return {'event': 'value', 'bytes': value, 'mock': true};
+        return {
+          'event': 'value',
+          'bytes': value,
+          'mock': true,
+        };
       case 'ble.write':
         value = List<int>.from(args['bytes'] as List);
         if (notifying) {
-          onEvent({'event': 'value', 'bytes': value, 'mock': true});
+          onEvent({
+            'event': 'value',
+            'bytes': value,
+            'mock': true,
+          });
         }
-        return {'written': value.length, 'mock': true};
+        return {
+          'written': value.length,
+          'mock': true,
+        };
       case 'ble.notify':
         notifying = args['enabled'] == true;
         return true;
       case 'ble.requestMtu':
       case 'ble.mtu':
-        return {'withResponse': 20, 'withoutResponse': 20, 'mock': true};
+        return {
+          'withResponse': 20,
+          'withoutResponse': 20,
+          'mock': true,
+        };
       case 'ble.rssi':
-        onEvent({'event': 'rssi', 'device': device, 'mock': true});
+        onEvent({
+          'event': 'rssi',
+          'device': device,
+          'mock': true,
+        });
         return true;
       case 'ble.descriptorRead':
         return {

@@ -21,6 +21,7 @@
 - [九、主题列表与 Demo 目录命名](#demo-collections-20261121)
 - [十、启动能力的运行时迁移](#runtime-capabilities-20261122)
 - [十一、依赖兼容与回归](#demo-dependency-compatibility-20261127)
+- [十二、独立 Demo 与公共资源](#demo-main-and-common-20261210)
 
 </details>
 <!-- jobs-toc:end -->
@@ -90,7 +91,7 @@
 | 源码与独立运行 | 目录登记的 `entryPath`、源码头注、兼容导出和验收工具指向编号路径。独立入口依旧用所属工程依赖启动 | [功能实验室](../docs/功能实验室.md#standalone-file-run)；302 个一级目录编号核对无重复，3 份生成 Dart part 与变更前逐字节一致。历史机器验收附件保留原时点 |
 | 比例尺 | 视口短边以 393 逻辑像素为基准，系数 0.8 至 1.12。布局和显式文本使用同一因子，系统无障碍字号在 Flutter 排版时继续生效。数据量、时长、比例与教学输入保留各自语义 | [JobsDemoScale](../JobsByPubs/JobsDemoFoundationByPub/lib/src/demo_scale.dart)、[公共主题](../JobsByPubs/JobsDemoFoundationByPub/lib/src/demo_app.dart)；独立入口从 393 切换到 320 的按钮几何和默认正文字号已通过 Widget 回归 |
 | 主题配色 | 白天／黑夜各有配色。命名函数读取当前页面生效的主题，跟随系统按当前设备外观选取其一，偏好继续用原有存储键 | [JobsDemoColors](../JobsByPubs/JobsDemoFoundationByPub/lib/src/demo_colors.dart)；26 组代表性文字和背景配色明暗对比度为 5.15:1 至 16.07:1，实际设备视觉巡检另行记录 |
-| 列表导航 | 普通、置顶、最近和搜索进入已注册 Demo。目标页面用自己的路由上下文构建，返回动画结束后恢复首页浮层。小于 400 逻辑像素时，置顶移入该行「更多」 | [DemoHome](../lib/demo_hub/home_page.dart)、[窄屏导航回归](../test/demo_hub_test.dart)；覆盖 320×700 行中央、右箭头、置顶、最近使用、返回与去重 |
+| 列表导航 | 普通、置顶、最近和搜索进入已注册 Demo。目标页面用自己的路由上下文构建，返回动画结束后恢复首页浮层。宽窄屏均可长按目录行正文置顶或取消置顶，行尾只显示进入箭头。 | [DemoHome](../lib/pages/demo_hub/home_page.dart)、[窄屏导航回归](../test/demo_hub_test.dart)；覆盖 320×700 行中央、右箭头、置顶、最近使用、返回与去重 |
 | 导入 | 清理重复、无用和可收窄的导入。Material 与 Cupertino 页面迁至独立 UI 包，GetX 和 `extended_tabs` 所需 SDK 类型从兼容层提供 | [公共应用壳](../JobsByPubs/JobsDemoFoundationByPub/lib/src/demo_app.dart)、[Get Runner](../JobsByPubs/JobsRunnersByPub/lib/src/jobs_get_runner.dart)、[Flutter 迁移指南](https://docs.flutter.dev/release/breaking-changes/material-ui-and-cupertino-ui) |
 
 ### 5.1、<span id="numbered-scaled-validation">本批验证</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
@@ -103,13 +104,13 @@
 
 ## 六、<span id="single-demo-directory">统一 Demo 目录</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
-2026-11-20，主应用 Demo 统一归入 [lib/demos](../lib/demos/)，当时采用三位编号。每个功能就近维护实际运行入口、辅助代码、专用资源与教学资料。当前命名及主题子目录见[主题集合](#demo-collections-20261121)。
+2026-11-20，主应用 Demo 统一归入 [lib/pages/demos](../lib/pages/demos/)，当时采用三位编号。每个功能就近维护实际运行入口、辅助代码、专用资源与教学资料。当前命名及主题子目录见[主题集合](#demo-collections-20261121)。
 
 | 资产 | 入口、行为与默认值 | 代码位置与验证状态 |
 | --- | --- | --- |
-| Demo 源码和运行入口 | 当时共 307 个一级功能目录，包含 5 个新增的教学资料目录。首页按已注册功能构建页面，源码定位与复制命令指向实际文件。独立启动使用源码中的 main，首页顺序、稳定 ID、主题语言偏好及页面生命周期沿用原定义。 | 已移除旧树的 260 个转发文件及 3 个字节相同的生成文件，57 个旧树独有文件已归位。友盟独立调试目标为 [umeng_demo.dart](../lib/demos/Demo@友盟统计与崩溃/umeng_demo.dart)。 |
-| 教学资料与专属资源 | Markdown、样例数据和归档跟随对应功能。片段着色器、PWA 页面与清单／Service Worker、富文本表格 JSON 及图文混排分享图标从各功能目录加载。 | 见 [GLSL](../lib/demos/Demo@片段着色器实验室/assets/jobs_visual_effects.frag)、[PWA HTML](../lib/demos/Demo@PWA离线容器/assets/micro_lab/index.html)、[表格数据](../lib/demos/Demo@HTML富文本表格/assets/bonus_rich_text_data.json)、[分享图标](../lib/demos/Demo@图文混排与样式/assets/share_icon.png)。 |
-| 跨功能公共依赖 | 布局、安全区、扩展及网络等公共工具由共享库提供。公共素材通过原有资产配置加载。 | [lib/utils](../lib/utils/)、[pubspec.yaml](../pubspec.yaml)；CI 保留公共工具分析入口和 `lib/demos` 分析范围。 |
+| Demo 源码和运行入口 | 当时共 307 个一级功能目录，包含 5 个新增的教学资料目录。首页按已注册功能构建页面，源码定位与复制命令指向实际文件。独立启动使用源码中的 main，首页顺序、稳定 ID、主题语言偏好及页面生命周期沿用原定义。 | 已移除旧树的 260 个转发文件及 3 个字节相同的生成文件，57 个旧树独有文件已归位。友盟独立调试目标为 [umeng_demo.dart](../lib/pages/demos/Section@Flutter专属Demo/Section@数据与状态/Demo@友盟统计与崩溃/umeng_demo.dart)。 |
+| 教学资料与专属资源 | Markdown、样例数据和归档跟随对应功能。片段着色器、PWA 页面与清单／Service Worker、富文本表格 JSON 及图文混排分享图标从各功能目录加载。 | 见 [GLSL](../lib/pages/demos/Section@Flutter专属Demo/Section@交互与阅读/Demo@片段着色器实验室/assets/jobs_visual_effects.frag)、[PWA HTML](../lib/pages/demos/Section@微应用与容器技术学习/Demo@PWA离线容器/assets/micro_lab/index.html)、[表格数据](../lib/pages/demos/Section@Flutter专属Demo/Section@基础与布局/Demo@HTML富文本表格/assets/bonus_rich_text_data.json)、[分享图标](../lib/pages/demos/Section@Flutter专属Demo/Section@基础与布局/Demo@图文混排与样式/assets/share_icon.png)。 |
+| 跨功能公共依赖 | 安全区、视口监听、路由观察、图片占位和通用扩展由独立包提供。应用辅助代码及网络兼容工具归应用源码，公共素材通过原有资产配置加载。 | [JobsFlutterUtilsByPub](../JobsByPubs/JobsFlutterUtilsByPub/README.md) · [应用工具目录](../lib/utils/README.md) · [pubspec.yaml](../pubspec.yaml) |
 | 目录及运行说明 | VS Code 直接运行选中的实际 Demo 源码，友盟专用调试配置同步。 | [编辑器与注册入口](../docs/功能实验室.md#editor-and-new-demo)、[旧功能盘点](../docs/旧功能入口盘点.json)、[源码迁移清单](../docs/旧功能源码迁移.json)。历史清单的旧路径和指纹记录原时点，当前字段指向归并后路径。 |
 
 ### 6.1、<span id="single-demo-validation">归并验证</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
@@ -126,20 +127,20 @@
 
 | 资产 | 入口、行为与默认值 | 持久化、生命周期与差异 |
 | --- | --- | --- |
-| Flutter 原生控件 | [原生控件注册](../lib/demo_hub/native_widget_teaching_catalog.dart)含 66 个控件，三位编号 310–375。每项以一个直接构造器为主，使用本地数据，参数逐项中文备注。 | 页面内状态随路由释放。与当前 SDK 核对 872 个命名参数，标注采用构造器的必选、可选及弃用参数。覆盖范围按目录内列出的构造器计。 |
-| Jobs 封装控件 | [共用封装注册](../lib/demo_hub/wrapped_widget_teaching_catalog.dart)、[既有封装注册](../lib/demo_hub/legacy_widget_teaching_catalog.dart)和[本地图标图片示例](../lib/demos/Demo@图标图片封装用法/JobsIconfontImage_demo.dart)合计 44 项。按控件暴露构造参数，使用固定本地样例、随包图片或本地模拟响应。 | 交互状态按示例作用域管理。网络及平台容器仍可通过功能或既有示例入口查看。倒计时、拖动与分段容器、浮层、表单、轮盘和复制气泡的生命周期与主题修正由相关示例复测。 |
-| 功能 Demo | [主目录注册](../lib/demo_hub/hub_catalog.dart)含 149 项。置于功能组首项的[状态管理](../lib/demos/Demo@状态管理/state_management_demo.dart)用相同的本地计数任务比较 `setState`、`ValueNotifier`、`StreamBuilder`、GetX、Provider、Riverpod、BLoC 和 Cubit。 | 八种计数初始为零，各自增加和归零，离开页面释放，重新进入复位。现有网络、存储及设备功能沿用各自连接和回退行为。 |
+| Flutter 原生控件 | [原生控件注册](../lib/pages/demo_hub/native_widget_teaching_catalog.dart)含 66 个控件，三位编号 310–375。每项以一个直接构造器为主，使用本地数据，参数逐项中文备注。 | 页面内状态随路由释放。与当前 SDK 核对 872 个命名参数，标注采用构造器的必选、可选及弃用参数。覆盖范围按目录内列出的构造器计。 |
+| Jobs 封装控件 | [共用封装注册](../lib/pages/demo_hub/wrapped_widget_teaching_catalog.dart)、[既有封装注册](../lib/pages/demo_hub/legacy_widget_teaching_catalog.dart)和[本地图标图片示例](../lib/pages/demos/Section@Flutter专属Demo/Section@Jobs封装控件/Demo@图标图片封装用法/JobsIconfontImage_demo.dart)合计 44 项。按控件暴露构造参数，使用固定本地样例、随包图片或本地模拟响应。 | 交互状态按示例作用域管理。网络及平台容器仍可通过功能或既有示例入口查看。倒计时、拖动与分段容器、浮层、表单、轮盘和复制气泡的生命周期与主题修正由相关示例复测。 |
+| 功能 Demo | [主目录注册](../lib/pages/demo_hub/hub_catalog.dart)含 149 项。置于功能组首项的[状态管理](../lib/pages/demos/Section@状态管理/Demo@状态管理/state_management_demo.dart)用相同的本地计数任务比较 `setState`、`ValueNotifier`、`StreamBuilder`、GetX、Provider、Riverpod、BLoC 和 Cubit。 | 八种计数初始为零，各自增加和归零，离开页面释放，重新进入复位。现有网络、存储及设备功能沿用各自连接和回退行为。 |
 | 布局与历史 | 首次显示三个合上的组头，可单独展开、拖动分组或条目，支持置顶、最近和搜索。首开时浮钟位于下方中央，组头保持可点击。 | 继续使用 `hub.layout.*`、`hub.recent` 等已有存储键。旧分组顺序迁移为三组默认顺序，条目顺序、置顶及最近按稳定 ID 保留。 |
 | 主题、比例尺与说明 | [公共导航](../JobsByPubs/JobsDemoFoundationByPub/lib/src/demo_app_bar.dart)最右键切全局明暗，左邻问号进入可滚动的独立说明路线，业务菜单位于两键左侧。说明取自对应入口源码导入后定义的文字。布局和字号共用 [JobsDemoScale](../JobsByPubs/JobsDemoFoundationByPub/lib/src/demo_scale.dart)。 | `jobs_demo_theme` 继续保存当前模式，设置可选跟随系统。说明页跟随有效配色，关闭后返回原页面并保留其状态。主工程与独立入口共享主题实现。Web 包内 [中日韩字体](../JobsByPubs/JobsDemoFoundationByPub/assets/fonts/README.md#web-cjk)作为本地回退。 |
 
-2026-11-22 新增 `CustomPaint / CustomPainter`，原生教学组增至 67 项。目录、搜索和独立源码打开同一页。正文与问号分别解释 `CustomPaint` 如何安排尺寸及绘制顺序，`CustomPainter` 如何实现 `paint()` 和控制重绘。初始为背景层、显示 `child`、进度 72%，全部使用本地数据。切换绘制层观察遮挡，移除 `child` 后由 `size` 提供期望尺寸，滑块改变 `repaint` 通知。状态仅在当前页面内保存，随页面释放，配色随全局主题刷新。[自定义绘制源码](../lib/demos/Demo@CustomPaint自定义绘制/custom_paint_demo.dart)
+2026-11-22 新增 `CustomPaint / CustomPainter`，原生教学组增至 67 项。目录、搜索和独立源码打开同一页。正文与问号分别解释 `CustomPaint` 如何安排尺寸及绘制顺序，`CustomPainter` 如何实现 `paint()` 和控制重绘。初始为背景层、显示 `child`、进度 72%，全部使用本地数据。切换绘制层观察遮挡，移除 `child` 后由 `size` 提供期望尺寸，滑块改变 `repaint` 通知。状态仅在当前页面内保存，随页面释放，配色随全局主题刷新。[自定义绘制源码](../lib/pages/demos/Section@Flutter专属Demo/Section@Flutter原生控件/Demo@CustomPaint自定义绘制/custom_paint_demo.dart)
 
 本次自绘专项和全目录工具栏回归均通过。像素测试核对背景、前景、滑块重绘和子组件尺寸，目录回归打开 423 个登记入口。Web 主应用与独立源码分别构建至 `build/custom-paint-hub-web/` 和 `build/custom-paint-demo-web/`。Chrome 实际搜索并进入主应用的示例，独立成品复制到中文路径后验证绘制层、滑块、尺寸、主题及说明页。[像素测试](../test/custom_paint_teaching_demo_test.dart)
 
 从项目根运行独立源码或打开已构建的本地 Web 主应用：
 
 ```shell
-flutter run -t 'lib/demos/Demo@Center居中/center_demo.dart'
+flutter run -t 'lib/pages/demos/Section@Flutter专属Demo/Section@Flutter原生控件/Demo@Center居中/center_demo.dart'
 python3 -m http.server 8765 --directory build/demo-teaching-web
 ```
 
@@ -155,16 +156,16 @@ Web 主应用成品在 `build/demo-teaching-web/`，`Center` 独立成品在 `bu
 
 | 资产 | 当前入口与行为 | 默认值、持久化与生命周期 |
 | --- | --- | --- |
-| 应用启动 | 主入口逐段注释 Flutter 绑定初始化、完整 IANA 时区、方向请求、平台能力、偏好与语言资源、SQLite 准备和系统栏配置，最后调用一次 `runApp`。原生第二 FlutterEngine 继续从同一文件读取 `jobsNativeBridgeEntry`。[主入口](../lib/main.dart) [时区初始化](../lib/demo_hub/world_clock.dart) | 绑定先于平台调用。完整 IANA 数据启动时加载一次，独立世界时钟沿用同一幂等初始化。等待空方向列表的请求完成，由系统与宿主声明决定支持的横竖屏。主开屏默认 2 秒，可跳过，结束后替换为首页。 |
-| 三种 App 宿主 | 方向请求完成后，唯一的入口挂载无状态 `JobsApp`。`JOBS_APP_HOST` 选择实际的 Flutter `MaterialApp`、`CupertinoApp` 或 `GetMaterialApp`。三种宿主共用目录、开屏、设置和 EasyLoading，Cupertino 宿主的开屏切换和目录导航使用 `CupertinoPageRoute`。[主入口](../lib/main.dart) [宿主组装](../lib/demo_hub/demo_hub_app.dart) [VS Code 启动项](../.vscode/launch.json) | 默认值 `get`，由启动配置选择，切换后重新运行。Flutter 原生宿主复用 GetX 导航键与观察器供旧 Demo 使用。主题、语言等既有偏好继续共享。 |
-| 错误与生命周期 | 框架沿用现有 `FlutterError` 报告器。根 isolate 的未捕获异步错误在没有既有回调时接入同一报告器。应用壳观察前后台状态，Debug 输出状态名。[主入口](../lib/main.dart) [应用壳](../lib/demo_hub/demo_hub_app.dart) | 已配置的错误处理器优先。应用壳销毁时释放生命周期监听。 |
-| EngageLab 通知角标 | 主应用冷启动及实际退后台后回到前台时请求把桌面图标角标清零。iOS 调用 `FlutterPluginEngagelab.setBadge(0)`，华为和荣耀 Android 走现有插件的厂商重置通道。[角标初始化](../lib/core/engagelab_app_badge.dart) [主入口](../lib/main.dart) | 初次前台回调与暂时失焦不重复清理。同一时刻的请求合并，平台能力或 SDK 回调不足时继续启动。界面内图标角标另见[Badge 教学](../lib/demos/Demo@Badge角标/badge_demo.dart)。 |
-| 本地偏好与语言 | 通过 SharedPreferences 初始化旧 SpUtil 入口。读取旧 `theme_mode` 及 `app_language`，后者无有效值时再看 `currentLanguageType`，校验后迁移到 `jobs_demo_theme` 和 `jobs_demo_locale`。启动注册 Demo 词条并加载 Intl 日期数据。[偏好初始化](../lib/core/app_initializer.dart) [主入口](../lib/main.dart) | 有效新版值优先。双方均无有效值时，主题跟随系统，语言为简体中文。保留旧键，后续由全局设置写入新版键。 |
-| SQLite 数据库 | iOS、Android 启动时使用独立 SQLite 教学页共用的初始化函数，在平台数据库目录打开 `demo.db`、准备版本 1 的 `items` 表，然后关闭连接。SQLite 教学页通过独立连接执行读写。[数据库初始化](../lib/demos/Demo@SQLite数据库读写/数据库初始化.dart) [SQLite 教学](../lib/demos/Demo@SQLite数据库读写/FMDB_Demo.dart) | 已有数据沿用原文件与表结构。准备失败记入日志并继续启动，进入 SQLite 教学时可以重试。 |
-| 路由与输入 | 全局路由观察器在 Debug 输出命名路由的推入、替换与返回。`JobsApp` 根部的 `GestureDetector` 点击空白时退出输入焦点。[主入口](../lib/main.dart) [全局路由观察器](../lib/utils/global_observer.dart) | 三种宿主共用。按钮、输入框与滚动手势仍由页面处理，观察器与主应用导航同寿命。 |
-| 启动教学 | [启动与路由演示](../lib/demos/Demo@启动与路由演示/startup_routing_demo.dart)从功能组及独立源码进入。示例开屏等待一秒或由跳过触发替换，返回回到示例入口。 | 提前退出时停止待执行跳转，避免覆盖主目录。共用十语、主题、说明页与比例尺。 |
-| 唯一目录 | `lib/demos/` 是唯一工程内 Demo 根。全局路由观察、分页、层级与返回拦截引用的 [示意页面](../lib/demos/Demo@全局路由观察/Pages.dart)及路由感知基类移入路由观察目录共用。 | `lib/JobsDemoTools` 旧历史清单仍可追溯，工作树路径已移除。应用级启动助手和跨 Demo 通用库按职责保留。 |
-| 工程与 CI | [分析清单](../.github/ci/analyze-scope.txt)覆盖实际主入口与初始化器，各平台继续从 `lib/main.dart` 启动。 | 各 Demo 的直接 `main()` 仍可通过运行目标、VS Code 或 `frun` 调试。 |
+| 应用启动 | 主入口逐段注释 Flutter 绑定初始化、完整 IANA 时区、方向请求、平台能力、偏好与语言资源、SQLite 准备和系统栏配置，最后调用一次 `runApp`。原生第二 FlutterEngine 继续从同一文件读取 `jobsNativeBridgeEntry`。[主入口](../lib/main.dart) [时区初始化](../lib/pages/demo_hub/world_clock.dart) | 绑定先于平台调用。完整 IANA 数据启动时加载一次，独立世界时钟沿用同一幂等初始化。等待空方向列表的请求完成，由系统与宿主声明决定支持的横竖屏。主开屏默认 2 秒，可跳过，结束后替换为首页。 |
+| 主 App 宿主 | 方向请求完成后，唯一入口挂载 `JobsApp`。iOS 使用 `GetCupertinoApp` 与 `CupertinoPageRoute`，Android 使用 `GetMaterialApp` 与 `MaterialPageRoute`。三种手动启动配置为历史记录。[主入口](../lib/main.dart) [宿主组装](../lib/pages/demo_hub/demo_hub_app.dart) [VS Code 启动项](../.vscode/launch.json) | 平台由 Flutter 在运行时判断，设置键与其存储方式沿用原工程。所有容器写法通过独立的双向 UI 自适应 Demo 对照。 |
+| 错误与生命周期 | 框架沿用现有 `FlutterError` 报告器。根 isolate 的未捕获异步错误在没有既有回调时接入同一报告器。应用壳观察前后台状态，Debug 输出状态名。[主入口](../lib/main.dart) [应用壳](../lib/pages/demo_hub/demo_hub_app.dart) | 已配置的错误处理器优先。应用壳销毁时释放生命周期监听。 |
+| EngageLab 通知角标 | 主应用冷启动及实际退后台后回到前台时请求把桌面图标角标清零。iOS 调用 `FlutterPluginEngagelab.setBadge(0)`，华为和荣耀 Android 走现有插件的厂商重置通道。[角标初始化](../lib/commons/core/engagelab_app_badge.dart) [主入口](../lib/main.dart) | 初次前台回调与暂时失焦不重复清理。同一时刻的请求合并，平台能力或 SDK 回调不足时继续启动。界面内图标角标另见[Badge 教学](../lib/pages/demos/Section@Flutter专属Demo/Section@Flutter原生控件/Demo@Badge角标/badge_demo.dart)。 |
+| 本地偏好与语言 | 通过 SharedPreferences 初始化旧 SpUtil 入口。读取旧 `theme_mode` 及 `app_language`，后者无有效值时再看 `currentLanguageType`，校验后迁移到 `jobs_demo_theme` 和 `jobs_demo_locale`。启动注册 Demo 词条并加载 Intl 日期数据。[偏好初始化](../lib/commons/core/app_initializer.dart) [主入口](../lib/main.dart) | 有效新版值优先。双方均无有效值时，主题跟随系统，语言为简体中文。保留旧键，后续由全局设置写入新版键。 |
+| SQLite 数据库 | iOS、Android 启动时使用独立 SQLite 教学页共用的初始化函数，在平台数据库目录打开 `demo.db`、准备版本 1 的 `items` 表，然后关闭连接。SQLite 教学页通过独立连接执行读写。[数据库初始化](../lib/pages/demos/Section@数据库/Section@原生数据库/Demo@SQLite数据库读写/数据库初始化.dart) [SQLite 教学](../lib/pages/demos/Section@数据库/Section@原生数据库/Demo@SQLite数据库读写/FMDB_Demo.dart) | 已有数据沿用原文件与表结构。准备失败记入日志并继续启动，进入 SQLite 教学时可以重试。 |
+| 路由与输入 | 主应用在 Debug 挂载全局路由观察器，使用 `debugPrint` 输出命名路由的推入、替换与返回。`JobsApp` 根部的 `GestureDetector` 点击空白时退出输入焦点。[主入口](../lib/main.dart) [全局路由观察器](../JobsByPubs/JobsFlutterUtilsByPub/lib/src/global_route_observer.dart) | 三种宿主共用。按钮、输入框与滚动手势由页面处理，观察器与主应用导航同寿命。 |
+| 启动教学 | [启动与路由演示](../lib/pages/demos/Section@Flutter专属Demo/Section@功能Demo/Demo@启动与路由演示/startup_routing_demo.dart)从功能组及独立源码进入。示例开屏等待一秒或由跳过触发替换，返回回到示例入口。 | 提前退出时停止待执行跳转，避免覆盖主目录。共用十语、主题、说明页与比例尺。 |
+| 唯一目录 | `lib/pages/demos/` 是唯一工程内 Demo 根。全局路由观察、分页、层级与返回拦截引用的 [示意页面](../lib/pages/demos/Section@Flutter专属Demo/Section@数据与状态/Demo@全局路由观察/Pages.dart)及路由感知基类移入路由观察目录共用。 | `lib/JobsDemoTools` 旧历史清单仍可追溯，工作树路径已移除。应用级启动助手和跨 Demo 通用库按职责保留。 |
+| 工程与 CI | [分析清单](../Scripts/CI/analyze-scope.txt)覆盖实际主入口与初始化器，各平台继续从 `lib/main.dart` 启动。 | 各 Demo 的直接 `main()` 仍可通过运行目标、VS Code 或 `frun` 调试。 |
 
 主入口首次收口的验收记录如下。
 
@@ -178,21 +179,21 @@ Web 主应用成品在 `build/demo-teaching-web/`，`Center` 独立成品在 `bu
 
 | 主题 | 子示例与顺序 | 独立列表入口 |
 | --- | --- | --- |
-| GetX | 共 22 项，包括依赖绑定、路由、词典、容器、异步渲染、控制器和响应式监听。命名路由示例按一、二、三、四排序。 | [Demo@GetX](../lib/demos/Demo@GetX/collection_demo.dart) |
-| Provider | Provider 通知与计数、依赖通知状态管理。 | [Demo@Provider](../lib/demos/Demo@Provider/collection_demo.dart) |
-| Riverpod | Riverpod 状态管理。 | [Demo@Riverpod](../lib/demos/Demo@Riverpod/collection_demo.dart) |
-| BLoC | 事件驱动状态管理。 | [Demo@BLoC](../lib/demos/Demo@BLoC/collection_demo.dart) |
-| 国际化 | 国际化示例一、二、三。 | [Demo@国际化](../lib/demos/Demo@国际化/collection_demo.dart) |
-| 标签分页 | 标签分页示例一、二、三、四。 | [Demo@标签分页](../lib/demos/Demo@标签分页/collection_demo.dart) |
-| 组件互调 | 父组件、子组件。 | [Demo@组件互调](../lib/demos/Demo@组件互调/collection_demo.dart) |
-| 容器演示 | iOS 风格的 Cupertino、Android 风格的 Material、GetX 应用容器。GetX 列表复用同一份 GetX 容器，源码归容器演示目录。 | [Demo@容器演示](../lib/demos/Demo@容器演示/collection_demo.dart) |
+| GetX | 共 22 项，包括依赖绑定、路由、词典、容器、异步渲染、控制器和响应式监听。命名路由示例按一、二、三、四排序。 | [Demo@GetX](../lib/pages/demos/Section@状态管理/Demo@GetX/collection_demo.dart) |
+| Provider | Provider 通知与计数、依赖通知状态管理。 | [Demo@Provider](../lib/pages/demos/Section@状态管理/Demo@Provider/collection_demo.dart) |
+| Riverpod | Riverpod 状态管理。 | [Demo@Riverpod](../lib/pages/demos/Section@状态管理/Demo@Riverpod/collection_demo.dart) |
+| BLoC | 事件驱动状态管理。 | [Demo@BLoC](../lib/pages/demos/Section@状态管理/Demo@BLoC/collection_demo.dart) |
+| 国际化 | 国际化示例一、二、三。 | [Demo@国际化](../lib/pages/demos/Section@Flutter专属Demo/Section@功能Demo/Demo@国际化/collection_demo.dart) |
+| 标签分页 | 标签分页示例一、二、三、四。 | [Demo@标签分页](../lib/pages/demos/Section@Flutter专属Demo/Section@功能Demo/Demo@标签分页/collection_demo.dart) |
+| 组件互调 | 父组件、子组件。 | [Demo@组件互调](../lib/pages/demos/Section@Flutter专属Demo/Section@功能Demo/Demo@组件互调/collection_demo.dart) |
+| 容器演示 | iOS 风格的 Cupertino、Android 风格的 Material、GetX 应用容器。GetX 列表复用同一份 GetX 容器，源码归容器演示目录。 | [Demo@容器演示](../lib/pages/demos/Section@Flutter专属Demo/Section@功能Demo/Demo@容器演示/collection_demo.dart) |
 
 | 资产 | 行为与默认值 | 持久化、生命周期及源码 |
 | --- | --- | --- |
-| 首页入口 | 在「功能 Demo」中点主题进入列表，子示例按登记顺序从 1 编号。点整行进入相应页面。 | [聚合登记](../lib/demo_hub/hub_catalog.dart)复用原子示例登记，子示例的稳定 ID 与独立 `main()` 保留。 |
-| 主题路由 | 从子示例返回列表，再返回首页或搜索。列表使用原有主题、语言与说明入口。 | [列表实现](../lib/demo_hub/demo_collections.dart)使用原导航栈，子示例由原构建器维护业务状态和释放时机。 |
-| 搜索与旧偏好 | 匹配子名、关键词或源码路径时显示对应主题。旧排序、置顶和最近记录中的子示例归入主题，同一主题去重。 | [首页逻辑](../lib/demo_hub/home_page.dart)继续使用原偏好键。GetX 容器的旧偏好归入容器演示。 |
-| 独立运行与资源 | 各主题目录及子示例源码继续支持独立运行。专属资源随各自目录。 | `flutter run -t 'lib/demos/Demo@GetX/collection_demo.dart'` 可运行 GetX 列表，也可给 `-t` 传入某个子示例的真实入口。 |
+| 首页入口 | 在「功能 Demo」中点主题进入列表，子示例按登记顺序从 1 编号。点整行进入相应页面。 | [聚合登记](../lib/pages/demo_hub/hub_catalog.dart)复用原子示例登记，子示例的稳定 ID 与独立 `main()` 保留。 |
+| 主题路由 | 从子示例返回列表，再返回首页或搜索。列表使用原有主题、语言与说明入口。 | [列表实现](../lib/pages/demo_hub/demo_collections.dart)使用原导航栈，子示例由原构建器维护业务状态和释放时机。 |
+| 搜索与旧偏好 | 匹配子名、关键词或源码路径时显示对应主题。旧排序、置顶和最近记录中的子示例归入主题，同一主题去重。 | [首页逻辑](../lib/pages/demo_hub/home_page.dart)继续使用原偏好键。GetX 容器的旧偏好归入容器演示。 |
+| 独立运行与资源 | 各主题目录及子示例源码继续支持独立运行。专属资源随各自目录。 | `flutter run -t 'lib/pages/demos/Section@状态管理/Demo@GetX/collection_demo.dart'` 可运行 GetX 列表，也可给 `-t` 传入某个子示例的真实入口。 |
 
 - 路径核对覆盖 419 个原目录。主题和子示例均有独立 `main()`。在 `/tmp` 执行 `frun --dry-run`，GetX 主题和嵌套子示例均定位到实际工程与 SDK。
 - 隔离副本静态分析得到 0 错误、0 警告和 191 条提示。主工程 723 项回归通过，2 项既有用例跳过。目录工具栏用例覆盖 420 个登记入口，保留 299 个验收基线 ID。
@@ -206,20 +207,20 @@ python3 -m http.server 8765 --bind 127.0.0.1 --directory build/demo-hub-grouped-
 
 ## 十、<span id="runtime-capabilities-20261122">启动能力的运行时迁移</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
-2026-11-22 复核还原的 `mainss.dart`，参考新旧 OC 工程的 AppDelegate 启动编排，将复用能力接入唯一主入口和对应功能页。主入口按执行顺序注释，可作为派生项目的起点。根构建器与各页共用 JobsDemoScale，依据当前窗口尺寸计算布局和字体比例，字体保留系统辅助字号缩放。平台实验室的滚动内容在横竖屏中遵循系统安全区。[主入口](../lib/main.dart) [比例尺](../JobsByPubs/JobsDemoFoundationByPub/lib/src/demo_scale.dart) [平台实验室布局](../lib/demo_hub/platform_support.dart)
+2026-11-22 复核还原的 `mainss.dart`，参考新旧 OC 工程的 AppDelegate 启动编排，将复用能力接入唯一主入口和对应功能页。主入口按执行顺序注释，可作为派生项目的起点。根构建器与各页共用 JobsDemoScale，依据当前窗口尺寸计算布局和字体比例，字体保留系统辅助字号缩放。平台实验室的滚动内容在横竖屏中遵循系统安全区。[主入口](../lib/main.dart) [比例尺](../JobsByPubs/JobsDemoFoundationByPub/lib/src/demo_scale.dart) [平台实验室布局](../lib/pages/demo_hub/platform_support.dart)
 
 | 资产 | 实际入口与行为 | 默认、持久化与生命周期 |
 | --- | --- | --- |
 | 主应用系统栏 | 主入口在绑定初始化和恢复主题后调用 `SystemChrome.setSystemUIOverlayStyle`。公共构造器显式传入 `SystemUiOverlayStyle` 的八个命名参数，每项带中文注释。首页和开屏使用匹配的底色。[主入口](../lib/main.dart) [公共样式](../JobsByPubs/JobsDemoFoundationByPub/lib/src/demo_system_ui.dart) | 按有效明暗主题解析样式，继续读取全局主题偏好。主应用与独立运行宿主的状态栏、导航栏对比度保护分别为 `false` 和 `true`，对应 Android 默认值。路由可声明自己的样式。 |
-| 系统栏样式 | 可从功能组、搜索和独立源码进入。白底、黑底和应用默认均逐项显示八个值并提供预览。Android 由系统按版本、导航方式和系统栏透明度应用参数，边到边模式的底色由页面绘制。iOS 使用状态栏明暗。[系统栏样式 Demo](../lib/demos/Demo@系统栏样式/系统栏样式.dart) [Android 平台行为](https://developer.android.com/about/versions/15/behavior-changes-15#edge-to-edge) | 初始选中应用默认。白底和黑底两种手动方案的状态栏、导航栏对比度保护均初始关闭，可用两个开关单独调整。切回应用默认即采用宿主值，离开后由宿主恢复默认。手动选择只在当前路由存活期间保留。 |
-| 加载提示 | 主入口用 `EasyLoading.init` 装配全局提示层，并逐项注释 `EasyLoading.instance` 配置。功能组用该层实际显示淡入圆环、百分比、成功与失败提示。独立运行时使用页面自己的提示层。[主入口](../lib/main.dart) [加载提示 Demo](../lib/demos/Demo@加载提示/loading_feedback_demo.dart) | 全局结果提示默认显示 2 秒，支持点空白关闭。当前主题、窗口及比例尺决定颜色、字号、内边距和指示器尺寸。示例退出仅关闭本页提示。独立运行路径结束时归还此前的提示层与样式。 |
-| Ping 回环探测 | 主入口和系统能力实验室的独立入口在 iOS 注册 `DartPingIOS`。Android、iOS 用户可从系统能力实验室发起两次 `127.0.0.1` 探测，支持搜索「Ping」。[主入口](../lib/main.dart) [回环 Ping](../lib/demos/Demo@系统平台能力/回环Ping.dart) | 启动只注册平台实现。探测由点击发起，在完成、超时或离开时释放订阅，不保存探测记录。 |
-| 屏幕常亮 | [系统能力实验室](../lib/demos/Demo@系统平台能力/系统平台能力.dart)在 Android、iOS 提供「保持屏幕常亮」，调用 WakelockPlus。 | 默认关闭。退后台、页面被覆盖或退出时恢复原设备状态，回到该页面可恢复尚未关闭的选择，无持久键。 |
+| 系统栏样式 | 可从功能组、搜索和独立源码进入。白底、黑底和应用默认均逐项显示八个值并提供预览。Android 由系统按版本、导航方式和系统栏透明度应用参数，边到边模式的底色由页面绘制。iOS 使用状态栏明暗。[系统栏样式 Demo](../lib/pages/demos/Section@Flutter专属Demo/Section@功能Demo/Demo@系统栏样式/系统栏样式.dart) [Android 平台行为](https://developer.android.com/about/versions/15/behavior-changes-15#edge-to-edge) | 初始选中应用默认。白底和黑底两种手动方案的状态栏、导航栏对比度保护均初始关闭，可用两个开关单独调整。切回应用默认即采用宿主值，离开后由宿主恢复默认。手动选择只在当前路由存活期间保留。 |
+| 加载提示 | 主入口用 `EasyLoading.init` 装配全局提示层，并逐项注释 `EasyLoading.instance` 配置。功能组用该层实际显示淡入圆环、百分比、成功与失败提示。独立运行时使用页面自己的提示层。[主入口](../lib/main.dart) [加载提示 Demo](../lib/pages/demos/Section@Flutter专属Demo/Section@功能Demo/Demo@加载提示/loading_feedback_demo.dart) | 全局结果提示默认显示 2 秒，支持点空白关闭。当前主题、窗口及比例尺决定颜色、字号、内边距和指示器尺寸。示例退出仅关闭本页提示。独立运行路径结束时归还此前的提示层与样式。 |
+| Ping 回环探测 | 主入口和系统能力实验室的独立入口在 iOS 注册 `DartPingIOS`。Android、iOS 用户可从系统能力实验室发起两次 `127.0.0.1` 探测，支持搜索「Ping」。[主入口](../lib/main.dart) [回环 Ping](../lib/pages/demos/Section@系统能力与硬件通信/Demo@系统平台能力/回环Ping.dart) | 启动只注册平台实现。探测由点击发起，在完成、超时或离开时释放订阅，不保存探测记录。 |
+| 屏幕常亮 | [系统能力实验室](../lib/pages/demos/Section@系统能力与硬件通信/Demo@系统平台能力/系统平台能力.dart)在 Android、iOS 提供「保持屏幕常亮」，调用 WakelockPlus。 | 默认关闭。退后台、页面被覆盖或退出时恢复原设备状态，回到该页面可恢复尚未关闭的选择，无持久键。 |
 
 系统栏独立源码和成品启动方式：
 
 ```shell
-flutter run -t 'lib/demos/Demo@系统栏样式/系统栏样式.dart'
+flutter run -t 'lib/pages/demos/Section@Flutter专属Demo/Section@功能Demo/Demo@系统栏样式/系统栏样式.dart'
 python3 -m http.server 8765 --bind 127.0.0.1 --directory build/demo-hub-runtime-web
 ```
 
@@ -245,11 +246,23 @@ Android Debug APK 在 API 37 模拟器完成冷启动，读取设备沙箱确认
 
 | 资产 | 入口与依赖适配 | 默认值、持久化与生命周期 |
 | --- | --- | --- |
-| 文档与动画导入 | [Lottie](../lib/demos/Demo@Lottie动画/Lottie动画.dart)、[Markdown](../lib/demos/Demo@Markdown文档/Markdown文档.dart)和 [PDF](../lib/demos/Demo@PDF文档浏览/PDF文档浏览.dart)使用 FilePicker 单选并读取文件字节。扩展名依次为 `json`、`md/markdown/txt` 和 `pdf`。 | Lottie 默认显示样例。Markdown 默认显示样例或上次保存内容，仍由原保存动作写入。PDF 初始无文档。用户取消选择时保留当前内容。 |
-| 滤镜图片导出 | [相册与照片滤镜](../lib/demos/Demo@相册与照片滤镜/相册与照片滤镜.dart)将渲染结果以 `image/png` 交给 FilePicker 的保存入口。 | 初始无照片。默认文件名 `Jobs-filter.png`，导出位置由平台保存入口决定。 |
-| Riverpod 状态管理 | [计数与主题 Demo](../lib/demos/Demo@Riverpod/Demo@Riverpod状态管理/Riverpod.dart)通过 Riverpod 3.x 公开的 `legacy.dart` 导入 `StateNotifier` 及其 Provider。 | 计数从 0 开始，示例初始为浅色。状态归所属 ProviderScope，无持久化。 |
-| 设备预览与加载提示 | [设备尺寸预览容器](../lib/demos/Demo@设备尺寸预览容器/DevicePreviewAppDemo.dart)保留 DevicePreview 1.3.1 的页内工具栏。[加载提示](../lib/demos/Demo@加载提示/loading_feedback_demo.dart)保留 EasyLoading 3.0.5 的宿主提示层接管与恢复。 | 预览工具栏在示例内启用，偏好由库持久化。加载提示沿用本节前述主题、关闭方式和退出恢复。 |
+| 文档与动画导入 | [Lottie](../lib/pages/demos/Section@Pods集成@其他外源框架使用示例/Demo@Lottie动画/Lottie动画.dart)、[Markdown](../lib/pages/demos/Section@富文本／普通文本处理/Demo@Markdown文档/Markdown文档.dart)和 [PDF](../lib/pages/demos/Section@Pods集成@其他外源框架使用示例/Demo@PDF文档浏览/PDF文档浏览.dart)使用 FilePicker 单选并读取文件字节。扩展名依次为 `json`、`md/markdown/txt` 和 `pdf`。 | Lottie 默认显示样例。Markdown 默认显示样例或上次保存内容，仍由原保存动作写入。PDF 初始无文档。用户取消选择时保留当前内容。 |
+| 滤镜图片导出 | [相册与照片滤镜](../lib/pages/demos/Section@实用工具集/Demo@相册与照片滤镜/相册与照片滤镜.dart)将渲染结果以 `image/png` 交给 FilePicker 的保存入口。 | 初始无照片。默认文件名 `Jobs-filter.png`，导出位置由平台保存入口决定。 |
+| Riverpod 状态管理 | [计数与主题 Demo](../lib/pages/demos/Section@状态管理/Demo@Riverpod/Demo@Riverpod状态管理/Riverpod.dart)通过 Riverpod 3.x 公开的 `legacy.dart` 导入 `StateNotifier` 及其 Provider。 | 计数从 0 开始，示例初始为浅色。状态归所属 ProviderScope，无持久化。 |
+| 设备预览与加载提示 | [设备尺寸预览容器](../lib/pages/demos/Section@Flutter专属Demo/Section@基础与布局/Demo@设备尺寸预览容器/DevicePreviewAppDemo.dart)保留 DevicePreview 1.3.1 的页内工具栏。[加载提示](../lib/pages/demos/Section@Flutter专属Demo/Section@功能Demo/Demo@加载提示/loading_feedback_demo.dart)保留 EasyLoading 3.0.5 的宿主提示层接管与恢复。 | 预览工具栏在示例内启用，偏好由库持久化。加载提示沿用本节前述主题、关闭方式和退出恢复。 |
 
 隔离检出使用 Flutter 3.50.1 与 Dart 3.14.0，严格锁文件解析通过，CI 的 21 个分析目标、772 项回归用例和 Web Release 构建均通过，2 项既有截图用例跳过。各平台的真实文件选择与保存对话框、iOS 构建及远端运行待验。
+
+## 十二、<span id="demo-main-and-common-20261210">独立 Demo 与公共资源</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
+
+- 注册表的 437 个 Demo 条目均有可定位的源码运行路径与顶层 `main()`。三个通道子页分别位于 `Demo@Flutter和原生Native的交互/` 下的独立目录，各自构建 Debug bundle 通过。「长按录像」进入自己的子目录，OCR 复用目录下的验收入口。 [目录测试](../test/demo_entry_coverage_test.dart)
+- 图片、视频、JSON、提示音、字体及主题分文件维护。图片通过 `AssetImage`，字体通过声明的字体对象，数据与媒体通过具名资源对象访问。需要字符串的 SDK 或插件在调用处读取对象的路径。应用主题复用 Foundation 的亮暗主题和语义色，用户选择仍按原键保存。 [公共资源](../lib/commons/index.dart)
+- 「本地字体」的独立入口默认使用系统字体。用户可切换已随包声明的两套字体观察同一份样文。选择保留在页面内存中。 [字体 Demo](../lib/pages/demos/Section@Flutter专属Demo/Section@功能Demo/Demo@第三方字体/Google_fonts_demo.dart) · [资源与点击测试](../test/common_assets_test.dart)
+
+```shell
+flutter test test/demo_entry_coverage_test.dart test/common_assets_test.dart
+flutter test test/jobs_app_hosts_test.dart test/adaptive_ui_demo_test.dart
+flutter test test/native_channel_demos_test.dart
+```
 
 <a id="🔚" href="#前言">返回前言</a>

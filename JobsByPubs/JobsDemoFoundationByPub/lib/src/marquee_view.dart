@@ -1,6 +1,8 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter/scheduler.dart';
 
+// 作用：将溢出的内容持续滚动，形成跑马灯。
+
 enum JobsMarqueeMode { continuous, interval, paging }
 
 /// 持有每个实例自己的交互状态；循环副本重新构造按钮，避免复用同一个手势对象。
@@ -13,7 +15,9 @@ class JobsMarqueeView extends StatefulWidget {
     this.direction = AxisDirection.left,
     this.mode = JobsMarqueeMode.continuous,
     this.speed = 40,
-    this.interval = const Duration(seconds: 2),
+    this.interval = const Duration(
+      seconds: 2,
+    ),
     this.paused = false,
     this.onItemChanged,
   });
@@ -134,7 +138,10 @@ class _JobsMarqueeState extends State<JobsMarqueeView>
           key: ValueKey('marquee-copy-$i'),
           width: horizontal ? extent : null,
           height: horizontal ? null : extent,
-          child: widget.itemBuilder(context, i % widget.itemCount),
+          child: widget.itemBuilder(
+            context,
+            i % widget.itemCount,
+          ),
         ),
     ];
     return GestureDetector(
@@ -146,10 +153,24 @@ class _JobsMarqueeState extends State<JobsMarqueeView>
           maxHeight: horizontal ? null : double.infinity,
           child: Transform.translate(
             key: const ValueKey('marquee-motion'),
-            offset: horizontal ? Offset(-offset, 0) : Offset(0, -offset),
+            offset: horizontal
+                ? Offset(
+                    -offset,
+                    0,
+                  )
+                : Offset(
+                    0,
+                    -offset,
+                  ),
             child: horizontal
-                ? Row(mainAxisSize: MainAxisSize.min, children: children)
-                : Column(mainAxisSize: MainAxisSize.min, children: children),
+                ? Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: children,
+                  )
+                : Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: children,
+                  ),
           ),
         ),
       ),

@@ -1,0 +1,21 @@
+name: jobs_adaptive_ui
+description: Bidirectional Material and Cupertino UI adapters for Flutter.
+version: 0.1.0
+publish_to: none
+environment:
+  sdk: '>=3.14.0 <4.0.0'
+  flutter: '>=3.50.0'
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  get: ^4.7.3
+  material_ui: ^1.11.1
+  cupertino_ui: ^1.1.7
+  cupertino_icons: '>=1.0.9 <3.0.0'
+dev_dependencies:
+  analyzer: ^14.7.0
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0

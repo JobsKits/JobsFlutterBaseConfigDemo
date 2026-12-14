@@ -1,0 +1,26 @@
+# <span id="前言">Linux 应用入口</span>
+
+![Jobs出品，必属精品](https://picsum.photos/1500/400)
+
+<!-- jobs-toc:start -->
+<!-- jobs-toc:source {"v":2,"token":"[toc]"} -->
+<details>
+<summary>📚 目录（点击展开 / 收起）</summary>
+
+- [一、目录内容](#contents)
+
+</details>
+<!-- jobs-toc:end -->
+
+---
+
+保存桌面应用的进程入口、窗口设置和 [**Flutter**](https://flutter.dev/) 视图挂载。
+
+## 一、<span id="contents">目录内容</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+- [main.cc](./main.cc) · 进程入口
+- [my_application.cc](./my_application.cc) · 应用窗口和生命周期
+- [my_application.h](./my_application.h) · 应用类型声明
+- [CMakeLists.txt](./CMakeLists.txt) · 应用目标
+
+<a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

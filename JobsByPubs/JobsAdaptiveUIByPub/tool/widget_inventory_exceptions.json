@@ -1,0 +1,73 @@
+{
+  "material_ui": {
+    "themeScopes": [
+      "ActionIconTheme",
+      "AppBarTheme",
+      "BadgeTheme",
+      "BottomAppBarTheme",
+      "BottomNavigationBarTheme",
+      "ButtonBarTheme",
+      "ButtonTheme",
+      "CardTheme",
+      "CarouselViewTheme",
+      "CheckboxTheme",
+      "ChipTheme",
+      "DataTableTheme",
+      "DatePickerTheme",
+      "DialogTheme",
+      "DividerTheme",
+      "DrawerTheme",
+      "DropdownMenuTheme",
+      "ElevatedButtonTheme",
+      "ExpansionTileTheme",
+      "FilledButtonTheme",
+      "FloatingActionButtonTheme",
+      "IconButtonTheme",
+      "ListTileTheme",
+      "MaterialBannerTheme",
+      "MenuBarTheme",
+      "MenuButtonTheme",
+      "MenuTheme",
+      "NavigationBarTheme",
+      "NavigationDrawerTheme",
+      "NavigationRailTheme",
+      "OutlinedButtonTheme",
+      "PopupMenuTheme",
+      "ProgressIndicatorTheme",
+      "RadioTheme",
+      "ScrollbarTheme",
+      "SearchBarTheme",
+      "SearchViewTheme",
+      "SegmentedButtonTheme",
+      "SliderTheme",
+      "SnackBarTheme",
+      "SwitchTheme",
+      "TabBarTheme",
+      "TextButtonTheme",
+      "TimePickerTheme",
+      "ToggleButtonsTheme",
+      "TooltipTheme"
+    ],
+    "componentScopes": [
+      "DefaultTabController",
+      "DropdownButtonHideUnderline",
+      "FlexibleSpaceBarSettings",
+      "TooltipVisibility"
+    ],
+    "keyboardBindings": [
+      "MenuAcceleratorCallbackBinding",
+      "MenuAcceleratorLabel"
+    ],
+    "compatibilityBridge": [
+      "MaterialUiCompatibilityBridge"
+    ]
+  },
+  "cupertino_ui": {
+    "interfaceLevel": [
+      "CupertinoUserInterfaceLevel"
+    ],
+    "compatibilityBridge": [
+      "CupertinoUiCompatibilityBridge"
+    ]
+  }
+}

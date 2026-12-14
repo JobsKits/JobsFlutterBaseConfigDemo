@@ -1,0 +1,26 @@
+# <span id="前言">Android 主源码集合</span>
+
+![Jobs出品，必属精品](https://picsum.photos/1500/400)
+
+<!-- jobs-toc:start -->
+<!-- jobs-toc:source {"v":2,"token":"[toc]"} -->
+<details>
+<summary>📚 目录（点击展开 / 收起）</summary>
+
+- [一、目录内容](#contents)
+
+</details>
+<!-- jobs-toc:end -->
+
+---
+
+保存宿主权限、原生活动和应用资源。
+
+## 一、<span id="contents">目录内容</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+- [AndroidManifest.xml](./AndroidManifest.xml) · 应用、入口和权限声明
+- [kotlin](./kotlin/README.md) · 宿主 Kotlin 源码
+- [java](./java/README.md) · Java 原生调用样例
+- [res](./res/README.md) · 启动背景、图标和主题资源
+
+<a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

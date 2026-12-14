@@ -3,6 +3,10 @@ analyzer:
     - build/**
 include: package:flutter_lints/flutter.yaml
 
+formatter:
+  # 保留用尾逗号标记的多行参数排版。
+  trailing_commas: preserve
+
 linter:
   rules:
     non_constant_identifier_names: false # 允许大写开头的变量名

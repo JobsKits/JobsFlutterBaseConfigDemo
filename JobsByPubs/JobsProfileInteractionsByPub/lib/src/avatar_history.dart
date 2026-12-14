@@ -1,10 +1,10 @@
 import 'dart:async';
-
 import 'package:jobs_media_source_sheet/jobs_media_source_sheet.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:video_player/video_player.dart';
-
 import 'feedback.dart';
+
+// 作用：显示、选取和维护头像历史。
 
 typedef JobsAvatarMedia = ({
   String id,
@@ -126,17 +126,24 @@ class _JobsAvatarHistoryState extends State<JobsAvatarHistory>
         MediaQuery.disableAnimationsOf(context)) {
       return;
     }
-    _timer = Timer(const Duration(seconds: 5), () {
-      if (_controller.hasClients) {
-        unawaited(
-          _controller.animateToPage(
-            (_page + 1) % widget.items.length,
-            duration: const Duration(milliseconds: 250),
-            curve: Curves.easeOutCubic,
-          ),
-        );
-      }
-    });
+    _timer = Timer(
+      const Duration(
+        seconds: 5,
+      ),
+      () {
+        if (_controller.hasClients) {
+          unawaited(
+            _controller.animateToPage(
+              (_page + 1) % widget.items.length,
+              duration: const Duration(
+                milliseconds: 250,
+              ),
+              curve: Curves.easeOutCubic,
+            ),
+          );
+        }
+      },
+    );
   }
 
   void _finishDrag({bool cancelled = false}) {
@@ -191,7 +198,10 @@ class _JobsAvatarHistoryState extends State<JobsAvatarHistory>
     final extent = widget.expandedHeight - _collapsed;
     final progress = (_drag / _threshold).clamp(-1.0, 1.0);
     final height = (_collapsed + (_open ? extent : 0) + extent * progress)
-        .clamp(_collapsed, widget.expandedHeight);
+        .clamp(
+          _collapsed,
+          widget.expandedHeight,
+        );
     return GestureDetector(
       onVerticalDragStart: (_) {
         setState(() => _dragging = true);
@@ -203,13 +213,17 @@ class _JobsAvatarHistoryState extends State<JobsAvatarHistory>
           _open ? 0 : _threshold,
         );
       }),
-      onVerticalDragCancel: () => _finishDrag(cancelled: true),
+      onVerticalDragCancel: () => _finishDrag(
+        cancelled: true,
+      ),
       onVerticalDragEnd: (_) => _finishDrag(),
       child: AnimatedContainer(
         height: height,
         duration: _dragging || MediaQuery.disableAnimationsOf(context)
             ? Duration.zero
-            : const Duration(milliseconds: 230),
+            : const Duration(
+                milliseconds: 230,
+              ),
         curve: Curves.easeOutCubic,
         child: !_open
             ? Center(
@@ -225,7 +239,10 @@ class _JobsAvatarHistoryState extends State<JobsAvatarHistory>
                       dimension: 84,
                       child:
                           widget.items.firstOrNull?.preview(context) ??
-                          const Icon(Icons.person_outline, size: 48),
+                          const Icon(
+                            Icons.person_outline,
+                            size: 48,
+                          ),
                     ),
                   ),
                 ),
@@ -357,11 +374,15 @@ class _AvatarVideoState extends State<_AvatarVideo> {
       final load = widget.loadVideo;
       final player = load == null
           ? widget.item.video!()
-          : await load(widget.item, (fraction) {
-              if (mounted && _downloading) {
-                setState(() => _progress = fraction?.clamp(0.0, 1.0));
-              }
-            }, _cancelled.future);
+          : await load(
+              widget.item,
+              (fraction) {
+                if (mounted && _downloading) {
+                  setState(() => _progress = fraction?.clamp(0.0, 1.0));
+                }
+              },
+              _cancelled.future,
+            );
       if (!mounted) {
         await player.dispose();
         return;
@@ -426,30 +447,39 @@ class _AvatarVideoState extends State<_AvatarVideo> {
           child: VideoPlayer(player),
         ),
       ),
-      builder: (context, value, video) {
-        if (value.hasError) return widget.item.preview(context);
-        return Stack(
-          fit: StackFit.expand,
-          children: [
-            video!,
-            if (value.isBuffering) _loadingOverlay(),
-            Positioned(
-              top: 10,
-              right: 10,
-              child: IconButton.filled(
-                color: Colors.white,
-                style: IconButton.styleFrom(backgroundColor: Colors.black87),
-                tooltip: _muted ? widget.soundOnLabel : widget.soundOffLabel,
-                icon: Icon(_muted ? Icons.volume_off : Icons.volume_up),
-                onPressed: () {
-                  setState(() => _muted = !_muted);
-                  unawaited(player.setVolume(_muted ? 0 : 1));
-                },
-              ),
-            ),
-          ],
-        );
-      },
+      builder:
+          (
+            context,
+            value,
+            video,
+          ) {
+            if (value.hasError) return widget.item.preview(context);
+            return Stack(
+              fit: StackFit.expand,
+              children: [
+                video!,
+                if (value.isBuffering) _loadingOverlay(),
+                Positioned(
+                  top: 10,
+                  right: 10,
+                  child: IconButton.filled(
+                    color: Colors.white,
+                    style: IconButton.styleFrom(
+                      backgroundColor: Colors.black87,
+                    ),
+                    tooltip: _muted
+                        ? widget.soundOnLabel
+                        : widget.soundOffLabel,
+                    icon: Icon(_muted ? Icons.volume_off : Icons.volume_up),
+                    onPressed: () {
+                      setState(() => _muted = !_muted);
+                      unawaited(player.setVolume(_muted ? 0 : 1));
+                    },
+                  ),
+                ),
+              ],
+            );
+          },
     );
   }
 
@@ -461,7 +491,10 @@ class _AvatarVideoState extends State<_AvatarVideo> {
           borderRadius: BorderRadius.circular(12),
         ),
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          padding: const EdgeInsets.symmetric(
+            horizontal: 16,
+            vertical: 12,
+          ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -473,8 +506,15 @@ class _AvatarVideoState extends State<_AvatarVideo> {
                 ),
               ),
               if (label != null) ...[
-                const SizedBox(height: 8),
-                Text(label, style: const TextStyle(color: Colors.white)),
+                const SizedBox(
+                  height: 8,
+                ),
+                Text(
+                  label,
+                  style: const TextStyle(
+                    color: Colors.white,
+                  ),
+                ),
               ],
             ],
           ),

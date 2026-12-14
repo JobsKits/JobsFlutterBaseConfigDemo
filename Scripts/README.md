@@ -1,0 +1,36 @@
+# 项目脚本
+
+![Jobs出品，必属精品](https://picsum.photos/1500/400)
+
+<!-- jobs-toc:start -->
+<!-- jobs-toc:source {"v":2,"token":"[toc]"} -->
+<details>
+<summary>📚 目录（点击展开 / 收起）</summary>
+
+- [一、项目级 Agent Skills](#jobs-toc-heading-1)
+- [二、开发与验证工具](#jobs-toc-heading-2)
+
+</details>
+<!-- jobs-toc:end -->
+
+---
+
+## <span id="jobs-toc-heading-1" data-jobs-toc="v2">一、项目级 Agent Skills</span><!-- jobs-toc:heading-end -->
+
+在工程根目录运行 `./Scripts/ScriptsByAI.command/ScriptsByAI.command`，安装或更新本工程的 [Agent Skills](./ScriptsByAI.command/README.md)。
+
+iOS 和 macOS 的 [CocoaPods](https://cocoapods.org/) 各自在 `pod install` 的 `post_integrate` 阶段非交互调用同一脚本。单次安装可用 `JOBS_SKIP_AI_SKILLS=1 pod install` 跳过 Skills 同步。同步失败时显示告警，CocoaPods 继续收尾。
+
+## <span id="jobs-toc-heading-2" data-jobs-toc="v2">二、开发与验证工具</span><!-- jobs-toc:heading-end -->
+
+- [CocoaPods 源选择](<./ScriptsByPods/【MacOS】🌐CocoaPods源自动选择.command/README.md>) · 选择公共 Specs 源
+- [CocoaPods 网络适配](<./ScriptsByPods/【MacOS】🌐CocoaPods网络适配.command/README.md>) · 配置当前安装进程的网络链路
+- [Flutter 开发工具](<./ScriptsByDevTools/README.md>) · 准备 Flutter SDK 与开发环境
+- [Flutter 鸿蒙验收宿主](<./Tools/HarmonyHost/README.md>) · 生成 OpenHarmony 测试宿主
+- [Fastlane 初始化](<./【MacOS】Fastfile.command/README.md>) · 为 Android 工程初始化配置
+- [打开 Android 工程](<./【MacOS】双击用Android Studio打开项目.command/README.md>) · 使用 Android Studio 打开 Android 宿主
+- [注入 VS Code 配置](<./【MacOS】💉VSCode配置注入@当前项目.command/README.md>) · 更新既有嵌套配置目录
+- [启动 JSON Server](<./【MacOS】启动JSON_SERVER.command/README.md>) · 从工程 JSON 资源启动模拟接口
+- [CI 运行工具](./CI/README.md) · 准备 Flutter SDK、运行静态分析与测试、检查 iOS 编译产物
+
+更多脚本按 [CocoaPods 工具](./ScriptsByPods/README.md)和[跨平台辅助工具](./Tools/README.md)分组。

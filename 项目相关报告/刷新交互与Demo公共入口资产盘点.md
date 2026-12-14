@@ -33,7 +33,7 @@
 | [Foundation边缘协议](../JobsByPubs/JobsDemoFoundationByPub/lib/jobs_edge_refresh.dart) | 横纵leading／trailing，阈值64，idle／pulling／ready／running，自定义指示器 | 无成功失败／无更多／时间／音震；浮层覆盖内容；未完整处理AxisDirection |
 | [全局适配](../JobsByPubs/JobsDemoFoundationByPub/lib/src/adaptive_refresh.dart) | 全局Flutter／Jobs样式；已有有界Bouncing，最大越界120 | Jobs只Axis.vertical且末端禁用；只有双球状态，无历史时间 |
 | [分页包](../JobsByPubs/JobsRefreshByPub/lib/src/jobs_refresh_load_list.dart)／[控制器](../JobsByPubs/JobsRefreshByPub/lib/src/jobs_refresh_load_controller.dart) | 另一个独立包，Material RefreshIndicator＋竖ListView，底部200像素自动加载 | 未接全局样式，未横向；refresh可与loadMore竞争，失败页码和销毁后通知边界待修；无音震／时间 |
-| [横纵组合示例](../lib/demos/Demo@横纵刷新与加载组合/横纵刷新与加载组合.dart) | 现有横纵双端请求、七种教学动效、API短超时及本地回退 | 不等于普通Jobs适配和分页包已支持同等体验；原七动效保留 |
+| [横纵组合示例](../lib/pages/demos/Section@实用工具集/Demo@横纵刷新与加载组合/横纵刷新与加载组合.dart) | 现有横纵双端请求、七种教学动效、API短超时及本地回退 | 不等于普通Jobs适配和分页包已支持同等体验；原七动效保留 |
 | [Demo应用壳](../JobsByPubs/JobsDemoFoundationByPub/lib/src/demo_app.dart) | 十语、白天／黑夜／系统持久设置；仅外层壳，页面内各自建AppBar | 无全Demo统一AppBar；已有业务actions须逐类保留，不能只加外层第二导航条 |
 | 原生参考 | Swift JobsSwiftRefresher支持四边、角色配置、开始时本地Sound.wav及haptic、0.25秒inset动效；OC首页有触觉 | Swift时间只refresh／内存，部分失败结束也写时间；其RTL／角色热切换边界不可照搬为Flutter正确实现；第三方不修改 |
 
@@ -47,13 +47,13 @@
 
 `DEMO-01`源码已接入：[JobsDemoAppBar／JobsDemoActions](../JobsByPubs/JobsDemoFoundationByPub/lib/src/demo_app_bar.dart)保留原导航参数，纯主题页直接切明暗并显示下一动作；有业务动作的页面将主题、IconButton／文字按钮及泛型PopupMenu选项汇入唯一菜单，保留原回调与禁用。读取有效亮度决定下一次动作，写回既有`JobsDemoSettings.themeMode`及`jobs_demo_theme`，跟随系统仍可从设置选择。临时菜单随路由销毁；动作host由入口持有并销毁，不增加持久键。
 
-首轮AST精确迁移208文件／234处AppBar创建，不把该创建数当成目录覆盖数。随后299真实注册builder逐项验收发现嵌套滚动兼容入口缺导航，以及部分factory外Scaffold与实际页面内AppBar重复，已用[旧入口导航代理](../lib/demo_hub/legacy_launch.dart)及41个factory根的`JobsDemoActionHost`统一转交内层动作；Cupertino导航直接复用`JobsDemoActions`。未修改`lib/JobsDemoTools/`外源页面，嵌套滚动通过中文入口适配。300个实际源码main／175个兼容委托的组织保持，未重拆入口，生成part未编辑。
+首轮AST精确迁移208文件／234处AppBar创建，不把该创建数当成目录覆盖数。随后299真实注册builder逐项验收发现嵌套滚动兼容入口缺导航，以及部分factory外Scaffold与实际页面内AppBar重复，已用[旧入口导航代理](../lib/pages/demo_hub/legacy_launch.dart)及41个factory根的`JobsDemoActionHost`统一转交内层动作；Cupertino导航直接复用`JobsDemoActions`。未修改`lib/JobsDemoTools/`外源页面，嵌套滚动通过中文入口适配。300个实际源码main／175个兼容委托的组织保持，未重拆入口，生成part未编辑。
 
 限定验证：[公共动作6项](../JobsByPubs/JobsDemoFoundationByPub/test/demo_app_bar_test.dart)通过；[全目录动作验收](../test/demo_toolbar_coverage_test.dart)是1个测试内部逐项检查299注册builder，实际打开唯一入口、切主题、核对Material AppBar与Cupertino页面实际亮度并销毁，首轮42秒通过；最后生命周期补丁后公共动作6项＋同一299遍历合计7项、78秒重新通过，硬件页仅Linux不支持分支；不能据此认定所有具体Demo业务或真机主题画面已验。另有首页11项及实际源码main两项回归通过。原泛型Popup回调类型异常、两处缺失／重复入口，以及同路由菜单覆盖时提前注销动作造成选项回调丢失，均由真实失败定位并修正。覆盖时保留原动作注册，仅当前页面更新优先级，dispose删除；新增回归验证选项仍执行，未放宽唯一性或原业务断言。
 
 并行且另行授权的OCR任务新增`rust-ocr`后，当前目录为300项；此前299项与78秒阶段保留历史。覆盖夹具现按真实registry核对ID唯一、旧299 ID基线存在，以及实际完成交互的集合等于全部当前注册；基线见`test/fixtures/demo_toolbar_baseline_2026_11_16.json`。最新包含OCR的300个builder逐项执行唯一入口／实际Material或Cupertino亮度／销毁检查，1项测试、0失败、140秒通过；该文件限定分析0error／0warning、13info。此次只核对新增页的公共主题入口接线，OCR识别业务由其所属任务验收，未将其产品实现归本报告。
 
-`HOME-04` Flutter参照Swift `RootFoldTableCell.swift`实际参数：圆角14、卡片自身左右10／上下8，配合列表16内边距使402逻辑像素页面卡片左边距26、宽350；组头至少64、主17／副13，条目至少56、主17／副12，展开内容上下10，分隔线放在条目内部；顶部统一居中标题与来源，明暗使用相应中性页面／卡片底色。Flutter因字号／长标题可增高，保留置顶、源码菜单和拖动柄。位置与ID、折叠／重排／记忆／最近行为仍由[原首页状态](../lib/demo_hub/home_page.dart)维护，保留刷新historyKey及音震设置的API同步。
+`HOME-04` Flutter参照Swift `RootFoldTableCell.swift`实际参数：圆角14、卡片自身左右10／上下8，配合列表16内边距使402逻辑像素页面卡片左边距26、宽350；组头至少64、主17／副13，条目至少56、主17／副12，展开内容上下10，分隔线放在条目内部；顶部统一居中标题与来源，明暗使用相应中性页面／卡片底色。Flutter 行高可随字号和标题长度增加。行尾只显示右箭头，长按正文可置顶、查看源码位置或复制运行命令，长按箭头可在[组内排序](./Flutter-App骨架资产盘点.md#layout-assets)。最近使用按打开时间排列。位置与ID、折叠／重排／记忆／最近行为仍由[原首页状态](../lib/pages/demo_hub/home_page.dart)维护，保留刷新historyKey及音震设置的API同步。
 
 [卡片几何与两主题折叠测试](../test/demo_home_cards_test.dart)通过，几何夹具显式关闭悬浮钟以隔离卡片点击；原首页11项还验证拖排落点、关闭记忆重启、置顶／取消与最近记录。实际设备新卡片画面、全十语三主题的实体截图仍由本轮后续构建／交互单独记录，不沿用上批51.5秒包。
 

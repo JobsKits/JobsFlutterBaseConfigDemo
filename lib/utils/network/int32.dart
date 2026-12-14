@@ -1,3 +1,5 @@
+// 作用：封装固定 32 位整数运算供旧 DES 算法使用。
+
 class Int32 {
   int _value;
 

@@ -1,7 +1,8 @@
 import 'dart:typed_data';
-
 import 'package:flutter/widgets.dart';
 import 'package:jobs_flutter_base_config/utils/extensions/onWidgets.dart';
+
+// 作用：用扩展方法创建本地、网络或内存图片组件。
 
 /// 辅助：可选的 package 标记（避免直接把 String 用作 package 参数）
 class Package {
@@ -21,7 +22,9 @@ extension JobsImageX on Widget {
     FilterQuality filterQuality = FilterQuality.low,
     // 你也可以继续加 colorFilter / opacity 等
   }) {
-    return JobsStyled(child: this).bgImageBy(
+    return JobsStyled(
+      child: this,
+    ).bgImageBy(
       DecorationImage(
         image: provider,
         fit: fit,
@@ -44,8 +47,15 @@ extension JobsImageByAsset on Widget {
     ImageRepeat repeat = ImageRepeat.noRepeat,
     Package? pkg, // 如果有多 package 资源，可传 package 名
   }) {
-    return bgImageProvider(AssetImage(asset, package: pkg?.name),
-        fit: fit, alignment: alignment, repeat: repeat);
+    return bgImageProvider(
+      AssetImage(
+        asset,
+        package: pkg?.name,
+      ),
+      fit: fit,
+      alignment: alignment,
+      repeat: repeat,
+    );
   }
 
   JobsStyled imageByAssetaOnFill(
@@ -53,69 +63,91 @@ extension JobsImageByAsset on Widget {
     AlignmentGeometry alignment = Alignment.center,
     ImageRepeat repeat = ImageRepeat.noRepeat,
     Package? pkg, // 如果有多 package 资源，可传 package 名
-  }) =>
-      imageByAsset(asset,
-          fit: BoxFit.fill, alignment: alignment, repeat: repeat, pkg: pkg);
+  }) => imageByAsset(
+    asset,
+    fit: BoxFit.fill,
+    alignment: alignment,
+    repeat: repeat,
+    pkg: pkg,
+  );
 
   JobsStyled imageByAssetaOnContain(
     String asset, {
     AlignmentGeometry alignment = Alignment.center,
     ImageRepeat repeat = ImageRepeat.noRepeat,
     Package? pkg, // 如果有多 package 资源，可传 package 名
-  }) =>
-      imageByAsset(asset,
-          fit: BoxFit.contain, alignment: alignment, repeat: repeat, pkg: pkg);
+  }) => imageByAsset(
+    asset,
+    fit: BoxFit.contain,
+    alignment: alignment,
+    repeat: repeat,
+    pkg: pkg,
+  );
 
   JobsStyled imageByAssetaOnCover(
     String asset, {
     AlignmentGeometry alignment = Alignment.center,
     ImageRepeat repeat = ImageRepeat.noRepeat,
     Package? pkg, // 如果有多 package 资源，可传 package 名
-  }) =>
-      imageByAsset(asset,
-          fit: BoxFit.cover, alignment: alignment, repeat: repeat, pkg: pkg);
+  }) => imageByAsset(
+    asset,
+    fit: BoxFit.cover,
+    alignment: alignment,
+    repeat: repeat,
+    pkg: pkg,
+  );
 
   JobsStyled imageByAssetaOnFitWidth(
     String asset, {
     AlignmentGeometry alignment = Alignment.center,
     ImageRepeat repeat = ImageRepeat.noRepeat,
     Package? pkg, // 如果有多 package 资源，可传 package 名
-  }) =>
-      imageByAsset(asset,
-          fit: BoxFit.fitWidth, alignment: alignment, repeat: repeat, pkg: pkg);
+  }) => imageByAsset(
+    asset,
+    fit: BoxFit.fitWidth,
+    alignment: alignment,
+    repeat: repeat,
+    pkg: pkg,
+  );
 
   JobsStyled imageByAssetaOnFitHeight(
     String asset, {
     AlignmentGeometry alignment = Alignment.center,
     ImageRepeat repeat = ImageRepeat.noRepeat,
     Package? pkg, // 如果有多 package 资源，可传 package 名
-  }) =>
-      imageByAsset(asset,
-          fit: BoxFit.fitHeight,
-          alignment: alignment,
-          repeat: repeat,
-          pkg: pkg);
+  }) => imageByAsset(
+    asset,
+    fit: BoxFit.fitHeight,
+    alignment: alignment,
+    repeat: repeat,
+    pkg: pkg,
+  );
 
   JobsStyled imageByAssetaOnNone(
     String asset, {
     AlignmentGeometry alignment = Alignment.center,
     ImageRepeat repeat = ImageRepeat.noRepeat,
     Package? pkg, // 如果有多 package 资源，可传 package 名
-  }) =>
-      imageByAsset(asset,
-          fit: BoxFit.none, alignment: alignment, repeat: repeat, pkg: pkg);
+  }) => imageByAsset(
+    asset,
+    fit: BoxFit.none,
+    alignment: alignment,
+    repeat: repeat,
+    pkg: pkg,
+  );
 
   JobsStyled imageByAssetaOnScaleDown(
     String asset, {
     AlignmentGeometry alignment = Alignment.center,
     ImageRepeat repeat = ImageRepeat.noRepeat,
     Package? pkg, // 如果有多 package 资源，可传 package 名
-  }) =>
-      imageByAsset(asset,
-          fit: BoxFit.scaleDown,
-          alignment: alignment,
-          repeat: repeat,
-          pkg: pkg);
+  }) => imageByAsset(
+    asset,
+    fit: BoxFit.scaleDown,
+    alignment: alignment,
+    repeat: repeat,
+    pkg: pkg,
+  );
 }
 
 /// ================================== 仅传 Network URL ==================================
@@ -127,8 +159,15 @@ extension JobsImageByNetwork on Widget {
     ImageRepeat repeat = ImageRepeat.noRepeat,
     Map<String, String>? headers,
   }) {
-    return bgImageProvider(NetworkImage(url, headers: headers),
-        fit: fit, alignment: alignment, repeat: repeat);
+    return bgImageProvider(
+      NetworkImage(
+        url,
+        headers: headers,
+      ),
+      fit: fit,
+      alignment: alignment,
+      repeat: repeat,
+    );
   }
 
   JobsStyled imageByNetworkOnFill(
@@ -136,84 +175,91 @@ extension JobsImageByNetwork on Widget {
     AlignmentGeometry alignment = Alignment.center,
     ImageRepeat repeat = ImageRepeat.noRepeat,
     Map<String, String>? headers,
-  }) =>
-      imageByNetwork(url,
-          fit: BoxFit.fill,
-          alignment: alignment,
-          repeat: repeat,
-          headers: headers);
+  }) => imageByNetwork(
+    url,
+    fit: BoxFit.fill,
+    alignment: alignment,
+    repeat: repeat,
+    headers: headers,
+  );
 
   JobsStyled imageByNetworkOnContain(
     String url, {
     AlignmentGeometry alignment = Alignment.center,
     ImageRepeat repeat = ImageRepeat.noRepeat,
     Map<String, String>? headers,
-  }) =>
-      imageByNetwork(url,
-          fit: BoxFit.contain,
-          alignment: alignment,
-          repeat: repeat,
-          headers: headers);
+  }) => imageByNetwork(
+    url,
+    fit: BoxFit.contain,
+    alignment: alignment,
+    repeat: repeat,
+    headers: headers,
+  );
 
   JobsStyled imageByNetworkOnCover(
     String url, {
     AlignmentGeometry alignment = Alignment.center,
     ImageRepeat repeat = ImageRepeat.noRepeat,
     Map<String, String>? headers,
-  }) =>
-      imageByNetwork(url,
-          fit: BoxFit.cover,
-          alignment: alignment,
-          repeat: repeat,
-          headers: headers);
+  }) => imageByNetwork(
+    url,
+    fit: BoxFit.cover,
+    alignment: alignment,
+    repeat: repeat,
+    headers: headers,
+  );
 
   JobsStyled imageByNetworkOnFitWidth(
     String url, {
     AlignmentGeometry alignment = Alignment.center,
     ImageRepeat repeat = ImageRepeat.noRepeat,
     Map<String, String>? headers,
-  }) =>
-      imageByNetwork(url,
-          fit: BoxFit.fitWidth,
-          alignment: alignment,
-          repeat: repeat,
-          headers: headers);
+  }) => imageByNetwork(
+    url,
+    fit: BoxFit.fitWidth,
+    alignment: alignment,
+    repeat: repeat,
+    headers: headers,
+  );
 
   JobsStyled imageByNetworkOnFitHeight(
     String url, {
     AlignmentGeometry alignment = Alignment.center,
     ImageRepeat repeat = ImageRepeat.noRepeat,
     Map<String, String>? headers,
-  }) =>
-      imageByNetwork(url,
-          fit: BoxFit.fitHeight,
-          alignment: alignment,
-          repeat: repeat,
-          headers: headers);
+  }) => imageByNetwork(
+    url,
+    fit: BoxFit.fitHeight,
+    alignment: alignment,
+    repeat: repeat,
+    headers: headers,
+  );
 
   JobsStyled imageByNetworkOnNone(
     String url, {
     AlignmentGeometry alignment = Alignment.center,
     ImageRepeat repeat = ImageRepeat.noRepeat,
     Map<String, String>? headers,
-  }) =>
-      imageByNetwork(url,
-          fit: BoxFit.none,
-          alignment: alignment,
-          repeat: repeat,
-          headers: headers);
+  }) => imageByNetwork(
+    url,
+    fit: BoxFit.none,
+    alignment: alignment,
+    repeat: repeat,
+    headers: headers,
+  );
 
   JobsStyled imageByNetworkOnScaleDown(
     String url, {
     AlignmentGeometry alignment = Alignment.center,
     ImageRepeat repeat = ImageRepeat.noRepeat,
     Map<String, String>? headers,
-  }) =>
-      imageByNetwork(url,
-          fit: BoxFit.scaleDown,
-          alignment: alignment,
-          repeat: repeat,
-          headers: headers);
+  }) => imageByNetwork(
+    url,
+    fit: BoxFit.scaleDown,
+    alignment: alignment,
+    repeat: repeat,
+    headers: headers,
+  );
 }
 
 /// ================================== 仅传内存字节 ==================================
@@ -224,63 +270,88 @@ extension JobsImageByMemory on Widget {
     AlignmentGeometry alignment = Alignment.center,
     ImageRepeat repeat = ImageRepeat.noRepeat,
   }) {
-    return bgImageProvider(MemoryImage(bytes),
-        fit: fit, alignment: alignment, repeat: repeat);
+    return bgImageProvider(
+      MemoryImage(bytes),
+      fit: fit,
+      alignment: alignment,
+      repeat: repeat,
+    );
   }
 
   JobsStyled imageByMemoryOnFill(
     Uint8List bytes, {
     AlignmentGeometry alignment = Alignment.center,
     ImageRepeat repeat = ImageRepeat.noRepeat,
-  }) =>
-      imageByMemory(bytes,
-          fit: BoxFit.fill, alignment: alignment, repeat: repeat);
+  }) => imageByMemory(
+    bytes,
+    fit: BoxFit.fill,
+    alignment: alignment,
+    repeat: repeat,
+  );
 
   JobsStyled imageByMemoryOnContain(
     Uint8List bytes, {
     AlignmentGeometry alignment = Alignment.center,
     ImageRepeat repeat = ImageRepeat.noRepeat,
-  }) =>
-      imageByMemory(bytes,
-          fit: BoxFit.contain, alignment: alignment, repeat: repeat);
+  }) => imageByMemory(
+    bytes,
+    fit: BoxFit.contain,
+    alignment: alignment,
+    repeat: repeat,
+  );
 
   JobsStyled imageByMemoryOnCover(
     Uint8List bytes, {
     AlignmentGeometry alignment = Alignment.center,
     ImageRepeat repeat = ImageRepeat.noRepeat,
-  }) =>
-      imageByMemory(bytes,
-          fit: BoxFit.cover, alignment: alignment, repeat: repeat);
+  }) => imageByMemory(
+    bytes,
+    fit: BoxFit.cover,
+    alignment: alignment,
+    repeat: repeat,
+  );
 
   JobsStyled imageByMemoryOnFitWidth(
     Uint8List bytes, {
     AlignmentGeometry alignment = Alignment.center,
     ImageRepeat repeat = ImageRepeat.noRepeat,
-  }) =>
-      imageByMemory(bytes,
-          fit: BoxFit.fitWidth, alignment: alignment, repeat: repeat);
+  }) => imageByMemory(
+    bytes,
+    fit: BoxFit.fitWidth,
+    alignment: alignment,
+    repeat: repeat,
+  );
 
   JobsStyled imageByMemoryOnFitHeight(
     Uint8List bytes, {
     AlignmentGeometry alignment = Alignment.center,
     ImageRepeat repeat = ImageRepeat.noRepeat,
-  }) =>
-      imageByMemory(bytes,
-          fit: BoxFit.fitHeight, alignment: alignment, repeat: repeat);
+  }) => imageByMemory(
+    bytes,
+    fit: BoxFit.fitHeight,
+    alignment: alignment,
+    repeat: repeat,
+  );
 
   JobsStyled imageByMemoryOnNone(
     Uint8List bytes, {
     AlignmentGeometry alignment = Alignment.center,
     ImageRepeat repeat = ImageRepeat.noRepeat,
-  }) =>
-      imageByMemory(bytes,
-          fit: BoxFit.none, alignment: alignment, repeat: repeat);
+  }) => imageByMemory(
+    bytes,
+    fit: BoxFit.none,
+    alignment: alignment,
+    repeat: repeat,
+  );
 
   JobsStyled imageByMemoryOnScaleDown(
     Uint8List bytes, {
     AlignmentGeometry alignment = Alignment.center,
     ImageRepeat repeat = ImageRepeat.noRepeat,
-  }) =>
-      imageByMemory(bytes,
-          fit: BoxFit.scaleDown, alignment: alignment, repeat: repeat);
+  }) => imageByMemory(
+    bytes,
+    fit: BoxFit.scaleDown,
+    alignment: alignment,
+    repeat: repeat,
+  );
 }

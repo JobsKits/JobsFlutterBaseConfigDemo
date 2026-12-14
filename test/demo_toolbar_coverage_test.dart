@@ -1,14 +1,14 @@
 import 'dart:convert';
 import 'dart:io';
-
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get/get.dart';
 import 'package:jobs_demo_foundation/jobs_demo_foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../lib/pages/demo_hub/hub_catalog.dart';
 
-import '../lib/demo_hub/hub_catalog.dart';
+// 作用：根据基线核对 Demo 菜单的动作、图标和交互覆盖。
 
 // 遍历真实目录构建入口，检查公共说明和主题操作。
 void main() {
@@ -41,7 +41,9 @@ void main() {
       );
       final checkedIds = <String>{};
       for (final entry in entries) {
-        final settings = JobsDemoSettings(themeMode: ThemeMode.light);
+        final settings = JobsDemoSettings(
+          themeMode: ThemeMode.light,
+        );
         await tester.pumpWidget(
           JobsDemoScope(
             settings: settings,
@@ -55,33 +57,67 @@ void main() {
                 locale: settings.locale,
                 supportedLocales: jobsDemoLocales,
                 localizationsDelegates: jobsDemoLocalizationDelegates,
-                home: Builder(builder: entry.buildPage),
+                home: Builder(
+                  builder: entry.buildPage,
+                ),
               ),
             ),
           ),
         );
         await tester.pump();
-        await tester.pump(const Duration(milliseconds: 200));
+        await tester.pump(
+          const Duration(
+            milliseconds: 200,
+          ),
+        );
         await tester.pump();
-        expect(tester.takeException(), isNull, reason: entry.id);
+        expect(
+          tester.takeException(),
+          isNull,
+          reason: entry.id,
+        );
         final direct = find.byKey(const ValueKey('demo-theme-action'));
         final help = find.byKey(const ValueKey('demo-description-action'));
-        expect(direct, findsOneWidget, reason: entry.id);
-        expect(help, findsOneWidget, reason: entry.id);
+        expect(
+          direct,
+          findsOneWidget,
+          reason: entry.id,
+        );
+        expect(
+          help,
+          findsOneWidget,
+          reason: entry.id,
+        );
         expect(
           tester.getCenter(direct).dx,
           greaterThan(tester.getCenter(help).dx),
           reason: entry.id,
         );
-        expect(entry.description, isNotEmpty, reason: entry.id);
+        expect(
+          entry.description,
+          isNotEmpty,
+          reason: entry.id,
+        );
         await tester.tap(help);
         await tester.pump();
-        await tester.pump(const Duration(milliseconds: 400));
+        await tester.pump(
+          const Duration(
+            milliseconds: 400,
+          ),
+        );
         final descriptionPage = find.byKey(
           const ValueKey('demo-description-page'),
         );
-        expect(descriptionPage, findsOneWidget, reason: entry.id);
-        expect(find.text(entry.description!), findsOneWidget, reason: entry.id);
+        expect(
+          descriptionPage,
+          findsOneWidget,
+          reason: entry.id,
+        );
+        expect(
+          find.text(entry.description!),
+          findsOneWidget,
+          reason: entry.id,
+        );
         await tester.tap(
           find.descendant(
             of: descriptionPage,
@@ -89,13 +125,25 @@ void main() {
           ),
         );
         await tester.pump();
-        await tester.pump(const Duration(milliseconds: 400));
+        await tester.pump(
+          const Duration(
+            milliseconds: 400,
+          ),
+        );
         await tester.pump();
         await tester.tap(direct);
         await tester.pump();
-        await tester.pump(const Duration(milliseconds: 350));
+        await tester.pump(
+          const Duration(
+            milliseconds: 350,
+          ),
+        );
         await tester.pump();
-        expect(settings.themeMode, ThemeMode.dark, reason: entry.id);
+        expect(
+          settings.themeMode,
+          ThemeMode.dark,
+          reason: entry.id,
+        );
         for (final toolbar in find.byType(JobsDemoAppBar).evaluate()) {
           expect(
             Theme.of(toolbar).brightness,
@@ -110,10 +158,22 @@ void main() {
             reason: '${entry.id}: actual Cupertino page theme',
           );
         }
-        expect(tester.takeException(), isNull, reason: entry.id);
+        expect(
+          tester.takeException(),
+          isNull,
+          reason: entry.id,
+        );
         await tester.pumpWidget(const SizedBox());
-        await tester.pump(const Duration(seconds: 1));
-        expect(tester.takeException(), isNull, reason: entry.id);
+        await tester.pump(
+          const Duration(
+            seconds: 1,
+          ),
+        );
+        expect(
+          tester.takeException(),
+          isNull,
+          reason: entry.id,
+        );
         settings.dispose();
         checkedIds.add(entry.id);
       }

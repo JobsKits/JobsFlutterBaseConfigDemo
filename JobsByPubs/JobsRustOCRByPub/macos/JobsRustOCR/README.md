@@ -59,4 +59,6 @@
 
 macOS14 与 arm64 iOS15.1 模拟器目标的实际 Clang Objective-C++ 语法检查通过。真实核心链接、文字精度、方向、取消、多页与界面运行尚待最终 SDK 和 Demo 验收，不把语法检查计为识别通过。
 
+目录说明见 [Core/](./Core/README.md)、[Source/](./Source/README.md)、[Support/](./Support/README.md)。
+
 <a id="🔚" href="#前言">我是有底线的➤点我回到首页</a>

@@ -1,6 +1,9 @@
 import 'dart:math' as math;
 import 'package:material_ui/material_ui.dart';
+import 'demo_scale.dart';
 import 'scrolling_text.dart';
+
+// 作用：提供可交互球体、模拟时钟和固定表头的表格。
 
 /// Fibonacci sphere with perspective depth ordering and real point hit testing.
 class JobsPointSphere extends StatefulWidget {
@@ -20,7 +23,12 @@ class JobsPointSphere extends StatefulWidget {
 class _SphereState extends State<JobsPointSphere>
     with SingleTickerProviderStateMixin {
   late final AnimationController ticker =
-      AnimationController(vsync: this, duration: const Duration(seconds: 30))
+      AnimationController(
+          vsync: this,
+          duration: const Duration(
+            seconds: 30,
+          ),
+        )
         ..addListener(tick)
         ..repeat();
   double yaw = 0, pitch = 0;
@@ -28,24 +36,28 @@ class _SphereState extends State<JobsPointSphere>
   int? selected;
   List<(int, Offset, double)> projected(Size size) {
     final radius = math.min(size.width, size.height) * .37;
-    return List.generate(widget.labels.length, (i) {
-      final y = 1 - 2 * (i + .5) / widget.labels.length;
-      final r = math.sqrt(1 - y * y), angle = i * math.pi * (3 - math.sqrt(5));
-      final x = r * math.cos(angle), z = r * math.sin(angle);
-      final x1 = x * math.cos(yaw) + z * math.sin(yaw);
-      final z1 = z * math.cos(yaw) - x * math.sin(yaw);
-      final y1 = y * math.cos(pitch) - z1 * math.sin(pitch);
-      final depth = y * math.sin(pitch) + z1 * math.cos(pitch);
-      final scale = 2.8 / (2.8 - depth);
-      return (
-        i,
-        Offset(
-          size.width / 2 + x1 * radius * scale,
-          size.height / 2 + y1 * radius * scale,
-        ),
-        depth,
-      );
-    })..sort((a, b) => a.$3.compareTo(b.$3));
+    return List.generate(
+      widget.labels.length,
+      (i) {
+        final y = 1 - 2 * (i + .5) / widget.labels.length;
+        final r = math.sqrt(1 - y * y),
+            angle = i * math.pi * (3 - math.sqrt(5));
+        final x = r * math.cos(angle), z = r * math.sin(angle);
+        final x1 = x * math.cos(yaw) + z * math.sin(yaw);
+        final z1 = z * math.cos(yaw) - x * math.sin(yaw);
+        final y1 = y * math.cos(pitch) - z1 * math.sin(pitch);
+        final depth = y * math.sin(pitch) + z1 * math.cos(pitch);
+        final scale = 2.8 / (2.8 - depth);
+        return (
+          i,
+          Offset(
+            size.width / 2 + x1 * radius * scale,
+            size.height / 2 + y1 * radius * scale,
+          ),
+          depth,
+        );
+      },
+    )..sort((a, b) => a.$3.compareTo(b.$3));
   }
 
   void tick() {
@@ -63,6 +75,9 @@ class _SphereState extends State<JobsPointSphere>
     builder: (context, box) {
       final points = projected(box.biggest),
           color = Theme.of(context).colorScheme;
+      final scale = JobsDemoScale.of(context);
+      final labelWidth = scale.width(48);
+      final labelHeight = scale.height(30);
       return GestureDetector(
         onPanStart: (_) => dragging = true,
         onPanUpdate: (d) => setState(() {
@@ -72,7 +87,7 @@ class _SphereState extends State<JobsPointSphere>
         onPanEnd: (_) => dragging = false,
         onTapUp: (tap) {
           for (final point in points.reversed) {
-            if ((point.$2 - tap.localPosition).distance < 25) {
+            if ((point.$2 - tap.localPosition).distance < scale.radius(25)) {
               setState(() => selected = point.$1);
               widget.onSelected?.call(point.$1);
               break;
@@ -82,12 +97,14 @@ class _SphereState extends State<JobsPointSphere>
         child: Stack(
           children: [
             Positioned.fill(
-              child: CustomPaint(painter: _SphereGuide(color.outlineVariant)),
+              child: CustomPaint(
+                painter: _SphereGuide(color.outlineVariant),
+              ),
             ),
             for (final p in points)
               Positioned(
-                left: p.$2.dx - 24,
-                top: p.$2.dy - 15,
+                left: p.$2.dx - labelWidth / 2,
+                top: p.$2.dy - labelHeight / 2,
                 child: Semantics(
                   button: true,
                   selected: p.$1 == selected,
@@ -100,19 +117,21 @@ class _SphereState extends State<JobsPointSphere>
                     child: Opacity(
                       opacity: (.45 + (p.$3 + 1) * .275).clamp(0, 1).toDouble(),
                       child: Container(
-                        width: 48,
-                        height: 30,
+                        width: labelWidth,
+                        height: labelHeight,
                         alignment: Alignment.center,
                         decoration: BoxDecoration(
                           color: selected == p.$1
                               ? color.tertiaryContainer
                               : color.primaryContainer,
-                          borderRadius: BorderRadius.circular(15),
+                          borderRadius: BorderRadius.circular(scale.radius(15)),
                         ),
                         child: FittedBox(
                           child: Text(
                             widget.labels[p.$1],
-                            style: TextStyle(color: color.onPrimaryContainer),
+                            style: TextStyle(
+                              color: color.onPrimaryContainer,
+                            ),
                           ),
                         ),
                       ),
@@ -146,17 +165,30 @@ class _SphereGuide extends CustomPainter {
 }
 
 class JobsAnalogClock extends StatelessWidget {
-  const JobsAnalogClock({super.key, required this.time});
+  const JobsAnalogClock({
+    super.key,
+    required this.time,
+  });
   final DateTime time;
   @override
-  Widget build(BuildContext context) =>
-      CustomPaint(painter: _ClockPainter(time, Theme.of(context).colorScheme));
+  Widget build(BuildContext context) => CustomPaint(
+    painter: _ClockPainter(
+      time,
+      Theme.of(context).colorScheme,
+      JobsDemoScale.of(context),
+    ),
+  );
 }
 
 class _ClockPainter extends CustomPainter {
-  _ClockPainter(this.time, this.colors);
+  _ClockPainter(
+    this.time,
+    this.colors,
+    this.scale,
+  );
   final DateTime time;
   final ColorScheme colors;
+  final JobsDemoScale scale;
   @override
   void paint(Canvas canvas, Size size) {
     final center = size.center(Offset.zero),
@@ -168,23 +200,37 @@ class _ClockPainter extends CustomPainter {
     );
     for (var i = 0; i < 60; i++) {
       final angle = i * math.pi / 30 - math.pi / 2;
-      final v = Offset(math.cos(angle), math.sin(angle));
+      final v = Offset(
+        math.cos(angle),
+        math.sin(angle),
+      );
       canvas.drawLine(
         center + v * r * (i % 5 == 0 ? .82 : .92),
         center + v * r * .97,
         Paint()
           ..color = colors.onSurface
-          ..strokeWidth = i % 5 == 0 ? 3 : 1,
+          ..strokeWidth = scale.width(i % 5 == 0 ? 3 : 1),
       );
     }
-    void hand(double angle, double length, double width, Color color) {
+    void hand(
+      double angle,
+      double length,
+      double width,
+      Color color,
+    ) {
       angle -= math.pi / 2;
       canvas.drawLine(
         center,
-        center + Offset(math.cos(angle), math.sin(angle)) * r * length,
+        center +
+            Offset(
+                  math.cos(angle),
+                  math.sin(angle),
+                ) *
+                r *
+                length,
         Paint()
           ..color = color
-          ..strokeWidth = width
+          ..strokeWidth = scale.width(width)
           ..strokeCap = StrokeCap.round,
       );
     }
@@ -197,14 +243,30 @@ class _ClockPainter extends CustomPainter {
       7,
       colors.onSurface,
     );
-    hand(minutes * math.pi / 30, .72, 4, colors.onSurface);
-    hand(seconds * math.pi / 30, .83, 2, colors.primary);
-    canvas.drawCircle(center, 6, Paint()..color = colors.primary);
+    hand(
+      minutes * math.pi / 30,
+      .72,
+      4,
+      colors.onSurface,
+    );
+    hand(
+      seconds * math.pi / 30,
+      .83,
+      2,
+      colors.primary,
+    );
+    canvas.drawCircle(
+      center,
+      scale.radius(6),
+      Paint()..color = colors.primary,
+    );
   }
 
   @override
   bool shouldRepaint(_ClockPainter old) =>
-      old.time != time || old.colors != colors;
+      old.time != time ||
+      old.colors != colors ||
+      old.scale.factor != scale.factor;
 }
 
 /// Uses a shared vertical viewport and synchronized horizontal header/body offsets.
@@ -238,7 +300,12 @@ class _FrozenTableState extends State<JobsFrozenTable> {
 
   void sync() {
     if (header.hasClients && header.offset != body.offset)
-      header.jumpTo(body.offset.clamp(0, header.position.maxScrollExtent));
+      header.jumpTo(
+        body.offset.clamp(
+          0,
+          header.position.maxScrollExtent,
+        ),
+      );
   }
 
   @override
@@ -251,10 +318,19 @@ class _FrozenTableState extends State<JobsFrozenTable> {
 
   @override
   Widget build(BuildContext context) {
-    final frozen = widget.frozenColumns.clamp(0, widget.headers.length);
+    final frozen = widget.frozenColumns.clamp(
+      0,
+      widget.headers.length,
+    );
     final colors = Theme.of(context).colorScheme;
-    final height = widget.textMode == 1 ? 84.0 : 52.0;
-    Widget cell(String value, int row, int column) {
+    final scale = JobsDemoScale.of(context);
+    final height = scale.height(widget.textMode == 1 ? 84 : 52);
+    final cellWidth = scale.width(124);
+    Widget cell(
+      String value,
+      int row,
+      int column,
+    ) {
       Widget text = Text(
         value,
         maxLines: widget.textMode == 1 ? 3 : 1,
@@ -267,23 +343,26 @@ class _FrozenTableState extends State<JobsFrozenTable> {
           child: Text(value),
         );
       if (widget.textMode == 3)
-        text = JobsScrollingText(text: value, pingPong: true);
+        text = JobsScrollingText(
+          text: value,
+          pingPong: true,
+        );
       return InkWell(
         onTap: row < 0 ? null : () => widget.onCellSelected?.call(row, column),
         child: Container(
           width: column < frozen
               ? math.min(
-                  124.0,
+                  cellWidth,
                   math.max(
-                    44.0,
-                    (MediaQuery.sizeOf(context).width - 32) *
+                    scale.width(44),
+                    (MediaQuery.sizeOf(context).width - scale.width(32)) *
                         .55 /
                         math.max(1, frozen),
                   ),
                 )
-              : 124,
+              : cellWidth,
           height: height,
-          padding: const EdgeInsets.all(10),
+          padding: EdgeInsets.all(scale.radius(10)),
           alignment: Alignment.centerLeft,
           decoration: BoxDecoration(
             color: row < 0
@@ -291,14 +370,21 @@ class _FrozenTableState extends State<JobsFrozenTable> {
                 : (column < frozen
                       ? colors.surfaceContainerHigh
                       : colors.surface),
-            border: Border.all(color: colors.outlineVariant, width: .5),
+            border: Border.all(
+              color: colors.outlineVariant,
+              width: scale.width(.5),
+            ),
           ),
           child: text,
         ),
       );
     }
 
-    Widget columns(int start, int end, bool headings) => Row(
+    Widget columns(
+      int start,
+      int end,
+      bool headings,
+    ) => Row(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -307,7 +393,11 @@ class _FrozenTableState extends State<JobsFrozenTable> {
             mainAxisSize: MainAxisSize.min,
             children: [
               if (headings)
-                cell(widget.headers[c], -1, c)
+                cell(
+                  widget.headers[c],
+                  -1,
+                  c,
+                )
               else
                 for (var r = 0; r < widget.rows.length; r++)
                   cell(
@@ -329,7 +419,11 @@ class _FrozenTableState extends State<JobsFrozenTable> {
                 controller: header,
                 scrollDirection: Axis.horizontal,
                 physics: const NeverScrollableScrollPhysics(),
-                child: columns(frozen, widget.headers.length, true),
+                child: columns(
+                  frozen,
+                  widget.headers.length,
+                  true,
+                ),
               ),
             ),
           ],
@@ -344,7 +438,11 @@ class _FrozenTableState extends State<JobsFrozenTable> {
                   child: SingleChildScrollView(
                     controller: body,
                     scrollDirection: Axis.horizontal,
-                    child: columns(frozen, widget.headers.length, false),
+                    child: columns(
+                      frozen,
+                      widget.headers.length,
+                      false,
+                    ),
                   ),
                 ),
               ],

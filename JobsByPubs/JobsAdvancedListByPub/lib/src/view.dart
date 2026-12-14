@@ -1,9 +1,9 @@
 import 'dart:async';
-
 import 'package:material_ui/material_ui.dart';
-
 import 'config.dart';
 import 'model.dart';
+
+// 作用：绘制高级列表与网格，处理编辑、置顶和删除操作。
 
 const _deleteColor = Color(0xFFB3261E);
 
@@ -106,7 +106,10 @@ class _JobsAdvancedListState<T> extends State<JobsAdvancedList<T>> {
     final origin = bounds.globalToLocal(position);
     final action = await showMenu<_MenuAction>(
       context: context,
-      position: RelativeRect.fromSize(origin & Size.zero, bounds.size),
+      position: RelativeRect.fromSize(
+        origin & Size.zero,
+        bounds.size,
+      ),
       items: [
         PopupMenuItem(
           value: _MenuAction.delete,
@@ -120,7 +123,12 @@ class _JobsAdvancedListState<T> extends State<JobsAdvancedList<T>> {
     );
     if (!mounted || widget.model != model) return;
     if (action == _MenuAction.delete) await _delete({entry.id});
-    if (action == _MenuAction.pin) model.byPinning(entry.id, !entry.pinned);
+    if (action == _MenuAction.pin) {
+      model.byPinning(
+        entry.id,
+        !entry.pinned,
+      );
+    }
   }
 
   void _setChecked(Object id, bool checked) {
@@ -170,7 +178,11 @@ class _JobsAdvancedListState<T> extends State<JobsAdvancedList<T>> {
                           }),
                         ),
                 ),
-                Expanded(child: Center(child: widget.title)),
+                Expanded(
+                  child: Center(
+                    child: widget.title,
+                  ),
+                ),
                 if (_editing)
                   IconButton.filled(
                     tooltip: widget.labels.delete,
@@ -184,12 +196,16 @@ class _JobsAdvancedListState<T> extends State<JobsAdvancedList<T>> {
                     icon: const Icon(Icons.delete_outline),
                   )
                 else
-                  const SizedBox(width: 48),
+                  const SizedBox(
+                    width: 48,
+                  ),
               ],
             ),
           Expanded(
             child: ordered.isEmpty
-                ? Center(child: Text(widget.labels.empty))
+                ? Center(
+                    child: Text(widget.labels.empty),
+                  )
                 : grid == null
                 ? ListView.builder(
                     itemCount: ordered.length,
@@ -210,12 +226,18 @@ class _JobsAdvancedListState<T> extends State<JobsAdvancedList<T>> {
     final checked = _selected.contains(entry.id);
     final content =
         widget.cellBuilder?.call(context, entry) ??
-        ListTile(title: Text('${entry.value}'), dense: true);
+        ListTile(
+          title: Text('${entry.value}'),
+          dense: true,
+        );
     final surface = Material(
       color: Theme.of(context).colorScheme.surface,
       child: InkWell(
         onTap: _editing
-            ? () => _setChecked(entry.id, !checked)
+            ? () => _setChecked(
+                entry.id,
+                !checked,
+              )
             : widget.onOpen == null
             ? null
             : () => widget.onOpen!(entry),
@@ -232,19 +254,34 @@ class _JobsAdvancedListState<T> extends State<JobsAdvancedList<T>> {
                       ? Theme.of(context).colorScheme.surfaceContainerHighest
                       : null,
                 ),
-                onChanged: (value) => _setChecked(entry.id, value ?? false),
+                onChanged: (value) => _setChecked(
+                  entry.id,
+                  value ?? false,
+                ),
               ),
             if (entry.pinned)
               const Padding(
-                padding: EdgeInsetsDirectional.only(start: 8),
-                child: Icon(Icons.push_pin_outlined, size: 16),
+                padding: EdgeInsetsDirectional.only(
+                  start: 8,
+                ),
+                child: Icon(
+                  Icons.push_pin_outlined,
+                  size: 16,
+                ),
               ),
-            Expanded(child: content),
+            Expanded(
+              child: content,
+            ),
           ],
         ),
       ),
     );
-    if (_editing) return KeyedSubtree(key: ValueKey(entry.id), child: surface);
+    if (_editing) {
+      return KeyedSubtree(
+        key: ValueKey(entry.id),
+        child: surface,
+      );
+    }
     final erase = JobsListAction<T>(
       label: widget.labels.delete,
       icon: Icons.delete_outline,
@@ -298,7 +335,10 @@ class _SwipeListCellState<T> extends State<_SwipeListCell<T>> {
     return LayoutBuilder(
       builder: (context, constraints) {
         final width = constraints.maxWidth;
-        final span = (width * .72).clamp(0.0, widget.actions.length * 64.0);
+        final span = (width * .72).clamp(
+          0.0,
+          widget.actions.length * 64.0,
+        );
         final sign = Directionality.of(context) == TextDirection.ltr
             ? -1.0
             : 1.0;
@@ -352,10 +392,15 @@ class _SwipeListCellState<T> extends State<_SwipeListCell<T>> {
                   ),
                 ),
               AnimatedSlide(
-                offset: Offset(width > 0 ? sign * reveal / width : 0, 0),
+                offset: Offset(
+                  width > 0 ? sign * reveal / width : 0,
+                  0,
+                ),
                 duration:
                     _drag == null && !MediaQuery.disableAnimationsOf(context)
-                    ? const Duration(milliseconds: 160)
+                    ? const Duration(
+                        milliseconds: 160,
+                      )
                     : Duration.zero,
                 child: GestureDetector(
                   behavior: HitTestBehavior.opaque,

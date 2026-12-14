@@ -13,6 +13,10 @@
   "json.schemaDownload.enable": false,
   // 关闭 JSON 语言服务的诊断。需要检查 JSON 语法和 Schema 时可改为 true。
   "json.validate.enable": false,
+  // 所有 Markdown 文件默认预览
+  "workbench.editorAssociations": {
+        "*.md": "vscode.markdown.preview.editor"
+  }
 
   // 保存与恢复
   // 保存时运行当前文件类型已配置的格式化器。
@@ -56,8 +60,12 @@
   "editor.glyphMargin": true,
   // 代码行高度，单位为像素。
   "editor.lineHeight": 24,
+  // 优先使用与 Xcode 一致的 SF Mono，未安装时使用后备等宽字体。
+  "editor.fontFamily": "'SF Mono', Menlo, monospace",
   // 编辑器代码字体大小，单位为像素。
-  "editor.fontSize": 14,
+  "editor.fontSize": 16,
+  // 关闭字体连字，让运算符保留各自的字形。
+  "editor.fontLigatures": false,
   // 覆盖当前 VS Code 主题的指定界面颜色。8 位十六进制格式为 #RRGGBBAA。
   "workbench.colorCustomizations": {
     // 光标所在行的背景和边框。
@@ -86,5 +94,6 @@
   // 旧配置中用于表达警告级别的筛选意图。当前 VS Code 未注册这个键。
   "problems.showCurrentInStatusSeverity": "warning",
   // 在资源管理器和打开的编辑器等位置显示问题标记。
-  "problems.decorations.enabled": true
+  "problems.decorations.enabled": true,
+  "commentTranslate.hover.enabled": true
 }

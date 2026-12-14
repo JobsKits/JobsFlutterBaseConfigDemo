@@ -1,11 +1,15 @@
 import 'dart:async';
 import 'dart:collection';
-
 import 'package:flutter/foundation.dart';
+
+// 作用：按队列协调提示的显示、延时和关闭。
 
 @immutable
 class JobsQueuedNotice {
-  const JobsQueuedNotice({required this.id, required this.content});
+  const JobsQueuedNotice({
+    required this.id,
+    required this.content,
+  });
   final String id, content;
 }
 
@@ -13,7 +17,9 @@ class JobsQueuedNotice {
 class JobsNotificationQueue extends ChangeNotifier {
   JobsNotificationQueue({
     int concurrency = 4,
-    this.duration = const Duration(seconds: 5),
+    this.duration = const Duration(
+      seconds: 5,
+    ),
   }) : _concurrency = concurrency.clamp(1, 4);
   final Duration duration;
   final _pending = Queue<JobsQueuedNotice>();
@@ -47,7 +53,10 @@ class JobsNotificationQueue extends ChangeNotifier {
 
   bool update(String id, String content) {
     if (_disposed || !_active.containsKey(id)) return false;
-    _active[id] = JobsQueuedNotice(id: id, content: content);
+    _active[id] = JobsQueuedNotice(
+      id: id,
+      content: content,
+    );
     _schedule(id);
     notifyListeners();
     return true;
@@ -55,7 +64,10 @@ class JobsNotificationQueue extends ChangeNotifier {
 
   void _schedule(String id) {
     _timers.remove(id)?.cancel();
-    _timers[id] = Timer(duration, () => dismiss(id));
+    _timers[id] = Timer(
+      duration,
+      () => dismiss(id),
+    );
   }
 
   void _drain() {

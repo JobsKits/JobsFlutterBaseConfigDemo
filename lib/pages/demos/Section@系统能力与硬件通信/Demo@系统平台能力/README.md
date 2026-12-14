@@ -1,0 +1,25 @@
+# <span id="前言">系统平台能力</span>
+
+![Jobs出品，必属精品](https://picsum.photos/1500/400)
+
+<!-- jobs-toc:start -->
+<!-- jobs-toc:source {"v":2,"token":"[toc]"} -->
+<details>
+<summary>📚 目录（点击展开 / 收起）</summary>
+
+- [一、目录内容](#jobs-toc-heading-1)
+
+</details>
+<!-- jobs-toc:end -->
+
+---
+
+「系统平台能力」的示例源码和配套资源。标有独立运行命令的 Dart 文件可直接作为 Flutter 入口。
+
+## <span id="jobs-toc-heading-1" data-jobs-toc="v2">一、目录内容 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+
+- [回环Ping.dart](<回环Ping.dart>) 启动回环地址的连通性检测并用界面显示每个阶段。
+- [回环Ping文案.dart](<回环Ping文案.dart>) 统一「系统平台能力」的可见文案和多语言翻译键。
+- [系统平台能力.dart](<系统平台能力.dart>) 试用剪贴板、系统分享、外部链接、屏幕方向、屏幕常亮、回环 Ping 和设备安全检测，查看各平台能力的反馈。
+
+<a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

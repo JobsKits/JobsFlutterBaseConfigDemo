@@ -1,5 +1,7 @@
 import 'package:flutter/widgets.dart';
 
+// 作用：显示带前后缀和数字过渡动画的文本。
+
 /// 数字段可独立样式化，前后缀不会参与插值；复用到标签、按钮主标题或副标题。
 class JobsFormattedNumber extends StatelessWidget {
   const JobsFormattedNumber({
@@ -35,17 +37,30 @@ class JobsFormattedNumber extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final number = format(value, decimals: decimals, grouping: grouping);
+    final number = format(
+      value,
+      decimals: decimals,
+      grouping: grouping,
+    );
     final dot = number.indexOf('.');
     return Text.rich(
       TextSpan(
         style: style,
         children: [
-          TextSpan(text: prefix),
-          TextSpan(text: dot < 0 ? number : number.substring(0, dot)),
+          TextSpan(
+            text: prefix,
+          ),
+          TextSpan(
+            text: dot < 0 ? number : number.substring(0, dot),
+          ),
           if (dot >= 0)
-            TextSpan(text: number.substring(dot), style: fractionStyle),
-          TextSpan(text: suffix),
+            TextSpan(
+              text: number.substring(dot),
+              style: fractionStyle,
+            ),
+          TextSpan(
+            text: suffix,
+          ),
         ],
       ),
     );

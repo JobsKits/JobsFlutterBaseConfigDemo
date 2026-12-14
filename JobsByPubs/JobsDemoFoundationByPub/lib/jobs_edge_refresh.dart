@@ -1,13 +1,13 @@
 import 'dart:async';
 import 'dart:math' as math;
-
 import 'package:flutter/widgets.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-
 import 'src/demo_app.dart';
 import 'src/refresh_feedback.dart';
 
 export 'src/refresh_feedback.dart';
+
+// 作用：实现滚动边缘的刷新、加载和时间记录。
 
 enum JobsRefreshEdge { leading, trailing }
 
@@ -93,7 +93,13 @@ class JobsEdgeRefreshController extends ChangeNotifier {
         : extent < 0
         ? JobsRefreshEdge.leading
         : JobsRefreshEdge.trailing;
-    final nextDistance = extent.abs().clamp(0, threshold * 1.875).toDouble();
+    final nextDistance = extent
+        .abs()
+        .clamp(
+          0,
+          threshold * 1.875,
+        )
+        .toDouble();
     final nextPhase = nextDistance == 0
         ? JobsEdgeRefreshPhase.idle
         : nextDistance >= threshold
@@ -120,7 +126,10 @@ class JobsEdgeRefreshController extends ChangeNotifier {
   Future<void> release() async {
     if (disposed || busy) return;
     if (phase == JobsEdgeRefreshPhase.ready) {
-      await run(edge, userInitiated: true);
+      await run(
+        edge,
+        userInitiated: true,
+      );
     } else {
       setExtent(0);
     }
@@ -132,7 +141,10 @@ class JobsEdgeRefreshController extends ChangeNotifier {
     feedbackRevision++;
   }
 
-  Future<bool> run(JobsRefreshEdge value, {bool userInitiated = false}) async {
+  Future<bool> run(
+    JobsRefreshEdge value, {
+    bool userInitiated = false,
+  }) async {
     if (disposed || busy) return false;
     edge = value;
     final refresh = isRefresh;
@@ -147,7 +159,10 @@ class JobsEdgeRefreshController extends ChangeNotifier {
     outcome = JobsEdgeRefreshOutcome.none;
     error = null;
     distance = threshold;
-    _feedback(JobsRefreshFeedbackEvent.started, userInitiated);
+    _feedback(
+      JobsRefreshFeedbackEvent.started,
+      userInitiated,
+    );
     notifyListeners();
     var success = false;
     try {
@@ -163,7 +178,10 @@ class JobsEdgeRefreshController extends ChangeNotifier {
       outcome = !refresh && !hasMore
           ? JobsEdgeRefreshOutcome.noMore
           : JobsEdgeRefreshOutcome.success;
-      _feedback(JobsRefreshFeedbackEvent.succeeded, userInitiated);
+      _feedback(
+        JobsRefreshFeedbackEvent.succeeded,
+        userInitiated,
+      );
       success = true;
       if (historyKey != null) {
         try {
@@ -182,7 +200,10 @@ class JobsEdgeRefreshController extends ChangeNotifier {
       if (disposed) return false;
       error = exception;
       outcome = JobsEdgeRefreshOutcome.failure;
-      _feedback(JobsRefreshFeedbackEvent.failed, userInitiated);
+      _feedback(
+        JobsRefreshFeedbackEvent.failed,
+        userInitiated,
+      );
     }
     if (disposed) return false;
     phase = JobsEdgeRefreshPhase.finishing;
@@ -235,7 +256,9 @@ class _JobsEdgeRefreshViewState extends State<JobsEdgeRefreshView>
     with SingleTickerProviderStateMixin, WidgetsBindingObserver {
   late final AnimationController hold = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 250),
+    duration: const Duration(
+      milliseconds: 250,
+    ),
   );
   final feedback = JobsRefreshFeedback();
   int feedbackRevision = 0;
@@ -300,7 +323,10 @@ class _JobsEdgeRefreshViewState extends State<JobsEdgeRefreshView>
       if (MediaQuery.maybeOf(context)?.disableAnimations ?? false) {
         hold.value = goal;
       } else {
-        hold.animateTo(goal, curve: Curves.easeOutCubic);
+        hold.animateTo(
+          goal,
+          curve: Curves.easeOutCubic,
+        );
       }
     }
     if (state.feedbackRevision != feedbackRevision) {
@@ -316,7 +342,13 @@ class _JobsEdgeRefreshViewState extends State<JobsEdgeRefreshView>
         if (widget.onFeedback != null) {
           widget.onFeedback!(event);
         } else {
-          unawaited(feedback.play(event, haptics: haptics, sound: sound));
+          unawaited(
+            feedback.play(
+              event,
+              haptics: haptics,
+              sound: sound,
+            ),
+          );
         }
       }
     }
@@ -405,8 +437,16 @@ class _JobsEdgeRefreshViewState extends State<JobsEdgeRefreshView>
       final pulling =
           state.phase == JobsEdgeRefreshPhase.pulling ||
           state.phase == JobsEdgeRefreshPhase.ready;
-      final presented = math.max(held, pulling ? state.distance : 0.0);
-      final shift = math.max(0.0, presented - actualExtent) * sign;
+      final presented = math.max(
+        held,
+        pulling ? state.distance : 0.0,
+      );
+      final shift =
+          math.max(
+            0.0,
+            presented - actualExtent,
+          ) *
+          sign;
       final extent = math.max(actualExtent, presented).clamp(0.0, 160.0);
       // 横向达到阈值后按已腾出的空间换行，避免历史文字伸到首张卡片下。
       final indicatorWidth = math.min(

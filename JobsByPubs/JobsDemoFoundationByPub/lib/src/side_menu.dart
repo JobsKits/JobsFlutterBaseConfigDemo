@@ -1,5 +1,8 @@
 import 'package:material_ui/material_ui.dart';
+import 'demo_scale.dart';
 import 'demo_strings.dart';
+
+// 作用：提供 Demo 共用的侧边菜单及展开收起交互。
 
 class JobsSideMenuController extends ChangeNotifier {
   bool _isOpen = false;
@@ -46,7 +49,9 @@ class _JobsSideMenuState extends State<JobsSideMenu>
     with SingleTickerProviderStateMixin {
   late final AnimationController _animation = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 260),
+    duration: const Duration(
+      milliseconds: 260,
+    ),
   );
   double _width = 1;
   @override
@@ -105,6 +110,7 @@ class _JobsSideMenuState extends State<JobsSideMenu>
   @override
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, constraints) {
+      final scale = JobsDemoScale.of(context);
       _width = widget.fullWidth
           ? constraints.maxWidth
           : constraints.maxWidth * widget.widthFactor.clamp(.35, .95);
@@ -115,7 +121,10 @@ class _JobsSideMenuState extends State<JobsSideMenu>
           final visible = _animation.value > 0;
           final contentOffset =
               widget.presentation == JobsSideMenuPresentation.push
-              ? Offset(_width * progress, 0)
+              ? Offset(
+                  _width * progress,
+                  0,
+                )
               : Offset.zero;
           return PopScope(
             canPop: !visible,
@@ -140,7 +149,7 @@ class _JobsSideMenuState extends State<JobsSideMenu>
                       left: 0,
                       top: 0,
                       bottom: 0,
-                      width: 24,
+                      width: scale.width(24),
                       child: GestureDetector(
                         behavior: HitTestBehavior.translucent,
                         onHorizontalDragUpdate: _drag,
@@ -183,7 +192,7 @@ class _JobsSideMenuState extends State<JobsSideMenu>
                             onHorizontalDragEnd: _end,
                             onHorizontalDragCancel: _cancel,
                             child: Material(
-                              elevation: 12,
+                              elevation: scale.radius(12),
                               child: SafeArea(
                                 child: Column(
                                   children: [
@@ -195,7 +204,9 @@ class _JobsSideMenuState extends State<JobsSideMenu>
                                         icon: const Icon(Icons.close),
                                       ),
                                     ),
-                                    Expanded(child: widget.menu),
+                                    Expanded(
+                                      child: widget.menu,
+                                    ),
                                   ],
                                 ),
                               ),

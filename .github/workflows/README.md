@@ -1,0 +1,24 @@
+# <span id="前言">自动检查工作流</span>
+
+![Jobs出品，必属精品](https://picsum.photos/1500/400)
+
+<!-- jobs-toc:start -->
+<!-- jobs-toc:source {"v":2,"token":"[toc]"} -->
+<details>
+<summary>📚 目录（点击展开 / 收起）</summary>
+
+- [一、目录内容](#contents)
+
+</details>
+<!-- jobs-toc:end -->
+
+---
+
+保存窗口布局、测试及原生构建的流水线入口。
+
+## 一、<span id="contents">目录内容</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+- [flutter-window-layout.yml](./flutter-window-layout.yml) · 提交、合并请求和手动触发的检查
+- [../../Scripts/CI/README.md](../../Scripts/CI/README.md) · 流水线脚本、运行环境及检查范围
+
+<a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

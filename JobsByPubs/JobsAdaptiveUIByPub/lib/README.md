@@ -1,0 +1,24 @@
+# <span id="前言">JobsAdaptiveUIByPub/lib</span>
+
+![Jobs出品，必属精品](https://picsum.photos/1500/400)
+
+<!-- jobs-toc:start -->
+<!-- jobs-toc:source {"v":2,"token":"[toc]"} -->
+<details>
+<summary>📚 目录（点击展开 / 收起）</summary>
+
+- [一、目录内容](#jobs-toc-heading-1)
+
+</details>
+<!-- jobs-toc:end -->
+
+---
+
+提供按平台切换应用壳、页面路由及控件样式的 Dart 入口。可供其他工程导入的公开接口放在本层。
+
+## <span id="jobs-toc-heading-1" data-jobs-toc="v2">一、目录内容 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+
+- [`src/`](./src/README.md) · 维护按平台切换应用壳、页面路由及控件样式的内部实现。需要公开使用的能力由上一层的包入口统一导出
+- [`jobs_adaptive_ui.dart`](./jobs_adaptive_ui.dart) · 集中导出应用壳、导航、表单与常用控件的适配扩展
+
+<a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

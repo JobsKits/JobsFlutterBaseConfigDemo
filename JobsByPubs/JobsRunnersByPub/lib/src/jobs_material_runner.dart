@@ -2,6 +2,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get_utils/src/extensions/export.dart';
 
+// 作用：设置 Material 应用的语言、主题和布局比例。
+
 /// 通用组件测试器（Android / Material 风格）
 /// 支持 child 和 builder 两种形式
 class JobsMaterialRunner extends StatelessWidget {
@@ -16,15 +18,26 @@ class JobsMaterialRunner extends StatelessWidget {
     super.key,
   });
 
-  const JobsMaterialRunner(Widget child, {String? title, Key? key})
-      : this._internal(child: child, title: title, key: key);
+  const JobsMaterialRunner(
+    Widget child, {
+    String? title,
+    Key? key,
+  }) : this._internal(
+          child: child,
+          title: title,
+          key: key,
+        );
 
   factory JobsMaterialRunner.builder({
     required Widget Function(BuildContext context) builder,
     String? title,
     Key? key,
   }) =>
-      JobsMaterialRunner._internal(builder: builder, title: title, key: key);
+      JobsMaterialRunner._internal(
+        builder: builder,
+        title: title,
+        key: key,
+      );
 
   @override
   Widget build(BuildContext context) => ScreenUtilInit(
@@ -39,8 +52,11 @@ class JobsMaterialRunner extends StatelessWidget {
           theme: ThemeData(
             useMaterial3: true,
             primarySwatch: Colors.blue,
-            colorScheme: ColorScheme.fromSwatch(primarySwatch: Colors.blue)
-                .copyWith(secondary: Colors.orange),
+            colorScheme: ColorScheme.fromSwatch(
+              primarySwatch: Colors.blue,
+            ).copyWith(
+              secondary: Colors.orange,
+            ),
             elevatedButtonTheme: ElevatedButtonThemeData(
               style: ElevatedButton.styleFrom(
                 backgroundColor: Colors.blue,
@@ -49,7 +65,10 @@ class JobsMaterialRunner extends StatelessWidget {
             ),
             appBarTheme: const AppBarTheme(
               backgroundColor: Colors.blue,
-              titleTextStyle: TextStyle(color: Colors.white, fontSize: 20),
+              titleTextStyle: TextStyle(
+                color: Colors.white,
+                fontSize: 20,
+              ),
             ),
           ),
           home: Builder(

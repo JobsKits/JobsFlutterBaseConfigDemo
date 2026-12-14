@@ -1,10 +1,10 @@
 import 'dart:math' as math;
-
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
-
 import 'geometry_models.dart';
+
+// 作用：绘制交互图形，并将拖动等手势传给几何模型。
 
 /// 每次恢复从新帧计算 delta，后台与不可见路由不消耗帧；手动控制不受影响。
 class JobsGeometryClock extends StatefulWidget {
@@ -138,7 +138,11 @@ class _ArcSliderState extends State<JobsArcSlider> {
     final colors = Theme.of(context).colorScheme;
     return Focus(
       onFocusChange: (v) => setState(() => focused = v),
-      onKeyEvent: (_, event) => _adjust(event, widget.value, widget.onChanged),
+      onKeyEvent: (_, event) => _adjust(
+        event,
+        widget.value,
+        widget.onChanged,
+      ),
       child: Semantics(
         label: widget.semanticLabel,
         value: '${(widget.value * 100).round()}%',
@@ -151,9 +155,15 @@ class _ArcSliderState extends State<JobsArcSlider> {
           builder: (context, c) {
             final side = math.min(c.maxWidth, c.maxHeight);
             final size = Size.square(side);
-            final radius = math.max(1.0, side / 2 - 24);
+            final radius = math.max(
+              1.0,
+              side / 2 - 24,
+            );
             void update(Offset point) => widget.onChanged(
-              widget.geometry.valueAt(point, size.center(Offset.zero)),
+              widget.geometry.valueAt(
+                point,
+                size.center(Offset.zero),
+              ),
             );
             return Center(
               child: SizedBox.square(
@@ -212,7 +222,13 @@ class _ArcPainter extends CustomPainter {
       ..strokeWidth = 16
       ..strokeCap = StrokeCap.round
       ..color = colors.surfaceContainerHighest;
-    canvas.drawArc(bounds, geometry.start, geometry.sweep, false, track);
+    canvas.drawArc(
+      bounds,
+      geometry.start,
+      geometry.sweep,
+      false,
+      track,
+    );
     track.color = colors.primary;
     canvas.drawArc(
       bounds,
@@ -222,8 +238,16 @@ class _ArcPainter extends CustomPainter {
       track,
     );
     final thumb = geometry.pointAt(value, center, radius);
-    canvas.drawCircle(thumb, 13, Paint()..color = colors.primary);
-    canvas.drawCircle(thumb, 6, Paint()..color = colors.onPrimary);
+    canvas.drawCircle(
+      thumb,
+      13,
+      Paint()..color = colors.primary,
+    );
+    canvas.drawCircle(
+      thumb,
+      6,
+      Paint()..color = colors.onPrimary,
+    );
     if (focused) {
       canvas.drawCircle(
         center,
@@ -264,7 +288,11 @@ class _NeonState extends State<JobsNeonSlider> {
   @override
   Widget build(BuildContext context) => Focus(
     onFocusChange: (value) => setState(() => focused = value),
-    onKeyEvent: (_, event) => _adjust(event, widget.value, widget.onChanged),
+    onKeyEvent: (_, event) => _adjust(
+      event,
+      widget.value,
+      widget.onChanged,
+    ),
     child: Semantics(
       label: widget.semanticLabel,
       slider: true,
@@ -301,15 +329,34 @@ class _NeonState extends State<JobsNeonSlider> {
 }
 
 class _NeonPainter extends CustomPainter {
-  _NeonPainter(this.value, this.flash, this.colors, this.focused);
+  _NeonPainter(
+    this.value,
+    this.flash,
+    this.colors,
+    this.focused,
+  );
   final double value, flash;
   final ColorScheme colors;
   final bool focused;
   @override
   void paint(Canvas canvas, Size size) {
-    final bounds = Rect.fromLTWH(4, 16, math.max(0, size.width - 8), 40);
-    final track = RRect.fromRectAndRadius(bounds, const Radius.circular(20));
-    canvas.drawRRect(track, Paint()..color = colors.surfaceContainerHighest);
+    final bounds = Rect.fromLTWH(
+      4,
+      16,
+      math.max(
+        0,
+        size.width - 8,
+      ),
+      40,
+    );
+    final track = RRect.fromRectAndRadius(
+      bounds,
+      const Radius.circular(20),
+    );
+    canvas.drawRRect(
+      track,
+      Paint()..color = colors.surfaceContainerHighest,
+    );
     final progress = Rect.fromLTWH(
       bounds.left,
       bounds.top,
@@ -322,15 +369,18 @@ class _NeonPainter extends CustomPainter {
       canvas.drawRect(
         progress,
         Paint()
-          ..shader = LinearGradient(colors: [colors.primary, colors.tertiary])
-              .createShader(bounds),
+          ..shader = LinearGradient(
+            colors: [colors.primary, colors.tertiary],
+          ).createShader(bounds),
       );
     }
     if (flash > 0) {
       canvas.drawRect(
         bounds,
         Paint()
-          ..color = colors.onSurface.withValues(alpha: flash.clamp(0, 1) * .28),
+          ..color = colors.onSurface.withValues(
+            alpha: flash.clamp(0, 1) * .28,
+          ),
       );
     }
     canvas.restore();
@@ -343,7 +393,10 @@ class _NeonPainter extends CustomPainter {
     );
     final x = bounds.left + bounds.width * value.clamp(0, 1);
     canvas.drawCircle(
-      Offset(x, bounds.center.dy),
+      Offset(
+        x,
+        bounds.center.dy,
+      ),
       7,
       Paint()..color = colors.onSurface,
     );
@@ -353,7 +406,9 @@ class _NeonPainter extends CustomPainter {
         Paint()
           ..style = PaintingStyle.stroke
           ..strokeWidth = 2 + flash * 4
-          ..color = colors.primary.withValues(alpha: flash.clamp(0, 1)),
+          ..color = colors.primary.withValues(
+            alpha: flash.clamp(0, 1),
+          ),
       );
     }
   }
@@ -387,7 +442,10 @@ class JobsGeometryCanvas extends StatelessWidget {
         behavior: HitTestBehavior.opaque,
         onPanUpdate: (event) => onPan?.call(event.delta),
         onTapDown: (event) => onTap?.call(event.localPosition),
-        child: CustomPaint(painter: painter, size: Size.infinite),
+        child: CustomPaint(
+          painter: painter,
+          size: Size.infinite,
+        ),
       ),
     ),
   );
@@ -412,7 +470,9 @@ class JobsGeometryLabLayout extends StatelessWidget {
             children: [
               for (final control in controls)
                 Padding(
-                  padding: const EdgeInsets.only(bottom: 14),
+                  padding: const EdgeInsets.only(
+                    bottom: 14,
+                  ),
                   child: control,
                 ),
             ],
@@ -434,14 +494,30 @@ class JobsGeometryLabLayout extends StatelessWidget {
         if (c.maxWidth >= 850) {
           return Row(
             children: [
-              Expanded(flex: 3, child: scene(c.maxHeight - 24)),
-              Expanded(flex: 2, child: SingleChildScrollView(child: panel)),
+              Expanded(
+                flex: 3,
+                child: scene(c.maxHeight - 24),
+              ),
+              Expanded(
+                flex: 2,
+                child: SingleChildScrollView(
+                  child: panel,
+                ),
+              ),
             ],
           );
         }
         return ListView(
           children: [
-            scene(math.min(420, math.max(250, c.maxWidth * .85))),
+            scene(
+              math.min(
+                420,
+                math.max(
+                  250,
+                  c.maxWidth * .85,
+                ),
+              ),
+            ),
             panel,
           ],
         );

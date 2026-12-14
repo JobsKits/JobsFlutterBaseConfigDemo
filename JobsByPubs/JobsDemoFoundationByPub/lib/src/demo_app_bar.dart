@@ -1,9 +1,10 @@
 import 'package:material_ui/material_ui.dart';
-
 import 'demo_app.dart';
 import 'demo_description.dart';
 import 'demo_scale.dart';
 import 'demo_strings.dart';
+
+// 作用：为独立 Demo 提供导航栏和常用的说明、主题操作。
 
 /// Demo 导航统一提供说明与主题切换，业务操作排在它们左侧。
 class JobsDemoAppBar extends AppBar {
@@ -57,7 +58,10 @@ class JobsDemoAppBar extends AppBar {
 
 /// 旧入口捕获壳已有导航时，内层Demo把动作交给该壳，避免两排右按钮。
 class JobsDemoActionHost extends StatefulWidget {
-  const JobsDemoActionHost({super.key, required this.child});
+  const JobsDemoActionHost({
+    super.key,
+    required this.child,
+  });
   final Widget child;
 
   @override
@@ -74,8 +78,10 @@ class _JobsDemoActionHostState extends State<JobsDemoActionHost> {
   }
 
   @override
-  Widget build(BuildContext context) =>
-      _ActionScope(registry: registry, child: widget.child);
+  Widget build(BuildContext context) => _ActionScope(
+    registry: registry,
+    child: widget.child,
+  );
 }
 
 class _ActionRegistry extends ChangeNotifier {
@@ -98,10 +104,16 @@ class _ActionRegistry extends ChangeNotifier {
   }
 }
 
-typedef _DemoActionContent = ({List<Widget> actions, String? description});
+typedef _DemoActionContent = ({
+  List<Widget> actions,
+  String? description,
+});
 
 class _ActionScope extends InheritedWidget {
-  const _ActionScope({required this.registry, required super.child});
+  const _ActionScope({
+    required this.registry,
+    required super.child,
+  });
   final _ActionRegistry registry;
 
   @override
@@ -141,7 +153,10 @@ class _JobsDemoActionsState extends State<JobsDemoActions> {
       final previous = registry;
       if (previous != null) {
         WidgetsBinding.instance.addPostFrameCallback(
-          (_) => previous.put(this, null),
+          (_) => previous.put(
+            this,
+            null,
+          ),
         );
       }
       registry = next;
@@ -163,10 +178,13 @@ class _JobsDemoActionsState extends State<JobsDemoActions> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted && request == revision && current) {
         // Popup覆盖同一路由时保留注册；新页面自行置顶，返回时旧页再接回。
-        target.put(this, (
-          actions: widget.actions,
-          description: widget.description,
-        ));
+        target.put(
+          this,
+          (
+            actions: widget.actions,
+            description: widget.description,
+          ),
+        );
       }
     });
   }
@@ -177,7 +195,10 @@ class _JobsDemoActionsState extends State<JobsDemoActions> {
     final target = registry;
     if (target != null && !widget.actionHost) {
       WidgetsBinding.instance.addPostFrameCallback(
-        (_) => target.put(this, null),
+        (_) => target.put(
+          this,
+          null,
+        ),
       );
     }
     super.dispose();
@@ -191,21 +212,30 @@ class _JobsDemoActionsState extends State<JobsDemoActions> {
         listenable: registry!,
         builder: (context, _) {
           final active = registry!.active;
-          return buttons([
-            ...widget.actions,
-            ...?active?.actions,
-          ], active?.description ?? widget.description);
+          return buttons(
+            [
+              ...widget.actions,
+              ...?active?.actions,
+            ],
+            active?.description ?? widget.description,
+          );
         },
       );
     }
-    return buttons(widget.actions, widget.description);
+    return buttons(
+      widget.actions,
+      widget.description,
+    );
   }
 
   Widget buttons(List<Widget> original, String? description) {
     JobsDemoStrings.registerTranslations(_actionTranslations);
     final scale = JobsDemoScale.of(context);
     final dark = Theme.of(context).brightness == Brightness.dark;
-    final label = tr(context, dark ? '切换到白天' : '切换到黑夜');
+    final label = tr(
+      context,
+      dark ? '切换到白天' : '切换到黑夜',
+    );
     final entries = menuEntries(original, scale);
     final help = description ?? JobsDemoDescription.maybeOf(context);
     return Row(
@@ -217,10 +247,15 @@ class _JobsDemoActionsState extends State<JobsDemoActions> {
         IconButton(
           key: const ValueKey('demo-description-action'),
           tooltip: tr(context, 'Demo 说明'),
-          icon: Icon(Icons.help_outline, size: scale.radius(24)),
+          icon: Icon(
+            Icons.help_outline,
+            size: scale.radius(24),
+          ),
           onPressed: () => Navigator.of(context).push<void>(
             MaterialPageRoute<void>(
-              builder: (_) => _DemoDescriptionPage(description: help),
+              builder: (_) => _DemoDescriptionPage(
+                description: help,
+              ),
             ),
           ),
         ),
@@ -277,8 +312,12 @@ class _JobsDemoActionsState extends State<JobsDemoActions> {
             child: Row(
               children: [
                 action.icon,
-                SizedBox(width: scale.width(12)),
-                Flexible(child: Text(label)),
+                SizedBox(
+                  width: scale.width(12),
+                ),
+                Flexible(
+                  child: Text(label),
+                ),
               ],
             ),
           ),
@@ -300,7 +339,10 @@ class _JobsDemoActionsState extends State<JobsDemoActions> {
               // 泛型菜单的回调保留原类型，不能降为(dynamic)函数后读取。
               final Function? callback = (action as dynamic).onSelected;
               if (item.value != null && callback != null) {
-                Function.apply(callback, [item.value]);
+                Function.apply(
+                  callback,
+                  [item.value],
+                );
               }
             }
 
@@ -315,20 +357,33 @@ class _JobsDemoActionsState extends State<JobsDemoActions> {
                     ? Row(
                         children: [
                           Icon(item.checked ? Icons.check : null),
-                          SizedBox(width: scale.width(12)),
-                          Flexible(child: item.child!),
+                          SizedBox(
+                            width: scale.width(12),
+                          ),
+                          Flexible(
+                            child: item.child!,
+                          ),
                         ],
                       )
                     : item.child,
               ),
             );
           } else if (item is PopupMenuDivider) {
-            entries.add(PopupMenuDivider(height: item.height));
+            entries.add(
+              PopupMenuDivider(
+                height: item.height,
+              ),
+            );
           }
         }
       } else if (action is! SizedBox) {
         // 自定义工具维持原Widget，不猜测或模拟其业务事件。
-        entries.add(PopupMenuItem<VoidCallback>(enabled: false, child: action));
+        entries.add(
+          PopupMenuItem<VoidCallback>(
+            enabled: false,
+            child: action,
+          ),
+        );
       }
     }
     return entries;
@@ -354,13 +409,18 @@ class _DemoDescriptionPage extends StatelessWidget {
     final colors = Theme.of(context).colorScheme;
     return Scaffold(
       key: const ValueKey('demo-description-page'),
-      appBar: AppBar(title: Text(tr(context, 'Demo 说明'))),
+      appBar: AppBar(
+        title: Text(tr(context, 'Demo 说明')),
+      ),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: EdgeInsets.all(scale.width(20)),
           child: SelectionArea(
             child: Text(
-              tr(context, description ?? '请返回演示页操作控件，观察交互和状态变化。'),
+              tr(
+                context,
+                description ?? '请返回演示页操作控件，观察交互和状态变化。',
+              ),
               style: TextStyle(
                 fontSize: scale.font(16),
                 color: colors.onSurface,

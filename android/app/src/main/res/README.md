@@ -1,0 +1,31 @@
+# <span id="前言">Android 应用资源</span>
+
+![Jobs出品，必属精品](https://picsum.photos/1500/400)
+
+<!-- jobs-toc:start -->
+<!-- jobs-toc:source {"v":2,"token":"[toc]"} -->
+<details>
+<summary>📚 目录（点击展开 / 收起）</summary>
+
+- [一、目录内容](#contents)
+
+</details>
+<!-- jobs-toc:end -->
+
+---
+
+保存按用途、平台版本、屏幕密度和夜间模式组织的原生资源。[**Android**](https://developer.android.com/) 资源编译器会扫描资源子目录，子目录的说明集中在本页。
+
+## 一、<span id="contents">目录内容</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+- [drawable](./drawable) · 通知图标、备用图标及通用启动背景
+- [drawable-v21](./drawable-v21) · Android API 21 起的启动背景
+- [mipmap-mdpi](./mipmap-mdpi) · 中密度启动器图标
+- [mipmap-hdpi](./mipmap-hdpi) · 高密度启动器图标
+- [mipmap-xhdpi](./mipmap-xhdpi) · 超高密度启动器图标
+- [mipmap-xxhdpi](./mipmap-xxhdpi) · 约三倍密度启动器图标
+- [mipmap-xxxhdpi](./mipmap-xxxhdpi) · 约四倍密度启动器图标
+- [values](./values) · 常规启动与应用主题
+- [values-night](./values-night) · 夜间启动与应用主题
+
+<a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

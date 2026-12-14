@@ -1,5 +1,7 @@
 import 'package:flutter/widgets.dart';
 
+// 作用：集中管理 Demo 的多语言文本和翻译查找。
+
 String tr(BuildContext context, String key) =>
     JobsDemoStrings.of(context).text(key);
 

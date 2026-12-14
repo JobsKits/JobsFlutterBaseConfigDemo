@@ -1,3 +1,5 @@
+// 作用：声明工具层复用的尺寸和边距数据类型。
+
 class JobsSizeSpec {
   final double w;
   final double h;

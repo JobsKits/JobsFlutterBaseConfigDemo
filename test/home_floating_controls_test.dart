@@ -1,11 +1,14 @@
+import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoAlertDialog;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jobs_demo_foundation/jobs_demo_foundation.dart';
-import 'package:jobs_flutter_base_config/demo_hub/home_floating_controls.dart';
-import 'package:jobs_flutter_base_config/demo_hub/home_floating_strings.dart';
+import 'package:jobs_flutter_base_config/pages/demo_hub/home_floating_controls.dart';
+import 'package:jobs_flutter_base_config/pages/demo_hub/home_floating_strings.dart';
 import 'package:jobs_platform_lab/jobs_platform_lab.dart';
+
+// 作用：验证首页浮动时钟的拖动吸边、位置保持和安全边距。
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -14,10 +17,13 @@ void main() {
     JobsDemoStrings.registerTranslations(homeFloatingTranslations);
     calls.clear();
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-        .setMockMethodCallHandler(JobsPlatformLab.methods, (call) async {
-          calls.add(call.method);
-          return null;
-        });
+        .setMockMethodCallHandler(
+          JobsPlatformLab.methods,
+          (call) async {
+            calls.add(call.method);
+            return null;
+          },
+        );
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(
           const MethodChannel('jobs_platform_lab/events'),
@@ -62,7 +68,9 @@ void main() {
             onPress: onPress,
             onOpenDebug: onDebug,
             onOpenClock: onOpenClock,
-            child: const Scaffold(body: Text('首页内容')),
+            child: const Scaffold(
+              body: Text('首页内容'),
+            ),
           ),
         ),
       ),
@@ -84,9 +92,17 @@ void main() {
 
   Future<void> hold(WidgetTester tester, Finder finder) async {
     final gesture = await tester.startGesture(tester.getCenter(finder));
-    await tester.pump(const Duration(milliseconds: 810));
+    await tester.pump(
+      const Duration(
+        milliseconds: 810,
+      ),
+    );
     await gesture.up();
-    await tester.pump(const Duration(milliseconds: 200));
+    await tester.pump(
+      const Duration(
+        milliseconds: 200,
+      ),
+    );
   }
 
   Future<void> dragClock(
@@ -95,249 +111,537 @@ void main() {
     Offset delta,
   ) async {
     final gesture = await tester.startGesture(tester.getCenter(clock));
-    await tester.pump(const Duration(milliseconds: 600));
+    await tester.pump(
+      const Duration(
+        milliseconds: 600,
+      ),
+    );
     await gesture.moveBy(delta);
     await tester.pump();
     await gesture.up();
     await tester.pump();
   }
 
-  testWidgets('时间全屏拖动吸边，计时刷新与临时独占不会重置位置', (tester) async {
-    await mount(tester);
-    final clock = find.byKey(const ValueKey('floating-clock'));
-    final origin = tester.getTopLeft(clock);
-    await dragClock(tester, clock, const Offset(340, -280));
-    await tester.pump();
-    final moved = tester.getTopLeft(clock);
-    final movedRect = tester.getRect(clock);
-    expect(moved.dy, lessThan(origin.dy - 200));
-    expect(
-      movedRect.left == 8 ||
-          movedRect.right == 792 ||
-          movedRect.top == 8 ||
-          movedRect.bottom == 592,
-      isTrue,
+  Rect clockArea(Size viewport, [EdgeInsets insets = EdgeInsets.zero]) {
+    final scale = JobsDemoScale.fromSize(viewport);
+    final horizontal = scale.width(8);
+    final vertical = scale.height(8);
+    return Rect.fromLTRB(
+      insets.left + horizontal,
+      insets.top + vertical,
+      viewport.width - insets.right - horizontal,
+      viewport.height - insets.bottom - vertical,
     );
-    await tester.pump(const Duration(seconds: 2));
-    expect(tester.getTopLeft(clock), moved);
-    await mount(tester, active: false);
-    expect(clock, findsNothing);
-    expect(calls.last, 'shake.stop');
-    await mount(tester);
-    expect(tester.getTopLeft(clock), moved);
-    expect(calls.where((method) => method.startsWith('motion.')), isEmpty);
-    await unmount(tester);
-    expect(tester.takeException(), isNull);
-  });
+  }
 
-  testWidgets('时钟按十语和字号测量，手机横竖屏与平板均留安全边距', (tester) async {
-    final clock = find.byKey(const ValueKey('floating-clock'));
-    final clockText = find.byKey(const ValueKey('floating-clock-text'));
-    for (final viewport in const [
-      Size(240, 320),
-      Size(390, 844),
-      Size(844, 390),
-      Size(1024, 768),
-    ]) {
-      final insets = viewport.width > viewport.height
-          ? const EdgeInsets.fromLTRB(44, 0, 34, 21)
-          : const EdgeInsets.fromLTRB(0, 24, 0, 20);
-      for (final locale in jobsDemoLocales) {
-        for (final scale in [1.0, 2.4]) {
-          await mount(
-            tester,
-            viewport: viewport,
-            locale: locale,
-            textScale: scale,
-            safeInsets: insets,
-          );
-          final bounds = tester.getRect(clock);
-          final area = Rect.fromLTRB(
-            insets.left + 8,
-            insets.top + 8,
-            viewport.width - insets.right - 8,
-            viewport.height - insets.bottom - 8,
-          );
-          final label = '$viewport / $locale / $scale';
-          expect(bounds.left, greaterThanOrEqualTo(area.left), reason: label);
-          expect(bounds.top, greaterThanOrEqualTo(area.top), reason: label);
-          expect(bounds.right, lessThanOrEqualTo(area.right), reason: label);
-          expect(bounds.bottom, lessThanOrEqualTo(area.bottom), reason: label);
-          final paragraph = tester.renderObject<RenderParagraph>(clockText);
-          final plainText = paragraph.text.toPlainText();
-          for (var offset = 0; offset < plainText.length; offset++) {
-            if (plainText[offset].trim().isEmpty) continue;
-            for (final box in paragraph.getBoxesForSelection(
-              TextSelection(baseOffset: offset, extentOffset: offset + 1),
-            )) {
-              expect(box.left, greaterThanOrEqualTo(-.01), reason: label);
-              expect(
-                box.right,
-                lessThanOrEqualTo(paragraph.size.width + .01),
-                reason: label,
+  testWidgets(
+    '时间全屏拖动吸边，计时刷新与临时独占不会重置位置',
+    (tester) async {
+      await mount(tester);
+      final clock = find.byKey(const ValueKey('floating-clock'));
+      final origin = tester.getTopLeft(clock);
+      await dragClock(
+        tester,
+        clock,
+        const Offset(340, -280),
+      );
+      await tester.pump();
+      final moved = tester.getTopLeft(clock);
+      final movedRect = tester.getRect(clock);
+      expect(
+        moved.dy,
+        lessThan(origin.dy - 200),
+      );
+      final area = clockArea(const Size(800, 600));
+      final edgeOffsets = [
+        movedRect.left - area.left,
+        movedRect.right - area.right,
+        movedRect.top - area.top,
+        movedRect.bottom - area.bottom,
+      ];
+      expect(edgeOffsets, contains(closeTo(0, .01)));
+      await tester.pump(
+        const Duration(
+          seconds: 2,
+        ),
+      );
+      expect(
+        tester.getTopLeft(clock),
+        moved,
+      );
+      await mount(
+        tester,
+        active: false,
+      );
+      expect(clock, findsNothing);
+      expect(calls.last, 'shake.stop');
+      await mount(tester);
+      expect(
+        tester.getTopLeft(clock),
+        moved,
+      );
+      expect(
+        calls.where((method) => method.startsWith('motion.')),
+        isEmpty,
+      );
+      await unmount(tester);
+      expect(
+        tester.takeException(),
+        isNull,
+      );
+    },
+  );
+
+  testWidgets(
+    '时钟按十语和字号测量，手机横竖屏与平板均留安全边距',
+    (tester) async {
+      final clock = find.byKey(const ValueKey('floating-clock'));
+      final clockText = find.byKey(const ValueKey('floating-clock-text'));
+      for (final viewport in const [
+        Size(240, 320),
+        Size(390, 844),
+        Size(844, 390),
+        Size(1024, 768),
+      ]) {
+        final insets = viewport.width > viewport.height
+            ? const EdgeInsets.fromLTRB(
+                44,
+                0,
+                34,
+                21,
+              )
+            : const EdgeInsets.fromLTRB(
+                0,
+                24,
+                0,
+                20,
               );
+        for (final locale in jobsDemoLocales) {
+          for (final scale in [1.0, 2.4]) {
+            await mount(
+              tester,
+              viewport: viewport,
+              locale: locale,
+              textScale: scale,
+              safeInsets: insets,
+            );
+            final bounds = tester.getRect(clock);
+            final area = clockArea(viewport, insets);
+            final label = '$viewport / $locale / $scale';
+            expect(
+              bounds.left,
+              greaterThanOrEqualTo(area.left - .01),
+              reason: label,
+            );
+            expect(
+              bounds.top,
+              greaterThanOrEqualTo(area.top - .01),
+              reason: label,
+            );
+            expect(
+              bounds.right,
+              lessThanOrEqualTo(area.right + .01),
+              reason: label,
+            );
+            expect(
+              bounds.bottom,
+              lessThanOrEqualTo(area.bottom + .01),
+              reason: label,
+            );
+            final paragraph = tester.renderObject<RenderParagraph>(clockText);
+            final plainText = paragraph.text.toPlainText();
+            for (var offset = 0; offset < plainText.length; offset++) {
+              if (plainText[offset].trim().isEmpty) continue;
+              for (final box in paragraph.getBoxesForSelection(
+                TextSelection(
+                  baseOffset: offset,
+                  extentOffset: offset + 1,
+                ),
+              )) {
+                expect(
+                  box.left,
+                  greaterThanOrEqualTo(-.01),
+                  reason: label,
+                );
+                expect(
+                  box.right,
+                  lessThanOrEqualTo(paragraph.size.width + .01),
+                  reason: label,
+                );
+              }
             }
+            expect(
+              find.byType(FittedBox),
+              findsNothing,
+            );
+            expect(
+              tester.takeException(),
+              isNull,
+              reason: label,
+            );
           }
-          expect(find.byType(FittedBox), findsNothing);
-          expect(tester.takeException(), isNull, reason: label);
         }
       }
-    }
-    await unmount(tester);
-  });
+      await unmount(tester);
+    },
+  );
 
-  testWidgets('时钟宽度取文字而非设备比例，大字换行增高且尺寸改变仍吸边', (tester) async {
-    final clock = find.byKey(const ValueKey('floating-clock'));
-    await mount(tester, viewport: const Size(390, 844));
-    final phone = tester.getSize(clock);
-    await mount(tester, viewport: const Size(1024, 768));
-    expect(tester.getSize(clock), phone);
-    await mount(
-      tester,
-      viewport: const Size(1024, 768),
-      locale: const Locale('de'),
-    );
-    expect(tester.getSize(clock).width, greaterThan(phone.width));
-    await dragClock(tester, clock, const Offset(1400, 0));
-    await tester.pump();
-    expect(tester.getRect(clock).right, closeTo(1016, .01));
+  testWidgets(
+    '时钟按比例尺缩放文字后测量宽高，大字换行且尺寸改变仍吸边',
+    (tester) async {
+      final clock = find.byKey(const ValueKey('floating-clock'));
+      final clockText = find.byKey(const ValueKey('floating-clock-text'));
+      const phoneViewport = Size(390, 844);
+      const tabletViewport = Size(1024, 768);
+      final measured = <Size>[];
 
-    await mount(
-      tester,
-      viewport: const Size(240, 320),
-      locale: const Locale('de'),
-      textScale: 2.4,
-    );
-    final wrapped = tester.getRect(clock);
-    expect(wrapped.right, closeTo(232, .01));
-    expect(wrapped.height, greaterThan(phone.height));
-    expect(wrapped.top, greaterThanOrEqualTo(8));
-    expect(wrapped.bottom, lessThanOrEqualTo(312));
-    await mount(tester, viewport: const Size(390, 844));
-    expect(tester.getRect(clock).right, closeTo(382, .01));
-    await dragClock(tester, clock, const Offset(0, 1000));
-    await tester.pump();
-    expect(tester.getRect(clock).bottom, closeTo(836, .01));
-    await mount(
-      tester,
-      viewport: const Size(844, 390),
-      locale: const Locale('fr'),
-      textScale: 1.8,
-      safeInsets: const EdgeInsets.fromLTRB(44, 0, 34, 21),
-    );
-    final landscape = tester.getRect(clock);
-    expect(landscape.right, closeTo(802, .01));
-    expect(landscape.bottom, closeTo(361, .01));
-    expect(landscape.left, greaterThanOrEqualTo(52));
-    expect(landscape.top, greaterThanOrEqualTo(8));
-    await unmount(tester);
-    expect(tester.takeException(), isNull);
-  });
-
-  testWidgets('时间短按进入页面，长按拖动不兼触短按，显隐由宿主设置恢复', (tester) async {
-    bool? preference;
-    var opens = 0;
-    await mount(
-      tester,
-      onClock: (value) => preference = value,
-      onOpenClock: () => opens++,
-    );
-    final clock = find.byKey(const ValueKey('floating-clock'));
-    await tester.tap(clock);
-    expect(opens, 1);
-    final origin = tester.getTopLeft(clock);
-    await tester.drag(clock, const Offset(120, 0));
-    expect(tester.getTopLeft(clock), origin);
-    await dragClock(tester, clock, const Offset(340, 280));
-    expect(tester.getTopLeft(clock), isNot(origin));
-    expect(opens, 1);
-    expect(preference, isNull);
-    expect(find.byType(AlertDialog), findsNothing);
-    await mount(tester, clock: false);
-    expect(clock, findsNothing);
-    await mount(tester, clock: true);
-    expect(clock, findsOneWidget);
-    await unmount(tester);
-  });
-
-  testWidgets('导火索长按释放归零且不会触发短按跳转', (tester) async {
-    var presses = 0;
-    await mount(tester, onPress: () => presses++);
-    final button = find.byKey(const ValueKey('floating-press'));
-    final gesture = await tester.startGesture(tester.getCenter(button));
-    await tester.pump(const Duration(milliseconds: 810));
-    await tester.pump(const Duration(milliseconds: 600));
-    final progress = tester.widget<CircularProgressIndicator>(
-      find.byType(CircularProgressIndicator),
-    );
-    expect(progress.value, greaterThan(0.4));
-    await gesture.up();
-    await tester.pump();
-    expect(find.byType(CircularProgressIndicator), findsNothing);
-    expect(presses, 0);
-    await unmount(tester);
-  });
-
-  testWidgets('旋转按钮暂停并可恢复，独占与后台停止动画', (tester) async {
-    await mount(tester);
-    final spin = find.byKey(const ValueKey('floating-spin'));
-    expect(find.bySemanticsLabel('暂停旋转与计时'), findsOneWidget);
-    await tester.tap(spin);
-    await tester.pump();
-    expect(find.bySemanticsLabel('继续旋转与计时'), findsOneWidget);
-    await tester.tap(spin);
-    await tester.pump();
-    expect(find.bySemanticsLabel('暂停旋转与计时'), findsOneWidget);
-    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
-    await tester.pump();
-    expect(spin, findsNothing);
-    expect(calls.last, 'shake.stop');
-    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
-    await tester.pump();
-    expect(spin, findsOneWidget);
-    await unmount(tester);
-  });
-
-  testWidgets('Bug初始隐藏，手动或摇动恢复，长按隐藏并保留拖动位置', (tester) async {
-    final controller = HomeFloatingController();
-    var opened = 0;
-    await mount(tester, controller: controller, onDebug: () => opened++);
-    final bug = find.byKey(const ValueKey('floating-debug'));
-    expect(bug, findsNothing);
-    controller.showDebugEntry();
-    await tester.pump();
-    expect(bug, findsOneWidget);
-    await tester.tap(bug);
-    expect(opened, 1);
-    await tester.drag(bug, const Offset(-240, -50));
-    await tester.pump();
-    final position = tester.getTopLeft(bug);
-    await hold(tester, bug);
-    expect(bug, findsNothing);
-    await TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-        .handlePlatformMessage(
-          'jobs_platform_lab/events',
-          const StandardMethodCodec().encodeSuccessEnvelope({
-            'topic': 'shake',
-            'data': {'event': 'shake'},
-          }),
-          (_) {},
+      for (final viewport in [phoneViewport, tabletViewport]) {
+        await mount(
+          tester,
+          viewport: viewport,
         );
-    await tester.pump();
-    expect(bug, findsOneWidget);
-    expect(tester.getTopLeft(bug), position);
-    await mount(tester, active: false, controller: controller);
-    controller.showDebugEntry();
-    await tester.pump();
-    expect(bug, findsNothing);
-    await unmount(tester);
-    controller.dispose();
-  });
+        measured.add(tester.getSize(clock));
+        final span = tester.widget<Text>(clockText).textSpan! as TextSpan;
+        final title = span.children!.first as TextSpan;
+        final scale = JobsDemoScale.fromSize(viewport);
+        expect(span.style?.fontSize, closeTo(scale.font(18), .01));
+        expect(title.style?.fontSize, closeTo(scale.font(16), .01));
+      }
 
-  test('悬浮控件词库覆盖十种语言', () {
-    for (final values in homeFloatingTranslations.values) {
-      expect(values, hasLength(10));
-      expect(values.every((value) => value.trim().isNotEmpty), isTrue);
-    }
-  });
+      final [phone, tablet] = measured;
+      expect(tablet.width, greaterThan(phone.width));
+      expect(tablet.height, greaterThan(phone.height));
+      await mount(
+        tester,
+        viewport: tabletViewport,
+        locale: const Locale('de'),
+      );
+      expect(tester.getSize(clock).width, greaterThan(tablet.width));
+      await dragClock(
+        tester,
+        clock,
+        const Offset(1400, 0),
+      );
+      await tester.pump();
+      expect(
+        tester.getRect(clock).right,
+        closeTo(clockArea(tabletViewport).right, .01),
+      );
+
+      const narrowViewport = Size(240, 320);
+      await mount(
+        tester,
+        viewport: narrowViewport,
+        locale: const Locale('de'),
+        textScale: 2.4,
+      );
+      final wrapped = tester.getRect(clock);
+      final narrowArea = clockArea(narrowViewport);
+      expect(
+        wrapped.right,
+        closeTo(narrowArea.right, .01),
+      );
+      expect(
+        wrapped.height,
+        greaterThan(phone.height),
+      );
+      expect(
+        wrapped.top,
+        greaterThanOrEqualTo(narrowArea.top - .01),
+      );
+      expect(
+        wrapped.bottom,
+        lessThanOrEqualTo(narrowArea.bottom + .01),
+      );
+      await mount(
+        tester,
+        viewport: phoneViewport,
+      );
+      final phoneArea = clockArea(phoneViewport);
+      expect(tester.getRect(clock).right, closeTo(phoneArea.right, .01));
+      await dragClock(
+        tester,
+        clock,
+        const Offset(0, 1000),
+      );
+      await tester.pump();
+      expect(
+        tester.getRect(clock).bottom,
+        closeTo(phoneArea.bottom, .01),
+      );
+      const landscapeViewport = Size(844, 390);
+      const landscapeInsets = EdgeInsets.fromLTRB(44, 0, 34, 21);
+      await mount(
+        tester,
+        viewport: landscapeViewport,
+        locale: const Locale('fr'),
+        textScale: 1.8,
+        safeInsets: landscapeInsets,
+      );
+      final landscape = tester.getRect(clock);
+      final landscapeArea = clockArea(landscapeViewport, landscapeInsets);
+      expect(
+        landscape.right,
+        closeTo(landscapeArea.right, .01),
+      );
+      expect(
+        landscape.bottom,
+        closeTo(landscapeArea.bottom, .01),
+      );
+      expect(
+        landscape.left,
+        greaterThanOrEqualTo(landscapeArea.left - .01),
+      );
+      expect(
+        landscape.top,
+        greaterThanOrEqualTo(landscapeArea.top - .01),
+      );
+      await unmount(tester);
+      expect(
+        tester.takeException(),
+        isNull,
+      );
+    },
+  );
+
+  testWidgets(
+    '时间短按进入页面，长按拖动不兼触短按，显隐由宿主设置恢复',
+    (tester) async {
+      bool? preference;
+      var opens = 0;
+      await mount(
+        tester,
+        onClock: (value) => preference = value,
+        onOpenClock: () => opens++,
+      );
+      final clock = find.byKey(const ValueKey('floating-clock'));
+      await tester.tap(clock);
+      expect(opens, 1);
+      final origin = tester.getTopLeft(clock);
+      await tester.drag(
+        clock,
+        const Offset(120, 0),
+      );
+      expect(
+        tester.getTopLeft(clock),
+        origin,
+      );
+      await dragClock(
+        tester,
+        clock,
+        const Offset(340, 280),
+      );
+      expect(
+        tester.getTopLeft(clock),
+        isNot(origin),
+      );
+      expect(opens, 1);
+      expect(preference, isNull);
+      expect(
+        find.byType(AlertDialog),
+        findsNothing,
+      );
+      await mount(
+        tester,
+        clock: false,
+      );
+      expect(clock, findsNothing);
+      await mount(
+        tester,
+        clock: true,
+      );
+      expect(clock, findsOneWidget);
+      await unmount(tester);
+    },
+  );
+
+  testWidgets(
+    '浮钟长按被取消或拖回原点时保持显示',
+    (tester) async {
+      final changes = <bool>[];
+      await mount(tester, onClock: changes.add);
+      final clock = find.byKey(const ValueKey('floating-clock'));
+      final origin = tester.getCenter(clock);
+      final interrupted = await tester.startGesture(origin);
+      await tester.pump(const Duration(milliseconds: 600));
+      await interrupted.cancel();
+      await tester.pumpAndSettle();
+      expect(changes, isEmpty);
+      expect(tester.getCenter(clock), origin);
+
+      final drag = await tester.startGesture(origin);
+      await tester.pump(const Duration(milliseconds: 600));
+      await drag.moveBy(const Offset(70, -90));
+      await tester.pump();
+      await drag.moveTo(origin);
+      await drag.up();
+      await tester.pumpAndSettle();
+      expect(changes, isEmpty);
+      expect(clock, findsOneWidget);
+      await unmount(tester);
+    },
+  );
+
+  testWidgets(
+    'iOS 浮钟原地长按允许轻微抖动，松手直接关闭且不触发短按',
+    (tester) async {
+      final changes = <bool>[];
+      var opens = 0;
+      await mount(
+        tester,
+        locale: const Locale('en'),
+        onClock: changes.add,
+        onOpenClock: () => opens++,
+      );
+      final clock = find.byKey(const ValueKey('floating-clock'));
+      await dragClock(tester, clock, const Offset(2, 1));
+      await tester.pumpAndSettle();
+      expect(find.byType(CupertinoAlertDialog), findsNothing);
+      expect(opens, 0);
+      expect(changes, [false]);
+      await unmount(tester);
+    },
+    variant: TargetPlatformVariant.only(TargetPlatform.iOS),
+  );
+
+  testWidgets(
+    '导火索长按释放归零且不会触发短按跳转',
+    (tester) async {
+      var presses = 0;
+      await mount(
+        tester,
+        onPress: () => presses++,
+      );
+      final button = find.byKey(const ValueKey('floating-press'));
+      final gesture = await tester.startGesture(tester.getCenter(button));
+      await tester.pump(
+        const Duration(
+          milliseconds: 810,
+        ),
+      );
+      await tester.pump(
+        const Duration(
+          milliseconds: 600,
+        ),
+      );
+      final progress = tester.widget<CircularProgressIndicator>(
+        find.byType(CircularProgressIndicator),
+      );
+      expect(
+        progress.value,
+        greaterThan(0.4),
+      );
+      await gesture.up();
+      await tester.pump();
+      expect(
+        find.byType(CircularProgressIndicator),
+        findsNothing,
+      );
+      expect(presses, 0);
+      await unmount(tester);
+    },
+  );
+
+  testWidgets(
+    '旋转按钮暂停并可恢复，独占与后台停止动画',
+    (tester) async {
+      await mount(tester);
+      final spin = find.byKey(const ValueKey('floating-spin'));
+      expect(
+        find.bySemanticsLabel('暂停旋转与计时'),
+        findsOneWidget,
+      );
+      await tester.tap(spin);
+      await tester.pump();
+      expect(
+        find.bySemanticsLabel('继续旋转与计时'),
+        findsOneWidget,
+      );
+      await tester.tap(spin);
+      await tester.pump();
+      expect(
+        find.bySemanticsLabel('暂停旋转与计时'),
+        findsOneWidget,
+      );
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+      await tester.pump();
+      expect(spin, findsNothing);
+      expect(calls.last, 'shake.stop');
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      await tester.pump();
+      expect(spin, findsOneWidget);
+      await unmount(tester);
+    },
+  );
+
+  testWidgets(
+    'Bug初始隐藏，手动或摇动恢复，长按隐藏并保留拖动位置',
+    (tester) async {
+      final controller = HomeFloatingController();
+      var opened = 0;
+      await mount(
+        tester,
+        controller: controller,
+        onDebug: () => opened++,
+      );
+      final bug = find.byKey(const ValueKey('floating-debug'));
+      expect(bug, findsNothing);
+      controller.showDebugEntry();
+      await tester.pump();
+      expect(bug, findsOneWidget);
+      await tester.tap(bug);
+      expect(opened, 1);
+      await tester.drag(
+        bug,
+        const Offset(-240, -50),
+      );
+      await tester.pump();
+      final position = tester.getTopLeft(bug);
+      await hold(tester, bug);
+      expect(bug, findsNothing);
+      await TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .handlePlatformMessage(
+            'jobs_platform_lab/events',
+            const StandardMethodCodec().encodeSuccessEnvelope({
+              'topic': 'shake',
+              'data': {
+                'event': 'shake',
+              },
+            }),
+            (_) {},
+          );
+      await tester.pump();
+      expect(bug, findsOneWidget);
+      expect(
+        tester.getTopLeft(bug),
+        position,
+      );
+      await mount(
+        tester,
+        active: false,
+        controller: controller,
+      );
+      controller.showDebugEntry();
+      await tester.pump();
+      expect(bug, findsNothing);
+      await unmount(tester);
+      controller.dispose();
+    },
+  );
+
+  test(
+    '悬浮控件词库覆盖十种语言',
+    () {
+      for (final values in homeFloatingTranslations.values) {
+        expect(
+          values,
+          hasLength(10),
+        );
+        expect(
+          values.every((value) => value.trim().isNotEmpty),
+          isTrue,
+        );
+      }
+    },
+  );
 }

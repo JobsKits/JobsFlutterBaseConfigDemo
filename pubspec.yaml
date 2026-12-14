@@ -28,12 +28,18 @@ dependencies:
     path: ./JobsByPubs/JobsRustOCRByPub
   jobs_profile_interactions:
     path: ./JobsByPubs/JobsProfileInteractionsByPub
+  jobs_media_grid:
+    path: ./JobsByPubs/JobsMediaGridByPub
   jobs_advanced_list:
     path: ./JobsByPubs/JobsAdvancedListByPub
+  jobs_adaptive_ui:
+    path: ./JobsByPubs/JobsAdaptiveUIByPub
   jobs_contact_index:
     path: ./JobsByPubs/JobsContactIndexByPub
   jobs_demo_foundation:
     path: ./JobsByPubs/JobsDemoFoundationByPub
+  jobs_flutter_utils:
+    path: ./JobsByPubs/JobsFlutterUtilsByPub
   jobs_interactive_geometry:
     path: ./JobsByPubs/JobsInteractiveGeometryByPub
   jobs_refresh_load:
@@ -79,7 +85,7 @@ dependencies:
   # video_compress: any # 用于处理视频
   json_annotation: any # 用于处理json数据
   # 状态管理
-  get: any # 用于管理应用状态
+  get: ^4.7.3 # 应用容器、路由、依赖与全局设置
   provider: any # 用于管理应用状态
   flutter_riverpod: any # 用于管理应用状态
   bloc: any # 用于管理应用状态
@@ -164,14 +170,14 @@ flutter_gen:
 flutter:
   uses-material-design: true # 指示应用程序是否应该使用 Material Design 风格
   shaders:
-    - lib/demos/Demo@片段着色器实验室/assets/jobs_visual_effects.frag
+    - lib/pages/demos/Section@Flutter专属Demo/Section@交互与阅读/Demo@片段着色器实验室/assets/jobs_visual_effects.frag
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/assets-and-images/#resolution-aware
   # For details regarding adding assets from package dependencies, see
   # https://flutter.dev/assets-and-images/#from-packages
   assets:
-    - lib/demos/Demo@头像历史/history-sample.gif
-    - lib/demos/Demo@头像历史/history-sample.mp4
+    - lib/pages/demos/Section@轮播图/Demo@头像历史/history-sample.gif
+    - lib/pages/demos/Section@轮播图/Demo@头像历史/history-sample.mp4
     - assets/
     - assets/Fonts/
     - assets/HTML/
@@ -186,29 +192,18 @@ flutter:
     - assets/SVG/
     - assets/Sounds/
     - assets/Video/
-    - lib/resource/
-    - lib/demos/Demo@HTML富文本表格/assets/bonus_rich_text_data.json
-    - lib/demos/Demo@PWA离线容器/assets/micro_lab/
-    - lib/demos/Demo@图文混排与样式/assets/share_icon.png
+    - assets/Video/AppLaunchAssets/
+    - lib/pages/demos/Section@Flutter专属Demo/Section@基础与布局/Demo@HTML富文本表格/assets/bonus_rich_text_data.json
+    - lib/pages/demos/Section@微应用与容器技术学习/Demo@PWA离线容器/assets/micro_lab/index.html
+    - lib/pages/demos/Section@微应用与容器技术学习/Demo@PWA离线容器/assets/micro_lab/manifest.webmanifest
+    - lib/pages/demos/Section@微应用与容器技术学习/Demo@PWA离线容器/assets/micro_lab/sw.js
+    - lib/pages/demos/Section@Flutter专属Demo/Section@基础与布局/Demo@图文混排与样式/assets/share_icon.png
 
-# For details regarding fonts from package dependencies,
-# see https://flutter.dev/custom-fonts/#from-packages
-#
-# https://fonts.google.com/
-fonts:
-  - family: Akrobat-Bold
-    fonts:
-      - asset: assets/fonts/Akrobat-Bold.otf
-  - family: Proximanova-bold
-    fonts:
-      - asset: assets/fonts/ProximaNovaBold.otf
-  - family: Schyler
-    fonts:
-      - asset: assets/fonts/Schyler-Regular.ttf
-      - asset: assets/fonts/Schyler-Italic.ttf
-        style: italic
-  - family: Trajan Pro
-    fonts:
-      - asset: assets/fonts/TrajanPro.ttf
-      - asset: assets/fonts/TrajanPro_Bold.ttf
-        weight: 700
+  # 在 AppFonts 中按字体对象使用这些打包字体。
+  fonts:
+    - family: Akrobat-Bold
+      fonts:
+        - asset: assets/Fonts/Akrobat-Bold.otf
+    - family: Proximanova-bold
+      fonts:
+        - asset: assets/Fonts/ProximaNovaBold.otf

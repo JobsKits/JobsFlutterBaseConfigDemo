@@ -1,8 +1,9 @@
 import 'dart:math' as math;
 import 'dart:typed_data';
-
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/services.dart';
+
+// 作用：封装刷新完成时的声音和触感反馈。
 
 enum JobsRefreshFeedbackEvent { started, succeeded, failed }
 
@@ -52,7 +53,10 @@ class JobsRefreshFeedback {
       );
       if (_disposed || generation != _generation) return;
       // 当前Darwin插件不支持setSourceBytes，打包WAV走受支持的本地URL准备路径。
-      await player.play(AssetSource('refresh_${event.name}.wav'), volume: .3);
+      await player.play(
+        AssetSource('refresh_${event.name}.wav'),
+        volume: .3,
+      );
     } on Exception {
       // 静音、音频设备缺失或浏览器手势策略仍保留视觉与触觉反馈。
     }
@@ -93,26 +97,46 @@ Uint8List jobsRefreshCue(JobsRefreshFeedbackEvent event) {
   final bytes = ByteData(44 + sampleCount * 2);
   void ascii(int offset, String value) {
     for (var i = 0; i < value.length; i++) {
-      bytes.setUint8(offset + i, value.codeUnitAt(i));
+      bytes.setUint8(
+        offset + i,
+        value.codeUnitAt(i),
+      );
     }
   }
 
   ascii(0, 'RIFF');
-  bytes.setUint32(4, 36 + sampleCount * 2, Endian.little);
+  bytes.setUint32(
+    4,
+    36 + sampleCount * 2,
+    Endian.little,
+  );
   ascii(8, 'WAVEfmt ');
   bytes.setUint32(16, 16, Endian.little);
   bytes.setUint16(20, 1, Endian.little);
   bytes.setUint16(22, 1, Endian.little);
   bytes.setUint32(24, sampleRate, Endian.little);
-  bytes.setUint32(28, sampleRate * 2, Endian.little);
+  bytes.setUint32(
+    28,
+    sampleRate * 2,
+    Endian.little,
+  );
   bytes.setUint16(32, 2, Endian.little);
   bytes.setUint16(34, 16, Endian.little);
   ascii(36, 'data');
-  bytes.setUint32(40, sampleCount * 2, Endian.little);
+  bytes.setUint32(
+    40,
+    sampleCount * 2,
+    Endian.little,
+  );
   for (var i = 0; i < sampleCount; i++) {
     final note = i ~/ samplesPerNote;
     final local = (i % samplesPerNote) / samplesPerNote;
-    final envelope = math.pow(math.sin(math.pi * local), 2).toDouble();
+    final envelope = math
+        .pow(
+          math.sin(math.pi * local),
+          2,
+        )
+        .toDouble();
     final wave = math.sin(2 * math.pi * frequencies[note] * i / sampleRate);
     bytes.setInt16(
       44 + i * 2,

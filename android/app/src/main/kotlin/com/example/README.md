@@ -1,0 +1,24 @@
+# <span id="前言">Android Kotlin 示例包</span>
+
+![Jobs出品，必属精品](https://picsum.photos/1500/400)
+
+<!-- jobs-toc:start -->
+<!-- jobs-toc:source {"v":2,"token":"[toc]"} -->
+<details>
+<summary>📚 目录（点击展开 / 收起）</summary>
+
+- [一、目录内容](#contents)
+
+</details>
+<!-- jobs-toc:end -->
+
+---
+
+保存应用入口与通道相关的 [**Kotlin**](https://kotlinlang.org/) 实现。
+
+## 一、<span id="contents">目录内容</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+- [jobs_flutter_base_config_demo](./jobs_flutter_base_config_demo/README.md) · 当前应用的宿主及友盟入口
+- [jobs_flutter_base_config](./jobs_flutter_base_config/README.md) · 旧包名的宿主入口
+
+<a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

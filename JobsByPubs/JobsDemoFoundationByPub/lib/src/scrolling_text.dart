@@ -1,7 +1,9 @@
 import 'dart:math' as math;
-
 import 'package:flutter/widgets.dart';
 import 'package:flutter/scheduler.dart';
+import 'demo_scale.dart';
+
+// 作用：实现可滚动的长文本显示。
 
 /// 文字未溢出时静止；溢出时按逻辑像素／秒循环或往返，响应系统减少动态效果。
 class JobsScrollingText extends StatefulWidget {
@@ -10,13 +12,15 @@ class JobsScrollingText extends StatefulWidget {
     required this.text,
     this.style,
     this.speed = 36,
-    this.spacing = 36,
+    double? spacing,
     this.pingPong = false,
     this.paused = false,
-  });
+  }) : _spacing = spacing;
   final String text;
   final TextStyle? style;
-  final double speed, spacing;
+  final double speed;
+  final double? _spacing;
+  double get spacing => _spacing ?? 36;
   final bool pingPong, paused;
   @override
   State<JobsScrollingText> createState() => _JobsScrollingTextState();
@@ -92,7 +96,10 @@ class _JobsScrollingTextState extends State<JobsScrollingText>
       final direction = Directionality.of(context);
       final scaler = MediaQuery.textScalerOf(context);
       final painter = TextPainter(
-        text: TextSpan(text: widget.text, style: style),
+        text: TextSpan(
+          text: widget.text,
+          style: style,
+        ),
         textDirection: direction,
         maxLines: 1,
         textScaler: scaler,
@@ -102,8 +109,15 @@ class _JobsScrollingTextState extends State<JobsScrollingText>
       final available = constraints.hasBoundedWidth
           ? constraints.maxWidth
           : width;
-      extent = math.max(0, width - available);
-      period = width + widget.spacing.clamp(0, 1000);
+      final spacing =
+          (widget._spacing ?? JobsDemoScale.of(context).width(widget.spacing))
+              .clamp(0, 1000)
+              .toDouble();
+      extent = math.max(
+        0,
+        width - available,
+      );
+      period = width + spacing;
       final reduce = MediaQuery.disableAnimationsOf(context);
       final translated = extent == 0 || reduce
           ? 0.0
@@ -139,7 +153,7 @@ class _JobsScrollingTextState extends State<JobsScrollingText>
                       text(),
                       if (extent > 0 && !widget.pingPong && !reduce) ...[
                         SizedBox(
-                          width: widget.spacing.clamp(0, 1000).toDouble(),
+                          width: spacing,
                         ),
                         text(),
                       ],

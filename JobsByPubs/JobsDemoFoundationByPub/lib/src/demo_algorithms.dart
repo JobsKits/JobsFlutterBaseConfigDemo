@@ -1,5 +1,7 @@
 import 'dart:async';
 
+// 作用：提供雪花 ID、合并连续输入的防抖和限制触发频率的节流。
+
 /// 41 位毫秒时间、10 位节点、12 位序列；BigInt 在 Web 上也保留整数精度。
 class JobsSnowflake {
   JobsSnowflake({
@@ -30,7 +32,11 @@ class JobsSnowflake {
               if (deadline.elapsedMilliseconds > 100) {
                 throw StateError('Clock did not advance');
               }
-              await Future<void>.delayed(const Duration(milliseconds: 1));
+              await Future<void>.delayed(
+                const Duration(
+                  milliseconds: 1,
+                ),
+              );
               now = _clock();
               if (now < _lastMillisecond) {
                 throw StateError('Clock moved backwards');

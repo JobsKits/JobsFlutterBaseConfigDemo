@@ -1,0 +1,26 @@
+# <span id="前言">Web 安装图标</span>
+
+![Jobs出品，必属精品](https://picsum.photos/1500/400)
+
+<!-- jobs-toc:start -->
+<!-- jobs-toc:source {"v":2,"token":"[toc]"} -->
+<details>
+<summary>📚 目录（点击展开 / 收起）</summary>
+
+- [一、目录内容](#contents)
+
+</details>
+<!-- jobs-toc:end -->
+
+---
+
+保存网页应用安装使用的 192 和 512 像素图标及可遮罩版本。
+
+## 一、<span id="contents">目录内容</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+- [Icon-192.png](./Icon-192.png) · 192 像素图标
+- [Icon-512.png](./Icon-512.png) · 512 像素图标
+- [Icon-maskable-192.png](./Icon-maskable-192.png) · 可遮罩 192 像素图标
+- [Icon-maskable-512.png](./Icon-maskable-512.png) · 可遮罩 512 像素图标
+
+<a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

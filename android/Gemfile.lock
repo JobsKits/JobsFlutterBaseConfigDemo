@@ -161,7 +161,7 @@ GEM
       domain_name (~> 0.5)
     httpclient (2.11.0)
       mutex_m
-    jmespath (1.6.2)
+    jmespath (1.7.0)
     json (2.7.6)
     jwt (2.10.3)
       base64
@@ -184,7 +184,7 @@ GEM
       trailblazer-option (>= 0.1.1, < 0.2.0)
       uber (< 0.2.0)
     retriable (3.8.0)
-    rexml (3.4.4)
+    rexml (3.4.7)
     rouge (3.28.0)
     ruby2_keywords (0.0.5)
     rubyzip (2.4.1)

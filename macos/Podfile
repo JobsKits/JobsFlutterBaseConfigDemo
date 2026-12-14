@@ -1,5 +1,5 @@
 # >>> Jobs CocoaPods network >>>
-jobs_pod_scripts_dir = File.expand_path('../ScriptsByPods', __dir__)
+jobs_pod_scripts_dir = File.expand_path('../Scripts/ScriptsByPods', __dir__)
 # 同步准备当前安装进程的网络链路，让选源和后续源码下载继承同一配置。
 jobs_pod_network_dir = File.join(jobs_pod_scripts_dir, '【MacOS】🌐CocoaPods网络适配.command')
 jobs_pod_network_path = File.join(jobs_pod_network_dir, 'jobs_cocoapods_network.rb')
@@ -94,5 +94,14 @@ end
 post_install do |installer|
   installer.pods_project.targets.each do |target|
     flutter_additional_macos_build_settings(target)
+  end
+end
+
+post_integrate do |installer|
+  next if installer.update || ENV['JOBS_SKIP_AI_SKILLS'] == '1'
+
+  jobs_ai_skills = File.expand_path('../Scripts/ScriptsByAI.command/ScriptsByAI.command', __dir__)
+  unless File.executable?(jobs_ai_skills) && system(jobs_ai_skills, '--yes')
+    warn "[ScriptsByAI] 项目 Skills 同步失败。可单独运行 #{jobs_ai_skills.inspect}。"
   end
 end

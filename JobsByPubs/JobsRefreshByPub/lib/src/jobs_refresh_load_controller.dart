@@ -1,6 +1,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:jobs_demo_foundation/jobs_demo_foundation.dart';
 
+// 作用：记录刷新、加载、页码和结果状态。
+
 typedef FetchPage<T> = Future<List<T>> Function(int page, int pageSize);
 
 /// 请求成功后才提交页码；刷新、加载和完成反馈共用同一个互斥状态机。
@@ -14,7 +16,9 @@ class JobsRefreshLoadController<T> extends ChangeNotifier {
     edgeController = JobsEdgeRefreshController(
       historyKey: historyKey,
       now: now,
-      completionDuration: const Duration(milliseconds: 350),
+      completionDuration: const Duration(
+        milliseconds: 350,
+      ),
       onTrigger: (edge) =>
           edge == JobsRefreshEdge.leading ? _refresh() : _loadMore(),
     );
@@ -39,13 +43,17 @@ class JobsRefreshLoadController<T> extends ChangeNotifier {
   }
 
   Future<void> refresh({bool userInitiated = true}) async {
-    await edgeController.run(JobsRefreshEdge.leading,
-        userInitiated: userInitiated);
+    await edgeController.run(
+      JobsRefreshEdge.leading,
+      userInitiated: userInitiated,
+    );
   }
 
   Future<void> loadMore({bool userInitiated = true}) async {
-    await edgeController.run(JobsRefreshEdge.trailing,
-        userInitiated: userInitiated);
+    await edgeController.run(
+      JobsRefreshEdge.trailing,
+      userInitiated: userInitiated,
+    );
   }
 
   Future<void> _refresh() async {

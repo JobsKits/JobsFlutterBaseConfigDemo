@@ -4,6 +4,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:jobs_demo_foundation/jobs_demo_foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+// 作用：验证 Demo 导航栏的说明、主题等公共入口。
+
 void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
@@ -17,7 +19,9 @@ void main() {
           settings: settings,
           showSettings: false,
           home: Scaffold(
-            appBar: JobsDemoAppBar(title: const Text('Demo')),
+            appBar: JobsDemoAppBar(
+              title: const Text('Demo'),
+            ),
             body: Builder(
               builder: (context) => Text(Theme.of(context).brightness.name),
             ),
@@ -25,18 +29,36 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      expect(find.byTooltip('切换到黑夜'), findsOneWidget);
+      expect(
+        find.byTooltip('切换到黑夜'),
+        findsOneWidget,
+      );
       await tester.tap(find.byKey(const ValueKey('demo-theme-action')));
       await tester.pumpAndSettle();
-      expect(find.text('dark'), findsOneWidget);
-      expect(settings.themeMode, ThemeMode.dark);
-      expect(find.byTooltip('切换到白天'), findsOneWidget);
+      expect(
+        find.text('dark'),
+        findsOneWidget,
+      );
+      expect(
+        settings.themeMode,
+        ThemeMode.dark,
+      );
+      expect(
+        find.byTooltip('切换到白天'),
+        findsOneWidget,
+      );
       final restored = JobsDemoSettings();
       await restored.init();
-      expect(restored.themeMode, ThemeMode.dark);
+      expect(
+        restored.themeMode,
+        ThemeMode.dark,
+      );
       await tester.tap(find.byKey(const ValueKey('demo-theme-action')));
       await tester.pumpAndSettle();
-      expect(find.text('light'), findsOneWidget);
+      expect(
+        find.text('light'),
+        findsOneWidget,
+      );
       await tester.pumpWidget(const SizedBox());
       settings.dispose();
       restored.dispose();
@@ -73,7 +95,10 @@ void main() {
                 PopupMenuButton<int>(
                   onSelected: (number) => value += number,
                   itemBuilder: (_) => const [
-                    PopupMenuItem(value: 100, child: Text('English')),
+                    PopupMenuItem(
+                      value: 100,
+                      child: Text('English'),
+                    ),
                   ],
                 ),
               ],
@@ -82,8 +107,14 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      expect(find.byKey(const ValueKey('demo-actions-menu')), findsOneWidget);
-      expect(find.byKey(const ValueKey('demo-theme-action')), findsOneWidget);
+      expect(
+        find.byKey(const ValueKey('demo-actions-menu')),
+        findsOneWidget,
+      );
+      expect(
+        find.byKey(const ValueKey('demo-theme-action')),
+        findsOneWidget,
+      );
       Future<void> open() async {
         await tester.tap(find.byKey(const ValueKey('demo-actions-menu')));
         await tester.pumpAndSettle();
@@ -110,7 +141,10 @@ void main() {
       expect(value, 111);
       await tester.tap(find.byKey(const ValueKey('demo-theme-action')));
       await tester.pumpAndSettle();
-      expect(settings.themeMode, ThemeMode.dark);
+      expect(
+        settings.themeMode,
+        ThemeMode.dark,
+      );
       await tester.pumpWidget(const SizedBox());
       settings.dispose();
     },
@@ -148,7 +182,9 @@ void main() {
                       onPressed: () => Navigator.of(context).push(
                         MaterialPageRoute<void>(
                           builder: (_) => Scaffold(
-                            appBar: JobsDemoAppBar(title: const Text('Next')),
+                            appBar: JobsDemoAppBar(
+                              title: const Text('Next'),
+                            ),
                             body: const Text('Next page'),
                           ),
                         ),
@@ -163,8 +199,14 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      expect(find.byKey(const ValueKey('demo-actions-menu')), findsOneWidget);
-      expect(find.byKey(const ValueKey('demo-theme-action')), findsOneWidget);
+      expect(
+        find.byKey(const ValueKey('demo-actions-menu')),
+        findsOneWidget,
+      );
+      expect(
+        find.byKey(const ValueKey('demo-theme-action')),
+        findsOneWidget,
+      );
       await tester.tap(find.byKey(const ValueKey('demo-actions-menu')));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Inner action'));
@@ -172,42 +214,65 @@ void main() {
       expect(selected, isTrue);
       await tester.tap(find.text('Push'));
       await tester.pumpAndSettle();
-      expect(find.byKey(const ValueKey('demo-theme-action')), findsOneWidget);
-      expect(find.byKey(const ValueKey('demo-actions-menu')), findsNothing);
+      expect(
+        find.byKey(const ValueKey('demo-theme-action')),
+        findsOneWidget,
+      );
+      expect(
+        find.byKey(const ValueKey('demo-actions-menu')),
+        findsNothing,
+      );
       await tester.tap(find.byType(BackButton));
       await tester.pumpAndSettle();
-      expect(find.byKey(const ValueKey('demo-actions-menu')), findsOneWidget);
+      expect(
+        find.byKey(const ValueKey('demo-actions-menu')),
+        findsOneWidget,
+      );
       await tester.pumpWidget(const SizedBox());
       settings.dispose();
-      expect(tester.takeException(), isNull);
+      expect(
+        tester.takeException(),
+        isNull,
+      );
     },
   );
 
-  testWidgets('Cupertino navigation shares the same working theme entry', (
-    tester,
-  ) async {
-    final settings = JobsDemoSettings();
-    await tester.pumpWidget(
-      JobsDemoApp(
-        settings: settings,
-        showSettings: false,
-        home: const CupertinoPageScaffold(
-          navigationBar: CupertinoNavigationBar(
-            middle: Text('Demo'),
-            trailing: JobsDemoActions(),
+  testWidgets(
+    'Cupertino navigation shares the same working theme entry',
+    (
+      tester,
+    ) async {
+      final settings = JobsDemoSettings();
+      await tester.pumpWidget(
+        JobsDemoApp(
+          settings: settings,
+          showSettings: false,
+          home: const CupertinoPageScaffold(
+            navigationBar: CupertinoNavigationBar(
+              middle: Text('Demo'),
+              trailing: JobsDemoActions(),
+            ),
+            child: Center(
+              child: Text('Body'),
+            ),
           ),
-          child: Center(child: Text('Body')),
         ),
-      ),
-    );
-    await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const ValueKey('demo-theme-action')));
-    await tester.pumpAndSettle();
-    expect(settings.themeMode, ThemeMode.dark);
-    expect(tester.takeException(), isNull);
-    await tester.pumpWidget(const SizedBox());
-    settings.dispose();
-  });
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('demo-theme-action')));
+      await tester.pumpAndSettle();
+      expect(
+        settings.themeMode,
+        ThemeMode.dark,
+      );
+      expect(
+        tester.takeException(),
+        isNull,
+      );
+      await tester.pumpWidget(const SizedBox());
+      settings.dispose();
+    },
+  );
 
   testWidgets(
     'same-route inner actions remain registered while their popup overlays the page',
@@ -245,7 +310,10 @@ void main() {
       await tester.tap(find.text('Save inner'));
       await tester.pumpAndSettle();
       expect(saved, 1);
-      expect(find.byKey(const ValueKey('demo-actions-menu')), findsOneWidget);
+      expect(
+        find.byKey(const ValueKey('demo-actions-menu')),
+        findsOneWidget,
+      );
       await tester.pumpWidget(const SizedBox());
       settings.dispose();
     },
@@ -265,9 +333,12 @@ void main() {
           showSettings: false,
           home: Builder(
             builder: (context) => MediaQuery(
-              data: MediaQuery.of(
-                context,
-              ).copyWith(textScaler: const TextScaler.linear(1.8)),
+              data:
+                  MediaQuery.of(
+                    context,
+                  ).copyWith(
+                    textScaler: const TextScaler.linear(1.8),
+                  ),
               child: Scaffold(
                 appBar: JobsDemoAppBar(
                   title: const Text('Demo'),
@@ -295,9 +366,15 @@ void main() {
           );
           await tester.pumpAndSettle();
           expect(page, findsOneWidget);
-          expect(tester.takeException(), isNull);
+          expect(
+            tester.takeException(),
+            isNull,
+          );
           await tester.tap(
-            find.descendant(of: page, matching: find.byType(BackButton)),
+            find.descendant(
+              of: page,
+              matching: find.byType(BackButton),
+            ),
           );
           await tester.pumpAndSettle();
           await tester.tap(find.byKey(const ValueKey('demo-theme-action')));

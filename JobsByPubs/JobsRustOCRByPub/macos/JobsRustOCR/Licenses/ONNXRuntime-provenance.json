@@ -8,5 +8,16 @@
     "iOS arm64 static archive",
     "iOS simulator arm64/x86_64 static archive",
     "macOS arm64/x86_64 static archive"
-  ]
+  ],
+  "ios_nuget": {
+    "build_option": "--ios-only",
+    "url": "https://api.nuget.org/v3-flatcontainer/microsoft.ml.onnxruntime/1.24.2/microsoft.ml.onnxruntime.1.24.2.nupkg",
+    "sha256": "782564d3d68e87269ea1812cc94710ad06fe014faf093f01a6f89d0bd58719d3",
+    "bytes": 124756536,
+    "package": "https://www.nuget.org/packages/Microsoft.ML.OnnxRuntime/1.24.2",
+    "platforms_verified": [
+      "iOS arm64 static archive",
+      "iOS simulator arm64/x86_64 static archive"
+    ]
+  }
 }

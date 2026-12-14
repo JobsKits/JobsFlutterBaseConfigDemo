@@ -26,6 +26,7 @@ import UIKit
 
   func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
     Self.registerPlugins(in: engineBridge.pluginRegistry)
+    JobsNativeChannelBridge.register(with: engineBridge.pluginRegistry)
   }
 
   private static func registerPlugins(in registry: FlutterPluginRegistry) {

@@ -4,7 +4,7 @@
 
 ---
 
-[**Flutter**](https://flutter.dev/) 演示基础包。公共能力位于本目录，具体功能页面位于宿主 `lib/demos/` 下的 `Demo@名字/` 目录。页面可以从首页进入，也可以作为独立目标启动。
+[**Flutter**](https://flutter.dev/) 演示基础包。公共能力位于本目录，具体功能页面位于宿主 `lib/pages/demos/` 下的 `Demo@名字/` 目录。页面可以从首页进入，也可以作为独立目标启动。
 
 ## 一、组件入口 <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
 
@@ -109,5 +109,7 @@ flutter analyze --no-fatal-infos
 - `jobsIconfontSamples`、`JobsIconfontImage` 与图片缓存组件：沿用原生工程的 iconfont 字体和图标数据，资源来源说明见 `assets/fonts/README.md` 与 `assets/iconfont/README.md`。
 
 跨端平台桥接独立位于 `../JobsPlatformLabByPub`；数据与微应用运行时位于 `../JobsLabRuntimeByPub`。
+
+目录说明见 [assets/](./assets/README.md)、[lib/](./lib/README.md)、[test/](./test/README.md)。
 
 <a id="🔚" href="#前言">返回首页</a>

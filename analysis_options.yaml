@@ -19,6 +19,10 @@ analyzer:
     - linux/**
 include: package:flutter_lints/flutter.yaml
 
+formatter:
+  # 保留用尾逗号标记的多行参数排版。
+  trailing_commas: preserve
+
 linter:
   # The lint rules applied to this project can be customized in the
   # section below to disable rules from the `package:flutter_lints/flutter.yaml`

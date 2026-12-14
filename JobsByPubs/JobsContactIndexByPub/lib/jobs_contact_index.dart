@@ -1,7 +1,8 @@
 import 'dart:convert';
-
 import 'package:flutter/widgets.dart';
 import 'package:unorm_dart/unorm_dart.dart' as unorm;
+
+// 作用：整理联系人分组与字母索引，提供列表定位和显示。
 
 const _avatarPalette = [
   Color(0xFFA33549),
@@ -30,8 +31,14 @@ Color jobsContactAvatarBackground(String name) {
   return _avatarPalette[hash % _avatarPalette.length];
 }
 
-final _caseIgnorable = RegExp(r'\p{Case_Ignorable}', unicode: true);
-final _cased = RegExp(r'\p{Cased}', unicode: true);
+final _caseIgnorable = RegExp(
+  r'\p{Case_Ignorable}',
+  unicode: true,
+);
+final _cased = RegExp(
+  r'\p{Cased}',
+  unicode: true,
+);
 
 String _lowercaseName(String name) {
   // Dart VM uses simple mappings for dotted I and Greek final sigma.
@@ -52,8 +59,14 @@ String _lowercaseName(String name) {
 
   for (var index = 0; index < characters.length; index++) {
     if (characters[index] == 'Σ' &&
-        nearestIsCased(index - 1, -1) &&
-        !nearestIsCased(index + 1, 1)) {
+        nearestIsCased(
+          index - 1,
+          -1,
+        ) &&
+        !nearestIsCased(
+          index + 1,
+          1,
+        )) {
       characters[index] = 'ς';
     }
   }
@@ -195,7 +208,9 @@ class _JobsContactIndexState extends State<JobsContactIndex> {
                                 scale: widget.selected == section ? 1.15 : 1,
                                 duration: reduceMotion
                                     ? Duration.zero
-                                    : const Duration(milliseconds: 120),
+                                    : const Duration(
+                                        milliseconds: 120,
+                                      ),
                                 child: Text(
                                   section,
                                   maxLines: 1,

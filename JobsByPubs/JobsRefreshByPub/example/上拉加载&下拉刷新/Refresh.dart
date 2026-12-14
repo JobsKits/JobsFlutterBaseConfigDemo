@@ -1,10 +1,16 @@
 import 'dart:async';
-
 import 'package:jobs_demo_foundation/jobs_demo_foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
+// 作用：演示另一种刷新、加载和列表反馈用法。
+
 void main() => runApp(
-      const JobsDemoApp(title: 'hi', home: GameRecordsPage(title: 'hi')),
+      const JobsDemoApp(
+        title: 'hi',
+        home: GameRecordsPage(
+          title: 'hi',
+        ),
+      ),
     );
 
 /// =============================== 业务模型（自包含） ===============================
@@ -35,13 +41,19 @@ class BetRecord {
 class RecordQuery {
   final String? memberId;
   final String? gameCategory; // 用于 startsWith 过滤
-  const RecordQuery({this.memberId, this.gameCategory});
+  const RecordQuery({
+    this.memberId,
+    this.gameCategory,
+  });
 }
 
 /// =============================== 页面主体 ===============================
 class GameRecordsPage extends StatefulWidget {
   final String title;
-  const GameRecordsPage({super.key, required this.title});
+  const GameRecordsPage({
+    super.key,
+    required this.title,
+  });
 
   @override
   State<GameRecordsPage> createState() => _GameRecordsPageState();
@@ -60,7 +72,14 @@ class _GameRecordsPageState extends State<GameRecordsPage> {
       amount: 231200,
       memberId: '112345222',
       orderNo: '112345222443',
-      betTime: DateTime(2025, 4, 2, 16, 12, 41),
+      betTime: DateTime(
+        2025,
+        4,
+        2,
+        16,
+        12,
+        41,
+      ),
       status: BetStatus.success,
       result: GameResult.win,
     ),
@@ -69,7 +88,14 @@ class _GameRecordsPageState extends State<GameRecordsPage> {
       amount: 231200,
       memberId: '112345222',
       orderNo: '112345222444',
-      betTime: DateTime(2025, 4, 2, 16, 12, 41),
+      betTime: DateTime(
+        2025,
+        4,
+        2,
+        16,
+        12,
+        41,
+      ),
       status: BetStatus.fail,
       result: GameResult.win,
     ),
@@ -78,7 +104,14 @@ class _GameRecordsPageState extends State<GameRecordsPage> {
       amount: 231200,
       memberId: '112345222',
       orderNo: '112345222445',
-      betTime: DateTime(2025, 4, 2, 16, 12, 41),
+      betTime: DateTime(
+        2025,
+        4,
+        2,
+        16,
+        12,
+        41,
+      ),
       status: BetStatus.success,
       result: GameResult.win,
     ),
@@ -148,22 +181,29 @@ class _GameRecordsPageState extends State<GameRecordsPage> {
 
   // 模拟接口请求：基于种子数据生成分页数据
   Future<void> _fetchPage(int generation) async {
-    await Future.delayed(const Duration(milliseconds: 400)); // 模拟网络耗时
+    await Future.delayed(const Duration(
+      milliseconds: 400,
+    )); // 模拟网络耗时
     if (!mounted || generation != _requestGeneration) return;
 
     // 根据查询条件过滤“服务端数据”。真实项目你在接口里处理。
-    final allServerData = List<BetRecord>.generate(200, (i) {
-      final s = _seed[i % _seed.length];
-      return BetRecord(
-        gameName: s.gameName,
-        amount: s.amount + (i % 7) * 100, // 随机变化一点
-        memberId: s.memberId,
-        orderNo: (int.parse(s.orderNo) + i).toString(),
-        betTime: s.betTime.add(Duration(minutes: i)),
-        status: i % 5 == 0 ? BetStatus.fail : BetStatus.success,
-        result: GameResult.win,
-      );
-    }).where((e) {
+    final allServerData = List<BetRecord>.generate(
+      200,
+      (i) {
+        final s = _seed[i % _seed.length];
+        return BetRecord(
+          gameName: s.gameName,
+          amount: s.amount + (i % 7) * 100, // 随机变化一点
+          memberId: s.memberId,
+          orderNo: (int.parse(s.orderNo) + i).toString(),
+          betTime: s.betTime.add(Duration(
+            minutes: i,
+          )),
+          status: i % 5 == 0 ? BetStatus.fail : BetStatus.success,
+          result: GameResult.win,
+        );
+      },
+    ).where((e) {
       final okMember = _lastQuery?.memberId == null ||
           e.memberId.contains(_lastQuery!.memberId!);
       final okCate = _lastQuery?.gameCategory == null ||
@@ -174,7 +214,10 @@ class _GameRecordsPageState extends State<GameRecordsPage> {
     final start = (_page - 1) * _pageSize;
     final end = _page * _pageSize;
     final pageSlice = start < allServerData.length
-        ? allServerData.sublist(start, end.clamp(0, allServerData.length))
+        ? allServerData.sublist(
+            start,
+            end.clamp(0, allServerData.length),
+          )
         : <BetRecord>[];
 
     if (pageSlice.isEmpty) {
@@ -203,7 +246,9 @@ class _GameRecordsPageState extends State<GameRecordsPage> {
     final scale = JobsDemoScale.of(context);
     final colors = Theme.of(context).colorScheme;
     return Scaffold(
-      appBar: JobsDemoAppBar(title: Text(widget.title)),
+      appBar: JobsDemoAppBar(
+        title: Text(widget.title),
+      ),
       body: Container(
         padding: EdgeInsets.fromLTRB(
           scale.width(12),
@@ -214,7 +259,9 @@ class _GameRecordsPageState extends State<GameRecordsPage> {
         decoration: BoxDecoration(
           color: colors.surfaceContainer,
           borderRadius: BorderRadius.circular(scale.radius(4)),
-          border: Border.all(color: JobsDemoColors.divider(context)),
+          border: Border.all(
+            color: JobsDemoColors.divider(context),
+          ),
         ),
         margin: EdgeInsets.all(scale.width(12)),
         child: Column(
@@ -226,7 +273,9 @@ class _GameRecordsPageState extends State<GameRecordsPage> {
                 await _refresh(); // 搜索后重置分页并重新加载
               },
             ),
-            SizedBox(height: scale.height(8)),
+            SizedBox(
+              height: scale.height(8),
+            ),
             Expanded(
               child: RefreshIndicator(
                 color: colors.onPrimary,
@@ -250,11 +299,15 @@ class _GameRecordsPageState extends State<GameRecordsPage> {
       inner = ListView(
         controller: _scrollController,
         physics: const BouncingScrollPhysics(
-            parent: AlwaysScrollableScrollPhysics()),
+          parent: AlwaysScrollableScrollPhysics(),
+        ),
         children: [
           SizedBox(
             height: scale.height(280),
-            child: JobsEmptyState(title: '暂无数据', onReload: _refresh),
+            child: JobsEmptyState(
+              title: '暂无数据',
+              onReload: _refresh,
+            ),
           ),
         ],
       );
@@ -262,8 +315,11 @@ class _GameRecordsPageState extends State<GameRecordsPage> {
       inner = ListView.builder(
         controller: _scrollController,
         physics: const BouncingScrollPhysics(
-            parent: AlwaysScrollableScrollPhysics()),
-        padding: EdgeInsets.only(bottom: scale.height(12)),
+          parent: AlwaysScrollableScrollPhysics(),
+        ),
+        padding: EdgeInsets.only(
+          bottom: scale.height(12),
+        ),
         itemCount: view.length + 1,
         itemBuilder: (context, i) {
           if (i < view.length) {
@@ -316,7 +372,9 @@ class _GameRecordsPageState extends State<GameRecordsPage> {
     final colors = Theme.of(context).colorScheme;
     if (_isLoadingMore) {
       return Padding(
-        padding: EdgeInsets.symmetric(vertical: scale.height(12)),
+        padding: EdgeInsets.symmetric(
+          vertical: scale.height(12),
+        ),
         child: Center(
           child: SizedBox.square(
             dimension: scale.width(18),
@@ -336,7 +394,9 @@ class _GameRecordsPageState extends State<GameRecordsPage> {
       message = _readyToReleaseToLoad ? '释放加载更多' : '上拉加载更多';
     }
     return Padding(
-      padding: EdgeInsets.symmetric(vertical: scale.height(_hasMore ? 16 : 12)),
+      padding: EdgeInsets.symmetric(
+        vertical: scale.height(_hasMore ? 16 : 12),
+      ),
       child: Center(
         child: Text(
           message,
@@ -403,7 +463,9 @@ class _RecordSearchBarState extends State<RecordSearchBar> {
               style: fieldStyle,
               decoration: InputDecoration(
                 hintText: '会员ID（可选）',
-                hintStyle: fieldStyle.copyWith(color: colors.onSurfaceVariant),
+                hintStyle: fieldStyle.copyWith(
+                  color: colors.onSurfaceVariant,
+                ),
                 contentPadding: EdgeInsets.symmetric(
                   horizontal: scale.width(12),
                   vertical: scale.height(8),
@@ -411,13 +473,19 @@ class _RecordSearchBarState extends State<RecordSearchBar> {
                 filled: true,
                 fillColor: fieldFill,
                 enabledBorder: _border(scale, divider),
-                focusedBorder: _border(scale, colors.primary, width: 1.2),
+                focusedBorder: _border(
+                  scale,
+                  colors.primary,
+                  width: 1.2,
+                ),
                 isDense: true,
               ),
             ),
           ),
         ),
-        SizedBox(width: scale.width(8)),
+        SizedBox(
+          width: scale.width(8),
+        ),
         // 分类下拉
         SizedBox(
           width: scale.width(140),
@@ -433,7 +501,9 @@ class _RecordSearchBarState extends State<RecordSearchBar> {
               ),
             ),
             child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: scale.width(8)),
+              padding: EdgeInsets.symmetric(
+                horizontal: scale.width(8),
+              ),
               child: DropdownButton<String>(
                 value: _category,
                 isExpanded: true,
@@ -455,7 +525,9 @@ class _RecordSearchBarState extends State<RecordSearchBar> {
             ),
           ),
         ),
-        SizedBox(width: scale.width(8)),
+        SizedBox(
+          width: scale.width(8),
+        ),
         // 搜索按钮
         SizedBox(
           height: fieldHeight,
@@ -463,7 +535,9 @@ class _RecordSearchBarState extends State<RecordSearchBar> {
             style: ElevatedButton.styleFrom(
               backgroundColor: colors.primary,
               foregroundColor: colors.onPrimary,
-              padding: EdgeInsets.symmetric(horizontal: scale.width(14)),
+              padding: EdgeInsets.symmetric(
+                horizontal: scale.width(14),
+              ),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(scale.radius(6)),
               ),
@@ -528,7 +602,9 @@ class BetRecordTile extends StatelessWidget {
         "${record.betTime.hour.toString().padLeft(2, '0')}:${record.betTime.minute.toString().padLeft(2, '0')}:${record.betTime.second.toString().padLeft(2, '0')}";
 
     return Container(
-      margin: EdgeInsets.only(bottom: scale.height(8)),
+      margin: EdgeInsets.only(
+        bottom: scale.height(8),
+      ),
       padding: EdgeInsets.symmetric(
         horizontal: scale.width(12),
         vertical: scale.height(10),
@@ -536,7 +612,9 @@ class BetRecordTile extends StatelessWidget {
       decoration: BoxDecoration(
         color: colors.surfaceContainerHigh,
         borderRadius: BorderRadius.circular(scale.radius(6)),
-        border: Border.all(color: JobsDemoColors.divider(context)),
+        border: Border.all(
+          color: JobsDemoColors.divider(context),
+        ),
       ),
       child: Row(
         children: [
@@ -553,22 +631,33 @@ class BetRecordTile extends StatelessWidget {
                     fontWeight: FontWeight.w600,
                   ),
                 ),
-                SizedBox(height: scale.height(6)),
+                SizedBox(
+                  height: scale.height(6),
+                ),
                 Wrap(
                   spacing: scale.width(12),
                   runSpacing: scale.height(4),
                   children: [
-                    _kv(context, '会员', record.memberId, query: memberQuery),
+                    _kv(
+                      context,
+                      '会员',
+                      record.memberId,
+                      query: memberQuery,
+                    ),
                     _kv(context, '单号', record.orderNo),
                   ],
                 ),
-                SizedBox(height: scale.height(4)),
+                SizedBox(
+                  height: scale.height(4),
+                ),
                 _kv(context, '时间', timeStr),
               ],
             ),
           ),
           // 右：金额 + 状态
-          SizedBox(width: scale.width(8)),
+          SizedBox(
+            width: scale.width(8),
+          ),
           Column(
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
@@ -580,7 +669,9 @@ class BetRecordTile extends StatelessWidget {
                   fontWeight: FontWeight.bold,
                 ),
               ),
-              SizedBox(height: scale.height(6)),
+              SizedBox(
+                height: scale.height(6),
+              ),
               Container(
                 padding: EdgeInsets.symmetric(
                   horizontal: scale.width(8),
@@ -610,7 +701,12 @@ class BetRecordTile extends StatelessWidget {
     );
   }
 
-  Widget _kv(BuildContext context, String k, String v, {String query = ''}) {
+  Widget _kv(
+    BuildContext context,
+    String k,
+    String v, {
+    String query = '',
+  }) {
     final scale = JobsDemoScale.of(context);
     final colors = Theme.of(context).colorScheme;
     return Text.rich(
@@ -618,17 +714,23 @@ class BetRecordTile extends StatelessWidget {
         children: [
           TextSpan(
             text: '$k：',
-            style: TextStyle(color: colors.onSurfaceVariant),
+            style: TextStyle(
+              color: colors.onSurfaceVariant,
+            ),
           ),
           jobsSearchHighlight(
             context,
             v,
             query,
-            style: TextStyle(color: colors.onSurface),
+            style: TextStyle(
+              color: colors.onSurface,
+            ),
           ),
         ],
       ),
-      style: TextStyle(fontSize: scale.font(12)),
+      style: TextStyle(
+        fontSize: scale.font(12),
+      ),
     );
   }
 }

@@ -1,0 +1,12 @@
+name: jobs_flutter_utils
+description: Reusable Flutter helpers for layout, widgets, and basic values.
+version: 1.0.0
+publish_to: none
+environment:
+  sdk: '>=3.14.0 <4.0.0'
+  flutter: '>=3.50.0'
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.11.1
+  transparent_image: ^2.0.1

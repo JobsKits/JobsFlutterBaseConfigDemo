@@ -97,4 +97,6 @@ class _DemoPageState extends State<DemoPage> {
    dart pub publish --dry-run
    ```
 
+目录说明见 [example/](./example/README.md)、[lib/](./lib/README.md)。
+
 <a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

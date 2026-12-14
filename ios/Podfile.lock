@@ -56,7 +56,7 @@ DEPENDENCIES:
   - umeng_common_sdk (from `.symlinks/plugins/umeng_common_sdk/ios`)
 
 SPEC REPOS:
-  trunk:
+  https://github.com/CocoaPods/Specs.git:
     - HaishinKit
     - Logboard
     - MTPush
@@ -106,6 +106,6 @@ SPEC CHECKSUMS:
   umeng_apm_sdk: 62096406fedba420191f284da145e63d64a3ffcb
   umeng_common_sdk: 095b63e6f83b71548725a7c03a6c17b23be6674b
 
-PODFILE CHECKSUM: d5335126b26208eab02ca9da7dd7d8b7f295804f
+PODFILE CHECKSUM: ccfc777b5cabbc6aaaab3abd1239cb33ad66a826
 
 COCOAPODS: 1.17.0

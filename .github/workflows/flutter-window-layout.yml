@@ -36,10 +36,10 @@ jobs:
           persist-credentials: false
 
       - name: Prepare the repository Flutter SDK with validated network routes
-        run: /bin/zsh .github/ci/【MacOS】PrepareFlutterSdk.zsh/【MacOS】PrepareFlutterSdk.zsh --install "$(jq -er '.flutter' .fvmrc)" arm64
+        run: /bin/zsh Scripts/CI/【MacOS】PrepareFlutterSdk.zsh/【MacOS】PrepareFlutterSdk.zsh --install "$(jq -er '.flutter' .fvmrc)" arm64
 
       - name: Verify Flutter, Xcode and Simulator SDK
-        run: /bin/zsh .github/ci/verify.zsh toolchain
+        run: /bin/zsh Scripts/CI/verify.zsh toolchain
 
       - name: Resolve the committed Dart dependency lock
         timeout-minutes: 10
@@ -49,11 +49,11 @@ jobs:
 
       - name: Analyze the demo, public package and compatibility scope
         timeout-minutes: 10
-        run: /bin/zsh .github/ci/verify.zsh analyze
+        run: /bin/zsh Scripts/CI/verify.zsh analyze
 
       - name: Run every registered regression suite
         timeout-minutes: 10
-        run: /bin/zsh .github/ci/verify.zsh test
+        run: /bin/zsh Scripts/CI/verify.zsh test
 
       - name: Build the complete Web app
         timeout-minutes: 15
@@ -66,11 +66,13 @@ jobs:
         timeout-minutes: 20
         env:
           RUSTUP_TOOLCHAIN: '1.95.0'
-        run: /bin/zsh 'JobsByPubs/JobsRustOCRByPub/ios/JobsRustOCR/Scripts/BuildRustOCR.command' --non-interactive
+        run: |
+          /bin/zsh 'JobsByPubs/JobsRustOCRByPub/ios/JobsRustOCR/Scripts/BuildRustOCR.command' \
+            --non-interactive --ios-only 2>&1 | tee "$JOBS_CI_LOG_DIR/rust-ocr.log"
 
       - name: Build the complete default iOS Simulator app
         timeout-minutes: 35
-        run: /bin/zsh .github/ci/verify.zsh ios
+        run: /bin/zsh Scripts/CI/verify.zsh ios
 
       - name: Upload verified Simulator application
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4

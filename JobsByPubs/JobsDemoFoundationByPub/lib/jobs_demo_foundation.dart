@@ -26,3 +26,5 @@ export 'src/notification_queue.dart';
 export 'src/animated_number.dart';
 
 export 'src/marquee_view.dart';
+
+// 作用：导出独立 Demo 共用的应用壳、页面工具和基础组件。

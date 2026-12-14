@@ -1,4 +1,6 @@
-import 'package:jobs_flutter_base_config/demos/Demo@调试输出与工具函数/JobsCommonUtil.dart';
+import 'package:jobs_flutter_base_config/pages/demos/Section@Flutter专属Demo/Section@数据与状态/Demo@调试输出与工具函数/JobsCommonUtil.dart';
+
+// 作用：为 Dart 对象提供便于调试的日志输出扩展。
 
 extension AnyLogGetter<T> on T {
   /// 使用点语法 `.log;` 打印对象
@@ -20,7 +22,9 @@ extension JobsPrintExt<T> on T {
   }
 
   T l(String tag) {
-    JobsPrint({tag: this});
+    JobsPrint({
+      tag: this,
+    });
     return this;
   }
 }

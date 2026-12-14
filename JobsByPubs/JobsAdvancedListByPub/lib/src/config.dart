@@ -1,8 +1,8 @@
 import 'dart:async';
-
 import 'package:material_ui/material_ui.dart';
-
 import 'model.dart';
+
+// 作用：定义列表的选择、长按、滑动操作和网格布局配置。
 
 typedef JobsListCellBuilder<T> = Widget Function(
   BuildContext context,

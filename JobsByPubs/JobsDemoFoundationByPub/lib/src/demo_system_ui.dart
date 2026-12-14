@@ -1,5 +1,7 @@
 import 'package:flutter/services.dart';
 
+// 作用：按亮暗主题设置状态栏及导航系统栏的样式。
+
 /// 生成与当前主题配对的系统栏样式，Demo 可以调整 Android 的对比度保护。
 SystemUiOverlayStyle jobsDemoSystemOverlayStyle(
   Brightness brightness, {

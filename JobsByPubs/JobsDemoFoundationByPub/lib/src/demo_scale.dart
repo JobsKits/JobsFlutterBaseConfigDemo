@@ -1,6 +1,7 @@
 import 'dart:ui' show FlutterView, PlatformDispatcher;
-
 import 'package:flutter/widgets.dart';
+
+// 作用：按 Flutter 视图尺寸换算 Demo 使用的布局和文字比例。
 
 /// The demos use a 393-logical-pixel portrait baseline. A single factor keeps
 /// shapes proportional in landscape and limits growth in desktop windows.
@@ -16,6 +17,8 @@ class JobsDemoScale {
   }
 
   static JobsDemoScale of(BuildContext context) {
+    // MediaQuery.maybeSizeOf 从当前组件上方读取逻辑尺寸。窗口尺寸变化时，
+    // 依赖这个值的界面会重建。还没提供 MediaQuery 时，从 View 读取尺寸。
     final size = MediaQuery.maybeSizeOf(context);
     if (size != null) return JobsDemoScale.fromSize(size);
     return _fromView(View.maybeOf(context));
@@ -27,6 +30,8 @@ class JobsDemoScale {
 
   static JobsDemoScale _fromView(FlutterView? view) {
     if (view == null) return const JobsDemoScale._(1);
+    // physicalSize 使用屏幕物理像素。除以设备像素比例可得到 Flutter
+    // 布局使用的逻辑像素，高分辨率屏幕也能沿用同一比例尺。
     return JobsDemoScale.fromSize(view.physicalSize / view.devicePixelRatio);
   }
 

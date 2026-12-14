@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
-
 import 'feedback.dart';
+
+// 作用：提供登录、注册与找回密码表单，并把输入交给调用方验证。
 
 enum JobsAuthMode { login, register, recovery }
 
@@ -13,8 +14,14 @@ typedef JobsAuthRequest = ({
   bool remember,
 });
 
-typedef JobsAuthError = ({JobsAuthField field, String message});
-typedef JobsAuthSuggestion = ({String name, String? password});
+typedef JobsAuthError = ({
+  JobsAuthField field,
+  String message,
+});
+typedef JobsAuthSuggestion = ({
+  String name,
+  String? password,
+});
 
 class JobsAuthDoor extends StatefulWidget {
   const JobsAuthDoor({
@@ -106,7 +113,10 @@ class _JobsAuthDoorState extends State<JobsAuthDoor> {
     } catch (_) {
       if (mounted) {
         setState(
-          () => _error = (field: JobsAuthField.password, message: t('操作未完成')),
+          () => _error = (
+            field: JobsAuthField.password,
+            message: t('操作未完成'),
+          ),
         );
       }
     } finally {
@@ -148,15 +158,28 @@ class _JobsAuthDoorState extends State<JobsAuthDoor> {
         : JobsAuthMode.login;
     final duration = MediaQuery.disableAnimationsOf(context)
         ? Duration.zero
-        : const Duration(milliseconds: 230);
+        : const Duration(
+            milliseconds: 230,
+          );
     final rail = TextButton(
       onPressed: _busy ? null : () => _switchMode(nextMode),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          CircleAvatar(radius: 17, child: Icon(railIcon, size: 18)),
-          const SizedBox(height: 8),
-          Text(t(railTitle), textAlign: TextAlign.center),
+          CircleAvatar(
+            radius: 17,
+            child: Icon(
+              railIcon,
+              size: 18,
+            ),
+          ),
+          const SizedBox(
+            height: 8,
+          ),
+          Text(
+            t(railTitle),
+            textAlign: TextAlign.center,
+          ),
         ],
       ),
     );
@@ -168,7 +191,10 @@ class _JobsAuthDoorState extends State<JobsAuthDoor> {
         child: Row(
           children: [
             if (!widget.sliding && _mode != JobsAuthMode.login)
-              SizedBox(width: 64, child: rail),
+              SizedBox(
+                width: 64,
+                child: rail,
+              ),
             Expanded(
               child: Padding(
                 padding: const EdgeInsets.all(14),
@@ -284,26 +310,40 @@ class _JobsAuthDoorState extends State<JobsAuthDoor> {
               ),
             ),
             if (!widget.sliding && _mode == JobsAuthMode.login)
-              SizedBox(width: 64, child: rail),
+              SizedBox(
+                width: 64,
+                child: rail,
+              ),
           ],
         ),
       ),
     );
   }
 
-  Widget _highlight(String name, String query, Color accent) {
+  Widget _highlight(
+    String name,
+    String query,
+    Color accent,
+  ) {
     final start = name.toLowerCase().indexOf(query);
     final end = start + query.length;
     if (start < 0 || end > name.length) return Text(name);
     return Text.rich(
       TextSpan(
         children: [
-          TextSpan(text: name.substring(0, start)),
+          TextSpan(
+            text: name.substring(0, start),
+          ),
           TextSpan(
             text: name.substring(start, end),
-            style: TextStyle(color: accent, fontWeight: FontWeight.bold),
+            style: TextStyle(
+              color: accent,
+              fontWeight: FontWeight.bold,
+            ),
           ),
-          TextSpan(text: name.substring(end)),
+          TextSpan(
+            text: name.substring(end),
+          ),
         ],
       ),
     );
@@ -337,7 +377,9 @@ class _DoorFieldState extends State<_DoorField>
   final _ownedFocus = FocusNode();
   late final _shake = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 270),
+    duration: const Duration(
+      milliseconds: 270,
+    ),
   );
   final _offset = TweenSequence<double>([
     for (final (from, to) in [
@@ -347,7 +389,10 @@ class _DoorFieldState extends State<_DoorField>
       (-3.0, 0.0),
     ])
       TweenSequenceItem(
-        tween: Tween(begin: from, end: to),
+        tween: Tween(
+          begin: from,
+          end: to,
+        ),
         weight: 1,
       ),
   ]);
@@ -359,7 +404,9 @@ class _DoorFieldState extends State<_DoorField>
     if (widget.error != null &&
         widget.error != oldWidget.error &&
         !MediaQuery.disableAnimationsOf(context)) {
-      _shake.forward(from: 0);
+      _shake.forward(
+        from: 0,
+      );
     }
   }
 
@@ -375,14 +422,21 @@ class _DoorFieldState extends State<_DoorField>
     final focus = widget.focus ?? _ownedFocus;
     final colors = Theme.of(context).colorScheme;
     return Padding(
-      padding: const EdgeInsets.only(top: 10),
+      padding: const EdgeInsets.only(
+        top: 10,
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           if (widget.error case final message?)
             Semantics(
               liveRegion: true,
-              child: Text(message, style: TextStyle(color: colors.error)),
+              child: Text(
+                message,
+                style: TextStyle(
+                  color: colors.error,
+                ),
+              ),
             ),
           ListenableBuilder(
             listenable: Listenable.merge([focus, widget.controller, _shake]),
@@ -394,7 +448,10 @@ class _DoorFieldState extends State<_DoorField>
                 ),
               );
               return Transform.translate(
-                offset: Offset(_offset.evaluate(_shake), 0),
+                offset: Offset(
+                  _offset.evaluate(_shake),
+                  0,
+                ),
                 child: TextField(
                   controller: widget.controller,
                   focusNode: focus,
@@ -410,7 +467,10 @@ class _DoorFieldState extends State<_DoorField>
                       children: [
                         if (focus.hasFocus && widget.controller.text.isNotEmpty)
                           IconButton(
-                            icon: const Icon(Icons.cancel_outlined, size: 17),
+                            icon: const Icon(
+                              Icons.cancel_outlined,
+                              size: 17,
+                            ),
                             onPressed: () {
                               widget.controller.clear();
                               widget.onChanged();

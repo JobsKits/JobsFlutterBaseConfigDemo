@@ -6,4 +6,6 @@
 
 `jobsContactAvatarBackground(name)` 将规范化后的姓名按 UTF-8 计算 FNV-1a，匹配原生工程同一套 10 色盘。空姓名使用最后一色，字形使用白色。
 
-基础工程的「原生能力对齐 → 联系人字母索引」展示列表与索引双向定位，以及圆形头像。点按头像和整行均显示联系人名称，并可通过 `ContactIndexDemo.onContactTap` 接入后续操作。[Demo](../../lib/demos/Demo@联系人字母索引/联系人字母索引.dart)
+基础工程的「原生能力对齐 → 联系人字母索引」展示列表与索引双向定位，以及圆形头像。点按头像和整行均显示联系人名称，并可通过 `ContactIndexDemo.onContactTap` 接入后续操作。[Demo](../../lib/pages/demos/Section@实用UI@Sys/Demo@联系人字母索引/联系人字母索引.dart)
+
+目录说明见 [lib/](./lib/README.md)。

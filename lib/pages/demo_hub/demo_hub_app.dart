@@ -150,16 +150,16 @@ class _DemoHubAppState extends State<DemoHubApp> {
   final routeObserver = GlobalRouteObserver();
   late final getObserver = GetObserver(null, Get.routing);
   late final AppLifecycleListener _lifecycle;
-  late final AppSettingsController _settings;
+  final _settingsOwner = Object();
   bool _wasInBackground = false;
 
   @override
   void initState() {
     super.initState();
     registerDemoHubTranslations();
-    _settings = Get.put(
-      AppSettingsController(widget.settings),
-      permanent: true,
+    AppBindings.bindSettings(
+      widget.settings,
+      owner: _settingsOwner,
     );
     // AppLifecycleListener 监听引擎交给 Flutter 的前后台状态。
     // State 销毁时需要 dispose，避免旧宿主继续接收通知。
@@ -171,7 +171,9 @@ class _DemoHubAppState extends State<DemoHubApp> {
   @override
   void didUpdateWidget(covariant DemoHubApp oldWidget) {
     super.didUpdateWidget(oldWidget);
-    _settings.attach(widget.settings);
+    if (!identical(oldWidget.settings, widget.settings)) {
+      Get.find<AppSettingsController>().attach(widget.settings);
+    }
   }
 
   void _handleLifecycle(AppLifecycleState state) {
@@ -188,9 +190,7 @@ class _DemoHubAppState extends State<DemoHubApp> {
   @override
   void dispose() {
     _lifecycle.dispose();
-    Get.delete<AppSettingsController>(
-      force: true,
-    );
+    AppBindings.unbindSettings(_settingsOwner);
     if (widget.repository == null) repository.close();
     super.dispose();
   }

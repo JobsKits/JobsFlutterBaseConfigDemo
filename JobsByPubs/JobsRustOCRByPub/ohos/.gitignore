@@ -1,0 +1,10 @@
+/.hvigor/
+/.idea/
+/.preview/
+/.cxx/
+/build/
+/node_modules/
+/oh_modules/
+/BuildProfile.ets
+/local.properties
+/oh-package-lock.json5

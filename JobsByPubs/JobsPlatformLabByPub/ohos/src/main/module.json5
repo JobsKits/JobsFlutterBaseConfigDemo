@@ -1,0 +1,7 @@
+{
+  "module": {
+    "name": "jobs_platform_lab",
+    "type": "har",
+    "deviceTypes": ["phone", "tablet"]
+  }
+}

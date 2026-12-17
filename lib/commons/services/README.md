@@ -21,7 +21,7 @@
 
 ## 一、<span id="contents">文件与目录</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
-- `storage_service.dart` 提供 GetX 注册的 SharedPreferences 实例。
+- `storage_service.dart` 提供本地偏好实例。注册统一由 [AppBindings](../bindings/app_bindings.dart) 负责，启动就绪后可用 `Get.find<StorageService>()` 取用。
 - `app_initializer.dart` 读取上次保存的主题和语言。
 - `app_settings_controller.dart` 向 GetX 页面提供变更通知和设置方法。
 - `index.dart` 是调用入口。[legacy](./legacy/README.md) 留存旧接口。

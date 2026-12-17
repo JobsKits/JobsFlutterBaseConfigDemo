@@ -393,6 +393,18 @@ const ocrTranslations = <String, List<String>>{
     'Уверенность',
     '신뢰도',
   ],
+  '识别引擎': [
+    '识别引擎',
+    '辨識引擎',
+    'ངོས་འཛིན་སྒུལ་འཕྲུལ།',
+    'OCR engine',
+    '認識エンジン',
+    'Moteur de reconnaissance',
+    'Motor de reconocimiento',
+    'Erkennungsmodul',
+    'Модуль распознавания',
+    '인식 엔진',
+  ],
   '核心版本': [
     '核心版本',
     '核心版本',

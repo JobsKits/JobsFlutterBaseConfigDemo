@@ -21,7 +21,7 @@
 
 ## 一、<span id="contents">文件与目录</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
-- `demo_hub_app.dart` 装配 GetX 宿主、路由和生命周期。首页、菜单、设置、布局首选项及世界时钟由同目录文件提供。
+- `demo_hub_app.dart` 装配 GetX 宿主、路由和生命周期。挂载、更新与退出时由 [AppBindings](../../commons/bindings/app_bindings.dart) 绑定或释放全局设置。首页、菜单、设置、布局首选项及世界时钟由同目录文件提供。
 - [首页](./home_page.dart) 的所有分组共用一套行尾操作。轻点正文或箭头进入 Demo，长按正文打开操作菜单，长按箭头可在组内排序。最近使用按打开时间排列。
 - [首页浮钟](./home_floating_controls.dart) 短按打开[世界时钟](./world_clock_page.dart)，页面标题居中。原地长按松手直接关闭，长按拖动后吸边。首页设置中的「悬浮时间按钮」可恢复显示。
 - `catalog_repository.dart`、`demo_collections.dart` 和各 `*_catalog.dart` 登记示例入口、分组与搜索数据。目录自己的翻译放在 `*_strings.dart`。

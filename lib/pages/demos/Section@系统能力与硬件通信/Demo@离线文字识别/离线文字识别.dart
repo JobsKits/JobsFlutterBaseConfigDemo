@@ -1,17 +1,21 @@
 // ignore_for_file: deprecated_member_use
 
 import 'dart:async';
+import 'dart:math' as math;
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:jobs_demo_foundation/jobs_demo_foundation.dart';
 import 'package:jobs_rust_ocr/jobs_rust_ocr.dart';
+
 import '识别文案.dart';
+
 import 'package:jobs_flutter_base_config/commons/style/app_text_styles.dart';
 
 // 作用：选择内置图片、相册照片或拍照，在设备上离线识别文字。可取消、重试或复制结果。
 // 独立运行：flutter run -t "lib/pages/demos/Section@系统能力与硬件通信/Demo@离线文字识别/离线文字识别.dart"
-// 使用本工程的 JobsByPubs 原生插件与随包 Rust 模型。
+// 原生插件在鸿蒙调用 Core Vision Kit，在其它已接入平台使用随包 Rust 模型。
 
 void main() {
   registerOCRTranslations();
@@ -242,6 +246,10 @@ class _RustOCRDemoState extends State<RustOCRDemo> {
   Widget build(BuildContext context) {
     final demoScale = JobsDemoScale.of(context);
     final result = _result;
+    // Core Vision Kit 只返回引擎名，不把它重复标成版本号。
+    final engine =
+        result?.engine ??
+        (_version == JobsOCRResult.harmonyEngine ? _version : '');
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
     final inputStyle = OutlinedButton.styleFrom(
@@ -268,7 +276,10 @@ class _RustOCRDemoState extends State<RustOCRDemo> {
       ),
       body: SingleChildScrollView(
         key: const ValueKey('rust-ocr-page'),
-        padding: EdgeInsets.all(demoScale.radius(16)),
+        padding: EdgeInsets.symmetric(
+          horizontal: math.max(16.0, demoScale.width(16)),
+          vertical: demoScale.height(16),
+        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -478,6 +489,12 @@ class _RustOCRDemoState extends State<RustOCRDemo> {
                 ),
               ),
             ],
+            if (engine.isNotEmpty) ...[
+              SizedBox(
+                height: demoScale.height(8),
+              ),
+              Text('${ocrTr(context, '识别引擎')} $engine'),
+            ],
             if (result != null) ...[
               SizedBox(
                 height: demoScale.height(8),
@@ -529,10 +546,12 @@ class _RustOCRDemoState extends State<RustOCRDemo> {
                     ListTile(
                       contentPadding: EdgeInsets.zero,
                       title: SelectableText(line.text),
-                      subtitle: Text(
-                        '${ocrTr(context, '置信度')} '
-                        '${(line.confidence * 100).toStringAsFixed(1)}%',
-                      ),
+                      subtitle: line.hasConfidence
+                          ? Text(
+                              '${ocrTr(context, '置信度')} '
+                              '${(line.confidence * 100).toStringAsFixed(1)}%',
+                            )
+                          : null,
                     ),
                 ],
               ),
@@ -545,7 +564,7 @@ class _RustOCRDemoState extends State<RustOCRDemo> {
                   onReload: _image == null ? _loadSample : _recognize,
                 ),
               ),
-            if (_version.isNotEmpty) ...[
+            if (_version.isNotEmpty && _version != engine) ...[
               Divider(
                 height: demoScale.height(28),
               ),

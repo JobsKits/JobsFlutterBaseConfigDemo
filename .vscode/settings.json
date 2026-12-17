@@ -16,7 +16,7 @@
   // 所有 Markdown 文件默认预览
   "workbench.editorAssociations": {
         "*.md": "vscode.markdown.preview.editor"
-  }
+  },
 
   // 保存与恢复
   // 保存时运行当前文件类型已配置的格式化器。

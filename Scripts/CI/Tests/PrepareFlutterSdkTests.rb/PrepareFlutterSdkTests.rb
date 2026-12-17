@@ -292,6 +292,10 @@ class PrepareFlutterSdkTests < Minitest::Test
           *) shift ;;
         esac
       done
+      if [[ "$url" == https://www.cloudflare.com/cdn-cgi/trace ]]; then
+        print -r -- "loc=${FIXTURE_LOCATION:-XX}"
+        exit 0
+      fi
       print -r -- "$range|$resume|$url" >> "$FIXTURE_ROOT/curl.calls"
       if [[ "$url" == *releases_macos.json* ]]; then /bin/cp "$FIXTURE_ROOT/releases.json" "$output"; exit 0; fi
       if [[ "$url" == *storage/v1/* ]]; then /bin/cp "$FIXTURE_ROOT/metadata.json" "$output"; exit 0; fi
@@ -313,6 +317,7 @@ class PrepareFlutterSdkTests < Minitest::Test
     # Empty explicit proxy keeps the fake curl fixture independent of macOS system proxy settings.
     network = CLEAR.to_h { |key| [key, nil] }
     network['HTTPS_PROXY'] = ''
+    network['JOBS_DOWNLOAD_REGION'] = nil
     network.merge('HOME'=>@tmp,'TMPDIR'=>@tmp+'/','RUNNER_TEMP'=>@runner,'GITHUB_ACTIONS'=>'true','GITHUB_PATH'=>File.join(@tmp,'github-path'),'GITHUB_ENV'=>File.join(@tmp,'github-env'),'JOBS_CI_LOG_DIR'=>@log,'JOBS_FLUTTER_ROUTE_CURL'=>@curl,'FIXTURE_ROOT'=>@tmp).merge(extra)
   end
   def run_code(body,extra={})
@@ -346,6 +351,9 @@ class PrepareFlutterSdkTests < Minitest::Test
     out,err,status=install('FIXTURE_DOWNLOAD_FAIL'=>'1');assert status.success?,err+out
     assert_equal '2',File.read(File.join(@tmp,'download.count')).strip
     assert File.readlines(File.join(@tmp,'curl.calls')).any?{|l|l.start_with?('0|1|')},'same SHA partial was not resumed'
+    calls = File.read(File.join(@tmp, 'curl.calls'))
+    refute_includes calls, '.cn/'
+    assert_includes calls, 'https://storage-download.googleapis.com/'
     sdk=File.read(File.join(@tmp,'github-path')).strip.sub(%r{/bin$},'')
     assert sdk.start_with?(File.realpath(@runner)+'/jobs-flutter-sdk/3.47.7-'+@arch+'-'+@sha)
     assert File.executable?(File.join(sdk,'bin/flutter'));assert File.executable?(File.join(sdk,'bin/cache/dart-sdk/bin/dart'))

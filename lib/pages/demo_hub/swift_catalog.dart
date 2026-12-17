@@ -43,6 +43,10 @@ const swiftDemoGroups = <String, List<SwiftDemoRoute>>{
   ],
   '数据库': [
     (
+      swiftID: 'JobsMobileDBDemoVC',
+      flutterID: 'jobs-mobile-db',
+    ),
+    (
       swiftID: 'JobsCoreDataDemoVC',
       flutterID: 'platform-core-data',
     ),

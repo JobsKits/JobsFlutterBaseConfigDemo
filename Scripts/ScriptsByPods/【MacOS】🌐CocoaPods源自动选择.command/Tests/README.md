@@ -14,7 +14,7 @@
 
 ---
 
-验证规格源选择脚本的主要分支。
+验证规格源选择和 iOS 的 HTTP/2 错误回退。用替身响应检查同一 URL 的重试、条件请求头、重定向目标、超时和私有源边界。
 
 ## 一、<span id="contents">目录内容</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 

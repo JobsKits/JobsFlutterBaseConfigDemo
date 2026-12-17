@@ -14,11 +14,11 @@
 
 ---
 
-提供Flutter 到 iOS 和 Android 原生功能的插件的 Dart 入口。可供其他工程导入的公开接口放在本层。
+提供 [**Flutter**](https://flutter.dev/) 调用 iOS、Android 与鸿蒙原生功能的 Dart 入口。可供其他工程导入的公开接口放在本层。
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">一、目录内容 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-- [`src/`](./src/README.md) · 维护Flutter 到 iOS 和 Android 原生功能的插件的内部实现。需要公开使用的能力由上一层的包入口统一导出
-- [`jobs_platform_lab.dart`](./jobs_platform_lab.dart) · 封装 Flutter 与系统原生功能的调用和事件订阅
+- [`src/`](./src/README.md) · 维护跨平台的蓝牙协议工具，由包入口统一导出
+- [`jobs_platform_lab.dart`](./jobs_platform_lab.dart) · 封装调用和事件订阅。`hasNativeBridge` 判断通道可用平台，`hasNativePlayerView` 单独判断播放器视图。详见[鸿蒙能力清单](../README.md#ohos)
 
 <a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

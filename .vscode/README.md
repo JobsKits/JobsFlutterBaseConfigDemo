@@ -12,9 +12,15 @@
 
 - [launch.json](./launch.json) · 运行主应用、独立 Demo 与专用调试目标
 - [settings.json](./settings.json) · 工作区设置及 Flutter SDK 定位
-- [tasks.json](./tasks.json) · 编辑器任务
+- [tasks.json](./tasks.json) · 查询双 SDK、校验官方 stable、按设备运行或指定鸿蒙运行
 - [extensions.json](./extensions.json) · 扩展推荐
 - [icon.png](./icon.png) · 工程图标素材
+
+## 二、<span id="flutter-sdk">选择运行平台</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+[**VS Code**](https://code.visualstudio.com/) 的三个调试配置启动前调用[项目选版入口](../Scripts/Tools/flutter.rb/README.md)检查官方 stable。调试器与分析器使用 `.fvm/flutter_sdk`。运行任务需要终端能找到 [**Ruby**](https://www.ruby-lang.org/) 和 [**FVM**](https://fvm.app/)。
+
+在「运行任务」选择「Flutter · 查询双 SDK 版本」查看当前发布。选择「Flutter · 按设备运行主工程」并输入完整设备 ID，命中 `hdc list targets` 时走鸿蒙。也可直接选择「Flutter · 鸿蒙运行主工程」。这两个任务在终端中运行，保留编辑器的官方 SDK。版本不兼容时见[主工程与验收宿主的区别](../README.md#flutter-sdk-routing)。
 
 **终端配色保护：** 独立运行时，在支持完整保存与恢复配色的交互终端中临时使用黑底白字及统一强调色；正常结束、失败或可捕获中断后恢复进入前的配色，不修改终端全局偏好或 Shell 启动配置。不支持完整保护、无交互终端、`NO_COLOR`、既有纯文本模式和 Sourcetree 场景不切换配色，并沿用纯文本输出约定。强制终止（如 `kill -9`）无法由脚本自身保证恢复，请使用运行时显示的独立恢复入口。
 

@@ -55,9 +55,11 @@
         "jobs_contact_index",
         "jobs_demo_foundation",
         "jobs_flutter_utils",
+        "jobs_getx",
         "jobs_interactive_geometry",
         "jobs_lab_runtime",
         "jobs_media_grid",
+        "jobs_mobile_db",
         "jobs_platform_lab",
         "jobs_profile_interactions",
         "jobs_refresh_load",
@@ -908,6 +910,14 @@
       ]
     },
     {
+      "name": "jobs_getx",
+      "version": "0.1.0",
+      "dependencies": [
+        "flutter",
+        "get"
+      ]
+    },
+    {
       "name": "jobs_flutter_utils",
       "version": "1.0.0",
       "dependencies": [
@@ -984,6 +994,16 @@
       "version": "0.1.0",
       "dependencies": [
         "flutter"
+      ]
+    },
+    {
+      "name": "jobs_mobile_db",
+      "version": "0.1.0-dev",
+      "dependencies": [
+        "ffi",
+        "flutter",
+        "path_provider",
+        "web"
       ]
     },
     {
@@ -2333,6 +2353,11 @@
       ]
     },
     {
+      "name": "ffi",
+      "version": "2.2.0",
+      "dependencies": []
+    },
+    {
       "name": "sky_engine",
       "version": "0.0.0",
       "dependencies": []
@@ -2428,11 +2453,6 @@
         "source_span",
         "string_scanner"
       ]
-    },
-    {
-      "name": "ffi",
-      "version": "2.2.0",
-      "dependencies": []
     },
     {
       "name": "qr",

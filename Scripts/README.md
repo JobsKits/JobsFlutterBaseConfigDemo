@@ -19,10 +19,11 @@
 
 在工程根目录运行 `./Scripts/ScriptsByAI.command/ScriptsByAI.command`，安装或更新本工程的 [Agent Skills](./ScriptsByAI.command/README.md)。
 
-iOS 和 macOS 的 [CocoaPods](https://cocoapods.org/) 各自在 `pod install` 的 `post_integrate` 阶段非交互调用同一脚本。单次安装可用 `JOBS_SKIP_AI_SKILLS=1 pod install` 跳过 Skills 同步。同步失败时显示告警，CocoaPods 继续收尾。
+iOS 和 macOS 的 [CocoaPods](https://cocoapods.org/) 各自在常规 `pod install` 的 `post_integrate` 阶段非交互调用同一脚本。单次安装可用 `JOBS_SKIP_AI_SKILLS=1 pod install` 跳过 Skills 同步。[iOS 的 Xcode 基础安装](../ios/Scripts/ScriptsByPods/README.md)与 `pod update` 同样跳过。同步失败时显示告警，CocoaPods 继续收尾。
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">二、开发与验证工具</span><!-- jobs-toc:heading-end -->
 
+- [Flutter 双 SDK 选版](./Tools/flutter.rb/README.md) · 按设备或构建目标核验官方与鸿蒙各自的最新稳定版
 - [CocoaPods 源选择](<./ScriptsByPods/【MacOS】🌐CocoaPods源自动选择.command/README.md>) · 选择公共 Specs 源
 - [CocoaPods 网络适配](<./ScriptsByPods/【MacOS】🌐CocoaPods网络适配.command/README.md>) · 配置当前安装进程的网络链路
 - [Flutter 开发工具](<./ScriptsByDevTools/README.md>) · 准备 Flutter SDK 与开发环境

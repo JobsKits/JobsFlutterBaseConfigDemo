@@ -14,7 +14,7 @@
 
 ---
 
-提供基于 Rust 核心的图像文字识别的 Dart 入口。可供其他工程导入的公开接口放在本层。
+提供图像文字识别的 Dart 入口。Apple 平台使用 Jobs Rust 核心，鸿蒙专版使用[系统文字识别](../ohos/README.md)。通过 `JobsOCRResult.engine` 区分引擎，以 `JobsOCRLine.hasConfidence` 判断该行是否提供置信度。
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">一、目录内容 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 

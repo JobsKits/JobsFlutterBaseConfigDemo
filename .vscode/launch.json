@@ -7,6 +7,7 @@
   "configurations": [
     {
       "name": "运行当前 Demo 文件",
+      "preLaunchTask": "Flutter · 校验官方 stable",
       "request": "launch",
       "type": "dart",
       "program": "${file}",
@@ -15,6 +16,7 @@
     },
     {
       "name": "JobsApp · GetX 自适应",
+      "preLaunchTask": "Flutter · 校验官方 stable",
       "request": "launch", // 调试器请求类型，通常为 "launch" 或 "attach"
       "type": "dart", // 调试器类型，通常为 "dart" 或 "flutter"
       "program": "lib/main.dart", // ❤️要调试的程序的入口点
@@ -29,6 +31,7 @@
     },
     {
       "name": "友盟 U-APM + 移动统计 Demo",
+      "preLaunchTask": "Flutter · 校验官方 stable",
       "request": "launch",
       "type": "dart",
       "program": "lib/pages/demos/Section@Flutter专属Demo/Section@数据与状态/Demo@友盟统计与崩溃/umeng_demo.dart",

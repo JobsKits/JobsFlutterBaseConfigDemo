@@ -18,6 +18,7 @@
 
 ## 一、<span id="contents">目录内容</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
+- [Flutter 双 SDK 选版](./flutter.rb/README.md) · 查询正式版本、校验工程兼容性并调用对应的 FVM SDK
 - [HarmonyHost](./HarmonyHost/README.md) · 生成调用鸿蒙原生能力的验收宿主
 
 <a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

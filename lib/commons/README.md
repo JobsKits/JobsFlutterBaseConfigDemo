@@ -21,9 +21,10 @@
 
 ## 一、<span id="contents">文件与目录</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
+- [bindings](./bindings/README.md) 集中管理全局依赖，导出 [**GetX**](https://pub.dev/packages/get) 异步懒加载扩展。
 - [core](./core/README.md) 管理生命周期、导航观察和旧代码兼容入口。
 - [i18n](./i18n/README.md) 提供应用公共词条和日期本地化。
-- [services](./services/README.md) 注册存储与全局设置服务。
+- [services](./services/README.md) 实现存储、偏好恢复与全局设置服务。
 - [style](./style/README.md) 定义两套主题、语义色、字体、尺寸、圆角和共享装饰。
 - [values](./values/README.md) 定义 App 配置以及可直接调用的图片、JSON、声音、视频和表情资源。
 

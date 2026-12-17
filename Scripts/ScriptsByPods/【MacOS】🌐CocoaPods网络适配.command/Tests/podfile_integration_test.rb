@@ -287,8 +287,8 @@ class JobsCocoaPodsPodfileIntegrationTest < Minitest::Test
 
   SOURCE_MODULE = <<~'RUBY'
     module JobsCocoaPodsSource
-      def self.apply!(podfile, project_root:)
-        $jobs_fixture_events << ['specs', project_root]
+      def self.apply!(podfile, project_root:, ios: false)
+        $jobs_fixture_events << ['specs', project_root, ios]
         podfile.source('https://cdn.cocoapods.org/')
       end
     end
@@ -314,7 +314,11 @@ class JobsCocoaPodsPodfileIntegrationTest < Minitest::Test
     boundary = lines.index { |line| line.start_with?('# <<< Jobs CocoaPods network <<<') }
     raise '未找到 Podfile 网络挂载边界，拒绝执行完整 Podfile' unless boundary
 
-    @podfile_prefix = lines.take(boundary).join
+    # 仅隔离真实终端输出接管，网络挂载仍执行原 Podfile 前置段。
+    @podfile_prefix = lines.take(boundary).reject do |line|
+      line.match?(%r{\Arequire_relative 'Scripts/ScriptsByPods/jobs_pod_output\.rb/jobs_pod_output\.rb'\s*\z}) ||
+        line.strip == 'JobsPodOutput.attach!'
+    end.join
   end
 
   def test_install_prepares_network_and_archive_before_specs
@@ -398,10 +402,11 @@ class JobsCocoaPodsPodfileIntegrationTest < Minitest::Test
 
   def assert_project_roots(result)
     assert_includes result[:root], 'CocoaPods 工程 中文路径'
-    result[:events].each do |name, value|
+    result[:events].each do |name, value, ios|
       next unless %w[network network_skipped specs].include?(name)
 
       assert_equal result[:root], value, "#{name} 使用错误的工程根目录"
+      assert_equal File.basename(result[:root]) == 'ios', ios, 'iOS 下载回退开关与平台不符' if name == 'specs'
     end
   end
 

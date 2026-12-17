@@ -376,7 +376,7 @@ jobs_ci_archive_once() {
         /bin/mv "$archive" "$archive.previous.$(/usr/bin/uuidgen)" || return $?
     fi
     print -r -- "$identity" > "$JCI_TASK/archive.identity"
-    local -a args=(--fail --location --max-redirs 4 --proto '=https' --proto-redir '=https' --connect-timeout 15 --speed-time 30 --speed-limit 1 --retry 0 --output "$archive")
+    local -a args=(--fail --location --max-redirs 4 --proto '=https' --proto-redir '=https' --connect-timeout 15 --speed-time 20 --speed-limit "${JFS_ARCHIVE_FLOOR:-131072}" --retry 0 --output "$archive")
     [[ ! -s "$archive" ]] || args+=(--continue-at -)
     [[ ! -f "${JOBS_FLUTTER_ROUTE_CURL_CONFIG:-}" ]] || args+=(--config "$JOBS_FLUTTER_ROUTE_CURL_CONFIG")
     "${JOBS_FLUTTER_ROUTE_CURL:-/usr/bin/curl}" "${args[@]}" "${FLUTTER_STORAGE_BASE_URL:-https://storage.googleapis.com}/$object" || code=$?

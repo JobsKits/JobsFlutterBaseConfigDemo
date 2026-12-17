@@ -1,36 +1,17 @@
 # [**Dart**](https://dart.dev/)@[**🐦`Flutter`**](https://flutter.dev)<font color=red>靶场项目</font>蓝皮书📘
 
-OCR 自建核心按源码交付，入口为 [Source/JobsOCR](<./JobsByPubs/JobsRustOCRByPub/ios/JobsRustOCR/Source/JobsOCR/README.md>)；首次使用及修改源码后运行 [本地构建器](<./JobsByPubs/JobsRustOCRByPub/ios/JobsRustOCR/Scripts/README.md>)，再执行原有依赖安装和 App 构建。自建 `libJobsOCRCore.a` 只在本机生成，不提交到仓库；第三方运行时及模型来源、参数和验证见[源码交付盘点](<./项目相关报告/Rust-OCR集成资产盘点.md#source-delivery>)。
-
-「功能实验室 → 网络与存储 → 双向网络通信」支持与电脑终端收发 WebSocket 文本。自动巡检使用真实回环 WebSocket，记录握手、发送、接收和断开。[局域网操作与巡检](./docs/功能实验室.md#websocket-inspection)
-
-功能实验室的「九宫格」可添加相册或相机资源、长按换位与拖删。「朋友圈浏览」复用同一个三列混合媒体模块，支持展开正文、点赞和键盘评论，预置视频直接使用开屏资源。 [媒体模块](./JobsByPubs/JobsMediaGridByPub/README.md) · [资产盘点](./项目相关报告/Flutter-App骨架资产盘点.md#media-grid-and-moments)
-
-「功能实验室 → Flutter 专属 Demo → 基础与布局 → 双向 UI 自适应」演示 Material 与 Cupertino 控件通过无参数 `.ui` 选择设备风格。两种源码写法共用页面状态。 [公共包及覆盖项](./JobsByPubs/JobsAdaptiveUIByPub/README.md) · [资产盘点](./项目相关报告/Flutter-App骨架资产盘点.md#adaptive-ui-20261209)
-
-> **项目定位：** `JobsFlutterBaseConfigDemo`，面向 Flutter / Dart 开发者的跨平台基础工程与独立实验示例集；默认入口为开屏 → 可搜索分组目录 → 独立功能 Demo，原有实验与学习资料继续保留。
->
-> **状态与维护：** 维护中（本地提交历史见统计章节）；负责人 Jobs，未登记独立维护团队。运行 / 硬件 / 生产功能须按对应证据验收。
->
-> **统计基线：** 2026-10-19（Asia/Shanghai）；[项目规模、依赖与接手指南](#project-statistics)，页面、源码和提交分别采用明确口径，原有教程与历史记录继续保留。
->
-> **版本说明：** 项目通过 `.fvmrc` 的 `stable` 频道跟随最新稳定版，编辑器使用 `.fvm/flutter_sdk`；下方版本徽章保留为历史展示，当前最低系统、SDK 与锁文件以[工具链基线](#statistics-toolchain)为准。
-
-项目级 Agent Skills 与开发脚本统一由 [Scripts](./Scripts/README.md) 管理。iOS、macOS 的 `pod install` 在 `post_integrate` 阶段调用 Skills 同步。
-
-<p align="left">
-  <a><img src="https://img.shields.io/badge/flutter-3.22.1-blue" alt="Flutter"/></a>
-  <a><img src="https://img.shields.io/badge/dart-3.3.4-orange" alt="Dart"/></a>
-  <a><img src="https://img.shields.io/badge/platform-Android/iOS/web-critical" alt="Platforms"/></a>
-  <a><img src="https://img.shields.io/github/actions/workflow/status/JobsKits/JobsFlutterBaseConfigDemo/ci.yml?branch=main" alt="Build Status"/></a>
-  <a href="https://github.com/JobsKits/JobsFlutterBaseConfigDemo"><img src="https://img.shields.io/github/license/JobsKits/JobsFlutterBaseConfigDemo?style=flat&color=success" alt="License"/></a>
-  <a><img src="https://img.shields.io/github/languages/top/JobsKits/JobsFlutterBaseConfigDemo?color=blueviolet" alt="Top Language"/></a>
-  <a href="https://github.com/JobsKits/JobsFlutterBaseConfigDemo/stargazers"><img src="https://img.shields.io/github/stars/JobsKits/JobsFlutterBaseConfigDemo?style=flat-square&color=yellow" alt="Stars"/></a>
-  <a href="https://github.com/JobsKits/JobsFlutterBaseConfigDemo/network"><img src="https://img.shields.io/github/forks/JobsKits/JobsFlutterBaseConfigDemo?style=flat-square&color=blue" alt="Forks"/></a>
-  <a><img src="https://img.shields.io/github/issues/JobsKits/JobsFlutterBaseConfigDemo?color=important" alt="Issues"/></a>
-  <a><img src="https://img.shields.io/github/last-commit/JobsKits/JobsFlutterBaseConfigDemo?color=ff69b4" alt="Last Commit"/></a>
-  <a><img src="https://img.shields.io/github/languages/code-size/JobsKits/JobsFlutterBaseConfigDemo" alt="Code Size"/></a>
-</p>
+[![官方 Flutter 频道](https://img.shields.io/badge/dynamic/json?url=https://raw.githubusercontent.com/JobsKits/JobsFlutterBaseConfigDemo/main/.fvmrc&query=%24.flutter&label=Flutter&color=0369a1&logo=flutter&logoColor=white)](./.fvmrc)
+[![Dart SDK 约束](https://img.shields.io/badge/dynamic/yaml?url=https://raw.githubusercontent.com/JobsKits/JobsFlutterBaseConfigDemo/main/pubspec.yaml&query=%24.environment.sdk&label=Dart&color=086f91&logo=dart&logoColor=white)](./pubspec.yaml)
+[![platform · Android · iOS · Web · Desktop](https://img.shields.io/badge/platform-Android%20%C2%B7%20iOS%20%C2%B7%20Web%20%C2%B7%20Desktop-6554b9)](#flutter-sdk-routing)
+[![HarmonyOS · CPF-Flutter](https://img.shields.io/badge/HarmonyOS-CPF--Flutter-0f766e)](#flutter-sdk-routing)
+[![CI · main](https://img.shields.io/github/actions/workflow/status/JobsKits/JobsFlutterBaseConfigDemo/flutter-window-layout.yml?branch=main&label=CI&logo=githubactions&logoColor=white)](https://github.com/JobsKits/JobsFlutterBaseConfigDemo/actions/workflows/flutter-window-layout.yml?query=branch%3Amain)<br>
+[![GitHub Stars](https://img.shields.io/github/stars/JobsKits/JobsFlutterBaseConfigDemo?style=flat&logo=github&logoColor=white&color=a66c00)](https://github.com/JobsKits/JobsFlutterBaseConfigDemo)
+[![GitHub Forks](https://img.shields.io/github/forks/JobsKits/JobsFlutterBaseConfigDemo?style=flat&color=2563a9)](https://github.com/JobsKits/JobsFlutterBaseConfigDemo/forks)
+[![未关闭的 Issue](https://img.shields.io/github/issues/JobsKits/JobsFlutterBaseConfigDemo?color=c05621)](https://github.com/JobsKits/JobsFlutterBaseConfigDemo/issues)
+[![开放的 PR](https://img.shields.io/github/issues-pr/JobsKits/JobsFlutterBaseConfigDemo?label=PRs&color=6554b9)](https://github.com/JobsKits/JobsFlutterBaseConfigDemo/pulls)
+[![最近提交](https://img.shields.io/github/last-commit/JobsKits/JobsFlutterBaseConfigDemo?color=b43671)](https://github.com/JobsKits/JobsFlutterBaseConfigDemo/commits/main/)
+[![GitHub 按代码字节统计的主要语言占比](https://img.shields.io/github/languages/top/JobsKits/JobsFlutterBaseConfigDemo?color=0f766e)](https://github.com/JobsKits/JobsFlutterBaseConfigDemo)
+[![GitHub 统计的代码大小](https://img.shields.io/github/languages/code-size/JobsKits/JobsFlutterBaseConfigDemo?color=0369a1)](https://github.com/JobsKits/JobsFlutterBaseConfigDemo/tree/main)
 
 ![Jobs出品，必属精品](https://picsum.photos/1500/400)
 
@@ -391,11 +372,11 @@ OCR 自建核心按源码交付，入口为 [Source/JobsOCR](<./JobsByPubs/JobsR
     - [63.3、🔄 防卡关键点](#jobs-toc-heading-350)
     - [63.4、🔄 什么时候不要轮询](#jobs-toc-heading-351)
     - [63.5、🔄 快速自检清单](#jobs-toc-heading-352)
-  - [64、唤醒（TODO）](#jobs-toc-heading-353)
-  - [65、热更新（TODO）](#jobs-toc-heading-354)
-  - [66、调取设备摄像头（TODO）](#jobs-toc-heading-355)
-  - [67、调取设备相册（TODO）](#jobs-toc-heading-356)
-  - [68、音视频（TODO）](#jobs-toc-heading-357)
+  - [64、唤醒](#app-wake)
+  - [65、热更新](#runtime-config-patch)
+  - [66、调取设备摄像头](#device-camera)
+  - [67、调取设备相册](#device-gallery)
+  - [68、音视频](#audio-video)
 - [六、📃其他](#jobs-toc-heading-358)
   - [1、修复平台目录：定位到Flutter项目根目录，执行➤flutter create .](#jobs-toc-heading-359)
   - [2、/android/build.gradle的配置](#jobs-toc-heading-360)
@@ -569,11 +550,32 @@ OCR 自建核心按源码交付，入口为 [Source/JobsOCR](<./JobsByPubs/JobsR
   - [9.1、实际处理与保留边界](#iphone-duo-coverage)
   - [9.2、验证与设备验收](#iphone-duo-validation)
   - [9.3、窗口布局回归与 iOS CI](#flutter-ci)
+- [十、Flutter SDK 按平台选版](#flutter-sdk-routing)
 
 </details>
 <!-- jobs-toc:end -->
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥<font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
+
+首页「数据库 → 原生数据库 → [JobsMobileDB](<./lib/pages/demos/Section@数据库/Section@原生数据库/Demo@跨端数据库JobsMobileDB/README.md>)」可演练离线消息重启恢复、重复确认、分页和事务回滚。[源码快照与实测记录](./项目相关报告/JobsMobileDB/)使用隔离样例。
+
+OCR 自建核心按源码交付，入口为 [Source/JobsOCR](<./JobsByPubs/JobsRustOCRByPub/ios/JobsRustOCR/Source/JobsOCR/README.md>)；首次使用及修改源码后运行 [本地构建器](<./JobsByPubs/JobsRustOCRByPub/ios/JobsRustOCR/Scripts/README.md>)，再执行原有依赖安装和 App 构建。自建 `libJobsOCRCore.a` 只在本机生成，不提交到仓库；第三方运行时及模型来源、参数和验证见[源码交付盘点](<./项目相关报告/Rust-OCR集成资产盘点.md#source-delivery>)。
+
+「功能实验室 → 网络与存储 → 双向网络通信」支持与电脑终端收发 WebSocket 文本。自动巡检使用真实回环 WebSocket，记录握手、发送、接收和断开。[局域网操作与巡检](./docs/功能实验室.md#websocket-inspection)
+
+功能实验室的「九宫格」可添加相册或相机资源、长按换位与拖删。「朋友圈浏览」复用同一个三列混合媒体模块，支持展开正文、点赞和键盘评论，预置视频直接使用开屏资源。 [媒体模块](./JobsByPubs/JobsMediaGridByPub/README.md) · [资产盘点](./项目相关报告/Flutter-App骨架资产盘点.md#media-grid-and-moments)
+
+「功能实验室 → Flutter 专属 Demo → 基础与布局 → 双向 UI 自适应」演示 Material 与 Cupertino 控件通过无参数 `.ui` 选择设备风格。两种源码写法共用页面状态。 [公共包及覆盖项](./JobsByPubs/JobsAdaptiveUIByPub/README.md) · [资产盘点](./项目相关报告/Flutter-App骨架资产盘点.md#adaptive-ui-20261209)
+
+> **项目定位：** `JobsFlutterBaseConfigDemo`，面向 Flutter / Dart 开发者的跨平台基础工程与独立实验示例集；默认入口为开屏 → 可搜索分组目录 → 独立功能 Demo，原有实验与学习资料继续保留。
+>
+> **状态与维护：** 维护中（本地提交历史见统计章节）；负责人 Jobs，未登记独立维护团队。运行 / 硬件 / 生产功能须按对应证据验收。
+>
+> **统计基线：** 2026-10-19（Asia/Shanghai）；[项目规模、依赖与接手指南](#project-statistics)，页面、源码和提交分别采用明确口径，原有教程与历史记录继续保留。
+>
+> **[Flutter SDK 按平台选版](#flutter-sdk-routing)**　鸿蒙跟随 CPF-Flutter 最新正式适配版，其他平台跟随官方最新 `stable`。页首展示官方频道和主工程的 Dart 版本约束。最低系统要求及锁文件见[工具链基线](#statistics-toolchain)。
+
+项目级 Agent Skills 与开发脚本统一由 [Scripts](./Scripts/README.md) 管理。iOS、macOS 的常规 `pod install` 在 `post_integrate` 阶段同步 Skills，iOS 的 [Xcode 基础安装](./ios/Scripts/ScriptsByPods/README.md)跳过同步。
 
 > 当前总行数：
 
@@ -595,7 +597,9 @@ OCR 自建核心按源码交付，入口为 [Source/JobsOCR](<./JobsByPubs/JobsR
 
 **主应用的启动链**由 `main.dart` 挂载 `AppBootstrap`，准备完成后进入 `JobsApp` 和功能实验室。启动页显示加载状态，初始化失败可在原地重试。`Global.init()` 通过 GetX 注册本地偏好服务并恢复设置。时区、iOS Ping、语言、SQLite、系统栏和方向在启动阶段准备。EasyLoading 与全局键盘交互由 `app.dart` 装配。 [主入口](./lib/main.dart) · [启动流程](./lib/app_bootstrap.dart) · [资产盘点](./项目相关报告/Flutter-App骨架资产盘点.md#common-and-bootstrap-20261210)
 
-**启动主 App。** 在 VS Code 选择「JobsApp · GetX 自适应」，或在项目根运行 `flutter run`。iOS 使用 `GetCupertinoApp`，Android 使用 `GetMaterialApp`，真机和模拟器走同一规则。全局设置和路由由 GetX 管理。四种 App 构造写法可在「双向 UI 自适应」的独立入口验证。 [自适应包说明](./JobsByPubs/JobsAdaptiveUIByPub/README.md)
+**启动主 App。** 在 VS Code 选择「JobsApp · GetX 自适应」，或通过[按平台选版入口](#flutter-sdk-routing)运行。iOS 使用 `GetCupertinoApp`，Android 使用 `GetMaterialApp`，真机和模拟器走同一规则。全局设置和路由由 GetX 管理。四种 App 构造写法可在「双向 UI 自适应」的独立入口验证。 [自适应包说明](./JobsByPubs/JobsAdaptiveUIByPub/README.md)
+
+**全局依赖**集中在 [app_bindings.dart](./lib/commons/bindings/app_bindings.dart)。[Global.init](./lib/global.dart) 在首屏前准备好偏好存储，应用宿主挂载时绑定设置。页面直接用 `Get.find<StorageService>()` 或 `Get.find<AppSettingsController>()`。其他按需异步服务可用 [JobsGetXByPub](./JobsByPubs/JobsGetXByPub/README.md) 声明工厂，首次取用时再等待。
 
 **状态管理。** 首页独立分组包含 GetX 专题、同题计数对照和 Provider、Riverpod、BLoC 教学。每组示例仍可按原入口独立运行。
 
@@ -610,6 +614,7 @@ OCR 自建核心按源码交付，入口为 [Source/JobsOCR](<./JobsByPubs/JobsR
 | 目录或入口 | 职责 |
 | --- | --- |
 | `lib/commons/index.dart` | 统一导出 `core`、`i18n`、`services`、`style`、`values` 的公开入口。 |
+| [`lib/commons/bindings`](./lib/commons/bindings/README.md) | 主应用统一注册服务与控制器，导出异步懒加载扩展。 |
 | `lib/commons/core` | 应用初始化、生命周期、导航观察和全局设置控制器。 |
 | `lib/commons/i18n` 和 `lib/commons/services` | 十语资源、日期初始化、GetX 本地偏好服务和设置恢复。 |
 | `lib/commons/style` | 明暗主题、语义色、字体、圆角、间距、比例尺和可复用视觉装饰。 |
@@ -672,7 +677,13 @@ flutter build apk --debug
 
 ## <span id="cocoapods-network-route">CocoaPods 安装网络选路</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
-[**CocoaPods**](https://cocoapods.org/) 的安装和更新在解析依赖前，先准备本次下载链路，再实测公共 Specs；终端、已有手动入口与 CI 使用同一 Podfile 挂载。
+[**CocoaPods**](https://cocoapods.org/) 常规安装和更新在解析依赖前，先准备本次下载链路，再实测公共 Specs。终端、[**Xcode**](https://developer.apple.com/xcode/) 和 CI 使用各平台的 Podfile。
+
+自动选源时，大陆出口优先使用本机已登记且样本匹配的[清华 Specs 镜像](https://mirrors.tuna.tsinghua.edu.cn/help/CocoaPods/)和可用 CDN。境外和地区未知时，只比较官方 CDN 与 GitHub。即使官方超时或不可用，也不会自动探测本机已登记的大陆镜像。指定 `cdn` 或 `git` 时保持指定源。Git 引用探测达到 3 秒或失败时，若未指定代理，才并发比较系统已启用的代理。保留显式代理及空值。已审核的 GitHub 归档回退连续 12 秒低于 16 KiB/s 时停止，交回原 Git 错误。
+
+打开 [ios/Runner.xcworkspace](./ios/Runner.xcworkspace/)，从 `Xcode → Behaviors` 选择 [Pod Install](<./ios/Scripts/ScriptsByPods/【MacOS@Xcode】🫘当前工程Pod Install.command/README.md>) 安装锁定依赖，或选择 [Pod Update](<./ios/Scripts/ScriptsByPods/【MacOS@Xcode】🫘当前工程Pod Update.command/README.md>) 更新全部允许的依赖。两个入口均只在等待选择时显示一次按键说明。**空回车走基础模式**，跳过附加网络探测、源码归档回退和 Skills 同步。**精确输入大写 `YES` 走完整模式**，保留下表流程及已有开关。仅常规或完整安装在集成后同步 Skills，失败告警后继续。新机器按[入口说明](./ios/Scripts/ScriptsByPods/README.md)登记相对路径，确认后终端显示本次独立日志的位置。彩色终端以绿色加粗标记成功的步骤，最终结论按失败、跳过、成功的顺序判定，分别显示红色 `[ERROR]`、黄色 `[SKIP]`、绿色 `[OK]`，保留命令退出码。终端用绿色下划线标出下载源和代理地址，警告与错误行也保留这个标记。「下载出口」后紧跟的地址使用蓝色下划线。手动终端、Xcode、Sourcetree 与 Finder 的显示和纯文本日志规则见[终端输出说明](./ios/Scripts/ScriptsByPods/jobs_pod_output.rb/README.md)。
+
+iOS 两种模式在选中官方 CDN 后，若某个 GET 请求发生 HTTP/2 帧或流错误，下一次原生重试会为同一 URL 新建 HTTP/1.1 连接。重试次数和最终错误由 CocoaPods 管理，不重跑整条命令。macOS 继续沿用原有下载方式。
 
 | 真实入口 | 执行顺序 |
 | --- | --- |
@@ -1407,7 +1418,7 @@ plugins/
 
 #### <span id="jobs-toc-heading-16" data-jobs-toc="v2">2.3、使用鸿蒙社区适配版 Flutter SDK</span><!-- jobs-toc:heading-end -->
 
-- [**OpenHarmony-SIG/flutter_flutter**](https://gitee.com/openharmony-sig/flutter_flutter)是在 Flutter SDK 基础上增加 OpenHarmony 平台支持的社区适配版本；社区后续代码也可从 [**OpenHarmony-TPC/flutter_flutter**](https://gitcode.com/openharmony-tpc/flutter_flutter)核对。
+- 本项目从 [**CPF-Flutter**](https://gitcode.com/CPF-Flutter/flutter_flutter) 获取适配版 SDK 和引擎，跟随维护方的正式标签。旧版仓库见 [OpenHarmony-SIG](https://gitee.com/openharmony-sig/flutter_flutter) 和 [OpenHarmony-TPC](https://gitcode.com/openharmony-tpc/flutter_flutter)。
 - 这套技术路线仍然使用 [**Dart**](https://dart.dev/) 和 Flutter 编写界面及业务代码，但构建工具、引擎、平台目录和插件需要使用鸿蒙适配实现。
 
   ```text
@@ -1428,7 +1439,7 @@ plugins/
   flutter build hap --release
   ```
 
-- 执行这些命令前，`PATH` 中的 `flutter` 必须指向鸿蒙社区适配版 Flutter SDK，并按[**鸿蒙版 Flutter 环境搭建指导**](https://gitee.com/openharmony-sig/flutter_samples/blob/master/ohos/docs/03_environment/%E9%B8%BF%E8%92%99%E7%89%88Flutter%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA%E6%8C%87%E5%AF%BC.md)配置 DevEco Studio、HarmonyOS SDK、Java、Node.js、`ohpm`、`hvigor` 和签名环境。
+- 以上为直接使用社区 SDK 时的通用示例。本项目使用[按平台选版入口](#flutter-sdk-routing)，无需手动修改全局 `PATH`。原生构建仍需按[鸿蒙版 Flutter 环境搭建指导](https://gitcode.com/CPF-Flutter/flutter_samples/blob/master/docs/ohos/getting-started/flutter-oh-env-setup.md)准备 DevEco Studio、HarmonyOS SDK、Java、Node.js、`ohpm`、`hvigor` 和签名环境。
 
 #### <span id="jobs-toc-heading-17" data-jobs-toc="v2">2.4、多端工程的推荐拆分</span><!-- jobs-toc:heading-end -->
 
@@ -1464,7 +1475,7 @@ plugins/
 - 管理类、商城类、内容类应用通常更容易复用 Flutter 代码；蓝牙、音视频、地图、硬件交互和后台任务较多的应用，需要先评估插件与原生适配成本。
 - 商用前至少完成一轮技术验证，覆盖路由、网络、本地存储、登录、支付、推送、地图、相机 / 相册、文件上传、签名、HAP 构建和应用上架。
 
-> 当前仓库根目录尚未包含 `ohos/` 平台工程，因此本节记录的是可采用的鸿蒙技术路线和接入边界，不代表本仓库已经完成 HarmonyOS NEXT 构建、签名、真机验证或上架验证。
+> 当前主工程没有 `ohos/`。可用[鸿蒙验收宿主](./Scripts/Tools/HarmonyHost/README.md)验证原生通道与数据库，主工程构建、签名、真机和上架须另行验收。
 
 ### <span id="jobs-toc-heading-20" data-jobs-toc="v2">3、[<font color=red>**FVM**</font>](https://fvm.app/) <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
@@ -14683,54 +14694,115 @@ Future<void> resilientLoop(Future<void> Function() task,
 
 * 仅在数据变更时触发 `update/Obx` 重建
 
-### <span id="jobs-toc-heading-353" data-jobs-toc="v2">64、唤醒（TODO） <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### 64、<span id="app-wake">唤醒</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
-```dart
-/// TODO
+**从另一个应用打开本工程**。先把主应用安装到已启动的 [**iOS**](https://developer.apple.com/ios/) 模拟器。分别在应用未运行和已退到后台时执行下面的命令，观察冷启动和返回前台的区别。
+
+```sh
+xcrun simctl openurl booted 'jobsflutterdemo://launch'
 ```
 
-### <span id="jobs-toc-heading-354" data-jobs-toc="v2">65、热更新（TODO） <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+[URL 注册](./ios/Runner/Info.plist)与 [Scene 回调](./ios/Runner/AppDelegate.swift)匹配 `jobsflutterdemo` 和主机名 `launch`。这个地址只负责打开应用。要测试桌面小组件，请使用它自己的入口 `jobsflutter:///widget`。
+
+**从本工程打开另一个应用**。在「系统能力与硬件通信 → [应用间跳转](./lib/pages/demos/Section@系统能力与硬件通信/Demo@应用间跳转/应用间跳转.dart)」点选已安装的工程。页面通过 [**url_launcher**](https://pub.dev/packages/url_launcher) 以 `LaunchMode.externalApplication` 打开目标。若收到“无法打开”提示，先检查目标是否装在同一台设备上，再核对地址。其它平台禁用这三个入口。
+
+| 目标工程 | 打开地址 |
+| --- | --- |
+| <u>[**Swift**](https://www.swift.org/)</u> | `jobsswiftdemo://launch` |
+| [**SwiftUI**](https://developer.apple.com/xcode/swiftui/) | `jobsswiftuidemo://launch` |
+| [**Objective-C**](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/Introduction/Introduction.html) 新旧工程共用 | `jobsocdemo://launch` |
+
+**阅读或演示时避免自动息屏**。在同组的[系统能力实验室](./lib/pages/demos/Section@系统能力与硬件通信/Demo@系统平台能力/系统平台能力.dart)打开「保持屏幕常亮」。iOS 和 [**Android**](https://developer.android.com/) 默认关闭此选项。打开后只在当前页处于前台时生效。覆盖页面或切到后台会恢复原来的常亮状态，回到同一页再按开关设置生效，退出并销毁页面后不保留选择。常亮开关不能从后台启动应用。
+
+[模拟器双向跳转记录](./项目相关报告/Flutter-App骨架资产盘点.md#inter-app-launch-20261123) · [常亮生命周期测试](./test/system_keep_awake_test.dart)
+
+### 65、<span id="runtime-config-patch">热更新</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+「实用工具集 → [运行时配置热更新](./lib/pages/demos/Section@实用工具集/Demo@运行时配置热更新/运行时配置热更新.dart)」允许在应用运行时调整卡片的标题、字号和底色。在 `JSON patch / card` 中依次填入下表内容，每次点「应用」，对照预览卡片。
+
+| 输入 | 预期结果 |
+| --- | --- |
+| `{"title":"Hello","size":36.0,"color":4281554282}` | 标题显示 Hello，字号为 36，使用指定底色。 |
+| `{"size":"36"}` | 字号类型不匹配，显示错误，上一张卡片保持不变。 |
+| `{"unknown":true}` | 字段未注册，整次修改被拒绝。 |
+| `{"title":"第二次"}` | 标题变为“第二次”，字号和底色恢复默认的 `24.0` 和 `0xff176653`。 |
+
+[JobsLabPatchRegistry](./JobsByPubs/JobsLabRuntimeByPub/lib/jobs_lab_runtime.dart) 先核对目标、字段名和运行时类型，再用新补丁替换旧补丁。每次显示时将**默认值与最后一次有效补丁**合并。字号按 `double` 注册，请写 `36.0`。点「恢复默认」或退出后重新进入，标题回到 `Jobs`。[补丁校验与回滚测试](./test/lab_runtime_test.dart)
+
+这些操作的生效范围不同。
+
+- 开发时修改界面代码，在调试模式的 `flutter run` 终端按 `r` 执行[**Flutter 热重载**](https://docs.flutter.dev/tools/hot-reload)。当前状态通常保留，`main()` 和已有组件的 `initState()` 不会因此重跑。按 `R` 热重启会丢弃当前应用状态。
+- 要观察组件树重建，打开[应用状态树重启](./lib/pages/demos/Section@Flutter专属Demo/Section@数据与状态/Demo@应用状态树重启/PhoenixAppDemo.dart)，查看 `Phoenix.rebirth(context)` 的调用位置。
+- 在 iOS 搜索[运行时类检查](./lib/pages/demos/Section@Flutter专属Demo/Section@媒体与设备/Demo@运行时类检查/运行时类检查.dart)，依次点「动态注册类」「替换方法实现」「恢复方法实现」。对照 `value` 和 `patched`。[原生实验](./JobsByPubs/JobsPlatformLabByPub/ios/Classes/JobsRuntimeLab.swift)只允许操作实验创建的类及指定方法。以上入口都没有向发布版远程下发可执行代码。
+
+### 66、<span id="device-camera">调取设备摄像头</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+只需要拍一张照片时，进入「Flutter 专属 Demo → 媒体与设备 → [系统相机拍照](./lib/pages/demos/Section@Flutter专属Demo/Section@媒体与设备/Demo@系统相机拍照/CameraPicDemo✅.dart)」。点右下角相机按钮，授权并确认拍摄，页面会预览照片。再拍一次并取消，上一张照片应保留。
+
+[**image_picker**](https://pub.dev/packages/image_picker) 的拍照和单选相册可以共用取图逻辑。下面的函数可直接在异步回调里调用，调用方先判断是否取消，再更新页面。
 
 ```dart
-/// TODO
+import 'package:image_picker/image_picker.dart';
+
+Future<XFile?> selectPhoto({required bool useCamera}) {
+  return ImagePicker().pickImage(
+    source: useCamera ? ImageSource.camera : ImageSource.gallery,
+  );
+}
 ```
 
-### <span id="jobs-toc-heading-355" data-jobs-toc="v2">66、调取设备摄像头（TODO） <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+需要自定义取景和录像时，打开同组的[相机照片与视频采集](./lib/pages/demos/Section@Flutter专属Demo/Section@媒体与设备/Demo@相机照片与视频采集/CameraPicAndVideoDemo.dart)。这个示例限 iOS 和 Android，使用 [**camera**](https://pub.dev/packages/camera) 的 `availableCameras()` 找到首个设备，等待 `CameraController.initialize()` 完成后显示 `CameraPreview`。
+
+- 右下角上键拍照，下键开始录像。录制中按上键停止。退出页面时释放控制器。
+- [iOS 用途声明](./ios/Runner/Info.plist)中的 `NSCameraUsageDescription` 解释拍摄用途，录音还需要 `NSMicrophoneUsageDescription`。[Android 插件清单](./JobsByPubs/JobsPlatformLabByPub/android/src/main/AndroidManifest.xml)声明 `CAMERA` 和 `RECORD_AUDIO`。设备列表为空时不能直接取 `.first`。集成时还应处理权限被拒和初始化失败。
+- **如何确认文件已入相册**。旧采集页的“已保存到相册”提示只对应 `_lastSavedMediaPath` 记录了文件路径。要验证视频写入，请走[长按录制与保存](#audio-video)流程，再到系统相册打开成片。
+
+### 67、<span id="device-gallery">调取设备相册</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+**单选图片**。打开「Flutter 专属 Demo → 媒体与设备 → [本地相册选图](./lib/pages/demos/Section@Flutter专属Demo/Section@媒体与设备/Demo@本地相册选图/GalleryDemo✅.dart)」，点右下角相册图标。选择一张图片后，移动端示例通过 `Image.file` 预览。再次打开选择器并取消，原图保持不变。复用[上节函数](#device-camera)时，可在持有 `XFile? selected` 的 `State` 中这样处理。
 
 ```dart
-/// TODO
+Future<void> chooseFromGallery() async {
+  final file = await selectPhoto(useCamera: false);
+  if (file == null || !mounted) return;
+  setState(() => selected = file);
+}
 ```
 
-### <span id="jobs-toc-heading-356" data-jobs-toc="v2">67、调取设备相册（TODO） <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+**混选图片和视频**。在功能实验室搜索「九宫格」，开启编辑，点末尾加号并选择相册。[网格组件](./JobsByPubs/JobsMediaGridByPub/lib/src/jobs_media_grid_view.dart)调用 `pickMultipleMedia`，上限按剩余空位计算。示例预置 5 项，首次最多再加 4 项。填满 9 项后先拖删一项，再检查加号是否恢复。
 
-```dart
-/// TODO
-```
+- 取消选择时清单不变。遇到“无法读取所选资源”，先检查可访问范围，再用一张可正常打开的本地图片重试。
+- 长按可换位或拖删，结束编辑后点按可预览。[媒体组件](./JobsByPubs/JobsMediaGridByPub/README.md)通过 `onChanged` 交回清单。示例只更新当前页面，长期保存和上传由宿主负责。
+- iOS 的 `NSPhotoLibraryUsageDescription` 和 `NSPhotoLibraryAddUsageDescription` 分别说明读取和新增用途。选中已有文件与向相册写入新文件应分开验收。[九宫格测试](./test/jobs_media_grid_test.dart) · [预置媒体与验收记录](./项目相关报告/Flutter-App骨架资产盘点.md#media-grid-and-moments)
 
-### <span id="jobs-toc-heading-357" data-jobs-toc="v2">68、音视频（TODO） <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### 68、<span id="audio-video">音视频</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
-*  [***flutter_ffmpeg***](https://github.com/tanersener/flutter-ffmpeg)：
-   * ***开源项目*** <font color="red">**（停止维护）**</font>；
-   * 这是一个基于 *FFmpeg* 的 Dart.Flutter 插件，它提供了一种在 Dart.Flutter 应用程序中执行音视频处理和转码的方式。
-   * 使用 [***flutter_ffmpeg***](https://github.com/tanersener/flutter-ffmpeg)，您可以执行各种音视频处理任务，如裁剪、合并、转码等。它是一个功能强大的音视频处理解决方案，但***需要对 FFmpeg 的使用和命令行参数有一定的了解***。
-*  [***Agora SDK***](https://github.com/AgoraIO-Extensions/Agora-Flutter-SDK)：
-   * [***Agora SDK***](https://github.com/AgoraIO-Extensions/Agora-Flutter-SDK) <font color="red">***是不开源的***</font>。[***Agora SDK***](https://github.com/AgoraIO-Extensions/Agora-Flutter-SDK)是由 *Agora* 公司开发和维护的，用于***实时音视频通信的 SDK***；
-   * [***Agora SDK***](https://github.com/AgoraIO-Extensions/Agora-Flutter-SDK)是一个专门用于实时音视频通信的 SDK，它提供了丰富的功能和强大的性能，包括音视频通话、直播、互动白板等功能；
-   * [***Agora SDK***](https://github.com/AgoraIO-Extensions/Agora-Flutter-SDK)提供了 Dart.Flutter 插件，可以方便地在 Dart.Flutter 应用程序中集成实时音视频通信功能；
-*  [***Flutter_webrtc***](https://github.com/flutter-webrtc/flutter-webrtc)：
-   * ***开源项目***；
-   * 这是一个 *WebRTC* 的 Dart.Flutter 插件，用于实现***实时音视频通信功能***；
-   * 提供了一种在 Web 浏览器和移动应用程序中实现实时通信的标准化解决方案；
-   * *Flutter_webrtc* 插件使得在 Dart.Flutter 应用程序中集成 *WebRTC* 功能变得易；
-*  [***flutter_vlc_player***](https://github.com/solid-software/flutter_vlc_player)：
-   * ***开源项目***<font color="red">**（停止维护）**</font>；
-   * 这是一个基于[***libVLC***](https://github.com/videolan/libvlcpp) 的 Flutter 插件，用于在 Dart.Flutter 应用程序中播放本地或网络上的视频文件；
-   * 它提供了一种简单的方式来集成 VLC 播放器功能，并支持各种视频格式和网络流媒体协议；
-*  [***flutter_exoplayer***](https://github.com/danielR2001/flutter_exoplayer)：
-   * ***开源项目***；
-   * 这是一个基于 [***ExoPlayer***](https://github.com/google/ExoPlayer) 的 Dart.Flutter 插件，用于在 Dart.Flutter 应用程序中播放音频和视频文件；
-   * *ExoPlayer* 是一个功能强大的跨平台媒体播放器，***支持 Android、iOS 和 Web 平台***；
-   * 使用 *flutter_exoplayer*，您可以方便地在 Dart.Flutter 应用程序中实现高性能的音视频播放功能；
+**录音与回放**。打开「系统能力与硬件通信 → [录音与音频管理](./lib/pages/demos/Section@系统能力与硬件通信/Demo@录音音频管理/录音音频管理.dart)」。短录音按住开始、松手保存，上限 60 秒。切到长录音模式可暂停、继续，点「停止并保存」后在列表回放或删除。回放控件里的「停止」只结束播放。
+
+**视频播放**。可先用内置素材检查解码和声音，再用网络视频检查连接。两个页面退出时都在 `dispose()` 释放 [**video_player**](https://pub.dev/packages/video_player) 控制器。
+
+| 实验入口 | 操作与观察 |
+| --- | --- |
+| 媒体与设备 → [本地视频播放](./lib/pages/demos/Section@Flutter专属Demo/Section@媒体与设备/Demo@本地视频播放/VideoPlayerController_asset_demo.dart) | `AppVideos.welcome.createController()` 加载开屏素材，观察循环播放。 |
+| 直播项目相关 → [网络视频播放](./lib/pages/demos/Section@直播项目相关/Demo@网络视频播放/VideoPlayerController_networkUrl_demo.dart) | `VideoPlayerController.networkUrl` 加载网络资源，点右下角按钮暂停或继续。若只有网络样例失败，先检查视频地址是否可访问。 |
+
+**长按录制与保存**。进入「直播项目相关 → [视频录制与直播](./lib/pages/demos/Section@直播项目相关/Demo@视频录制直播/视频录制直播.dart) → [长按录制视频](./lib/pages/demos/Section@直播项目相关/Demo@视频录制直播/Demo@长按视频录制/长按视频录制.dart)」。
+
+- 先试录 2 秒，确认过短片段被丢弃。再录 5 秒并松手，检查预览和声音。上滑可取消，录满 60 秒自动停止。
+- iOS 可选滤镜，Android 使用原片。点保存后由 `video.saveToPhotos` 写入系统相册。写入失败时保留预览，检查权限后重试。最终以系统相册能找到并播放该文件为准。
+- 直播需要有权限的 RTMP 或 RTMPS 推流地址。用接收端核对画面和声音，推流密钥不要写进源码或日志。[鸿蒙适配说明](./JobsByPubs/JobsPlatformLabByPub/README.md#ohos)列出原生录音、录像和推流的支持范围。
+
+[长按录制测试](./test/hold_video_recorder_test.dart)覆盖手势、时长与取消。真实摄像头、麦克风、相册写入和直播接收仍需在对应设备及服务上验证。
+
+**扩展选型**。以下保留原有方案的资料入口。工程当前依赖以 [pubspec.yaml](./pubspec.yaml) 和[锁文件](./pubspec.lock)为准。
+
+| 需求 | 资料与适用范围 |
+| --- | --- |
+| 裁剪、合并、转码 | [**flutter_ffmpeg**](https://github.com/tanersener/flutter-ffmpeg) 封装 [**FFmpeg**](https://ffmpeg.org) 命令，上游已停止维护，供旧项目查阅。 |
+| 实时通话与互动直播 | [**Agora SDK**](https://github.com/AgoraIO-Extensions/Agora-Flutter-SDK) 提供实时音视频 SDK 的 Flutter 接口。 |
+| 端到端媒体通信 | [**flutter_webrtc**](https://github.com/flutter-webrtc/flutter-webrtc) 提供音视频轨道和对等连接，业务层还需处理信令。 |
+| 本地或网络视频 | [**flutter_vlc_player**](https://github.com/solid-software/flutter_vlc_player) 基于 [**libVLC**](https://github.com/videolan/libvlcpp) 播放媒体，选型时核对目标平台和流格式。 |
+| 音频播放 | [**flutter_exoplayer**](https://github.com/danielR2001/flutter_exoplayer) 提供音频播放示例。[**ExoPlayer**](https://github.com/google/ExoPlayer) 的能力和插件适配的平台需分别核对。 |
 
 ## <span id="jobs-toc-heading-358" data-jobs-toc="v2">六、📃其他 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
@@ -20944,14 +21016,14 @@ Stream.periodic(const Duration(seconds: 1), (count) => count)
 | 类别 | 名称 | 当前配置 / 已读取证据 | 锁文件入库状态 |
 | --- | --- | --- | --- |
 | 语言 / 框架 | Dart / Flutter | `.fvmrc` 绑定 `stable`，由 FVM 跟随最新稳定 SDK；Flutter `3.50.0` / Dart `3.14.0` 为 2026-11-14 已验基线。`pubspec.yaml` 保留 Dart `>=3.14.0 <4.0.0`、Flutter `>=3.50.0` 兼容下限，不作为版本锁 | `pubspec.lock` 已入库；SDK 缓存本身不作项目锁文件 |
-| SDK 管理 | [**FVM**](https://fvm.app) | 项目 SDK 由 FVM 管理，编辑器统一使用 `.fvm/flutter_sdk`；CI 从 `.fvmrc` 读取频道并解析当次稳定版的具体版本，FVM 命令工具自身版本未固定 | 频道配置已入库；本地解析结果与缓存不作固定版本锁 |
+| SDK 管理 | [**FVM**](https://fvm.app) | [按平台选版](#flutter-sdk-routing)。非鸿蒙与 CI 读取 `.fvmrc` 的 stable，鸿蒙按 CPF 正式标签与提交使用独立缓存。编辑器默认使用 `.fvm/flutter_sdk`。FVM 命令工具自身版本未固定 | 频道配置已入库，缓存与本地解析结果不作固定版本锁 |
 | Android 构建 | [**Gradle**](https://gradle.org) / AGP / [**Kotlin**](https://kotlinlang.org) | 2026-10-21 工作区配置：wrapper `8.14`、AGP `8.11.1`、Kotlin `2.2.20`，匹配 Flutter `3.47.7` 的最低构建要求；NDK `27.0.12077973` | wrapper / 构建配置为已跟踪文件，兼容性调整尚未提交；未发现 Gradle dependency lock |
 | Android 最低支持 | Android SDK | `app/build.gradle.kts` 读取 Flutter 默认值；已验 SDK 的 `FlutterExtension.kt` 为 min `24`、compile / target `36`，频道更新后须重新核对；源码兼容与 JVM target `11` 不等于 Gradle 运行 JDK 版本 | JDK 发行版与具体版本未固定，须以本机 doctor / 构建结果核实 |
 | Apple 构建 | [**CocoaPods**](https://cocoapods.org/) / [**Xcode**](https://developer.apple.com/xcode) | 2026-10-21 iOS 锁文件记录 CocoaPods `1.17.0`，macOS 原锁文件仍为 `1.16.2`；本次 iOS 构建使用 Xcode / Simulator SDK `27.1`，工具本身未固定 | `ios/Podfile.lock`、`macos/Podfile.lock` 为已跟踪文件；iOS 友盟依赖解析结果尚未提交 |
 | 最低系统 | iOS / macOS | 2026-10-21 工作区 `ios/Podfile` 与主 target 为 `15.0`，Pod 安装 hook 同步为 `15.0` 以适配当前 Xcode 27.1；`macos/Podfile` 为 `10.15`，最终插件最低要求仍以安装解析和构建为准 | 对应文件已跟踪，工作区调整尚未提交 |
 | Web / 桌面 | 浏览器、Windows / Linux 工具链 | 存在平台模板，但浏览器最低版本、C++ 编译器与系统最低版本未统一固定 | 未发现独立工具链锁 |
 
-上表的已验 SDK 信息来自当时配置所指向 SDK 的 `bin/cache/flutter.version.json`、`bin/cache/dart-sdk/version` 与 `packages/flutter_tools/gradle/src/main/kotlin/FlutterExtension.kt`。`stable` 是动态频道，不保证普通运行时自动更新缓存；更新后以实际 SDK 元数据及验证结果为准。原文顶部 Flutter / Dart 徽章是历史展示值，当前构建应以上表配置为准。
+上表的已验 SDK 信息来自当时配置所指向 SDK 的 `bin/cache/flutter.version.json`、`bin/cache/dart-sdk/version` 与 `packages/flutter_tools/gradle/src/main/kotlin/FlutterExtension.kt`。项目选版入口每次查询最新发布，直接调用 FVM 会复用已有缓存。页首徽标读取 `main` 的 [.fvmrc](./.fvmrc) 和 [pubspec.yaml](./pubspec.yaml)。在项目目录运行 `fvm flutter --version` 可查看本地 FVM 使用的版本。
 
 统计 / 核对时间：原基线为 **2026-10-19**，Android 构建与 iOS 最低系统配置为 **2026-10-21**。锁文件“已入库”由 `git ls-files` 精确查询确认，不代表包管理器工具本体已被锁定；友盟依赖安装结果另见[独立 Demo 验证范围](#umeng-demo-run)。
 
@@ -21246,7 +21318,7 @@ Web / 桌面可使用 `fvm flutter run -d chrome` 等相应设备；插件能否
 | 环境 / 问题 | 配置位置与处理 |
 | --- | --- |
 | dev / test / prod | 当前没有统一 flavor / .env 发布矩阵；`lib/commons/core/app_config.dart` 仅布局与调试工具，独立网络 Demo 的地址分散维护，不能声称已具备统一生产配置 |
-| SDK 与旧徽章不一致 | 以 `.fvmrc` 的 `stable` 频道、FVM 当前 SDK 元数据及 `pubspec.lock` 为准；不要为了匹配旧徽章降级 |
+| 本地 SDK 与页首显示不同 | 先按[目标平台](#flutter-sdk-routing)确认 SDK 来源，再核对当前分支的 `.fvmrc`、`pubspec.yaml` 和 `pubspec.lock`。远端徽标可能有缓存 |
 | 三方推送 / 相机 / 振动不可用 | 检查 Android manifest placeholder、Apple 权限、真机硬件及包的平台实现；`your_app_key` 等占位符需要合法真实配置，不在 README 写密钥 |
 | widget_test 与默认 App 不一致 | `test/widget_test.dart` 引用 GetX 生命周期示例的 MyApp，未覆盖当前形状按钮页；测试存在不表示默认入口已验收 |
 | 依赖解析漂移 | 先保存 / 比较已提交 `pubspec.lock`，大量 `any` 会在重新解析或升级时漂移；不要删除锁文件后声称可复现 |
@@ -21350,8 +21422,66 @@ dart analyze test/iphone_duo_layout_test.dart
 
 ### 9.3、<span id="flutter-ci">窗口布局回归与 iOS CI</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
-[GitHub Actions 工作流](./.github/workflows/flutter-window-layout.yml) 在 `main` 推送、Pull Request 和手动运行时执行：从 `.fvmrc` 的 `stable` 频道解析当次最新稳定 Flutter，核对实际频道、具体版本与发布归档身份；选择 `xcode-27` runner 的 `Xcode_27.1.app` 并强制校验 Simulator SDK≥27.1，按锁文件解析依赖，分析窗口适配／友盟／功能实验室及公共包范围，运行九份回归测试，最后完整构建默认入口的 iOS Simulator App。任何阶段失败都会使工作流失败；通过产物身份 / SDK / arm64 校验后才上传 `Runner.app.zip`。Flutter `3.50.0` 为已验基线，后续稳定版须以对应运行结果验收。
+[GitHub Actions 工作流](./.github/workflows/flutter-window-layout.yml) 在 `main` 推送、Pull Request 和手动运行时执行。从 `.fvmrc` 的 `stable` 频道解析当次最新稳定 Flutter，核对实际频道、具体版本与发布归档身份。选择 `xcode-27` runner 的 `Xcode_27.1.app` 并强制校验 Simulator SDK≥27.1。CI 将检出时保留的 `.dart_tool` 移至临时目录，再按锁文件解析依赖，分析窗口适配、友盟、功能实验室及公共包，运行应用和公共基础包的回归测试，再构建 Web、OCR 核心和默认入口的 iOS Simulator App。任何阶段失败都会使工作流失败。通过产物身份、SDK 和 arm64 校验后才上传 `Runner.app.zip`。Flutter `3.50.0` 为已验基线，后续稳定版须以对应运行结果验收。
 
-具体分析清单、脚本模式、日志和不覆盖的既有模板测试见 [CI 运行说明](./Scripts/CI/README.md)。这是明确范围的分析与回归，不代表全仓所有教学示例或所有测试通过；原生姿态、保留区和真机交互仍按上一节单独验收。工作流是否成功以当前提交的真实远端运行记录为准。
+具体分析清单、测试目录、脚本模式和日志见 [CI 运行说明](./Scripts/CI/README.md)。分析与回归只覆盖列出的范围。原生姿态、保留区和真机交互仍按上一节单独验收。工作流是否成功以当前提交的真实远端运行记录为准。
+
+## 十、<span id="flutter-sdk-routing">Flutter SDK 按平台选版</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+**鸿蒙与其他平台各自跟随最新稳定版，共用代码要同时满足两套 SDK 的要求。** [**FVM**](https://fvm.app/) 管理版本，[项目入口](./Scripts/Tools/flutter.rb/README.md)在每次启动前查询发布清单，核对实际提交和 SDK 版本，同一版本复用缓存。
+
+| 开发目标 | 选哪个版本 | 如何调用 |
+| --- | --- | --- |
+| 鸿蒙 | [**CPF-Flutter**](https://gitcode.com/CPF-Flutter) 推荐的最新稳定适配版。按上游基线和适配号排序，排除预览版、候选版和超过官方 stable 的基线 | 通过 `fvm spawn` 在独立缓存按提交调用，保留主工程和编辑器的默认 SDK |
+| iOS、Android、Web、macOS、Windows、Linux | [**Flutter** 官方发布清单](https://docs.flutter.dev/install/archive)中当前的 stable | [`.fvmrc`](./.fvmrc) 保持 `stable`，编辑器使用 `.fvm/flutter_sdk`，CI 每次按频道解析 |
+
+**日常运行**　在终端输入 `frun lib/main.dart`，或在 Finder 右键点击工程目录、带 `main()` 的 Demo 源码，选择对应的「从终端运行 Flutter 项目」或「从终端运行 Flutter Demo」。选中设备后，运行器保留入口的相对路径，按平台切换工作目录和 SDK。已有设备编号时可直接用 `frun -d DEVICE_ID lib/main.dart`。自动识别依赖 `hdc list targets` 的完整设备编号，未连接设备时可在下列命令中明确指定 `ohos`。
+
+**两套依赖怎么维护**　普通版直接读取[主清单](./pubspec.yaml)。主工程和 [JobsByPubs 的包与示例](./JobsByPubs/README.md#sdk-profiles)各自提供一份 [`pubspec.ohos.yaml`](./pubspec.ohos.yaml)，只写鸿蒙需要调整的 SDK 和依赖。修改共享依赖、资源或版本号只改普通清单。鸿蒙启动时在用户缓存合并各包清单，复用同一套业务代码，首次运行或构建时自动生成 `ohos/` 并接入原生通道。两边各用自己的 `pubspec.lock`、`.dart_tool` 和 `build`。
+
+以下命令从仓库根目录执行。把 `DEVICE_ID` 换成设备完整 ID。
+
+```sh
+ruby Scripts/Tools/flutter.rb/flutter.rb versions
+ruby Scripts/Tools/flutter.rb/flutter.rb run -d DEVICE_ID
+ruby Scripts/Tools/flutter.rb/flutter.rb build apk --debug
+ruby Scripts/Tools/flutter.rb/flutter.rb ohos check
+ruby Scripts/Tools/flutter.rb/flutter.rb ohos pub get
+ruby Scripts/Tools/flutter.rb/flutter.rb ohos --package JobsAdaptiveUIByPub test
+ruby Scripts/Tools/flutter.rb/flutter.rb build hap --debug --no-codesign
+```
+
+在 [**VS Code**](https://code.visualstudio.com/) 的「运行任务」中也可选择「Flutter · 按设备运行主工程」或「Flutter · 鸿蒙运行主工程」。三个常规调试配置在启动前检查官方 stable。直接执行 `flutter`、`fvm flutter` 或使用外部启动器时，仍按各自的缓存和配置运行，详见[编辑器任务](./.vscode/README.md)。
+
+```mermaid
+flowchart TD
+    A[frun、右键菜单或项目命令] --> S[查询官方最新 stable]
+    S --> B{目标平台}
+    B -->|其他平台| C[按系统和架构匹配发布记录]
+    B -->|鸿蒙| D[筛选 CPF-Flutter 正式标签]
+    D --> E[排除高于官方 stable 的基线]
+    E --> F[选最新适配版并核对提交]
+    C --> G[核验 FVM stable 缓存]
+    F --> H[核验鸿蒙缓存与 HAP 能力]
+    G --> P[在原工程读取各包普通清单]
+    H --> Q[在独立目录合并主工程与各包的鸿蒙清单]
+    P --> I{Flutter 和 Dart 版本兼容吗}
+    Q --> I
+    I -->|否| J[显示实际版本与要求并停止]
+    I -->|是| K{需要鸿蒙宿主吗}
+    K -->|是| L[生成或复用独立的 ohos 宿主]
+    L --> M[按原入口运行或构建]
+    K -->|否| M
+    classDef stop fill:#ffeded,stroke:#ba4545,color:#7a2323
+    classDef ready fill:#def7ee,stroke:#238260,color:#14543f
+    class J stop
+    class M ready
+```
+
+**SDK 版本和清单下限有什么区别？** 2026-12-15 实测，官方 stable 为 Flutter `3.50.3`、Dart `3.14.3`，鸿蒙[正式版](https://gitcode.com/org/CPF-Flutter/discussions/29)为 `3.44.9+ohos-1.0.0`、Dart `3.12.2`。基于 `3.50.0` 的鸿蒙标签仍带 `pre`，不会自动选中。清单中的 `>=` 只表示最低要求，后续正式版由入口动态选择。
+
+普通版主工程保留 Flutter ≥ `3.50.0`、Dart ≥ `3.14.0`。鸿蒙版以 Flutter `3.44.9`、Dart `3.12.2` 为兼容起点。用 `ohos launcher` 可查看实际工作目录和 Flutter 路径。修改源码后重新启动鸿蒙入口，副本会从原工程刷新。请在原工程编辑，缓存中的源码会被替换。
+
+**当前验证范围**　[15 个自建包](./JobsByPubs/README.md#sdk-profiles)均能在鸿蒙解析依赖。主工程和两个示例均已构建 arm64 未签名 Debug HAP。主工程已注册 [系统能力](./JobsByPubs/JobsPlatformLabByPub/README.md#ohos)和 [OCR](./JobsByPubs/JobsRustOCRByPub/ohos/README.md) 原生插件。Finder 的运行前体检仍会因 [13 个第三方插件缺少鸿蒙声明](<./项目相关报告/Flutter-App骨架资产盘点.md#ohos-plugin-check>)逐项提示并停止。签名、设备授权和插件的原生能力需分别验证。仅排查原生通道和数据库时可用[独立验收宿主](./Scripts/Tools/HarmonyHost/README.md)。
 
 <a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

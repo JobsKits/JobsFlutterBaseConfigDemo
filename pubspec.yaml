@@ -24,6 +24,8 @@ dependencies:
     path: ./JobsByPubs/JobsLabRuntimeByPub
   jobs_platform_lab:
     path: ./JobsByPubs/JobsPlatformLabByPub
+  jobs_mobile_db:
+    path: ./JobsByPubs/JobsMobileDBByPub
   jobs_rust_ocr:
     path: ./JobsByPubs/JobsRustOCRByPub
   jobs_profile_interactions:
@@ -40,6 +42,8 @@ dependencies:
     path: ./JobsByPubs/JobsDemoFoundationByPub
   jobs_flutter_utils:
     path: ./JobsByPubs/JobsFlutterUtilsByPub
+  jobs_getx:
+    path: ./JobsByPubs/JobsGetXByPub
   jobs_interactive_geometry:
     path: ./JobsByPubs/JobsInteractiveGeometryByPub
   jobs_refresh_load:

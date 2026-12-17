@@ -9,7 +9,7 @@ class StorageService extends GetxService {
 
   SharedPreferences get preferences => _preferences;
 
-  /// SharedPreferences 异步读取系统偏好。返回服务实例，供 Get.putAsync 注册。
+  /// 等系统偏好读取成功后再把服务交给 GetX，避免页面拿到未就绪的实例。
   Future<StorageService> init() async {
     _preferences = await SharedPreferences.getInstance();
     return this;

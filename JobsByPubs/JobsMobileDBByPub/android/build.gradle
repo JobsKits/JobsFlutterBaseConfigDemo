@@ -1,0 +1,13 @@
+group = "dev.jobskits.jobs_mobile_db"
+version = "0.1.0-dev"
+
+apply plugin: "com.android.library"
+
+android {
+    namespace = "dev.jobskits.jobs_mobile_db"
+    compileSdk = flutter.compileSdkVersion
+
+    defaultConfig {
+        minSdk = 24
+    }
+}

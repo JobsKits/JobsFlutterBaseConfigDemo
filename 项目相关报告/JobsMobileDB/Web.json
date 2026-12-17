@@ -1,0 +1,474 @@
+{
+  "date": "2026-12-15T05:05:01.839Z",
+  "browser": "159.0.8154.59",
+  "platform": "darwin",
+  "arch": "arm64",
+  "host": "Flutter Web",
+  "entry": "globalThis.jobsMobileDB",
+  "reloadAfter": "send",
+  "records": [
+    {
+      "ok": true,
+      "account": "A",
+      "action": "status",
+      "version": "0.1.0-dev",
+      "engine": "3.53.0",
+      "epoch": 0,
+      "count": 0,
+      "pending": 0,
+      "sent": 0,
+      "page": 0,
+      "verified": true,
+      "elapsedMs": 233.09999999403954
+    },
+    {
+      "ok": true,
+      "account": "A",
+      "action": "seed",
+      "version": "0.1.0-dev",
+      "engine": "3.53.0",
+      "epoch": 0,
+      "count": 1000,
+      "pending": 0,
+      "sent": 0,
+      "page": 0,
+      "verified": true,
+      "elapsedMs": 603.1000000014901,
+      "first": 1000,
+      "last": 951
+    },
+    {
+      "ok": true,
+      "account": "A",
+      "action": "send",
+      "version": "0.1.0-dev",
+      "engine": "3.53.0",
+      "epoch": 0,
+      "count": 1001,
+      "pending": 1,
+      "sent": 0,
+      "page": 0,
+      "verified": true,
+      "elapsedMs": 191.60000000149012,
+      "first": 1001,
+      "last": 952
+    },
+    {
+      "ok": true,
+      "account": "A",
+      "action": "status",
+      "version": "0.1.0-dev",
+      "engine": "3.53.0",
+      "epoch": 0,
+      "count": 1001,
+      "pending": 1,
+      "sent": 0,
+      "page": 0,
+      "verified": true,
+      "elapsedMs": 220.30000000447035,
+      "first": 1001,
+      "last": 952
+    },
+    {
+      "ok": true,
+      "account": "A",
+      "action": "reopen",
+      "version": "0.1.0-dev",
+      "engine": "3.53.0",
+      "epoch": 0,
+      "count": 1001,
+      "pending": 1,
+      "sent": 0,
+      "page": 0,
+      "verified": true,
+      "elapsedMs": 200,
+      "first": 1001,
+      "last": 952
+    },
+    {
+      "ok": true,
+      "account": "A",
+      "action": "page",
+      "version": "0.1.0-dev",
+      "engine": "3.53.0",
+      "epoch": 0,
+      "count": 1001,
+      "pending": 1,
+      "sent": 0,
+      "page": 1,
+      "verified": true,
+      "elapsedMs": 124,
+      "first": 951,
+      "last": 902
+    },
+    {
+      "ok": true,
+      "account": "A",
+      "action": "page",
+      "version": "0.1.0-dev",
+      "engine": "3.53.0",
+      "epoch": 0,
+      "count": 1001,
+      "pending": 1,
+      "sent": 0,
+      "page": 20,
+      "verified": true,
+      "elapsedMs": 177.70000000298023,
+      "first": 1,
+      "last": 1
+    },
+    {
+      "ok": true,
+      "account": "A",
+      "action": "ack",
+      "version": "0.1.0-dev",
+      "engine": "3.53.0",
+      "epoch": 0,
+      "count": 1001,
+      "pending": 0,
+      "sent": 1,
+      "page": 0,
+      "verified": true,
+      "elapsedMs": 233.5,
+      "first": 1001,
+      "last": 952
+    },
+    {
+      "ok": true,
+      "account": "A",
+      "action": "ack",
+      "version": "0.1.0-dev",
+      "engine": "3.53.0",
+      "epoch": 0,
+      "count": 1001,
+      "pending": 0,
+      "sent": 1,
+      "page": 0,
+      "verified": true,
+      "elapsedMs": 116.89999999850988,
+      "first": 1001,
+      "last": 952
+    },
+    {
+      "ok": true,
+      "account": "A",
+      "action": "rollback",
+      "version": "0.1.0-dev",
+      "engine": "3.53.0",
+      "epoch": 0,
+      "count": 1001,
+      "pending": 0,
+      "sent": 1,
+      "page": 0,
+      "verified": true,
+      "elapsedMs": 152.19999999552965,
+      "first": 1001,
+      "last": 952
+    },
+    {
+      "ok": true,
+      "account": "A",
+      "action": "reopen",
+      "version": "0.1.0-dev",
+      "engine": "3.53.0",
+      "epoch": 0,
+      "count": 1001,
+      "pending": 0,
+      "sent": 1,
+      "page": 0,
+      "verified": true,
+      "elapsedMs": 155.70000000298023,
+      "first": 1001,
+      "last": 952
+    },
+    {
+      "ok": true,
+      "account": "B",
+      "action": "status",
+      "version": "0.1.0-dev",
+      "engine": "3.53.0",
+      "epoch": 0,
+      "count": 0,
+      "pending": 0,
+      "sent": 0,
+      "page": 0,
+      "verified": true,
+      "elapsedMs": 165.60000000149012
+    },
+    {
+      "ok": true,
+      "account": "B",
+      "action": "seed",
+      "version": "0.1.0-dev",
+      "engine": "3.53.0",
+      "epoch": 0,
+      "count": 1000,
+      "pending": 0,
+      "sent": 0,
+      "page": 0,
+      "verified": true,
+      "elapsedMs": 267.70000000298023,
+      "first": 1000,
+      "last": 951
+    },
+    {
+      "ok": true,
+      "account": "A",
+      "action": "status",
+      "version": "0.1.0-dev",
+      "engine": "3.53.0",
+      "epoch": 0,
+      "count": 1001,
+      "pending": 0,
+      "sent": 1,
+      "page": 0,
+      "verified": true,
+      "elapsedMs": 99.5,
+      "first": 1001,
+      "last": 952
+    },
+    {
+      "ok": true,
+      "account": "A",
+      "action": "bench",
+      "bench": {
+        "count": 10000,
+        "batchesMs": [
+          236.39999999850988,
+          207.30000000447035,
+          289.80000000447035,
+          84.5,
+          107.79999999701977,
+          150.5,
+          140.39999999850988,
+          258,
+          153.20000000298023,
+          208
+        ],
+        "readMs": 598.2999999970198
+      },
+      "version": "0.1.0-dev",
+      "engine": "3.53.0",
+      "verified": true,
+      "elapsedMs": 2715.5999999940395
+    },
+    {
+      "ok": true,
+      "account": "A",
+      "action": "reopen",
+      "version": "0.1.0-dev",
+      "engine": "3.53.0",
+      "epoch": 0,
+      "count": 1001,
+      "pending": 0,
+      "sent": 1,
+      "page": 0,
+      "verified": true,
+      "elapsedMs": 693.7000000029802,
+      "first": 1001,
+      "last": 952
+    },
+    {
+      "ok": true,
+      "account": "A",
+      "action": "reset",
+      "version": "0.1.0-dev",
+      "engine": "3.53.0",
+      "epoch": 1,
+      "count": 0,
+      "pending": 0,
+      "sent": 0,
+      "page": 0,
+      "verified": true,
+      "elapsedMs": 276.80000000447035
+    },
+    {
+      "ok": true,
+      "account": "A",
+      "action": "seed",
+      "version": "0.1.0-dev",
+      "engine": "3.53.0",
+      "epoch": 1,
+      "count": 1000,
+      "pending": 0,
+      "sent": 0,
+      "page": 0,
+      "verified": true,
+      "elapsedMs": 183.79999999701977,
+      "first": 1000,
+      "last": 951
+    },
+    {
+      "ok": true,
+      "account": "A",
+      "action": "reopen",
+      "version": "0.1.0-dev",
+      "engine": "3.53.0",
+      "epoch": 1,
+      "count": 1000,
+      "pending": 0,
+      "sent": 0,
+      "page": 0,
+      "verified": true,
+      "elapsedMs": 130.60000000149012,
+      "first": 1000,
+      "last": 951
+    },
+    {
+      "ok": true,
+      "account": "B",
+      "action": "status",
+      "version": "0.1.0-dev",
+      "engine": "3.53.0",
+      "epoch": 0,
+      "count": 1000,
+      "pending": 0,
+      "sent": 0,
+      "page": 0,
+      "verified": true,
+      "elapsedMs": 109,
+      "first": 1000,
+      "last": 951
+    },
+    {
+      "ok": true,
+      "account": "B",
+      "action": "reset",
+      "version": "0.1.0-dev",
+      "engine": "3.53.0",
+      "epoch": 1,
+      "count": 0,
+      "pending": 0,
+      "sent": 0,
+      "page": 0,
+      "verified": true,
+      "elapsedMs": 354.8999999985099
+    },
+    {
+      "ok": true,
+      "account": "A",
+      "action": "reset",
+      "version": "0.1.0-dev",
+      "engine": "3.53.0",
+      "epoch": 2,
+      "count": 0,
+      "pending": 0,
+      "sent": 0,
+      "page": 0,
+      "verified": true,
+      "elapsedMs": 269
+    }
+  ],
+  "assets": {
+    "Demo.mjs": "e842771d60a810046032af8a1750d32af66c7e20dc7776bd67eec3e04a8376f0",
+    "Worker.mjs": "211d0b931d8b16ce8887b758439cb7ea6fe10307affc8b502346b8e33b33638a",
+    "Mobile.mjs": "d4eda70a262556a0a9897e409ebab503b6e50b8c92bd179bfc6b12ba0b1a55de",
+    "Mobile.wasm": "1a0ead30def62f933e55c18f7ec8ccf080591b8f21dc5f65e4bb4e54d98227c5",
+    "Flutter.js": "abeee696da5fb20d89f5560fe12d1bb4dc7f5616be4ab14d95a629aa54ef7253"
+  },
+  "ui": {
+    "method": "Chrome physical clicks on built Flutter Web app with accessibility enabled, independent browser context",
+    "viewport": [
+      430,
+      920
+    ],
+    "date": "2026-12-15T05:09:27.001Z",
+    "snapshots": {
+      "group": [
+        "  - button \"数据库 (1) 1 Demo · 已展开\" [expanded]:",
+        "    - button \"原生数据库 JobsMobileDB\""
+      ],
+      "status": [
+        "- heading \"JobsMobileDB\" [level=2]",
+        "  - text: JobsMobileDB 0.1.0-dev · SQLite 3.53.0 消息 0 待发 0 已发送 0",
+        "  - text: 读取 · 已核对 · 131.90 ms"
+      ],
+      "seed": [
+        "- heading \"JobsMobileDB\" [level=2]",
+        "  - text: JobsMobileDB 0.1.0-dev · SQLite 3.53.0 消息 1000 待发 0 已发送 0",
+        "  - text: 生成 1,000 条 · 已核对 · 181.10 ms",
+        "  - group \"1 / 20\":"
+      ],
+      "send": [
+        "- heading \"JobsMobileDB\" [level=2]",
+        "  - text: JobsMobileDB 0.1.0-dev · SQLite 3.53.0 消息 1001 待发 1 已发送 0",
+        "  - text: 离线发送 · 已核对 · 158.40 ms",
+        "  - group \"1 / 21\":"
+      ],
+      "reopen": [
+        "- heading \"JobsMobileDB\" [level=2]",
+        "  - text: JobsMobileDB 0.1.0-dev · SQLite 3.53.0 消息 1001 待发 1 已发送 0",
+        "  - text: 重开数据库 · 已核对 · 155.60 ms",
+        "  - group \"1 / 21\":"
+      ],
+      "next": [
+        "- heading \"JobsMobileDB\" [level=2]",
+        "  - text: JobsMobileDB 0.1.0-dev · SQLite 3.53.0 消息 1001 待发 1 已发送 0",
+        "  - text: 读取 · 已核对 · 199.40 ms",
+        "  - group \"2 / 21\":"
+      ],
+      "prev": [
+        "- heading \"JobsMobileDB\" [level=2]",
+        "  - text: JobsMobileDB 0.1.0-dev · SQLite 3.53.0 消息 1001 待发 1 已发送 0",
+        "  - text: 读取 · 已核对 · 171.60 ms",
+        "  - group \"1 / 21\":"
+      ],
+      "ack": [
+        "- heading \"JobsMobileDB\" [level=2]",
+        "  - text: JobsMobileDB 0.1.0-dev · SQLite 3.53.0 消息 1001 待发 0 已发送 1",
+        "  - text: 确认两次 · 已核对 · 604.60 ms",
+        "  - group \"1 / 21\":"
+      ],
+      "rollback": [
+        "- heading \"JobsMobileDB\" [level=2]",
+        "  - text: JobsMobileDB 0.1.0-dev · SQLite 3.53.0 消息 1001 待发 0 已发送 1",
+        "  - text: 验证回滚 · 已核对 · 433.50 ms",
+        "  - group \"1 / 21\":"
+      ],
+      "switchB": [
+        "- heading \"JobsMobileDB\" [level=2]",
+        "  - text: JobsMobileDB 0.1.0-dev · SQLite 3.53.0 消息 0 待发 0 已发送 0",
+        "  - text: 读取 · 已核对 · 638.80 ms",
+        "- text: 读取 · 已核对 · 638.80 ms"
+      ],
+      "seedB": [
+        "- heading \"JobsMobileDB\" [level=2]",
+        "  - text: JobsMobileDB 0.1.0-dev · SQLite 3.53.0 消息 1000 待发 0 已发送 0",
+        "  - text: 生成 1,000 条 · 已核对 · 911.80 ms",
+        "  - group \"1 / 20\":"
+      ],
+      "benchB": [
+        "- heading \"JobsMobileDB\" [level=2]",
+        "  - text: JobsMobileDB 0.1.0-dev · SQLite 3.53.0 消息 1000 待发 0 已发送 0",
+        "  - text: 压测 10,000 条 · 已核对 · 4553.80 ms",
+        "  - group \"1 / 20\":"
+      ],
+      "confirmResetB": [
+        "  - text: 账号 B 只清空此账号的样例消息？"
+      ],
+      "resetB": [
+        "- heading \"JobsMobileDB\" [level=2]",
+        "  - text: JobsMobileDB 0.1.0-dev · SQLite 3.53.0 消息 0 待发 0 已发送 0",
+        "  - text: 重置 · 已核对 · 217.50 ms"
+      ],
+      "switchA": [
+        "- heading \"JobsMobileDB\" [level=2]",
+        "  - text: JobsMobileDB 0.1.0-dev · SQLite 3.53.0 消息 1001 待发 0 已发送 1",
+        "  - text: 读取 · 已核对 · 275.10 ms",
+        "  - group \"1 / 21\":"
+      ],
+      "dark": [
+        "- heading \"JobsMobileDB\" [level=2]",
+        "- button \"切换到白天 切换到白天\"",
+        "  - text: JobsMobileDB 0.1.0-dev · SQLite 3.53.0 消息 1001 待发 0 已发送 1",
+        "  - text: 读取 · 已核对 · 275.10 ms",
+        "  - group \"1 / 21\":"
+      ],
+      "back": [
+        "  - button \"数据库 (1) 1 Demo · 已展开\" [expanded]:",
+        "    - button \"原生数据库 JobsMobileDB\""
+      ]
+    },
+    "notes": "A switch attempted while B was busy was ignored. After the B reset, A retained 1001 messages, 1 sent. Existing localhost:8080 API requests for the demo list, layout and recent preferences were unavailable. No database requests used that service."
+  }
+}

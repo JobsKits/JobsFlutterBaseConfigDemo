@@ -19,12 +19,15 @@
 ## 一、<span id="contents">目录内容</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 - [app_bootstrap_test.dart](./app_bootstrap_test.dart) · 启动加载和失败重试
+- [jobs_getx_async_test.dart](./jobs_getx_async_test.dart) · 异步懒加载、并发、标签、失败重试和注销
+- [storage_service_test.dart](./storage_service_test.dart) · 注册与首屏预热、偏好恢复和并发启动
 - [jobs_app_hosts_test.dart](./jobs_app_hosts_test.dart) · 双平台 GetX 应用宿主
 - [demo_entry_coverage_test.dart](./demo_entry_coverage_test.dart) · Demo 独立入口
 - [state_management_demo_test.dart](./state_management_demo_test.dart) · 点击计数、重置和路由
 - [native_channel_demos_test.dart](./native_channel_demos_test.dart) · 三种消息通道示例
 - [fixtures](./fixtures/README.md) · 回归数据
 - [support](./support/README.md) · 共用测试工具
+- [JobsMobileDB](./jobs_mobile_db_test.dart) · 入口唯一、发送和确认顺序、页面销毁后的异步回调
 - [../integration_test/README.md](../integration_test/README.md) · 设备集成测试
 
 <a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

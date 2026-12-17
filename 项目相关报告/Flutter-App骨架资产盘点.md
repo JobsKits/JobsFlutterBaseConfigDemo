@@ -54,6 +54,29 @@
 
 ## 🔥 <span id="前言">前言</span>
 
+**2026-12-15 · [iOS 依赖管理](../ios/Scripts/ScriptsByPods/README.md)**　[**Xcode**](https://developer.apple.com/xcode/) 从 Runner 工作区相对路径启动 Pod Install 或 Pod Update。空回车跳过附加探测、源码归档回退及 Skills 同步，精确输入大写 `YES` 沿用[常规安装或更新流程](../ios/Podfile)。官方 CDN 的 HTTP/2 帧或流错误可在同一请求的原生重试中改用 HTTP/1.1。选择只作用于本次进程，日志独立写入系统临时目录，依赖及锁文件由 CocoaPods 管理。macOS 保留原流程。两项入口的目标定位、非 iOS 拒绝、伪终端确认与退出码、Skills 调用条件及两平台 Podfile 传参已隔离验证。实际菜单点击与完整依赖安装、更新待验。
+
+**2026-12-15 · [按平台选择 Flutter SDK](../README.md#flutter-sdk-routing)**　[命令入口](../Scripts/Tools/flutter.rb/flutter.rb)与 [VS Code 任务](../.vscode/tasks.json)按设备完整 ID 或构建目标分派。三个常规调试项启动前检查官方 stable。鸿蒙按 CPF 正式标签和提交使用独立 FVM 缓存，环境仅作用于当前进程及子进程。缓存跨次复用，根配置与编辑器默认 SDK 保持 stable，App 不新增持久化项。
+
+截至 2026-12-16，[JobsByPubs 的 17 个自建包与两个示例](../JobsByPubs/README.md#sdk-profiles)均有独立鸿蒙差异清单。普通版保留主工程与各包原约束。鸿蒙按工作树和提交隔离源码、宿主、锁文件与构建。每次从主工程刷新源码，缓存只存构建所需文件和本地配置。自建插件随专版登记 ArkTS 类，偏好、文件路径、选图和媒体插件按[来源清单](../Scripts/Tools/HarmonyHost/ohos_plugins.yaml)校验后加入依赖。新增依赖扩展的验收范围见[全局依赖](#getx-bindings-20261216)。
+
+| 资产 | 普通版与鸿蒙的行为 | 生命周期、权限与状态 | 验证 |
+| --- | --- | --- | --- |
+| [终端与系统右键](./Demo源码目录整理.md#file-launchers) | 按设备和相对入口选择主工程或示例，保留同名设备的完整 ID | 选版只作用于当前运行。Finder 保留逐项体检 | 已安装 macOS 资源通过验签和依赖索引核对。Windows 仅脚本回归 |
+| [原生实验室](../JobsByPubs/JobsPlatformLabByPub/README.md#ohos) | 鸿蒙接入传感器、蓝牙、录音、窗口隐私、剪贴板、链接、分享、PDF。选择 PDF 后直接用授权文档，取消保留原文档 | 绑定前台 Ability，功能动作触发权限。离开时释放文档、设备会话和事件订阅。未实现的 AR、RTMP、Unity、录像和系统专属操作明确报错 | HAP 已包含 `jobs_platform_lab/methods`、`pdf.open`、`system.share`。PDF 取消的通道测试通过。硬件待验 |
+| 播放器与长按录制 | [播放器](<../lib/pages/demos/Section@直播项目相关/Demo@播放器实验室/播放器实验室.dart>)在鸿蒙走 video_player，原生视图仅供 iOS 与 Android。长按录像不在鸿蒙创建 AndroidView | 保留播放器退出释放和错误回退。未实现的原生录制不伪造文件 | 平台分派、播放器和录制定向回归通过。设备录播待验 |
+| [离线文字识别](./Rust-OCR集成资产盘点.md#harmony-ocr) | Apple 沿用 Rust，鸿蒙通过同一协议调用系统 Core Vision Kit。使用各自样本，无置信度时不显示分数 | 默认预览，用户主动识别或取消。按真实引擎核验，系统不可用则报错 | 主工程 HAP 已核对 OCR 模块、引擎名和样本。识别效果待真机验收 |
+
+**2026-12-15 限定验收**　官方 Flutter `3.50.3`、Dart `3.14.3` 与鸿蒙 `3.44.9+ohos-1.0.0`、Dart `3.12.2`。两版应用定向测试分别通过 57、60 项，含深浅色截图。普通版主工作树的已跟踪 hook 缓存报 SDK 哈希不符，恢复本次产生的缓存变化后，在同源独立目录按原锁验证。鸿蒙 15 包和 2 个示例全部通过 Pub 求解，5 个具备 Dart 测试的包共通过 179 项。分析主工程 `lib`、自建包与 4 个目标测试文件，0 错误、0 警告，145 条提示。主工程、刷新示例、启动器示例均生成 arm64 未签名 Debug HAP 并通过压缩完整性核验。与[原生通道独立宿主](../Scripts/Tools/HarmonyHost/README.md)分开验收。
+
+**<span id="ohos-plugin-check">鸿蒙插件体检</span>**　Finder 已安装入口在主工程和两个示例的普通版、鸿蒙版均通过依赖索引检查。鸿蒙两个示例通过插件检查。主工程仍有 13 个第三方包缺少 `ohos` 声明，按原规则在设备运行前停止。清单中不含 `jobs_` 包。选图实现已注册，传递依赖的 Android 生命周期包仍会触发检查。未放宽检查，未做设备签名、真机运行或 IDE 调试。
+
+| 用途 | 本次仍触发 Finder 检查的依赖 |
+| --- | --- |
+| 设备及媒体 | `flutter_plugin_android_lifecycle`、`vibration`、`camera`、`wakelock_plus`、`file_picker` |
+| 网络及网页 | `webview_flutter`、`flutter_inappwebview`、`flutter_icmp_ping`、`connectivity_plus`、`url_launcher` |
+| 存储、通知与统计 | `sqflite`、`flutter_local_notifications`、`umeng_common_sdk` |
+
 2026-12-12 主题配色约定。首页浮动按钮继续从当前 Material 主题取得有效明暗，按压按钮和调试按钮的两套背景色归入 JobsDemoColors，与时钟按钮共用配色入口。 应用沿用原有主题选择与持久化。 样式和首页浮动控件两组 Flutter 组件测试共 12 项通过，包含手动主题、跟随系统和控件交互。
 
 > 盘点对象是主应用骨架，不是功能 Demo 数量。基线核对日期：2026-11-15；本次增量更新：2026-11-16；已提交源码参照 `HEAD ecea172`，当前工作区保留本轮未提交改动。先查清已有资产、实际入口与缺口，再决定补齐范围。
@@ -136,6 +159,7 @@
 | 三个悬浮控件 | 左上当前时间可短按进入世界时钟、原地长按关闭、长按拖动吸边。左下「按」短按切首尾，长按播放导火索。右下旋转计数可点按暂停和恢复。 | 当前时间显隐沿用设置，菜单打开时保留三个控件。离开首页或进入后台暂停，返回按已有生命周期恢复。 | [悬浮层](../lib/pages/demo_hub/home_floating_controls.dart) |
 | 应用多开／会话隔离 | 原入口 `session-isolation` 增加按账号计数、独立 WebView 草稿、确认后清空当前账号。 | A 初始显示。A、B、C 的原文本键保留，计数按账号持久化，Web 框架内草稿存于本次页面。 | [多会话隔离](../lib/pages/demos/Section@微应用与容器技术学习/Demo@多会话隔离/session_isolation_demo.dart) |
 | 按端数据库 | iOS 显示 Swift Core Data 用户 CRUD 与 SQLite。Android 展示 sqflite 系统 SQLite。鸿蒙入口以 ArkTS relationalStore 提供同一 CRUD 页面。 | SQLite 文件及旧记录继续沿用。Core Data 与 ArkTS 各用独立演示文件，空表启动，保存后恢复。 | [Flutter 数据库页](../lib/pages/demos/Section@数据库/Section@原生数据库/Demo@原生数据库/原生数据库.dart) · [Swift Core Data](../ios/Runner/DemoCoreDataChannel.swift) · [鸿蒙宿主](../Scripts/Tools/HarmonyHost/README.md) |
+| [JobsMobileDB](<../lib/pages/demos/Section@数据库/Section@原生数据库/Demo@跨端数据库JobsMobileDB/jobs_mobile_db.dart>) | 首页数据库，默认 A。经[依赖清单](../pubspec.yaml)调用[本地包](../JobsByPubs/JobsMobileDBByPub/README.md)。原生侧应用支持目录、浏览器站点存储分别隔离账号，启动无写入。进入页面读状态，异步操作后释放原生缓冲区，销毁页面忽略迟到响应。 | 生成、待发重启、重复确认、分页、回滚、切号与重置。万条另开库。2026-12-15 [本地包构建和回归](./JobsMobileDB/Package.json)覆盖双端调试构建、网页打包与 919 项通过、2 项跳过。[浏览器实测](./JobsMobileDB/PackageBrowser.json)通过。迁移后双端交互、真机及鸿蒙待验。迁移前[苹果模拟器](./JobsMobileDB/Flutter-iOS.tsv)、[安卓模拟器](./JobsMobileDB/Flutter-Android.tsv)及[浏览器](./JobsMobileDB/Web.json)通过，[原构建记录](./JobsMobileDB/Build.json)单列。 |
 | Flutter 主动调用原生 | Swift 的 Flutter 入口映射到此页面，从跨平台框架组或搜索打开。原有 iOS 宿主开启第二个 Flutter 引擎的演示归入 Flutter 专属分组。同一 Flutter 页面调用该端原生入口，并显示平台、实现语言、文本变换和 UTF-8 长度。 | 初始示例文本仅为页内状态。iOS 调 Swift，Android 可分别调用 Kotlin／Java，鸿蒙宿主调用 ArkTS。 | [Flutter 调用页](../lib/pages/demos/Section@3rd集成@区分设备条件编译/Demo@Flutter调用原生代码/Flutter调用原生代码.dart) · [鸿蒙宿主](../Scripts/Tools/HarmonyHost/README.md) |
 | 新增独立子 Demo | 增加 Swift 对照的项目符号对齐、文字旋转、Toast 与外部 URL。 | 页面内状态随销毁释放。测试过的实际平台见本节记录。 | [逐组条目](../lib/pages/demo_hub/swift_catalog.dart) · [原生功能盘点](../docs/native_feature_inventory.json) |
 
@@ -505,10 +529,14 @@ Flutter 新增源码静态分析通过，iOS 模拟器 App 与 Android Debug APK
 | 资产 | 入口、默认与持久化 | 生命周期与源码 |
 | --- | --- | --- |
 | 启动状态 | 主入口判断承载原生通道的初始路由。常规主应用先显示加载，失败时显示本地化的重试按钮。配置与依赖准备后挂载原 GetX 宿主和开屏，默认 2 秒。 | 同时只执行一次初始化，离开时释放当前或迟到的设置对象。加载与失败界面共用启动前的系统主题。 [主入口](../lib/main.dart) · [启动状态](../lib/app_bootstrap.dart) · [根组件](../lib/app.dart) |
-| GetX 服务 | `Global.init()` 先注册 `StorageService`。设置恢复与旧 `SpUtil` 共用同一 SharedPreferences。已存的主题、语言、刷新等键继续读取。 | 并发启动共用注册任务。初始化失败可再次注册。应用控制器随 GetX 宿主释放，存储服务跟随进程。 [全局初始化](../lib/global.dart) · [服务入口](../lib/commons/services/index.dart) |
+| <span id="getx-bindings-20261216">GetX 全局依赖</span> | [AppBindings](../lib/commons/bindings/app_bindings.dart) 集中注册存储和设置控制器。[Global.init](../lib/global.dart) 等待存储就绪，设置恢复与旧 `SpUtil` 共用同一 SharedPreferences。保留主题、语言、刷新等原有键和默认值。 | 存储常驻进程，页面直接 `Get.find<StorageService>()`。[宿主](../lib/pages/demo_hub/demo_hub_app.dart)挂载时绑定设置，换绑复用控制器，退出移除监听。独立教学示例的局部注册不变。 |
+| [异步懒加载](../JobsByPubs/JobsGetXByPub/lib/jobs_getx.dart) | `Get.lazyPutAsync<T>()` 按类型和标签登记，首次 `await Get.findAsync<T>()` 执行，成功后可以同步查找。默认非常驻、不重建，不写磁盘。 | 并发共享任务，失败可重试。`fenix` 保留重建工厂，`deleteAsync` 连同工厂注销。重置或注销期间的迟到结果不再写回。原有服务分散注册与独立等待逻辑已合并。 |
 | 样式 | `context.appColors` 提供成功、失败、警告、危险的文字与底色，自动跟随有效明暗。首页菜单和组标题从同一色板读取。 | 主容器应用 `AppTheme`，字体、圆角、间距、比例尺和纯视觉装饰按职责导出。专项核验全部语义色在两种模式的对比度，状态前景与底色最低 6.77:1。 [样式入口](../lib/commons/style/index.dart) · [样式测试](../test/app_style_test.dart) |
-| 公共导出与页面 | `lib/commons/index.dart` 汇总 `core`、`i18n`、`services`、`style` 和 `values`。`values` 统一提供应用配置和资源对象。目录首页、搜索、设置、开屏与世界时钟位于 `lib/pages/demo_hub/`。 | 每个独立示例从 `lib/pages/demos/` 下的实际 `main()` 启动。Shader、播放器和嵌入网页按迁移后路径打包。 [公共层说明](../lib/commons/README.md) · [目录说明](../lib/pages/demo_hub/README.md) · [示例](../lib/pages/demos/README.md) |
+| 公共导出与页面 | `lib/commons/index.dart` 汇总 `bindings`、`core`、`i18n`、`services`、`style` 和 `values`。`values` 统一提供应用配置和资源对象。目录首页、搜索、设置、开屏与世界时钟位于 `lib/pages/demo_hub/`。 | 每个独立示例从 `lib/pages/demos/` 下的实际 `main()` 启动。Shader、播放器和嵌入网页按迁移后路径打包。 [公共层说明](../lib/commons/README.md) · [目录说明](../lib/pages/demo_hub/README.md) · [示例](../lib/pages/demos/README.md) |
 | 编辑器依赖 | 使用项目 FVM SDK 和锁定版本。重新解析本地包使 `jobs_adaptive_ui` 的映射可被 Dart 分析器识别。 | 修复前有 40 条同源编译诊断，刷新解析后该组错误消失。锁文件逐字节一致。 |
+
+- 2026-12-16 主工程在同源独立目录使用 Flutter 3.50.3、Dart 3.14.3 和原锁定的 GetX 4.7.3。改动文件定向分析无问题，主工程 `lib`、`test` 与扩展包源码合计 0 错误、0 警告、138 条提示。`lib/main.dart` 的 Debug bundle 构建通过。15 份测试共通过 94 项，含[异步扩展](../test/jobs_getx_async_test.dart)的 11 项、[存储预热与重试](../test/storage_service_test.dart)、[宿主换绑和释放](../test/jobs_app_hosts_test.dart)及启动、路由回归。[工具栏回归](../test/demo_toolbar_coverage_test.dart)遍历 463 个已登记入口，保留 299 个基线 ID。未做整包安装和设备冷启动。
+- 2026-12-16 新包在 CPF-Flutter 3.44.9+ohos-1.0.0、Dart 3.12.2 与 GetX 4.7.3 的独立环境中完成鸿蒙差异清单解析，分析无问题，11 项测试全部通过。全仓清单检查遇到原有 [jobs_mobile_db](../JobsByPubs/JobsMobileDBByPub/pubspec.ohos.yaml) 缺少 `ohos` 插件声明，未通过。未构建 HAP。检查 JobsProds 及嵌套客户端的依赖清单、锁文件、包映射与导入，未找到新包的其他消费方。
 
 - 整体复制、改名后离线锁定解析成功。全量测试通过 821 项，2 项既有测试按条件跳过。保留 437 个注册 Demo。原工作区以及改名副本的静态分析均为 0 error、0 warning。 [启动测试](../test/app_bootstrap_test.dart) · [存储测试](../test/storage_service_test.dart) · [已有启动回归](../test/app_startup_test.dart)
 - iOS 27.2 Simulator Debug 和 Android API 37 ARM64 Debug 构建、安装及冷启动通过。两端均进入功能实验室。Android 实点「更多」后打开搜索页。启动失败、连续点重试和迟到设置对象的释放由 Widget 测试验证。

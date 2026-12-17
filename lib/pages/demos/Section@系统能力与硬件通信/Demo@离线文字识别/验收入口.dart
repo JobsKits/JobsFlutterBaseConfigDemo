@@ -1,11 +1,13 @@
 // ignore_for_file: deprecated_member_use
 
 import 'dart:convert';
+
 import 'package:crypto/crypto.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:jobs_demo_foundation/jobs_demo_foundation.dart';
 import 'package:jobs_rust_ocr/jobs_rust_ocr.dart';
+
 import '离线文字识别.dart';
 import '识别文案.dart';
 
@@ -39,28 +41,12 @@ void main() {
       description: demoDescription,
       home: RustOCRDemo(
         autoRecognize: auto,
-        onResult: (JobsOCRResult result) {
-          // Stable literal from the bundled official scan, not a fabricated OCR result.
-          final anchor = result.text.contains('DIOCESE OF SEOUL');
-          final passed =
-              result.engine == 'jobs-rust-ocr/indra' &&
-              result.width > 0 &&
-              result.height > 0 &&
-              result.lines.isNotEmpty &&
-              anchor;
-          emit({
-            'passed': passed,
-            'engine': result.engine,
-            'width': result.width,
-            'height': result.height,
-            'line_count': result.lines.length,
-            'elapsed_ms': result.elapsedMs,
-            'anchor': 'DIOCESE OF SEOUL',
-            'anchor_found': anchor,
-            'text_sha256': sha256.convert(utf8.encode(result.text)).toString(),
-            'text_preview': String.fromCharCodes(result.text.runes.take(200)),
-          });
-        },
+        onResult: (result) => emit(
+          ocrSampleEvidence(
+            result,
+            platform: defaultTargetPlatform.name,
+          ),
+        ),
         onFailure: (Object error) => emit({
           'passed': false,
           'error': error.toString(),
@@ -68,6 +54,39 @@ void main() {
       ),
     ),
   );
+}
+
+Map<String, Object> ocrSampleEvidence(
+  JobsOCRResult result, {
+  required String platform,
+}) {
+  // 按运行平台选择随包样本和预期引擎，防止串用另一平台的结果。
+  final harmony = platform == 'ohos';
+  final expectedEngine = harmony
+      ? JobsOCRResult.harmonyEngine
+      : 'jobs-rust-ocr/indra';
+  final anchor = harmony ? 'Jobs OCR 2026' : 'DIOCESE OF SEOUL';
+  String normalize(String text) =>
+      harmony ? text.replaceAll(RegExp(r'\s+'), '') : text;
+  final found = normalize(result.text).contains(normalize(anchor));
+  return {
+    'passed':
+        result.engine == expectedEngine &&
+        result.width > 0 &&
+        result.height > 0 &&
+        result.lines.isNotEmpty &&
+        found,
+    'engine': result.engine,
+    'width': result.width,
+    'height': result.height,
+    'line_count': result.lines.length,
+    'has_line_confidence': result.hasLineConfidence,
+    'elapsed_ms': result.elapsedMs,
+    'anchor': anchor,
+    'anchor_found': found,
+    'text_sha256': sha256.convert(utf8.encode(result.text)).toString(),
+    'text_preview': String.fromCharCodes(result.text.runes.take(200)),
+  };
 }
 
 const demoDescription = '通过验收入口自动加载内置样例，运行离线文字识别并检查识别结果。';

@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get/get.dart';
+import 'package:jobs_flutter_base_config/commons/bindings/index.dart';
 import 'package:jobs_flutter_base_config/commons/services/index.dart';
 import 'package:jobs_flutter_base_config/pages/demos/Section@Flutter专属Demo/Section@网络与存储/Demo@本地数据存取/sp_util.dart';
 import 'package:jobs_flutter_base_config/global.dart';
@@ -20,6 +21,49 @@ void main() {
     messenger.setMockMethodCallHandler(channel, null);
     SharedPreferences.resetStatic();
     Get.reset();
+  });
+
+  test('宿主预先注入的存储也会完成初始化，保留原实例', () async {
+    messenger.setMockMethodCallHandler(
+      channel,
+      (call) async {
+        if (call.method == 'getAll') {
+          return {'flutter.jobs_demo_locale': 'fr'};
+        }
+        return true;
+      },
+    );
+    final injected = Get.put(StorageService());
+    final settings = await Global.init();
+    addTearDown(settings.dispose);
+    expect(Get.find<StorageService>(), same(injected));
+    expect(injected.preferences, same(await SharedPreferences.getInstance()));
+    expect(settings.locale.languageCode, 'fr');
+  });
+
+  test('登记服务不读取偏好，主应用预热后可直接 find', () async {
+    var reads = 0;
+    messenger.setMockMethodCallHandler(
+      channel,
+      (call) async {
+        if (call.method == 'getAll') {
+          reads++;
+          return <String, Object>{};
+        }
+        return true;
+      },
+    );
+    AppBindings.registerServices();
+    expect(Get.isAsyncRegistered<StorageService>(), isTrue);
+    expect(Get.isRegistered<StorageService>(), isFalse);
+    expect(reads, 0);
+
+    final settings = await Global.init();
+    addTearDown(settings.dispose);
+    final service = Get.find<StorageService>();
+    expect(await Get.findAsync<StorageService>(), same(service));
+    expect(reads, 1);
+    expect(Get.isRegistered<AppSettingsController>(), isFalse);
   });
 
   test(

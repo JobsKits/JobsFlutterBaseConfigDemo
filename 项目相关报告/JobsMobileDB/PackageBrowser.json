@@ -1,0 +1,34 @@
+{
+  "version": "159.0.8154.59",
+  "history": [
+    {
+      "stage": "entry",
+      "text": "- button \"返回\"\n- heading \"JobsMobileDB\" [level=2]\n- button \"Demo 说明\"\n- button \"切换到黑夜\"\n- group:\n  - group \"明文样例\":\n    - button \"账号 A\"\n    - button \"账号 B\"\n  - text: JobsMobileDB 0.1.0-dev · SQLite 3.53.0 消息 0 待发 0 已发送 0\n  - button \"生成 1,000 条\"\n  - button \"离线发送\" [disabled]\n  - button \"重开数据库\"\n  - button \"确认两次\" [disabled]\n  - button \"验证回滚\"\n  - button \"压测 10,000 条\"\n  - button \"重置\"\n  - text: 读取 · 已核对 · 1280.50 ms"
+    },
+    {
+      "stage": "seed",
+      "text": "- button \"返回\"\n- heading \"JobsMobileDB\" [level=2]\n- button \"Demo 说明\"\n- button \"切换到黑夜\"\n- group:\n  - group \"明文样例\":\n    - button \"账号 A\"\n    - button \"账号 B\"\n  - text: JobsMobileDB 0.1.0-dev · SQLite 3.53.0 消息 1000 待发 0 已发送 0\n  - button \"生成 1,000 条\"\n  - button \"离线发送\"\n  - button \"重开数据库\"\n  - button \"确认两次\" [disabled]\n  - button \"验证回滚\"\n  - button \"压测 10,000 条\"\n  - button \"重置\"\n  - text: 生成 1,000 条 · 已核对 · 2591.70 ms\n  - group \"1 / 20\":\n    - button \"上一页\" [disabled]\n    - button \"下一页\"\n  - text: Jobs · 1000 历史 Jobs · 999 历史 Jobs · 998 历史 Jobs · 997 历史 Jobs · 996 历史 Jobs · 995 历史 Jobs · 994 历史 Jobs · 993 历史 Jobs · 992 历史 Jobs · 991 历史 Jobs · 990 历史 Jobs · 989 历史 Jobs · 988 历史"
+    },
+    {
+      "stage": "send",
+      "text": "- button \"返回\"\n- heading \"JobsMobileDB\" [level=2]\n- button \"Demo 说明\"\n- button \"切换到黑夜\"\n- group:\n  - group \"明文样例\":\n    - button \"账号 A\"\n    - button \"账号 B\"\n  - text: JobsMobileDB 0.1.0-dev · SQLite 3.53.0 消息 1001 待发 1 已发送 0\n  - button \"生成 1,000 条\"\n  - button \"离线发送\" [disabled]\n  - button \"重开数据库\"\n  - button \"确认两次\"\n  - button \"验证回滚\"\n  - button \"压测 10,000 条\"\n  - button \"重置\"\n  - text: 离线发送 · 已核对 · 990.80 ms\n  - group \"1 / 21\":\n    - button \"上一页\" [disabled]\n    - button \"下一页\"\n  - text: Jobs · Offline 待发 Jobs · 1000 历史 Jobs · 999 历史 Jobs · 998 历史 Jobs · 997 历史 Jobs · 996 历史 Jobs · 995 历史 Jobs · 994 历史 Jobs · 993 历史 Jobs · 992 历史 Jobs · 991 历史 Jobs · 990 历史 Jobs · 989 历史"
+    },
+    {
+      "stage": "entry",
+      "text": "- button \"返回\"\n- heading \"JobsMobileDB\" [level=2]\n- button \"Demo 说明\"\n- button \"切换到黑夜\"\n- group:\n  - group \"明文样例\":\n    - button \"账号 A\"\n    - button \"账号 B\"\n  - text: JobsMobileDB 0.1.0-dev · SQLite 3.53.0 消息 1001 待发 1 已发送 0\n  - button \"生成 1,000 条\"\n  - button \"离线发送\" [disabled]\n  - button \"重开数据库\"\n  - button \"确认两次\"\n  - button \"验证回滚\"\n  - button \"压测 10,000 条\"\n  - button \"重置\"\n  - text: 读取 · 已核对 · 768.00 ms\n  - group \"1 / 21\":\n    - button \"上一页\" [disabled]\n    - button \"下一页\"\n  - text: Jobs · Offline 待发 Jobs · 1000 历史 Jobs · 999 历史 Jobs · 998 历史 Jobs · 997 历史 Jobs · 996 历史 Jobs · 995 历史 Jobs · 994 历史 Jobs · 993 历史 Jobs · 992 历史 Jobs · 991 历史 Jobs · 990 历史 Jobs · 989 历史"
+    },
+    {
+      "stage": "restart",
+      "text": "- button \"返回\"\n- heading \"JobsMobileDB\" [level=2]\n- button \"Demo 说明\"\n- button \"切换到黑夜\"\n- group:\n  - group \"明文样例\":\n    - button \"账号 A\"\n    - button \"账号 B\"\n  - text: JobsMobileDB 0.1.0-dev · SQLite 3.53.0 消息 1001 待发 1 已发送 0\n  - button \"生成 1,000 条\"\n  - button \"离线发送\" [disabled]\n  - button \"重开数据库\"\n  - button \"确认两次\"\n  - button \"验证回滚\"\n  - button \"压测 10,000 条\"\n  - button \"重置\"\n  - text: 读取 · 已核对 · 768.00 ms\n  - group \"1 / 21\":\n    - button \"上一页\" [disabled]\n    - button \"下一页\"\n  - text: Jobs · Offline 待发 Jobs · 1000 历史 Jobs · 999 历史 Jobs · 998 历史 Jobs · 997 历史 Jobs · 996 历史 Jobs · 995 历史 Jobs · 994 历史 Jobs · 993 历史 Jobs · 992 历史 Jobs · 991 历史 Jobs · 990 历史 Jobs · 989 历史"
+    },
+    {
+      "stage": "reopen",
+      "text": "- button \"返回\"\n- heading \"JobsMobileDB\" [level=2]\n- button \"Demo 说明\"\n- button \"切换到黑夜\"\n- group:\n  - group \"明文样例\":\n    - button \"账号 A\"\n    - button \"账号 B\"\n  - text: JobsMobileDB 0.1.0-dev · SQLite 3.53.0 消息 1001 待发 1 已发送 0\n  - button \"生成 1,000 条\"\n  - button \"离线发送\" [disabled]\n  - button \"重开数据库\"\n  - button \"确认两次\"\n  - button \"验证回滚\"\n  - button \"压测 10,000 条\"\n  - button \"重置\"\n  - text: 重开数据库 · 已核对 · 2178.90 ms\n  - group \"1 / 21\":\n    - button \"上一页\" [disabled]\n    - button \"下一页\"\n  - text: Jobs · Offline 待发 Jobs · 1000 历史 Jobs · 999 历史 Jobs · 998 历史 Jobs · 997 历史 Jobs · 996 历史 Jobs · 995 历史 Jobs · 994 历史 Jobs · 993 历史 Jobs · 992 历史 Jobs · 991 历史 Jobs · 990 历史 Jobs · 989 历史"
+    },
+    {
+      "stage": "ack",
+      "text": "- button \"返回\"\n- heading \"JobsMobileDB\" [level=2]\n- button \"Demo 说明\"\n- button \"切换到黑夜\"\n- group:\n  - group \"明文样例\":\n    - button \"账号 A\"\n    - button \"账号 B\"\n  - text: JobsMobileDB 0.1.0-dev · SQLite 3.53.0 消息 1001 待发 0 已发送 1\n  - button \"生成 1,000 条\"\n  - button \"离线发送\" [disabled]\n  - button \"重开数据库\"\n  - button \"确认两次\"\n  - button \"验证回滚\"\n  - button \"压测 10,000 条\"\n  - button \"重置\"\n  - text: 确认两次 · 已核对 · 921.60 ms\n  - group \"1 / 21\":\n    - button \"上一页\" [disabled]\n    - button \"下一页\"\n  - text: Jobs · Offline 已发送 Jobs · 1000 历史 Jobs · 999 历史 Jobs · 998 历史 Jobs · 997 历史 Jobs · 996 历史 Jobs · 995 历史 Jobs · 994 历史 Jobs · 993 历史 Jobs · 992 历史 Jobs · 991 历史 Jobs · 990 历史 Jobs · 989 历史"
+    }
+  ],
+  "errors": []
+}

@@ -6,6 +6,34 @@
     // 通过此数组声明工作区可执行的任务。
     "tasks": [
         {
+            "label": "Flutter · 校验官方 stable",
+            "type": "process",
+            "command": "ruby",
+            "args": ["${workspaceFolder}/Scripts/Tools/flutter.rb/flutter.rb", "stable", "check"],
+            "problemMatcher": []
+        },
+        {
+            "label": "Flutter · 查询双 SDK 版本",
+            "type": "process",
+            "command": "ruby",
+            "args": ["${workspaceFolder}/Scripts/Tools/flutter.rb/flutter.rb", "versions"],
+            "problemMatcher": []
+        },
+        {
+            "label": "Flutter · 按设备运行主工程",
+            "type": "process",
+            "command": "ruby",
+            "args": ["${workspaceFolder}/Scripts/Tools/flutter.rb/flutter.rb", "run", "-d", "${input:jobsFlutterDevice}"],
+            "problemMatcher": []
+        },
+        {
+            "label": "Flutter · 鸿蒙运行主工程",
+            "type": "process",
+            "command": "ruby",
+            "args": ["${workspaceFolder}/Scripts/Tools/flutter.rb/flutter.rb", "ohos", "run"],
+            "problemMatcher": []
+        },
+        {
             // 任务选择器内显示的名称，也是调试配置引用任务时使用的名称。
             "label": "StartDebuggingByJobs",
             // 在集成终端的 Shell 中解释命令，因此可使用 echo 等 Shell 命令。
@@ -15,6 +43,13 @@
             // 如需运行相机 Demo，替换上方 command。-t 指定入口，-v 打印详细日志。
             // -d 指定设备。可先运行 fvm flutter devices，查询可用设备 ID。
             // "command": "fvm flutter run -t lib/pages/demos/Section@Flutter专属Demo/Section@媒体与设备/Demo@相机照片与视频采集/CameraPicAndVideoDemo.dart -v -d <设备ID>"
+        }
+    ],
+    "inputs": [
+        {
+            "id": "jobsFlutterDevice",
+            "type": "promptString",
+            "description": "填写完整设备 ID。鸿蒙设备须能通过 hdc list targets 查到"
         }
     ]
 }

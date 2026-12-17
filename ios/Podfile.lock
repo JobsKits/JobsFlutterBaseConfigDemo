@@ -16,6 +16,8 @@ PODS:
     - MTPush (= 5.4.4)
   - HaishinKit (2.0.9):
     - Logboard (~> 2.5.0)
+  - jobs_mobile_db (0.1.0-dev):
+    - Flutter
   - jobs_platform_lab (0.1.0):
     - Flutter
     - HaishinKit (= 2.0.9)
@@ -49,6 +51,7 @@ DEPENDENCIES:
   - flutter_icmp_ping (from `.symlinks/plugins/flutter_icmp_ping/ios`)
   - flutter_inappwebview_ios (from `.symlinks/plugins/flutter_inappwebview_ios/ios`)
   - flutter_plugin_engagelab (from `.symlinks/plugins/flutter_plugin_engagelab/ios`)
+  - jobs_mobile_db (from `.symlinks/plugins/jobs_mobile_db/ios`)
   - jobs_platform_lab (from `.symlinks/plugins/jobs_platform_lab/ios`)
   - jobs_rust_ocr (from `.symlinks/plugins/jobs_rust_ocr/ios`)
   - JobsRustOCR (from `../JobsByPubs/JobsRustOCRByPub/ios/JobsRustOCR`)
@@ -56,7 +59,7 @@ DEPENDENCIES:
   - umeng_common_sdk (from `.symlinks/plugins/umeng_common_sdk/ios`)
 
 SPEC REPOS:
-  https://github.com/CocoaPods/Specs.git:
+  trunk:
     - HaishinKit
     - Logboard
     - MTPush
@@ -76,6 +79,8 @@ EXTERNAL SOURCES:
     :path: ".symlinks/plugins/flutter_inappwebview_ios/ios"
   flutter_plugin_engagelab:
     :path: ".symlinks/plugins/flutter_plugin_engagelab/ios"
+  jobs_mobile_db:
+    :path: ".symlinks/plugins/jobs_mobile_db/ios"
   jobs_platform_lab:
     :path: ".symlinks/plugins/jobs_platform_lab/ios"
   jobs_rust_ocr:
@@ -94,6 +99,7 @@ SPEC CHECKSUMS:
   flutter_inappwebview_ios: b89ba3482b96fb25e00c967aae065701b66e9b99
   flutter_plugin_engagelab: 5e97a9409fb6e0d9b8b8626493641ca92487228d
   HaishinKit: add48c1321b98351e38498fe869efee230c92d05
+  jobs_mobile_db: a829996fabd71e4cecb92d729b80f7200e9d085e
   jobs_platform_lab: 006666b47dea7576a62641df1df4e8f16f4c27d8
   jobs_rust_ocr: 081f2b4f064bbb49bd0487801e203c269b2bd97d
   JobsRustOCR: 255b2491d6c4c7ae651cbc0a65655103271f3342
@@ -106,6 +112,6 @@ SPEC CHECKSUMS:
   umeng_apm_sdk: 62096406fedba420191f284da145e63d64a3ffcb
   umeng_common_sdk: 095b63e6f83b71548725a7c03a6c17b23be6674b
 
-PODFILE CHECKSUM: ccfc777b5cabbc6aaaab3abd1239cb33ad66a826
+PODFILE CHECKSUM: 52118da00e93404b1322427d49c7b90f3c8204ac
 
 COCOAPODS: 1.17.0

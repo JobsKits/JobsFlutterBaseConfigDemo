@@ -1,3 +1,4 @@
+export 'bindings/index.dart';
 export 'core/index.dart';
 export 'i18n/index.dart';
 export 'services/index.dart';

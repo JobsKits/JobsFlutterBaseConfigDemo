@@ -1,0 +1,39 @@
+# 仅给使用这些依赖的鸿蒙工程和独立包选取对应实现，跨包使用同一提交。
+shared_preferences:
+  repo: oh-flutter/shared_preferences
+  tag: 2.5.6-ohos.1
+  commit: a4a1076e9549b7e9b9a3345b6566938bf7942808
+  packages: [shared_preferences]
+path_provider:
+  repo: oh-flutter/path_provider
+  tag: 2.1.6-ohos.2
+  commit: 3905829ce2fe2cd51e8439512b3db7993521c371
+  packages: [path_provider]
+audioplayers:
+  repo: oh-flutter/audioplayers
+  tag: 6.8.1-ohos-1.0.0
+  commit: 83e883b0ecdb75c7a59dfdc00634f4b84d777e1d
+  requires: [path_provider]
+  directory: packages
+  packages:
+    - audioplayers
+    - audioplayers_ohos
+    - audioplayers_platform_interface
+    - audioplayers_android
+    - audioplayers_darwin
+    - audioplayers_linux
+    - audioplayers_web
+    - audioplayers_windows
+video_player:
+  repo: oh-flutter/video_player
+  tag: video_player-v2.14.1-ohos.2
+  commit: d09ed0b26116ddeca95a4a6f1030dea935b3eb51
+  directory: packages/video_player
+  include: [packages/pigeon]
+  packages: [video_player, video_player_ohos]
+image_picker:
+  repo: openharmony-tpc/flutter_packages
+  tag: image_picker-v1.2.3-ohos-1.0.0
+  commit: 8a71ebd8bd4c335ec268826b3feebf85b799e428
+  directory: packages/image_picker
+  packages: [image_picker, image_picker_ohos]

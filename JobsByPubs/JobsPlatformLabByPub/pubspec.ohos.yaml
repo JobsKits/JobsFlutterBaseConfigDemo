@@ -1,0 +1,8 @@
+environment:
+  sdk: '>=3.12.2 <4.0.0'
+  flutter: '>=3.44.9'
+flutter:
+  plugin:
+    platforms:
+      ohos:
+        pluginClass: JobsPlatformLabPlugin

@@ -21,6 +21,7 @@
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、本组示例 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
+- [JobsMobileDB 跨端数据库](<./Demo@跨端数据库JobsMobileDB/README.md>)
 - [SQLite数据库读写](<Demo@SQLite数据库读写/README.md>)
 - [原生数据库](<Demo@原生数据库/README.md>)
 

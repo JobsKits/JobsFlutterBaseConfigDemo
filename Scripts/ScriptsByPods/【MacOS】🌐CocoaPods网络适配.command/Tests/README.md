@@ -20,6 +20,6 @@
 
 - [download_fallback_test.rb](./download_fallback_test.rb) · 下载失败后的回退
 - [network_test.rb](./network_test.rb) · 网络配置与恢复
-- [podfile_integration_test.rb](./podfile_integration_test.rb) · 工程入口接入
+- [podfile_integration_test.rb](./podfile_integration_test.rb) · 在隔离目录验证 Podfile 的网络、归档、选源顺序和仅 iOS 启用的下载回退参数。默认验证 iOS，设置 `JOBS_PODFILE` 为 macOS Podfile 的路径可核对另一端。
 
 <a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

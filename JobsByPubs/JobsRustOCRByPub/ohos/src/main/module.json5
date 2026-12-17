@@ -1,0 +1,7 @@
+{
+  "module": {
+    "name": "jobs_rust_ocr",
+    "type": "har",
+    "deviceTypes": ["default", "tablet"]
+  }
+}

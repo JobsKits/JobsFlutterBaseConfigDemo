@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get/get.dart';
 import 'package:jobs_demo_foundation/jobs_demo_foundation.dart';
+import 'package:jobs_flutter_base_config/commons/bindings/index.dart';
 import 'package:jobs_flutter_base_config/commons/core/app_settings_controller.dart';
 import 'package:jobs_flutter_base_config/pages/demo_hub/demo_hub_app.dart';
 import 'package:jobs_flutter_base_config/pages/demos/Section@系统能力与硬件通信/Demo@桌面小组件/桌面小组件.dart';
@@ -25,6 +26,28 @@ void main() {
     );
     await tester.pump();
   }
+
+  testWidgets('切换宿主设置时复用控制器，旧宿主退出不影响新监听', (tester) async {
+    final first = JobsDemoSettings();
+    final second = JobsDemoSettings();
+    addTearDown(first.dispose);
+    addTearDown(second.dispose);
+    final oldHost = Object();
+    final currentHost = Object();
+    AppBindings.bindSettings(first, owner: oldHost);
+    final controller = Get.find<AppSettingsController>();
+
+    AppBindings.bindSettings(first, owner: currentHost);
+    AppBindings.unbindSettings(oldHost);
+    expect(Get.find<AppSettingsController>(), same(controller));
+    AppBindings.bindSettings(second, owner: currentHost);
+    expect(controller.settings, same(second));
+    expect(controller.isClosed, isFalse);
+
+    AppBindings.unbindSettings(currentHost);
+    expect(controller.isClosed, isTrue);
+    expect(Get.isRegistered<AppSettingsController>(), isFalse);
+  });
 
   for (final platform in [TargetPlatform.iOS, TargetPlatform.android]) {
     testWidgets(

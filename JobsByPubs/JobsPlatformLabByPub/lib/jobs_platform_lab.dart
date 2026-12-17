@@ -16,7 +16,11 @@ class JobsPlatformLab {
   static const methods = MethodChannel('jobs_platform_lab/methods');
   static const _events = EventChannel('jobs_platform_lab/events');
   static Stream<Map<String, dynamic>>? _stream;
-  static bool get hasNativeBridge =>
+  // 官方 Flutter 的 TargetPlatform 不含 ohos，按枚举名兼容两套 SDK。
+  static bool get isHarmonyOS =>
+      !kIsWeb && defaultTargetPlatform.name == 'ohos';
+  static bool get hasNativeBridge => hasNativePlayerView || isHarmonyOS;
+  static bool get hasNativePlayerView =>
       !kIsWeb &&
       (defaultTargetPlatform == TargetPlatform.iOS ||
           defaultTargetPlatform == TargetPlatform.android);
@@ -24,8 +28,7 @@ class JobsPlatformLab {
   // 页面销毁时取消自己建立的订阅。
   static Stream<Map<String, dynamic>> get allEvents => _stream ??= _events
       .receiveBroadcastStream()
-      .map((event) => Map<String, dynamic>.from(event as Map))
-      .asBroadcastStream();
+      .map((event) => Map<String, dynamic>.from(event as Map));
   static Stream<Map<String, dynamic>> events(String topic) =>
       allEvents.where((event) => event['topic'] == topic);
   static Future<T?> invoke<T>(
@@ -34,7 +37,9 @@ class JobsPlatformLab {
   ]) {
     if (!hasNativeBridge) {
       return Future.error(
-        UnsupportedError('Native bridge requires iOS or Android: $method'),
+        UnsupportedError(
+          'Native bridge requires iOS, Android or OHOS: $method',
+        ),
       );
     }
     // invokeMethod 把方法名和参数交给原生端，并用 Future 返回响应。

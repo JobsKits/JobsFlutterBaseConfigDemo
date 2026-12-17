@@ -1,0 +1,24 @@
+name: jobs_mobile_db
+description: JobsMobileDB isolated offline-message example, native and browser bridges.
+version: 0.1.0-dev
+publish_to: none
+environment:
+  sdk: '>=3.12.2 <4.0.0'
+  flutter: '>=3.44.9'
+dependencies:
+  flutter:
+    sdk: flutter
+  ffi: ^2.2.0
+  path_provider: ^2.1.6
+  web: ^1.1.1
+flutter:
+  plugin:
+    platforms:
+      android:
+        ffiPlugin: true
+      ios:
+        ffiPlugin: true
+  assets:
+    - path: assets/web/
+      platforms:
+        - web

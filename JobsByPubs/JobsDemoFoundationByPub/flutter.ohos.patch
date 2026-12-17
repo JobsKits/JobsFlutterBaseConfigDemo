@@ -1,0 +1,10 @@
+diff --git a/lib/src/refresh_feedback.dart b/lib/src/refresh_feedback.dart
+--- a/lib/src/refresh_feedback.dart
++++ b/lib/src/refresh_feedback.dart
+@@ -45,5 +45,5 @@
+           iOS: AudioContextIOS(
+             category: AVAudioSessionCategory.ambient,
+-            options: [AVAudioSessionOptions.mixWithOthers],
++            options: {AVAudioSessionOptions.mixWithOthers},
+           ),
+           android: const AudioContextAndroid(

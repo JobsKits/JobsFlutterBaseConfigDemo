@@ -1103,6 +1103,13 @@ packages:
       relative: true
     source: path
     version: "1.0.0"
+  jobs_getx:
+    dependency: "direct main"
+    description:
+      path: "JobsByPubs/JobsGetXByPub"
+      relative: true
+    source: path
+    version: "0.1.0"
   jobs_interactive_geometry:
     dependency: "direct main"
     description:
@@ -1131,6 +1138,13 @@ packages:
       relative: true
     source: path
     version: "1.0.0"
+  jobs_mobile_db:
+    dependency: "direct main"
+    description:
+      path: "JobsByPubs/JobsMobileDBByPub"
+      relative: true
+    source: path
+    version: "0.1.0-dev"
   jobs_platform_lab:
     dependency: "direct main"
     description:

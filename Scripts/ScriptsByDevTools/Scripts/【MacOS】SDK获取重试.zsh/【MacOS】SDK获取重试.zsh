@@ -13,7 +13,14 @@ jobs_sdk_stop_tree() {
 }
 # 状态写标准错误，机器可读的标准输出不混入重试提示。
 jobs_sdk_retry_note() {
-    print -u2 -r -- "$2"
+    local visible="$2" tone=31
+    if [[ -t 2 && -n "${TERM:-}" && "$TERM" != dumb && ${+NO_COLOR} == 0 && "${PLAIN_OUTPUT:-0}" != 1 &&
+          "${IS_SOURCETREE_RUNTIME:-0}" != 1 && "${3:-}" == <-> ]]; then
+        [[ "$3" != 0 ]] || tone=32
+        local colored=$'\e['"${tone}m$3"$'\e[0m'
+        visible="${visible/退出码 $3/退出码 $colored}"
+    fi
+    print -u2 -r -- "$visible"
     [[ -z "$1" ]] || print -r -- "$2" >> "$1"
 }
 # 本地确定错误应明确失败；下载超时、断流和未知获取失败则继续，无次数/总时长上限。
@@ -61,10 +68,10 @@ jobs_sdk_retry() {
             failure="$(/usr/bin/tail -c +$((offset + 1)) "$acquisition_log" | /usr/bin/tail -c 65536)"
         fi
         if print -r -- "$failure" | /usr/bin/grep -Eqi 'No available formula|No formulae found|Failed to find package|File exists|Permission denied|Operation not permitted|No space left on device|Read-only file system|Bad CPU type|Exec format error|unknown option|unrecognized option|invalid argument|version .* (does not exist|not found)|license[^[:cntrl:]]*(not accepted|rejected)|licenses?[^[:cntrl:]]*not accepted|HTTP[^[:cntrl:]]*(401|403|404)|returned error: (401|403|404)|Authentication failed|could not read Username'; then
-            jobs_sdk_retry_note "$acquisition_log" "✖ $title 遇到权限、许可、版本或本地环境错误（$result），已停止；请按原始日志处理。"
+            jobs_sdk_retry_note "$acquisition_log" "✖ $title 遇到权限、许可、版本或本地环境错误（退出码 $result），已停止；请按原始日志处理。" "$result"
             return "$result"
         fi
-        jobs_sdk_retry_note "$acquisition_log" "⚠ $title 获取未完成（退出码 $result）；${delay} 秒后自动重试，保留已有缓存。"
+        jobs_sdk_retry_note "$acquisition_log" "⚠ $title 获取未完成（退出码 $result）；${delay} 秒后自动重试，保留已有缓存。" "$result"
         /bin/sleep "$delay" &
         task_pid=$!
         wait "$task_pid" || { (( interrupted == 0 )) || return "$interrupted"; return 130; }

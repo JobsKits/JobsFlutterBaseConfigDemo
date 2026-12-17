@@ -1,6 +1,7 @@
 import 'dart:io' show Platform;
 import 'package:flutter/foundation.dart';
 import 'legacy_catalog.dart';
+import '../demos/Section@数据库/Section@原生数据库/Demo@跨端数据库JobsMobileDB/jobs_mobile_db.dart';
 import '../demos/Section@数据库/Section@原生数据库/Demo@原生数据库/原生数据库.dart';
 import '../demos/Section@实用工具集/Demo@Toast提示/Toast提示.dart' as toast;
 import '../demos/Section@实用工具集/Demo@统一打开外部地址/统一打开外部地址.dart' as open;
@@ -42,6 +43,18 @@ final dataParityDemos = <LegacyDemoEntry>[
     tags: const ['JobsOpen', 'URL', '浏览器'],
     builder: (_) => const open.ExternalAddressDemo(),
   ),
+  if (kIsWeb ||
+      defaultTargetPlatform == TargetPlatform.iOS ||
+      defaultTargetPlatform == TargetPlatform.android)
+    LegacyDemoEntry(
+      id: 'jobs-mobile-db',
+      title: 'JobsMobileDB',
+      group: '数据库',
+      sourcePath: 'lib/pages/demos/Section@数据库/Section@原生数据库/Demo@跨端数据库JobsMobileDB/jobs_mobile_db.dart',
+      description: 'JobsMobileDB · SQLite · FFI / WebAssembly',
+      tags: const ['JobsMobileDB', 'SQLite', 'OPFS'],
+      builder: (_) => const JobsMobileDBDemo(),
+    ),
   if (!kIsWeb && defaultTargetPlatform == TargetPlatform.iOS)
     LegacyDemoEntry(
       id: 'platform-core-data',

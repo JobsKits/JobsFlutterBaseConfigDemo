@@ -1,0 +1,52 @@
+{
+  "date": "2026-12-15",
+  "environment": "local MacOS arm64, Xcode 27.2",
+  "githubRun": null,
+  "version": "0.1.0-dev",
+  "engine": "3.53.0",
+  "sourceSHA256": "8a74f2d7c233c02aa69b10b398765db69879cba35bc7cf7151f6c0586e9bbbb9",
+  "flutter": "3.50.2",
+  "enforceLockfile": true,
+  "analyzeScope": true,
+  "tests": {
+    "passed": 913,
+    "skipped": 2
+  },
+  "web": {
+    "build": "flutter build web --no-pub",
+    "verifiedFiles": [
+      "Demo.mjs",
+      "Flutter.js",
+      "LICENSE",
+      "Mobile.mjs",
+      "Mobile.wasm",
+      "ThirdPartyNotices.txt",
+      "Worker.mjs"
+    ],
+    "warning": "audioplayers_web imports legacy browser libraries in the optional whole-app Wasm dry run."
+  },
+  "iosSimulatorDebug": {
+    "CFBundleIdentifier": "com.example.jobsFlutterBaseConfigDemo",
+    "CFBundleExecutable": "Runner",
+    "DTSDKName": "iphonesimulator27.2",
+    "DTPlatformName": "iphonesimulator",
+    "arch": "arm64",
+    "executableSHA256": "32d2a87784c96ed5c5ebb0f7b1a49fd9bff5e33c8b7448856962c7902e655346",
+    "rustOcr": "1.95.0 --ios-only from source",
+    "ffiExports": [
+      "jmdb_demo_run",
+      "jmdb_demo_release"
+    ]
+  },
+  "iosUi": "Simulator run on a separately built debug app using the pre-existing OCR library and the same database binaries.",
+  "androidDebug": {
+    "file": "app-debug.apk",
+    "size": 273971555,
+    "sha256": "9191b8909a0421c5f18964f03dc04d084aaa866649b74c6f94654f20f11cfe59",
+    "entries": [
+      "lib/arm64-v8a/libjmdb_demo.so",
+      "lib/armeabi-v7a/libjmdb_demo.so",
+      "lib/x86_64/libjmdb_demo.so"
+    ]
+  }
+}

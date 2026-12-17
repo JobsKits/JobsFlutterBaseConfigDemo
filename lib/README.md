@@ -23,6 +23,7 @@
 
 - `main.dart` 是主应用入口，也保留 iOS 启动独立 Flutter 引擎所用的入口。
 - `app_bootstrap.dart` 显示加载与重试界面，调用 `global.dart` 初始化 GetX 服务。
+- [global.dart](./global.dart) 调度 [AppBindings](./commons/bindings/app_bindings.dart)，等待首屏依赖，再恢复应用设置。
 - `app.dart` 在服务就绪后装配 GetX 应用、全局加载提示和点击空白收键盘。
 - [commons](./commons/README.md) 存放应用共用设置和资源。[pages](./pages/README.md) 存放业务页面和独立示例。[utils](./utils/README.md) 存放应用辅助代码及既有兼容工具。安全区、视口监听、路由观察、图片占位和通用扩展从 [JobsFlutterUtilsByPub](../JobsByPubs/JobsFlutterUtilsByPub/README.md) 导入。
 

@@ -1,10 +1,12 @@
 import 'dart:async';
 import 'dart:math' as math;
+
 import 'package:flutter/foundation.dart';
 import 'package:jobs_flutter_base_config/commons/demo.dart';
 import 'package:flutter/services.dart';
 import 'package:jobs_platform_lab/jobs_platform_lab.dart';
 import 'package:video_player/video_player.dart';
+
 import '../../../demo_hub/ui_parity_strings.dart';
 import '../../../demo_hub/ui_parity_support.dart';
 import '播放质量状态.dart';
@@ -247,21 +249,18 @@ class _PlayerLaboratoryState extends State<PlayerLaboratoryDemo> {
       localFallback = false;
       status = '等待';
     });
-    if (JobsPlatformLab.hasNativeBridge) {
+    // 鸿蒙可用原生通道，播放仍交给 video_player。
+    if (JobsPlatformLab.hasNativePlayerView) {
       subscription ??= JobsPlatformLab.events('player').listen(
         event,
         onError: (_) {
           if (mounted) unawaited(loadingFailed(generation));
         },
       );
-      await load(
-        resume: resume,
-      );
-    } else {
-      await load(
-        resume: resume,
-      );
     }
+    await load(
+      resume: resume,
+    );
   }
 
   Future<int?> installNativeView(int current) {
@@ -314,7 +313,7 @@ class _PlayerLaboratoryState extends State<PlayerLaboratoryDemo> {
     restoring = resume ? quality.checkpoint(activeSource!) : null;
     quality.begin(
       activeSource!,
-      reportsBuffering: !JobsPlatformLab.hasNativeBridge,
+      reportsBuffering: !JobsPlatformLab.hasNativePlayerView,
       restoring: restoring,
     );
     if (mounted) {
@@ -327,7 +326,7 @@ class _PlayerLaboratoryState extends State<PlayerLaboratoryDemo> {
       });
     }
     try {
-      if (JobsPlatformLab.hasNativeBridge) {
+      if (JobsPlatformLab.hasNativePlayerView) {
         final payload = local
             ? {
                 'bytes': (await rootBundle.load(localAsset)).buffer
@@ -441,7 +440,7 @@ class _PlayerLaboratoryState extends State<PlayerLaboratoryDemo> {
   Future<void> action(String name) async {
     if (name == 'play' || name == 'pause') quality.intent(name == 'play');
     try {
-      if (JobsPlatformLab.hasNativeBridge) {
+      if (JobsPlatformLab.hasNativePlayerView) {
         final result = await command(name);
         if (mounted && name == 'traffic' && result is Map) {
           setState(() => traffic = Map<String, dynamic>.from(result));
@@ -480,7 +479,7 @@ class _PlayerLaboratoryState extends State<PlayerLaboratoryDemo> {
 
   Future<void> seek(double value) async {
     try {
-      if (JobsPlatformLab.hasNativeBridge) {
+      if (JobsPlatformLab.hasNativePlayerView) {
         await command(
           'seek',
           {

@@ -4,6 +4,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' as ui;
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
@@ -15,9 +16,12 @@ import 'package:jobs_demo_foundation/jobs_demo_foundation.dart';
 import 'package:jobs_rust_ocr/jobs_rust_ocr.dart';
 import 'package:jobs_flutter_base_config/pages/demos/Section@系统能力与硬件通信/Demo@离线文字识别/离线文字识别.dart';
 import 'package:jobs_flutter_base_config/pages/demos/Section@系统能力与硬件通信/Demo@离线文字识别/识别文案.dart';
+import 'package:jobs_flutter_base_config/pages/demos/Section@系统能力与硬件通信/Demo@离线文字识别/验收入口.dart'
+    show ocrSampleEvidence;
+
 import 'support/flutter_fonts.dart';
 
-// 作用：验证 Rust OCR 的输入、识别结果和界面状态。
+// 作用：验证各平台 OCR 的输入、识别结果和界面状态。
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -78,6 +82,41 @@ void main() {
         () => JobsOCRResult.fromMap(data),
         throwsFormatException,
       );
+    },
+  );
+
+  test(
+    'acceptance checks the engine and sample bundled for each platform',
+    () {
+      final indra = JobsOCRResult.fromMap(
+        _resultMap(text: 'DIOCESE OF SEOUL'),
+      );
+      final harmony = JobsOCRResult.fromMap(
+        _resultMap(
+          text: '跨平台 iOS Android HarmonyOS\nJobs OCR2026',
+          engine: JobsOCRResult.harmonyEngine,
+          confidence: null,
+        ),
+      );
+      final evidence = ocrSampleEvidence(harmony, platform: 'ohos');
+      expect(evidence['passed'], isTrue);
+      expect(evidence['has_line_confidence'], isFalse);
+      expect(evidence['anchor'], 'Jobs OCR 2026');
+      expect(ocrSampleEvidence(indra, platform: 'iOS')['passed'], isTrue);
+      expect(
+        ocrSampleEvidence(harmony, platform: 'android')['passed'],
+        isFalse,
+      );
+      expect(ocrSampleEvidence(indra, platform: 'ohos')['passed'], isFalse);
+      for (final data in [
+        _resultMap(text: 'Jobs OCR 2026'),
+        _resultMap(text: 'wrong sample', engine: JobsOCRResult.harmonyEngine),
+        _resultMap(text: 'Jobs OCR 2026', engine: JobsOCRResult.harmonyEngine)
+          ..['lines'] = [],
+      ]) {
+        final result = JobsOCRResult.fromMap(data);
+        expect(ocrSampleEvidence(result, platform: 'ohos')['passed'], isFalse);
+      }
     },
   );
 
@@ -145,6 +184,36 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
+  }
+
+  for (final (engine, confidence) in [
+    (JobsOCRResult.harmonyEngine, null),
+    ('jobs-rust-ocr/indra', 0.0),
+  ]) {
+    testWidgets(
+      '$engine shows its name and distinguishes missing confidence from zero',
+      (tester) async {
+        final client = _Client()
+          ..version = confidence == null ? engine : 'test-core'
+          ..result = JobsOCRResult.fromMap(
+            _resultMap(engine: engine, confidence: confidence),
+          );
+        await mount(tester, client, auto: true);
+        expect(find.text('OCR engine $engine'), findsOneWidget);
+        expect(find.text('Core version $engine'), findsNothing);
+        final details = find.text('Results by line');
+        await tester.ensureVisible(details);
+        await tester.pumpAndSettle();
+        await tester.tap(details);
+        await tester.pumpAndSettle();
+        expect(find.byType(SelectableText), findsNWidgets(2));
+        if (confidence == null) {
+          expect(find.textContaining('Confidence'), findsNothing);
+        } else {
+          expect(find.text('Confidence 0.0%'), findsOneWidget);
+        }
+      },
+    );
   }
 
   testWidgets(
@@ -481,11 +550,12 @@ void main() {
         });
       }
 
+      final samplePath = TargetPlatform.values.any((p) => p.name == 'ohos')
+          ? 'JobsByPubs/JobsRustOCRByPub/ohos/src/main/resources/rawfile/jobs_rust_ocr_sample.png'
+          : 'JobsByPubs/JobsRustOCRByPub/ios/JobsRustOCR/Resource/JobsRustOCRResources.bundle/sample.png';
       for (final theme in [ThemeMode.light, ThemeMode.dark]) {
         final client = _Client()
-          ..sampleOverride = File(
-            'JobsByPubs/JobsRustOCRByPub/ios/JobsRustOCR/Resource/JobsRustOCRResources.bundle/sample.png',
-          ).readAsBytesSync()
+          ..sampleOverride = File(samplePath).readAsBytesSync()
           ..text = List.generate(
             16,
             (index) => '第${index + 1}行：在设备上识别文字，结果可以快捷复制。',
@@ -611,7 +681,9 @@ void main() {
       await tester.pump();
       expect(client.recognitions, 1);
       expect(results, isEmpty);
-      final result = JobsOCRResult.fromMap(_resultMap('DIOCESE OF SEOUL'));
+      final result = JobsOCRResult.fromMap(
+        _resultMap(text: 'DIOCESE OF SEOUL'),
+      );
       client.pending!.complete(result);
       await tester.pumpAndSettle();
       expect(
@@ -680,23 +752,29 @@ final _sample = base64Decode(
 const _captureUI = bool.fromEnvironment('CAPTURE_OCR_UI');
 final _captureKey = GlobalKey();
 
-Map<String, Object> _resultMap([String text = 'Rust OCR']) => {
+Map<String, Object> _resultMap({
+  String text = 'Rust OCR',
+  String engine = 'jobs-rust-ocr/indra',
+  double? confidence = 0.94,
+}) => {
   'text': text,
   'width': 200,
   'height': 100,
   'elapsed_ms': 24.5,
-  'engine': 'jobs-rust-ocr/indra',
+  'engine': engine,
   'lines': [
     {
       'text': text,
       'bbox': [10, 20, 180, 50],
-      'confidence': 0.94,
+      'confidence': ?confidence,
     },
   ],
 };
 
 class _Client implements JobsOCRClient {
   Completer<JobsOCRResult>? pending;
+  JobsOCRResult? result;
+  String version = 'test-core';
   Object? loadError;
   int cancellations = 0;
   int recognitions = 0;
@@ -705,7 +783,7 @@ class _Client implements JobsOCRClient {
   Uint8List? sampleOverride;
 
   @override
-  Future<String> coreVersion() async => 'test-core';
+  Future<String> coreVersion() async => version;
 
   @override
   Future<Uint8List> sampleImage() async {
@@ -718,7 +796,7 @@ class _Client implements JobsOCRClient {
     recognitions++;
     lastImage = image;
     return pending?.future ??
-        Future.value(JobsOCRResult.fromMap(_resultMap(text)));
+        Future.value(result ?? JobsOCRResult.fromMap(_resultMap(text: text)));
   }
 
   @override

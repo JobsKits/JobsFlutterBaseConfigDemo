@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-15",
+  "workflowRun": null,
+  "flutter": "3.50.2",
+  "xcode": "27.2",
+  "dependency": "JobsByPubs/JobsMobileDBByPub",
+  "resolution": "flutter pub get --offline --enforce-lockfile",
+  "analysis": {
+    "previousScope": 23,
+    "addedScope": "dart analyze --fatal-warnings JobsByPubs/JobsMobileDBByPub/lib",
+    "result": "passed"
+  },
+  "regression": {
+    "command": "zsh Scripts/CI/verify.zsh test",
+    "passed": 919,
+    "skipped": 2
+  },
+  "android": {
+    "command": "flutter build apk --debug --no-pub",
+    "output": "app-debug.apk",
+    "library": "libjmdb_demo.so",
+    "architectures": [
+      "arm64-v8a",
+      "armeabi-v7a",
+      "x86_64"
+    ],
+    "deviceRun": false
+  },
+  "ios": {
+    "destination": "generic/platform=iOS Simulator",
+    "architecture": "arm64",
+    "configuration": "Debug",
+    "signing": false,
+    "verifiedSymbols": [
+      "_jmdb_demo_run",
+      "_jmdb_demo_release"
+    ],
+    "deviceRun": false
+  },
+  "web": {
+    "command": "flutter build web --no-pub",
+    "assets": "assets/packages/jobs_mobile_db/assets/web/",
+    "browser": "PackageBrowser.json",
+    "warning": "The optional WebAssembly compatibility check reports legacy imports in audioplayers_web. The normal build passed. The launcher used local fallback data because the demo catalogue server was offline."
+  }
+}

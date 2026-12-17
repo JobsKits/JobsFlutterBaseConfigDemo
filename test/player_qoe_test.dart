@@ -1,6 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
-import 'package:flutter/foundation.dart';
+
 import 'package:flutter/widgets.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -235,7 +235,6 @@ void main() {
     WidgetTester tester,
   ) async {
     SharedPreferences.setMockInitialValues({});
-    debugDefaultTargetPlatformOverride = TargetPlatform.android;
     final commands = <Map<String, dynamic>>[];
     final messenger =
         TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
@@ -301,7 +300,6 @@ void main() {
         SystemChannels.platform_views,
         null,
       );
-      debugDefaultTargetPlatformOverride = null;
     });
     await tester.pumpWidget(
       JobsDemoApp(
@@ -439,6 +437,7 @@ void main() {
         findsOneWidget,
       );
     },
+    variant: TargetPlatformVariant.only(TargetPlatform.android),
   );
   testWidgets(
     'Native readiness watchdog falls back once and stops at local failure; exit cancels timer',
@@ -488,5 +487,6 @@ void main() {
         isNull,
       );
     },
+    variant: TargetPlatformVariant.only(TargetPlatform.android),
   );
 }

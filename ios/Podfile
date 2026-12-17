@@ -1,3 +1,7 @@
+# 直连终端共用展示逻辑，Xcode 和 Sourcetree 已有输出管道时不重复接管。
+require_relative 'Scripts/ScriptsByPods/jobs_pod_output.rb/jobs_pod_output.rb'
+JobsPodOutput.attach!
+
 # >>> Jobs CocoaPods network >>>
 jobs_pod_scripts_dir = File.expand_path('../Scripts/ScriptsByPods', __dir__)
 # 同步准备当前安装进程的网络链路，让选源和后续源码下载继承同一配置。
@@ -40,7 +44,7 @@ jobs_specs_source_path = File.join(
 begin
   if File.file?(jobs_specs_source_path)
     require jobs_specs_source_path
-    JobsCocoaPodsSource.apply!(self, project_root: __dir__)
+    JobsCocoaPodsSource.apply!(self, project_root: __dir__, ios: true)
   else
     warn '[SpecsSource] 选源模块缺失，使用官方 CDN。请迁移完整脚本包。'
     source 'https://cdn.cocoapods.org/'
@@ -111,6 +115,9 @@ end
 
 post_integrate do |installer|
   next if installer.update || ENV['JOBS_SKIP_AI_SKILLS'] == '1'
+  next if %w[JOBS_POD_INSTALL_PURE JOBS_POD_INSTALL_SKIP_EXTERNAL_SCRIPTS].any? do |key|
+    %w[1 true yes y on].include?(ENV.fetch(key, '').strip.downcase)
+  end
 
   jobs_ai_skills = File.expand_path('../Scripts/ScriptsByAI.command/ScriptsByAI.command', __dir__)
   unless File.executable?(jobs_ai_skills) && system(jobs_ai_skills, '--yes')

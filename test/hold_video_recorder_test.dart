@@ -1,4 +1,5 @@
 import 'dart:async';
+
 import 'package:camera_platform_interface/camera_platform_interface.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
@@ -13,6 +14,21 @@ import 'package:jobs_flutter_base_config/pages/demos/Section@直播项目相关/
 
 void main() {
   final variant = TargetPlatformVariant.only(TargetPlatform.android);
+  testWidgets(
+    'without a native preview the recorder does not request camera access',
+    (tester) async {
+      final (camera, bridge, _) = await _mount(tester, expectPreview: false);
+      expect(camera.created, 0);
+      expect(bridge.calls, isEmpty);
+      expect(_caption(tester, '录像需要移动设备'), findsOneWidget);
+      expect(_caption(tester, '检查相机与麦克风权限'), findsNothing);
+      expect(find.byKey(const ValueKey('hold-record-button')), findsNothing);
+    },
+    variant: TargetPlatformVariant({
+      TargetPlatform.linux,
+      ...TargetPlatform.values.where((value) => value.name == 'ohos'),
+    }),
+  );
   testWidgets(
     'under three seconds discards the camera file without importing',
     (tester) async {
@@ -423,6 +439,7 @@ Future<void> _flush(WidgetTester tester) async {
 Future<(_CameraDouble, _BridgeDouble, _RecordingClock)> _mount(
   WidgetTester tester, {
   Completer<void>? startGate,
+  bool expectPreview = true,
 }) async {
   final original = CameraPlatform.instance;
   final camera = _CameraDouble()..startGate = startGate;
@@ -482,7 +499,7 @@ Future<(_CameraDouble, _BridgeDouble, _RecordingClock)> _mount(
   await _flush(tester);
   expect(
     find.byKey(const ValueKey('camera-double-preview')),
-    findsOneWidget,
+    expectPreview ? findsOneWidget : findsNothing,
   );
   return (camera, bridge, clock);
 }

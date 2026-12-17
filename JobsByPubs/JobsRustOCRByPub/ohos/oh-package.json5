@@ -1,0 +1,9 @@
+{
+  "name": "jobs_rust_ocr",
+  "version": "0.1.0",
+  "description": "Jobs Flutter OCR bridge for HarmonyOS Core Vision Kit",
+  "main": "index.ets",
+  "author": "Jobs",
+  "license": "MIT",
+  "dependencies": {}
+}

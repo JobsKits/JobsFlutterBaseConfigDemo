@@ -1,0 +1,6 @@
+environment:
+  sdk: '>=3.12.2 <4.0.0'
+  flutter: '>=3.44.9'
+dependencies:
+  material_ui:
+    path: ../../../Scripts/Tools/HarmonyHost/compat/material_ui

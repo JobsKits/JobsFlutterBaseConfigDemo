@@ -1,4 +1,5 @@
 import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
@@ -84,6 +85,63 @@ void main() {
       );
     },
   );
+  for (final platform in [
+    TargetPlatform.iOS,
+    TargetPlatform.android,
+    ...TargetPlatform.values.where((value) => value.name == 'ohos'),
+  ]) {
+    test(
+      '${platform.name} can call the bridge independently of player views',
+      () async {
+        debugDefaultTargetPlatformOverride = platform;
+        expect(JobsPlatformLab.hasNativeBridge, isTrue);
+        expect(JobsPlatformLab.hasNativePlayerView, platform.name != 'ohos');
+        expect(
+          await JobsPlatformLab.invoke('capabilities'),
+          containsPair('platform', 'test'),
+        );
+      },
+    );
+  }
+  for (final platform in TargetPlatform.values.where((p) => p.name == 'ohos')) {
+    testWidgets(
+      'HarmonyOS PDF picker preserves the current document on cancel',
+      (tester) async {
+        final calls = <MethodCall>[];
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+            .setMockMethodCallHandler(
+              JobsPlatformLab.methods,
+              (call) async {
+                calls.add(call);
+                if (call.method != 'pdf.open') return null;
+                return calls.length == 1 ? {'pages': 3} : {'cancelled': true};
+              },
+            );
+        final demo = platformDemos.singleWhere(
+          (entry) => entry.id == 'platform-pdf',
+        );
+        await tester.pumpWidget(
+          JobsDemoApp(
+            home: Builder(builder: demo.builder),
+            settings: JobsDemoSettings(),
+          ),
+        );
+        await tester.pump();
+        for (var attempt = 0; attempt < 2; attempt++) {
+          await tester.tap(find.text('打开PDF'));
+          await tester.pump();
+          expect(find.text('1 / 3'), findsOneWidget);
+        }
+        expect(calls.map((call) => call.method), [
+          'pdf.open',
+          'pdf.page',
+          'pdf.open',
+        ]);
+        expect(calls.first.arguments, {'password': ''});
+      },
+      variant: TargetPlatformVariant.only(platform),
+    );
+  }
   test(
     'unsupported platforms throw instead of reporting a simulated native result',
     () async {

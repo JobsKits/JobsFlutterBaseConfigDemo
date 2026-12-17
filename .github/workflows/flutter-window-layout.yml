@@ -44,6 +44,11 @@ jobs:
       - name: Resolve the committed Dart dependency lock
         timeout-minutes: 10
         run: |
+          # 旧 SDK 编译的原生构建钩子可能随检出带入，本次只使用当前 SDK 生成的缓存。
+          if [[ -e .dart_tool || -L .dart_tool ]]; then
+            cache_backup="$(mktemp -d "$RUNNER_TEMP/flutter-cache.XXXXXXXX")"
+            mv .dart_tool "$cache_backup/"
+          fi
           flutter pub get --enforce-lockfile 2>&1 | tee "$JOBS_CI_LOG_DIR/pub-get.log"
           git diff --exit-code -- pubspec.lock
 

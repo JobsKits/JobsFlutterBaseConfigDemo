@@ -8,11 +8,15 @@ class JobsOCRLine {
     required this.text,
     required this.bbox,
     required this.confidence,
+    this.hasConfidence = true,
   });
 
   final String text;
   final List<double> bbox;
   final double confidence;
+
+  /// A missing score is distinct from an actual zero-confidence prediction.
+  final bool hasConfidence;
 
   factory JobsOCRLine.fromMap(Map<Object?, Object?> value) {
     final box = (value['bbox'] as List?)?.cast<num>();
@@ -33,11 +37,14 @@ class JobsOCRLine {
       text: value['text'] as String? ?? '',
       bbox: List.unmodifiable(coordinates),
       confidence: confidence,
+      hasConfidence: value['confidence'] != null,
     );
   }
 }
 
 class JobsOCRResult {
+  static const harmonyEngine = 'HarmonyOS Core Vision Kit';
+
   const JobsOCRResult({
     required this.text,
     required this.lines,
@@ -53,6 +60,9 @@ class JobsOCRResult {
   final int height;
   final double elapsedMs;
   final String engine;
+
+  bool get hasLineConfidence =>
+      lines.isNotEmpty && lines.every((line) => line.hasConfidence);
 
   factory JobsOCRResult.fromMap(Map<Object?, Object?> value) {
     final width = (value['width'] as num?)?.toInt() ?? 0;
@@ -83,7 +93,7 @@ abstract interface class JobsOCRClient {
   Future<void> cancel();
 }
 
-/// Only the platform bridge owns model loading and the shared Rust engine.
+/// The native bridge selects the OCR engine and owns its resources.
 class JobsRustOCR implements JobsOCRClient {
   const JobsRustOCR();
 
@@ -106,11 +116,7 @@ class JobsRustOCR implements JobsOCRClient {
   Future<JobsOCRResult> recognize({Uint8List? image}) async {
     final value = await channel.invokeMapMethod<Object?, Object?>(
       image == null ? 'recognizeSample' : 'recognizeImage',
-      image == null
-          ? null
-          : {
-              'bytes': image,
-            },
+      image == null ? null : {'bytes': image},
     );
     if (value == null) throw const FormatException('OCR returned no result');
     return JobsOCRResult.fromMap(value);

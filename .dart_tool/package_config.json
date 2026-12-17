@@ -477,7 +477,7 @@
     },
     {
       "name": "flutter",
-      "rootUri": "file:///Users/jobs/fvm/versions/stable/packages/flutter",
+      "rootUri": "file:///opt/homebrew/share/flutter/packages/flutter",
       "packageUri": "lib/",
       "languageVersion": "3.13"
     },
@@ -495,7 +495,7 @@
     },
     {
       "name": "flutter_driver",
-      "rootUri": "file:///Users/jobs/fvm/versions/stable/packages/flutter_driver",
+      "rootUri": "file:///opt/homebrew/share/flutter/packages/flutter_driver",
       "packageUri": "lib/",
       "languageVersion": "3.13"
     },
@@ -609,7 +609,7 @@
     },
     {
       "name": "flutter_localizations",
-      "rootUri": "file:///Users/jobs/fvm/versions/stable/packages/flutter_localizations",
+      "rootUri": "file:///opt/homebrew/share/flutter/packages/flutter_localizations",
       "packageUri": "lib/",
       "languageVersion": "3.13"
     },
@@ -663,13 +663,13 @@
     },
     {
       "name": "flutter_test",
-      "rootUri": "file:///Users/jobs/fvm/versions/stable/packages/flutter_test",
+      "rootUri": "file:///opt/homebrew/share/flutter/packages/flutter_test",
       "packageUri": "lib/",
       "languageVersion": "3.13"
     },
     {
       "name": "flutter_web_plugins",
-      "rootUri": "file:///Users/jobs/fvm/versions/stable/packages/flutter_web_plugins",
+      "rootUri": "file:///opt/homebrew/share/flutter/packages/flutter_web_plugins",
       "packageUri": "lib/",
       "languageVersion": "3.13"
     },
@@ -681,7 +681,7 @@
     },
     {
       "name": "fuchsia_remote_debug_protocol",
-      "rootUri": "file:///Users/jobs/fvm/versions/stable/packages/fuchsia_remote_debug_protocol",
+      "rootUri": "file:///opt/homebrew/share/flutter/packages/fuchsia_remote_debug_protocol",
       "packageUri": "lib/",
       "languageVersion": "3.13"
     },
@@ -783,7 +783,7 @@
     },
     {
       "name": "integration_test",
-      "rootUri": "file:///Users/jobs/fvm/versions/stable/packages/integration_test",
+      "rootUri": "file:///opt/homebrew/share/flutter/packages/integration_test",
       "packageUri": "lib/",
       "languageVersion": "3.13"
     },
@@ -848,6 +848,12 @@
       "languageVersion": "3.14"
     },
     {
+      "name": "jobs_getx",
+      "rootUri": "../JobsByPubs/JobsGetXByPub",
+      "packageUri": "lib/",
+      "languageVersion": "3.14"
+    },
+    {
       "name": "jobs_interactive_geometry",
       "rootUri": "../JobsByPubs/JobsInteractiveGeometryByPub",
       "packageUri": "lib/",
@@ -870,6 +876,12 @@
       "rootUri": "../JobsByPubs/JobsMediaSourceSheetByPub",
       "packageUri": "lib/",
       "languageVersion": "3.14"
+    },
+    {
+      "name": "jobs_mobile_db",
+      "rootUri": "../JobsByPubs/JobsMobileDBByPub",
+      "packageUri": "lib/",
+      "languageVersion": "3.12"
     },
     {
       "name": "jobs_platform_lab",
@@ -1269,7 +1281,7 @@
     },
     {
       "name": "sky_engine",
-      "rootUri": "file:///Users/jobs/fvm/versions/stable/bin/cache/pkg/sky_engine",
+      "rootUri": "file:///opt/homebrew/share/flutter/bin/cache/pkg/sky_engine",
       "packageUri": "lib/",
       "languageVersion": "3.13"
     },
@@ -1647,8 +1659,8 @@
     }
   ],
   "generator": "pub",
-  "generatorVersion": "3.14.3",
-  "flutterRoot": "file:///Users/jobs/fvm/versions/stable",
-  "flutterVersion": "3.50.3",
+  "generatorVersion": "3.14.2",
+  "flutterRoot": "file:///opt/homebrew/share/flutter",
+  "flutterVersion": "3.50.2",
   "pubCache": "file:///Users/jobs/.pub-cache"
 }

@@ -14,7 +14,7 @@
 
 ---
 
-维护Flutter 到 iOS 和 Android 原生功能的插件的内部实现。需要公开使用的能力由上一层的包入口统一导出。
+维护 iOS、Android 与鸿蒙共用的 [**Flutter**](https://flutter.dev/) 蓝牙协议工具。需要公开使用的能力由上一层的包入口统一导出。
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">一、目录内容 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 

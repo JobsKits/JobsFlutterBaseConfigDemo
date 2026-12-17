@@ -1,9 +1,11 @@
 import 'dart:typed_data';
 import 'dart:async';
+
 import 'package:jobs_platform_lab/jobs_platform_lab.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:jobs_demo_foundation/jobs_demo_foundation.dart';
+
 import '../../../demo_hub/platform_support.dart';
 import '../../../demo_hub/platform_strings.dart';
 
@@ -33,20 +35,24 @@ class _PDFDocumentLabDemoState extends State<PDFDocumentLabDemo> {
   int index = 0;
   Uint8List? raster;
   Future<void> open() async {
-    final file = await FilePicker.pickFile(
-      type: FileType.custom,
-      allowedExtensions: ['pdf'],
-    );
-    final bytes = await file?.readAsBytes();
-    if (!mounted || bytes == null) return;
+    Uint8List? bytes;
+    // 鸿蒙由 PDF 通道直接打开系统选择器，保留文档的临时读取授权。
+    if (!JobsPlatformLab.isHarmonyOS) {
+      final file = await FilePicker.pickFile(
+        type: FileType.custom,
+        allowedExtensions: ['pdf'],
+      );
+      bytes = await file?.readAsBytes();
+      if (!mounted || bytes == null) return;
+    }
     final value = await state.run(
       'pdf.open',
       {
-        'bytes': bytes,
+        'bytes': ?bytes,
         'password': password.text,
       },
     );
-    if (value is Map && mounted) {
+    if (value is Map && value['cancelled'] != true && mounted) {
       setState(() {
         pages = value['pages'] as int;
         index = 0;

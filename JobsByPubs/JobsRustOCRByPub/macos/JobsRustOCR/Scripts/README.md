@@ -72,7 +72,7 @@ https://download.onnxruntime.ai/pod-archive-onnxruntime-c-1.24.2.zip
 f7100a992d2a8135168c8afd831e6a58b465349101982aa58b3e11d36e600b54
 ```
 
-Cargo 依赖按 `Cargo.lock` 与 `--locked` 获取；离线模式使用 `--offline`。模型仍是 `Resource` 内的独立模型资产，许可与源码许可分别保留。
+Cargo 依赖按 `Cargo.lock` 与 `--locked` 获取；离线模式使用 `--offline`。缺少目标或开始编译时才为 Rustup 和 Cargo 探测公共源。大陆出口优先 [RsProxy](https://rsproxy.cn/)，境外和地区未知时只测官方源，低速时也不切换到大陆镜像。仅检查、离线、已有源或 Cargo 配置时保留原策略。脚本不写全局配置，不自动重放编译。模型仍是 `Resource` 内的独立模型资产，许可与源码许可分别保留。
 
 `--ios-only` 按 [归档清单](../Source/ONNXRuntime.json) 校验 [Microsoft 官方同版本 NuGet 包](https://www.nuget.org/packages/Microsoft.ML.OnnxRuntime/1.24.2) 的原始 SHA256，再提取 iOS 真机和模拟器静态库。此模式生成仅供 iOS 消费的 XCFramework，按照独立归档摘要和目标集合核对复用回执。
 

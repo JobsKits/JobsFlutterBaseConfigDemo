@@ -1,0 +1,11 @@
+name: material_ui
+description: Jobs HarmonyOS bridge to Flutter's built-in Material library.
+publish_to: none
+environment:
+  sdk: '>=3.12.2 <4.0.0'
+  flutter: '>=3.44.9'
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter

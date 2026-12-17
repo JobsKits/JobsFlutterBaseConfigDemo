@@ -2,9 +2,10 @@
 JobsByPubs/JobsRunnersByPub/lib
 lib/main.dart
 lib/commons
-lib/utils/JobsFlutterTool.dart
-lib/utils/JobsSafeArea.dart
-lib/utils/JobsSmartSafeArea.dart
+JobsByPubs/JobsFlutterUtilsByPub/lib/jobs_flutter_utils.dart
+JobsByPubs/JobsFlutterUtilsByPub/lib/src/screen_listener.dart
+JobsByPubs/JobsFlutterUtilsByPub/lib/src/jobs_safe_area.dart
+JobsByPubs/JobsFlutterUtilsByPub/lib/src/jobs_smart_safe_area.dart
 test/iphone_duo_layout_test.dart
 test/umeng_demo_test.dart
 
@@ -20,6 +21,7 @@ test/parallel_demo_test.dart
 
 JobsByPubs/JobsLabRuntimeByPub/lib
 JobsByPubs/JobsLabRuntimeByPub/bin
+JobsByPubs/JobsMobileDBByPub/lib
 JobsByPubs/JobsPlatformLabByPub/lib
 test
 integration_test

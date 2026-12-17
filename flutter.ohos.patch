@@ -1,0 +1,69 @@
+diff --git a/lib/pages/demos/Section@Flutter专属Demo/Section@Flutter原生控件/Demo@Checkbox复选框/checkbox_demo.dart b/lib/pages/demos/Section@Flutter专属Demo/Section@Flutter原生控件/Demo@Checkbox复选框/checkbox_demo.dart
+index 807b9a7..443ccb9 100644
+--- a/lib/pages/demos/Section@Flutter专属Demo/Section@Flutter原生控件/Demo@Checkbox复选框/checkbox_demo.dart
++++ b/lib/pages/demos/Section@Flutter专属Demo/Section@Flutter原生控件/Demo@Checkbox复选框/checkbox_demo.dart
+@@ -63,5 +63,4 @@ class _CheckboxTeachingDemoState extends State<CheckboxTeachingDemo> {
+             isError: false, // 用错误色提示无效选择。
+             semanticLabel: 'Checkbox', // 读屏时补充此复选框的名称。
+-            markInsets: EdgeInsets.all(scale.radius(1)), // 勾号或半选线距离框内边缘的间距。
+           ),
+         ),
+diff --git a/lib/pages/demos/Section@Flutter专属Demo/Section@Flutter原生控件/Demo@ElevatedButton抬升按钮/elevated_button_demo.dart b/lib/pages/demos/Section@Flutter专属Demo/Section@Flutter原生控件/Demo@ElevatedButton抬升按钮/elevated_button_demo.dart
+index a5ade09..841c293 100644
+--- a/lib/pages/demos/Section@Flutter专属Demo/Section@Flutter原生控件/Demo@ElevatedButton抬升按钮/elevated_button_demo.dart
++++ b/lib/pages/demos/Section@Flutter专属Demo/Section@Flutter原生控件/Demo@ElevatedButton抬升按钮/elevated_button_demo.dart
+@@ -62,5 +62,4 @@ class _ElevatedButtonTeachingDemoState
+             clipBehavior: Clip.antiAlias, // 按按钮轮廓平滑裁剪。
+             statesController: null, // 可提供控制器来监听或驱动按钮状态。
+-            isSelected: count.isOdd, // 奇数计数时为选中状态。
+             child: Text('＋ $count'), // 放在按钮上的子组件。
+           ),
+diff --git a/lib/pages/demos/Section@Flutter专属Demo/Section@Flutter原生控件/Demo@GridView网格滚动列表/grid_view_demo.dart b/lib/pages/demos/Section@Flutter专属Demo/Section@Flutter原生控件/Demo@GridView网格滚动列表/grid_view_demo.dart
+index ca2d90c..1c9c503 100644
+--- a/lib/pages/demos/Section@Flutter专属Demo/Section@Flutter原生控件/Demo@GridView网格滚动列表/grid_view_demo.dart
++++ b/lib/pages/demos/Section@Flutter专属Demo/Section@Flutter原生控件/Demo@GridView网格滚动列表/grid_view_demo.dart
+@@ -49,7 +49,5 @@ class GridViewTeachingDemo extends StatelessWidget {
+           addSemanticIndexes: true, // 为读屏保留项目序号。
+           // cacheExtent 已弃用，应通过 scrollCacheExtent 指定缓存区。
+-          scrollCacheExtent: ScrollCacheExtent.pixels(
+-            scale.height(100),
+-          ), // 视口外向前或向后预建区域。
++          cacheExtent: scale.height(100), // 视口外向前或向后预建区域。
+           semanticChildCount: 24, // 供无障碍滚动播报使用的可读项数量。
+           dragStartBehavior: DragStartBehavior.start, // 确认拖动后开始计算位移。
+diff --git a/lib/pages/demos/Section@Flutter专属Demo/Section@Flutter原生控件/Demo@ListView线性滚动列表/list_view_demo.dart b/lib/pages/demos/Section@Flutter专属Demo/Section@Flutter原生控件/Demo@ListView线性滚动列表/list_view_demo.dart
+index 32cfb97..947519d 100644
+--- a/lib/pages/demos/Section@Flutter专属Demo/Section@Flutter原生控件/Demo@ListView线性滚动列表/list_view_demo.dart
++++ b/lib/pages/demos/Section@Flutter专属Demo/Section@Flutter原生控件/Demo@ListView线性滚动列表/list_view_demo.dart
+@@ -46,7 +46,5 @@ class ListViewTeachingDemo extends StatelessWidget {
+           addSemanticIndexes: true, // 为可读项添加无障碍索引。
+           // cacheExtent 已弃用，应通过 scrollCacheExtent 指定缓存区。
+-          scrollCacheExtent: ScrollCacheExtent.pixels(
+-            scale.height(120),
+-          ), // 视口外预建的范围。
++          cacheExtent: scale.height(120), // 视口外预建的范围。
+           semanticChildCount: 12, // 读屏播报的子项数量。
+           dragStartBehavior: DragStartBehavior.start, // 确认拖动后开始计算位移。
+diff --git a/lib/pages/demos/Section@Flutter专属Demo/Section@Flutter原生控件/Demo@Text文字排版/text_demo.dart b/lib/pages/demos/Section@Flutter专属Demo/Section@Flutter原生控件/Demo@Text文字排版/text_demo.dart
+index a3989bc..42c5f35 100644
+--- a/lib/pages/demos/Section@Flutter专属Demo/Section@Flutter原生控件/Demo@Text文字排版/text_demo.dart
++++ b/lib/pages/demos/Section@Flutter专属Demo/Section@Flutter原生控件/Demo@Text文字排版/text_demo.dart
+@@ -61,5 +61,4 @@ class TextTeachingDemo extends StatelessWidget {
+                   applyHeightToLastDescent: true,
+                 ),
+-                hyphens: Hyphens.manual, // 按文本中的手动断字符处理断字。
+                 selectionColor: colors.primary.withValues(
+                   alpha: 0.28,
+diff --git a/lib/pages/demos/Section@Flutter专属Demo/Section@交互与阅读/Demo@聊天阅读锚点/聊天阅读锚点.dart b/lib/pages/demos/Section@Flutter专属Demo/Section@交互与阅读/Demo@聊天阅读锚点/聊天阅读锚点.dart
+index 1f3e1cc..e550ab4 100644
+--- a/lib/pages/demos/Section@Flutter专属Demo/Section@交互与阅读/Demo@聊天阅读锚点/聊天阅读锚点.dart
++++ b/lib/pages/demos/Section@Flutter专属Demo/Section@交互与阅读/Demo@聊天阅读锚点/聊天阅读锚点.dart
+@@ -344,7 +344,5 @@ class _ChatReadingAnchorState extends State<ChatReadingAnchorDemo> {
+                       center: center,
+                       physics: const ClampingScrollPhysics(),
+-                      scrollCacheExtent: ScrollCacheExtent.pixels(
+-                        demoScale.height(600),
+-                      ),
++                      cacheExtent: demoScale.height(600),
+                       slivers: [
+                         SliverList(

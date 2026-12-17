@@ -1,0 +1,180 @@
+diff --git a/lib/src/app_ui.dart b/lib/src/app_ui.dart
+index 20587be..69cb43d 100644
+--- a/lib/src/app_ui.dart
++++ b/lib/src/app_ui.dart
+@@ -307,5 +307,4 @@ extension MaterialPageRouteUi<T> on material.MaterialPageRoute<T> {
+       fullscreenDialog: fullscreenDialog,
+       allowSnapshotting: allowSnapshotting,
+-      includeRouteSemantics: includeRouteSemantics,
+       barrierDismissible: barrierDismissible,
+     );
+@@ -328,5 +327,4 @@ extension CupertinoPageRouteUi<T> on cupertino.CupertinoPageRoute<T> {
+       fullscreenDialog: fullscreenDialog,
+       allowSnapshotting: allowSnapshotting,
+-      includeRouteSemantics: includeRouteSemantics,
+       barrierDismissible: barrierDismissible,
+       traversalEdgeBehavior: traversalEdgeBehavior,
+@@ -347,5 +345,4 @@ extension MaterialPageUi<T> on material.MaterialPage<T> {
+       fullscreenDialog: fullscreenDialog,
+       allowSnapshotting: allowSnapshotting,
+-      includeRouteSemantics: includeRouteSemantics,
+       key: key,
+       canPop: canPop,
+@@ -369,5 +366,4 @@ extension CupertinoPageUi<T> on cupertino.CupertinoPage<T> {
+       fullscreenDialog: fullscreenDialog,
+       allowSnapshotting: allowSnapshotting,
+-      includeRouteSemantics: includeRouteSemantics,
+       key: key,
+       canPop: canPop,
+diff --git a/lib/src/control_buttons.dart b/lib/src/control_buttons.dart
+index deb8e51..2b5679a 100644
+--- a/lib/src/control_buttons.dart
++++ b/lib/src/control_buttons.dart
+@@ -19,5 +19,4 @@ extension MaterialButtonUi on material.ButtonStyleButton {
+     final states = {
+       if (!enabled) WidgetState.disabled,
+-      if (isSelected == true) WidgetState.selected,
+     };
+     final buttonStyle = style;
+diff --git a/lib/src/dropdown_input_ui.dart b/lib/src/dropdown_input_ui.dart
+index b2dc3d7..2d478b1 100644
+--- a/lib/src/dropdown_input_ui.dart
++++ b/lib/src/dropdown_input_ui.dart
+@@ -600,6 +600,5 @@ class JobsAdaptiveDropdownFormField<T> {
+       items: items,
+       initialValue: initialValue,
+-      enabled: enabled,
+-      onChanged: onChanged,
++      onChanged: enabled == false ? null : onChanged,
+       onTap: onTap,
+       onSaved: onSaved,
+diff --git a/lib/src/input_surface_ui.dart b/lib/src/input_surface_ui.dart
+index 94a7cb3..6e5acbe 100644
+--- a/lib/src/input_surface_ui.dart
++++ b/lib/src/input_surface_ui.dart
+@@ -363,5 +363,4 @@ material.SearchAnchor _materialSearchControllerBridge(
+   smartDashesType: source.smartDashesType,
+   smartQuotesType: source.smartQuotesType,
+-  enableTapHandling: source.enableTapHandling,
+ );
+ 
+@@ -519,10 +518,8 @@ class _CupertinoSearchAnchorState extends State<_CupertinoSearchAnchor> {
+       child: IgnorePointer(
+         ignoring: isOpen || !source.enabled,
+-        child: source.enableTapHandling
+-            ? GestureDetector(
+-                onTap: open,
+-                child: anchor,
+-              )
+-            : anchor,
++        child: GestureDetector(
++          onTap: open,
++          child: anchor,
++        ),
+       ),
+     );
+diff --git a/lib/src/menu_ui.dart b/lib/src/menu_ui.dart
+index 4f87972..316d531 100644
+--- a/lib/src/menu_ui.dart
++++ b/lib/src/menu_ui.dart
+@@ -28,5 +28,4 @@ extension MaterialMenuAnchorUi on material.MenuAnchor {
+     return Semantics(
+       key: key,
+-      label: semanticLabel,
+       child: anchor,
+     );
+diff --git a/lib/src/picker_ui.dart b/lib/src/picker_ui.dart
+index 8a8c303..73e93df 100644
+--- a/lib/src/picker_ui.dart
++++ b/lib/src/picker_ui.dart
+@@ -178,7 +178,5 @@ extension JobsCalendarDatePickerUi on material.CalendarDatePicker {
+         initialCalendarMode != material.DatePickerMode.day ||
+         calendarDelegate is! material.GregorianCalendarDelegate ||
+-        onDisplayedMonthChanged != null ||
+-        dayBuilder != null ||
+-        weekdayBuilder != null) {
++        onDisplayedMonthChanged != null) {
+       return this;
+     }
+@@ -357,7 +355,5 @@ extension MaterialDatePickerDialogUi on material.DatePickerDialog {
+         initialCalendarMode != material.DatePickerMode.day ||
+         calendarDelegate is! material.GregorianCalendarDelegate ||
+-        restorationId != null ||
+-        dayBuilder != null ||
+-        weekdayBuilder != null) {
++        restorationId != null) {
+       return _cupertinoPickerSurface(this);
+     }
+diff --git a/lib/src/sdk_app_ui.dart b/lib/src/sdk_app_ui.dart
+index bce4ce8..7ef18af 100644
+--- a/lib/src/sdk_app_ui.dart
++++ b/lib/src/sdk_app_ui.dart
+@@ -3,16 +3,5 @@ part of 'app_ui.dart';
+ // 作用：为 Flutter SDK 的 MaterialApp 和 CupertinoApp 提供双向适配。
+ 
+-// extension 给现有 Widget 增加 .ui 读法。读取 .ui 时选择应用壳，
+-// 返回一个可用于 runApp 的 Widget，页面内部的控件可独立适配。
+-extension FlutterMaterialAppUi on sdk_material.MaterialApp {
+-  /// Selects the application shell. Adapt page widgets at their own UI boundary.
+-  Widget get ui => useCupertinoUi ? _FlutterCupertinoShell(this) : this;
+-}
+-
+-extension FlutterCupertinoAppUi on sdk_cupertino.CupertinoApp {
+-  /// Selects the application shell. Adapt page widgets at their own UI boundary.
+-  Widget get ui => useMaterialUi ? _FlutterMaterialShell(this) : this;
+-}
+-
++// 鸿蒙兼容包复用 SDK 类型，app_ui.dart 已提供同一组 .ui 扩展。
+ class _FlutterCupertinoShell extends StatelessWidget {
+   _FlutterCupertinoShell(
+diff --git a/lib/src/table_ui.dart b/lib/src/table_ui.dart
+index 196c3d0..947aa6a 100644
+--- a/lib/src/table_ui.dart
++++ b/lib/src/table_ui.dart
+@@ -160,16 +160,10 @@ class _CupertinoDataTable extends StatelessWidget {
+             child: column.label,
+           ),
+-          if (sorted || table.sortIconBuilder != null)
++          if (sorted)
+             Padding(
+               padding: const EdgeInsetsDirectional.only(
+                 start: 6,
+               ),
+-              child:
+-                  table.sortIconBuilder?.call(
+-                    context,
+-                    table.sortAscending,
+-                    sorted,
+-                  ) ??
+-                  Text(table.sortAscending ? '↑' : '↓'),
++              child: Text(table.sortAscending ? '↑' : '↓'),
+             ),
+         ],
+@@ -298,5 +292,4 @@ class _CupertinoPaginatedDataTable extends material.PaginatedDataTable {
+         dividerThickness: source.dividerThickness,
+         showEmptyRows: source.showEmptyRows,
+-        sortIconBuilder: source.sortIconBuilder,
+       );
+ 
+@@ -424,5 +417,4 @@ class _CupertinoPagedTableState extends material.PaginatedDataTableState {
+             sortColumnIndex: widget.sortColumnIndex,
+             sortAscending: widget.sortAscending,
+-            sortIconBuilder: widget.sortIconBuilder,
+             onSelectAll: widget.onSelectAll,
+             dataRowMinHeight: widget.dataRowMinHeight,
+diff --git a/lib/src/transition_ui.dart b/lib/src/transition_ui.dart
+index 141f548..b11dec0 100644
+--- a/lib/src/transition_ui.dart
++++ b/lib/src/transition_ui.dart
+@@ -398,5 +398,4 @@ class _MaterialSheetRoute<T> extends cupertino.CupertinoSheetRoute<T> {
+         enableDrag: source.enableDrag,
+         showDragHandle: source.showDragHandle,
+-        hasPlatformViews: source.hasPlatformViews,
+         // With a default gap the SDK coordinates motion with the route below.
+         topGap: source.delegatedTransition == null ? source.topGap : null,
+@@ -425,5 +424,4 @@ class _MaterialSheetRoute<T> extends cupertino.CupertinoSheetRoute<T> {
+       linearTransition: popGestureInProgress,
+       topGap: topGap,
+-      hasPlatformViews: hasPlatformViews,
+       child: child,
+     ).ui;

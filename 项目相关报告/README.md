@@ -18,6 +18,7 @@
 
 ## 一、<span id="contents">目录内容</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
+- [JobsMobileDB](./JobsMobileDB/) · 双端模拟器、浏览器、源码包与构建核验
 - [启动与应用骨架](./Flutter-App骨架资产盘点.md) · 主应用入口、GetX 宿主、设置、资源与原生通道
 - [Demo 源码与目录](./Demo源码目录整理.md) · 独立启动、主题目录、搬迁和回归
 - [Rust OCR](./Rust-OCR集成资产盘点.md) · 识别能力、交互入口及设备验证状态

@@ -1,24 +1,46 @@
 import { spawnSync } from 'node:child_process';
-import { accessSync, constants, copyFileSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
-import { dirname, join, resolve } from 'node:path';
+import { accessSync, constants, copyFileSync, existsSync, lstatSync, mkdirSync, realpathSync, writeFileSync } from 'node:fs';
+import { dirname, isAbsolute, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const [, , sdkExecutable, outputDirectory] = process.argv;
-if (!sdkExecutable || !outputDirectory) {
-  console.error('Usage: node Scripts/Tools/HarmonyHost/prepare.mjs <OpenHarmony flutter executable> <new directory>');
+const args = process.argv.slice(2);
+if (args.length < 1 || args.length > 2 || args.includes('')) {
+  console.error('用法：node Scripts/Tools/HarmonyHost/prepare.mjs [鸿蒙 Flutter 可执行文件] <新目录>');
   process.exit(2);
 }
 
-const flutter = resolve(sdkExecutable);
-const output = resolve(outputDirectory);
+const output = resolve(args[args.length - 1]);
 const templates = dirname(fileURLToPath(import.meta.url));
+const resolver = resolve(templates, '../flutter.rb/flutter.rb');
+
+function requireNewDestination() {
+  if (lstatSync(output, { throwIfNoEntry: false })) {
+    console.error('目标已存在，请指定新目录：' + output);
+    process.exit(2);
+  }
+}
+
+requireNewDestination();
+const selected = spawnSync('ruby', [resolver, 'ohos', 'sdk-path'], {
+  encoding: 'utf8',
+  stdio: ['inherit', 'pipe', 'inherit'],
+});
+if (selected.error) throw selected.error;
+if (selected.status !== 0) process.exit(selected.status ?? 1);
+
+const flutter = selected.stdout.replace(/\r?\n$/, '');
+if (!isAbsolute(flutter) || /[\r\n\0]/.test(flutter)) {
+  throw new Error('鸿蒙 SDK 入口须返回一行 Flutter 可执行文件的绝对路径。');
+}
 accessSync(flutter, constants.X_OK);
 
-if (existsSync(output)) {
-  console.error('The destination already exists: ' + output);
+// 旧调用可以核对已选 SDK，但不能借传参切到其他版本。
+if (args.length === 2 && realpathSync(args[0]) !== realpathSync(flutter)) {
+  console.error('指定的 Flutter 与项目选定的鸿蒙稳定版不一致，请只传新目录。');
   process.exit(2);
 }
 
+requireNewDestination();
 const created = spawnSync(flutter, [
   'create',
   '--platforms=ohos',

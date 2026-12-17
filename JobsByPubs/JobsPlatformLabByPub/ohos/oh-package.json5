@@ -1,0 +1,9 @@
+{
+  "name": "jobs_platform_lab",
+  "version": "0.1.0",
+  "description": "Jobs 原生平台实验室的 HarmonyOS 通道",
+  "main": "index.ets",
+  "author": "Jobs",
+  "license": "MIT",
+  "dependencies": {}
+}

@@ -1,11 +1,14 @@
 import 'dart:async';
 import 'dart:math' as math;
+
 import 'package:camera/camera.dart';
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:jobs_demo_foundation/jobs_demo_foundation.dart';
 import 'package:jobs_platform_lab/jobs_platform_lab.dart';
+
 import '长按视频文案.dart';
+
 import 'package:jobs_flutter_base_config/pages/demos/demo_decorations.dart';
 import 'package:jobs_flutter_base_config/commons/style/app_text_styles.dart';
 
@@ -97,14 +100,14 @@ class _HoldVideoRecorderState extends State<HoldVideoRecorderDemo>
       _discarding;
   bool get _canConfigure => !_busy && !_fingerDown && !_recording && !_hasClip;
   bool get _usesCIFilter =>
-      JobsPlatformLab.hasNativeBridge &&
+      JobsPlatformLab.hasNativePlayerView &&
       defaultTargetPlatform == TargetPlatform.iOS;
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
-    if (JobsPlatformLab.hasNativeBridge) {
+    if (JobsPlatformLab.hasNativePlayerView) {
       _events = JobsPlatformLab.events('player').listen(
         _playerEvent,
         onError: (Object error) {
@@ -133,7 +136,10 @@ class _HoldVideoRecorderState extends State<HoldVideoRecorderDemo>
       token == _gestureEpoch;
 
   Future<void> _ensureCamera() async {
-    if (_closing || !_foreground) return;
+    // 录制流程需要原生视图回放成片，不能只检查方法通道。
+    if (!JobsPlatformLab.hasNativePlayerView || _closing || !_foreground) {
+      return;
+    }
     final pending = _initialization;
     if (pending != null) {
       await pending;
@@ -167,10 +173,6 @@ class _HoldVideoRecorderState extends State<HoldVideoRecorderDemo>
     int token, {
     required bool audio,
   }) async {
-    if (!JobsPlatformLab.hasNativeBridge) {
-      _update(() => _status = '录像需要移动设备');
-      return;
-    }
     final previousStatus = _status;
     final preserveNotice = const {
       '录制至少3秒',
@@ -518,7 +520,7 @@ class _HoldVideoRecorderState extends State<HoldVideoRecorderDemo>
   }
 
   Future<void> _discardFile(XFile? file) async {
-    if (file == null || !JobsPlatformLab.hasNativeBridge) return;
+    if (file == null || !JobsPlatformLab.hasNativePlayerView) return;
     try {
       await JobsPlatformLab.invoke<Object?>(
         'video.discard',
@@ -791,6 +793,14 @@ class _HoldVideoRecorderState extends State<HoldVideoRecorderDemo>
       '${value.inSeconds ~/ 60}:${(value.inSeconds % 60).toString().padLeft(2, '0')}';
 
   Widget _cameraContent(BuildContext context) {
+    if (!JobsPlatformLab.hasNativePlayerView) {
+      return Center(
+        child: Text(
+          holdVideoText(context, '录像需要移动设备'),
+          textAlign: TextAlign.center,
+        ),
+      );
+    }
     final camera = _camera;
     if (camera != null &&
         camera.value.isInitialized &&

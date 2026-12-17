@@ -1,0 +1,11 @@
+name: jobs_getx
+description: 为 GetX 提供可并发取用、失败可重试的异步懒加载。
+version: 0.1.0
+publish_to: none
+environment:
+  sdk: '>=3.14.0 <4.0.0'
+  flutter: '>=3.50.0'
+dependencies:
+  flutter:
+    sdk: flutter
+  get: ^4.7.3

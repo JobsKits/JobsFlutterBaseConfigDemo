@@ -326,7 +326,7 @@ jobs_terminal_style_bootstrap() {
 jobs_terminal_style_bootstrap "$0" "$@"
 # <<< Jobs terminal style protection v1 <<<
 
-# 仅渲染自述：标题红色加粗，编号正文蓝色常规字重；非彩色终端输出纯文本。
+# 仅渲染自述：标题与正文使用绿色；非彩色终端输出纯文本。
 jobs_intro_style() {
   local intro_color=0
   if [ -t 1 ] && [ -n "${TERM:-}" ] && [ "${TERM:-}" != dumb ] &&
@@ -345,7 +345,7 @@ jobs_intro_style() {
       title = (!numbered && (role == "title" || heading))
       if (role == "auto" && !seen && !numbered) title = 1
       if ($0 !~ /^[[:space:]]*[=━─-]+[[:space:]]*$/) seen = 1
-      printf "%s%s%s\n", esc (title ? "[1;31m" : "[0;34m"), $0, esc "[0m"
+      printf "%s%s%s\n", esc (title ? "[1;32m" : "[0;32m"), $0, esc "[0m"
     }
   '
 }
@@ -381,17 +381,14 @@ main() {
   cd -- "$CONFIG_PARENT"
   target_config_dir="$CONFIG_PARENT/.vscode"
 
-  echo "==================================================" | jobs_intro_style title
-  echo "即将执行以下操作：" | jobs_intro_style title
-  echo "1. 替换工程中的嵌套 VS Code 配置目录：$target_config_dir" | jobs_intro_style body
-  echo "2. 从 GitHub 下载配置仓库：$REPO_URL" | jobs_intro_style body
-  echo "3. 将仓库中的配置文件写入上述目录。" | jobs_intro_style body
-  echo | jobs_intro_style body
-  echo "警告：上述目录中已有的配置会被整个替换。" | jobs_intro_style body
-  echo "如果你还没备份，现在按 Ctrl+C 取消。" | jobs_intro_style body
-  echo "确认继续的话，请按回车。" | jobs_intro_style body
-  echo "==================================================" | jobs_intro_style title
-  read -r
+  echo "替换工程嵌套的 VS Code 配置" | jobs_intro_style title
+  echo "下载 $REPO_URL 并替换 $target_config_dir 的全部内容。请先备份。" | jobs_intro_style body
+  local intro_input
+  while true; do
+    printf '%s' '按回车继续，Ctrl+C 取消。' >&2
+    IFS= read -r intro_input || exit 130
+    [[ -z "$intro_input" ]] && break
+  done
 
   if ! command -v git >/dev/null 2>&1; then
     echo "错误：当前系统没有安装 git，脚本无法继续。"

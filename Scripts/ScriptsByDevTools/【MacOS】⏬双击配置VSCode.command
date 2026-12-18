@@ -1,5 +1,5 @@
 #!/bin/zsh
-# 仅渲染自述：标题红色加粗，编号正文蓝色常规字重；非彩色终端输出纯文本。
+# 仅渲染自述：标题与正文使用绿色；非彩色终端输出纯文本。
 # >>> Jobs terminal style protection v1 >>>
 # 临时保护当前终端配色，业务进程自行管理原有退出清理。
 jobs_terminal_style_run() {
@@ -446,7 +446,7 @@ jobs_intro_style() {
       title = (!numbered && (role == "title" || heading))
       if (role == "auto" && !seen && !numbered) title = 1
       if ($0 !~ /^[[:space:]]*[=━─-]+[[:space:]]*$/) seen = 1
-      printf "%s%s%s\n", esc (title ? "[1;31m" : "[0;34m"), $0, esc "[0m"
+      printf "%s%s%s\n", esc (title ? "[1;32m" : "[0;32m"), $0, esc "[0m"
     }
   '
 }
@@ -588,30 +588,10 @@ wait_for_vscode_user_parent() {
 print_readme() {
   clear
   cat <<EOF | tee -a "$LOG_FILE" | jobs_intro_style auto
-==================== VSCode 配置初始化脚本 ====================
-
-将执行以下操作：
-
-1) 处理脚本所在目录的 .vscode
-   - 若 .vscode 已存在且非空：先压缩备份
-   - 再用仓库内容完整替换：
-     $PROJECT_REPO_URL
-
-2) 处理 VS Code 全局 User 目录
-   - 目标目录：
-     $VSCODE_USER_DIR
-   - 若 User 已存在且非空：先压缩备份
-   - 再用仓库内容完整替换：
-     $GLOBAL_REPO_URL
-
-注意：
-- 这是破坏性替换，不是增量合并
-- 不会打开 VS Code
-- 不会重启 VS Code
-- 日志文件：
-  $LOG_FILE
-
-==============================================================
+VS Code 配置初始化 · 压缩备份非空目录后整目录替换，未备份内容将丢失。
+项目：$PROJECT_REPO_URL → $PROJECT_VSCODE_DIR
+全局：$GLOBAL_REPO_URL → $VSCODE_USER_DIR
+日志：$LOG_FILE
 EOF
 }
 
@@ -633,7 +613,12 @@ main() {
   require_cmd ditto
 
   print_readme
-  pause_enter
+  local intro_input
+  while true; do
+    jobs_prompt_output printf '%s' '按回车继续，Ctrl+C 取消。'
+    IFS= read -r intro_input || exit 130
+    [[ -z "$intro_input" ]] && break
+  done
 
   setup_project_vscode
   setup_global_vscode_user

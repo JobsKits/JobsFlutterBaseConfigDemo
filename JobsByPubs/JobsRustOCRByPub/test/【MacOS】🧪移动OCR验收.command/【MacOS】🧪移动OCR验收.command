@@ -554,10 +554,18 @@ OCR_LOCK_OWNED=0
 OCR_FINAL_WRITTEN=0
 typeset -A OCR_GENERATED_HASH
 
+jobs_intro_text() {
+  if [[ -t 1 && -n "${TERM:-}" && "$TERM" != dumb && -z "${NO_COLOR+x}" &&
+        "${PLAIN_OUTPUT:-0}" != 1 && "${IS_SOURCETREE_RUNTIME:-0}" != 1 ]]; then
+    printf '\033[0;32m%s\033[0m\n' "$@"
+  else
+    printf '%s\n' "$@"
+  fi
+}
 ocr_intro() {
-  printf '%s\n' 'Rust OCR移动验收：发现设备 → 官方缓存编译 → 安装启动 → 真识别回执。'
-  printf '%s\n' '将安装覆盖所选设备上的本工程App，不卸载、不清除App数据。成功后保留App运行。'
-  printf '%s\n' '构建成功不算验收通过；无设备、签名失败或没有真实样本回执会分别记录。'
+  jobs_intro_text 'Rust OCR移动验收：发现设备 → 官方缓存编译 → 安装启动 → 真识别回执。'
+  jobs_intro_text '将安装覆盖所选设备上的本工程App，不卸载、不清除App数据。成功后保留App运行。'
+  jobs_intro_text '构建成功不算验收通过；无设备、签名失败或没有真实样本回执会分别记录。'
 }
 
 ocr_usage() {
@@ -614,14 +622,12 @@ ocr_find_project() {
 ocr_confirm() {
   (( OCR_YES || OCR_LIST )) && return 0
   [[ -t 0 ]] || { printf '%s\n' '非交互运行需要显式--yes；尚未开始构建。' >&2; return 64; }
-  if [[ -n "${JOBS_TERMINAL_STYLE_OWNER:-}" && -z "${NO_COLOR+x}" ]]; then
-    printf '确认继续：\033[1;32m仅按回车\033[0m；\033[1;31m输入任意字符再回车取消\033[0m：'
-  else
-    printf '确认继续：仅按回车；输入任意字符再回车取消：'
-  fi
-  local choice=''
-  IFS= read -r choice || return 130
-  [[ -z "$choice" ]] || return 130
+  local intro_input
+  while true; do
+    printf '%s' '按回车继续，Ctrl+C 取消。' >&2
+    IFS= read -r intro_input || return 130
+    [[ -z "$intro_input" ]] && break
+  done
 }
 
 ocr_initialize() {

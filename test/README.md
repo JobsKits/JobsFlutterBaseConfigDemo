@@ -23,6 +23,7 @@
 - [storage_service_test.dart](./storage_service_test.dart) · 注册与首屏预热、偏好恢复和并发启动
 - [jobs_app_hosts_test.dart](./jobs_app_hosts_test.dart) · 双平台 GetX 应用宿主
 - [demo_entry_coverage_test.dart](./demo_entry_coverage_test.dart) · Demo 独立入口
+- [native_scroll_teaching_test.dart](./native_scroll_teaching_test.dart) · 原生滚动组件的子组、独立入口、横纵切换、定位、分页、吸附、嵌套与刷新
 - [state_management_demo_test.dart](./state_management_demo_test.dart) · 点击计数、重置和路由
 - [native_channel_demos_test.dart](./native_channel_demos_test.dart) · 三种消息通道示例
 - [fixtures](./fixtures/README.md) · 回归数据

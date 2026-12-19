@@ -13,6 +13,18 @@ const homeTranslations = <String, List<String>>{
     'Виджеты Flutter',
     'Flutter 기본 위젯',
   ],
+  '原生滚动组件': [
+    '原生滚动组件',
+    '原生捲動元件',
+    'Flutter འདྲིལ་སྒྲིལ་ཆ་ཤས།',
+    'Flutter scrolling widgets',
+    'Flutter 標準スクロールウィジェット',
+    'Widgets de défilement Flutter',
+    'Widgets de desplazamiento de Flutter',
+    'Flutter-Scroll-Widgets',
+    'Виджеты прокрутки Flutter',
+    'Flutter 스크롤 위젯',
+  ],
   'Jobs 封装控件': [
     'Jobs 封装控件',
     'Jobs 封裝控制項',

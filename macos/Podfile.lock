@@ -23,7 +23,7 @@ DEPENDENCIES:
   - JobsRustOCR (from `../JobsByPubs/JobsRustOCRByPub/macos/JobsRustOCR`)
 
 SPEC REPOS:
-  https://github.com/CocoaPods/Specs.git:
+  trunk:
     - OrderedSet
 
 EXTERNAL SOURCES:
@@ -46,6 +46,6 @@ SPEC CHECKSUMS:
   JobsRustOCR: 255b2491d6c4c7ae651cbc0a65655103271f3342
   OrderedSet: e539b66b644ff081c73a262d24ad552a69be3a94
 
-PODFILE CHECKSUM: 5dab053f17c6bd57212d5c5313a5b4cf73cd5589
+PODFILE CHECKSUM: 6474570d923f290a4a98249502f44a888fd4091d
 
 COCOAPODS: 1.17.0

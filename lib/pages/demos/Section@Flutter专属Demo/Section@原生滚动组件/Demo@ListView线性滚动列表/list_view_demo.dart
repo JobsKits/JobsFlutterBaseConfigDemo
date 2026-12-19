@@ -3,8 +3,8 @@ import 'package:jobs_demo_foundation/jobs_demo_foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:jobs_flutter_base_config/commons/style/app_text_styles.dart';
 
-// 作用：滚动十二个本地数字项，观察间距、固定行高、可见范围和缓存。
-// 独立运行：flutter run -t "lib/pages/demos/Section@Flutter专属Demo/Section@Flutter原生控件/Demo@ListView线性滚动列表/list_view_demo.dart"
+// 作用：滚动 24 个本地数字项，观察间距、固定行高、可见范围和缓存。
+// 独立运行：flutter run -t "lib/pages/demos/Section@Flutter专属Demo/Section@原生滚动组件/Demo@ListView线性滚动列表/list_view_demo.dart"
 
 void main() => runApp(
   const JobsDemoApp(
@@ -14,7 +14,7 @@ void main() => runApp(
 );
 
 const listViewDescription =
-    '滚动十二个本地数字项，观察间距、固定行高、可见范围和缓存。构造器适合一次给出少量已知子项，长列表可改用 builder。';
+    '滚动 24 个本地数字项，观察间距、固定行高、可见范围和缓存。构造器适合一次给出少量已知子项，长列表可改用 builder。';
 
 class ListViewTeachingDemo extends StatelessWidget {
   const ListViewTeachingDemo({super.key});
@@ -48,7 +48,7 @@ class ListViewTeachingDemo extends StatelessWidget {
           scrollCacheExtent: ScrollCacheExtent.pixels(
             scale.height(120),
           ), // 视口外预建的范围。
-          semanticChildCount: 12, // 读屏播报的子项数量。
+          semanticChildCount: 24, // 读屏播报的子项数量。
           dragStartBehavior: DragStartBehavior.start, // 确认拖动后开始计算位移。
           keyboardDismissBehavior:
               ScrollViewKeyboardDismissBehavior.onDrag, // 拖动时收起键盘。
@@ -57,7 +57,7 @@ class ListViewTeachingDemo extends StatelessWidget {
           hitTestBehavior: HitTestBehavior.opaque, // 空白区域仍能接收滚动手势。
           children: [
             // 全部来自本页的本地子项。
-            for (var index = 1; index <= 12; index++)
+            for (var index = 1; index <= 24; index++)
               Center(
                 child: Text(
                   index.toString().padLeft(2, '0'),

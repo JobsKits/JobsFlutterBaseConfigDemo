@@ -2,13 +2,24 @@
 
 ![Jobs出品，必属精品](https://picsum.photos/1500/400)
 
-[toc]
+<!-- jobs-toc:start -->
+<!-- jobs-toc:source {"v":2,"token":"[toc]"} -->
+<details>
+<summary>📚 目录（点击展开 / 收起）</summary>
+
+- [一、运行与模块边界](#jobs-toc-heading-1)
+- [二、功能与入口](#jobs-toc-heading-2)
+- [三、资源与语义边界](#jobs-toc-heading-3)
+- [四、验证](#jobs-toc-heading-4)
+
+</details>
+<!-- jobs-toc:end -->
 
 ---
 
 本文说明可在主 App 与独立文件运行的 UI 实验；具体原生入口映射见 [ui_parity_mapping.json](./ui_parity_mapping.json)。
 
-## 一、运行与模块边界 <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
+## <span id="jobs-toc-heading-1" data-jobs-toc="v2">一、运行与模块边界 <a href="#前言">🔼</a> <a href="#🔚">🔽</a></span><!-- jobs-toc:heading-end -->
 
 - 首页注册表：`../lib/pages/demo_hub/ui_parity_catalog.dart`，包含34个实际页面；每页统一位于自己的中文目录，`入口.dart` 包含顶层 `main()`。
 - 独立运行：在项目根执行 `flutter run -t lib/pages/demos/Section@Pods集成@其他外源框架使用示例/Demo@朋友圈浏览/朋友圈浏览.dart`，其它页面同理；不通过调用其它 Demo 的 `main()` 替换宿主应用。
@@ -16,7 +27,7 @@
 - 数据读写优先请求 `DEMO_API_BASE` 指定的服务端，默认 `http://localhost:8080/`，GET／PUT `api/ui-demos/{key}`，请求／响应结构为 `{"value":...}`。900ms超时后保留本地数据，下一次操作继续请求。成功响应的数据会替换演示值，乱序旧写响应不会覆盖较新值。
 - 只读主题／绘图／输入事件等计算演示无需伪造后台请求；帖子、评论树、资料、草稿、消息、购物车、卡片状态和选择偏好提供实际请求与本地持久化。
 
-## 二、功能与入口 <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
+## <span id="jobs-toc-heading-2" data-jobs-toc="v2">二、功能与入口 <a href="#前言">🔼</a> <a href="#🔚">🔽</a></span><!-- jobs-toc:heading-end -->
 
 | 功能 | 页面入口 | 实际交互 |
 | --- | --- | --- |
@@ -55,13 +66,13 @@
 | 布局节点实验 | [入口](../lib/pages/demos/Section@Pods集成@其他外源框架使用示例/Demo@布局节点实验/布局节点实验.dart) | Texture十类节点的Flutter等价布局、打乱／追加／按钮追加和动画更新 |
 | 播放器实验室 | [入口](../lib/pages/demos/Section@直播项目相关/Demo@播放器实验室/播放器实验室.dart) | 原生播放器、本地／远程／Feed到详情、同view浮窗拖动恢复、暂停／seek／全屏／PiP与真实流量 |
 
-## 三、资源与语义边界 <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
+## <span id="jobs-toc-heading-3" data-jobs-toc="v2">三、资源与语义边界 <a href="#前言">🔼</a> <a href="#🔚">🔽</a></span><!-- jobs-toc:heading-end -->
 
 图片复用项目已有 `assets/Images/flower.png` 与轮播资源；JobsIconfont单独复用原生字体和Alibaba官方图片，随包首帧／失败兜底，来源、SHA-256和许可边界见 [资源说明](../JobsByPubs/JobsDemoFoundationByPub/assets/iconfont/README.md)。区号数值沿用 Swift 自有 Pod 的 `sortedNameEN.plist`，地名由 Apple Foundation `Locale` 十语数据生成并随 Dart 编译，运行不依赖本机路径。Lottie轨道是Jobs自建向量动画JSON，无远程素材依赖。Markdown使用 `flutter_markdown_plus` 的GFM渲染；它不执行内联HTML或脚本。
 
 聊天、认证、购物车和红包都是功能教学数据，不表示真实消息已送达、账户已认证或发生资金交易。草稿新选视频以≤2MB数据URI保存实际字节，浏览器直接解码，原生预览临时落盘给系统播放器，不再只保存易失效blob路径。旧草稿中的历史外部文件引用仍依赖原文件存在。
 
-## 四、验证 <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
+## <span id="jobs-toc-heading-4" data-jobs-toc="v2">四、验证 <a href="#前言">🔼</a> <a href="#🔚">🔽</a></span><!-- jobs-toc:heading-end -->
 
 `../test/ui_parity_test.dart` 与 `../test/ui_parity_details_test.dart` 的93项测试全部通过，覆盖34页在320×568、德语1.6倍字体的明暗挂载／退出，以及十语词库、购物车、拖卡、区号、push/pop、认证、评论树、API恢复／乱序保护、字体缓存与复用取消、PNG像素尺寸、通知队列、按钮状态、交互Label、数字插值、Sheet／Popover、Texture追加及跑马灯与联动菜单。定向静态分析不压制SDK入口弃用信息，不改变第三方源码。
 

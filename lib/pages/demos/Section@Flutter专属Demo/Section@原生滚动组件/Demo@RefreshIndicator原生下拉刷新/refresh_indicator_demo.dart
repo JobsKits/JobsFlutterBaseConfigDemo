@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:jobs_flutter_base_config/commons/style/app_text_styles.dart';
 
 // 作用：从列表顶部向下拖动出现刷新指示器。一次刷新只替换预先定义的本地内容，异步回调结束后自动隐藏指示器。
-// 独立运行：flutter run -t "lib/pages/demos/Section@Flutter专属Demo/Section@Flutter原生控件/Demo@RefreshIndicator原生下拉刷新/refresh_indicator_demo.dart"
+// 独立运行：flutter run -t "lib/pages/demos/Section@Flutter专属Demo/Section@原生滚动组件/Demo@RefreshIndicator原生下拉刷新/refresh_indicator_demo.dart"
 
 void main() => runApp(
   const JobsDemoApp(

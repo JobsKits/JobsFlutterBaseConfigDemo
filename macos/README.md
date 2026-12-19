@@ -25,4 +25,6 @@
 - [Runner.xcworkspace](./Runner.xcworkspace/README.md) · 工作区
 - [Podfile](./Podfile) · 原生依赖声明
 
+**排查模块重复定义**。一键配置从工程根目录执行 `pod install --project-directory=macos`。[Podfile](./Podfile) 在 `macos/` 内调用 Flutter 的插件安装方法，让它按正确的相对路径识别 `Package.swift`。启用 Swift Package Manager 时，已由它接管的插件不再作为 Pod 安装。使用相同的依赖源和锁定版本时，在 `macos/` 执行 `pod install` 应生成相同的 [Podfile.lock](./Podfile.lock)。
+
 <a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

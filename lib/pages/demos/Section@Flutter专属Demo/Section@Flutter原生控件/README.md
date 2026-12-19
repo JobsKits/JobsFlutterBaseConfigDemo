@@ -17,7 +17,7 @@
 
 ## 🔥 <span id="前言">前言</span>
 
-逐个演示 SDK 组件，适合先找到相应的 Widget，再打开示例源码。
+逐个演示 SDK 组件，适合先找到相应的 Widget，再打开示例源码。列表、网格、分页和下拉刷新见[原生滚动组件](../Section@原生滚动组件/README.md)。
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、本组示例 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
@@ -53,22 +53,18 @@
 - [Flexible弹性上限](<Demo@Flexible弹性上限/README.md>)
 - [Flow流式绘制代理](<Demo@Flow流式绘制代理/README.md>)
 - [FractionallySizedBox比例尺寸](<Demo@FractionallySizedBox比例尺寸/README.md>)
-- [GridView网格滚动列表](<Demo@GridView网格滚动列表/README.md>)
 - [IconButton图标按钮](<Demo@IconButton图标按钮/README.md>)
 - [Icon图标](<Demo@Icon图标/README.md>)
 - [Image本地图像](<Demo@Image本地图像/README.md>)
 - [LayoutBuilder布局约束读取](<Demo@LayoutBuilder布局约束读取/README.md>)
 - [ListTile列表单元格](<Demo@ListTile列表单元格/README.md>)
-- [ListView线性滚动列表](<Demo@ListView线性滚动列表/README.md>)
 - [NavigationBar底部导航栏](<Demo@NavigationBar底部导航栏/README.md>)
 - [Opacity透明度](<Demo@Opacity透明度/README.md>)
 - [OutlinedButton边框按钮](<Demo@OutlinedButton边框按钮/README.md>)
 - [Padding内边距](<Demo@Padding内边距/README.md>)
-- [PageView整页滑动](<Demo@PageView整页滑动/README.md>)
 - [Positioned叠层定位](<Demo@Positioned叠层定位/README.md>)
 - [Radio单选按钮](<Demo@Radio单选按钮/README.md>)
 - [RangeSlider区间滑块](<Demo@RangeSlider区间滑块/README.md>)
-- [RefreshIndicator原生下拉刷新](<Demo@RefreshIndicator原生下拉刷新/README.md>)
 - [RotatedBox直角旋转](<Demo@RotatedBox直角旋转/README.md>)
 - [Row横向排列](<Demo@Row横向排列/README.md>)
 - [SafeArea安全区](<Demo@SafeArea安全区/README.md>)

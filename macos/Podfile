@@ -85,7 +85,10 @@ target 'Runner' do
   if File.file?(File.expand_path('../JobsByPubs/JobsRustOCRByPub/macos/JobsRustOCR/JobsRustOCR.podspec', __dir__))
     pod 'JobsRustOCR', :path => '../JobsByPubs/JobsRustOCRByPub/macos/JobsRustOCR'
   end
-  flutter_install_all_macos_pods File.dirname(File.realpath(__FILE__))
+  # Flutter 按 Podfile 相对路径检查 Package.swift，兼容从工程根目录指定 --project-directory。
+  Dir.chdir(__dir__) do
+    flutter_install_all_macos_pods __dir__
+  end
   target 'RunnerTests' do
     inherit! :search_paths
   end

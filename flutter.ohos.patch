@@ -18,10 +18,10 @@ index a5ade09..841c293 100644
 -            isSelected: count.isOdd, // 奇数计数时为选中状态。
              child: Text('＋ $count'), // 放在按钮上的子组件。
            ),
-diff --git a/lib/pages/demos/Section@Flutter专属Demo/Section@Flutter原生控件/Demo@GridView网格滚动列表/grid_view_demo.dart b/lib/pages/demos/Section@Flutter专属Demo/Section@Flutter原生控件/Demo@GridView网格滚动列表/grid_view_demo.dart
-index ca2d90c..1c9c503 100644
---- a/lib/pages/demos/Section@Flutter专属Demo/Section@Flutter原生控件/Demo@GridView网格滚动列表/grid_view_demo.dart
-+++ b/lib/pages/demos/Section@Flutter专属Demo/Section@Flutter原生控件/Demo@GridView网格滚动列表/grid_view_demo.dart
+diff --git a/lib/pages/demos/Section@Flutter专属Demo/Section@原生滚动组件/Demo@GridView网格滚动列表/grid_view_demo.dart b/lib/pages/demos/Section@Flutter专属Demo/Section@原生滚动组件/Demo@GridView网格滚动列表/grid_view_demo.dart
+index 20f5d7e..a6f70fc 100644
+--- a/lib/pages/demos/Section@Flutter专属Demo/Section@原生滚动组件/Demo@GridView网格滚动列表/grid_view_demo.dart
++++ b/lib/pages/demos/Section@Flutter专属Demo/Section@原生滚动组件/Demo@GridView网格滚动列表/grid_view_demo.dart
 @@ -49,7 +49,5 @@ class GridViewTeachingDemo extends StatelessWidget {
            addSemanticIndexes: true, // 为读屏保留项目序号。
            // cacheExtent 已弃用，应通过 scrollCacheExtent 指定缓存区。
@@ -29,12 +29,12 @@ index ca2d90c..1c9c503 100644
 -            scale.height(100),
 -          ), // 视口外向前或向后预建区域。
 +          cacheExtent: scale.height(100), // 视口外向前或向后预建区域。
-           semanticChildCount: 24, // 供无障碍滚动播报使用的可读项数量。
+           semanticChildCount: 36, // 供无障碍滚动播报使用的可读项数量。
            dragStartBehavior: DragStartBehavior.start, // 确认拖动后开始计算位移。
-diff --git a/lib/pages/demos/Section@Flutter专属Demo/Section@Flutter原生控件/Demo@ListView线性滚动列表/list_view_demo.dart b/lib/pages/demos/Section@Flutter专属Demo/Section@Flutter原生控件/Demo@ListView线性滚动列表/list_view_demo.dart
-index 32cfb97..947519d 100644
---- a/lib/pages/demos/Section@Flutter专属Demo/Section@Flutter原生控件/Demo@ListView线性滚动列表/list_view_demo.dart
-+++ b/lib/pages/demos/Section@Flutter专属Demo/Section@Flutter原生控件/Demo@ListView线性滚动列表/list_view_demo.dart
+diff --git a/lib/pages/demos/Section@Flutter专属Demo/Section@原生滚动组件/Demo@ListView线性滚动列表/list_view_demo.dart b/lib/pages/demos/Section@Flutter专属Demo/Section@原生滚动组件/Demo@ListView线性滚动列表/list_view_demo.dart
+index 1ed541d..036fa89 100644
+--- a/lib/pages/demos/Section@Flutter专属Demo/Section@原生滚动组件/Demo@ListView线性滚动列表/list_view_demo.dart
++++ b/lib/pages/demos/Section@Flutter专属Demo/Section@原生滚动组件/Demo@ListView线性滚动列表/list_view_demo.dart
 @@ -46,7 +46,5 @@ class ListViewTeachingDemo extends StatelessWidget {
            addSemanticIndexes: true, // 为可读项添加无障碍索引。
            // cacheExtent 已弃用，应通过 scrollCacheExtent 指定缓存区。
@@ -42,7 +42,7 @@ index 32cfb97..947519d 100644
 -            scale.height(120),
 -          ), // 视口外预建的范围。
 +          cacheExtent: scale.height(120), // 视口外预建的范围。
-           semanticChildCount: 12, // 读屏播报的子项数量。
+           semanticChildCount: 24, // 读屏播报的子项数量。
            dragStartBehavior: DragStartBehavior.start, // 确认拖动后开始计算位移。
 diff --git a/lib/pages/demos/Section@Flutter专属Demo/Section@Flutter原生控件/Demo@Text文字排版/text_demo.dart b/lib/pages/demos/Section@Flutter专属Demo/Section@Flutter原生控件/Demo@Text文字排版/text_demo.dart
 index a3989bc..42c5f35 100644

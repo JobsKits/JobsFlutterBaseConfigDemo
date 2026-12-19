@@ -2,11 +2,28 @@
 
 ![Jobs出品，必属精品](https://picsum.photos/1500/400)
 
-[toc]
+<!-- jobs-toc:start -->
+<!-- jobs-toc:source {"v":2,"token":"[toc]"} -->
+<details>
+<summary>📚 目录（点击展开 / 收起）</summary>
+
+- [🔥 前言](#jobs-toc-heading-1)
+- [一、确认需求与验收合同](#requirements)
+- [二、实现前资产与差异](#baseline)
+- [三、实现与验证状态](#status)
+  - [3.1、Demo公共入口与Flutter目录卡片](#jobs-toc-heading-5)
+  - [3.2、四边刷新、分页与音震](#jobs-toc-heading-6)
+  - [3.3、原生骨架与设置保存位置](#jobs-toc-heading-7)
+  - [3.4、当前验证快照与限制](#jobs-toc-heading-8)
+  - [3.5、横向持有提示的最后修正](#jobs-toc-heading-9)
+- [四、Demo 公共动作当前状态](#demo-actions-20261121)
+
+</details>
+<!-- jobs-toc:end -->
 
 ---
 
-## 🔥 前言
+## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 前言</span><!-- jobs-toc:heading-end -->
 
 2026-11-16用户增量需求，先登记合同再修改源码。范围为[**Flutter**](https://flutter.dev/)公共刷新、全Demo公共动作入口，以及五端目录／世界时钟／设置与开屏骨架；不盘点各Demo内部业务功能。本文保留实现前事实，后续以各条实现和验证状态更新，不用旧662项或上一包交互结果代表新增实现。
 
@@ -43,7 +60,7 @@
 
 2026-11-16登记快照：需求已确认／资产已定位，当时尚未认定新增实现完成。原生各工程先在自己的骨架表登记再改；中央入口见[五端对照](./App骨架对照与补齐清单.md)与[Flutter骨架表](./Flutter-App骨架资产盘点.md)。以下小节为后续当前实现与分阶段验收；不把模拟器代替真机声音／触感，不宣称帧时间错误已修复。
 
-### 3.1、Demo公共入口与Flutter目录卡片
+### <span id="jobs-toc-heading-5" data-jobs-toc="v2">3.1、Demo公共入口与Flutter目录卡片</span><!-- jobs-toc:heading-end -->
 
 `DEMO-01`源码已接入：[JobsDemoAppBar／JobsDemoActions](../JobsByPubs/JobsDemoFoundationByPub/lib/src/demo_app_bar.dart)保留原导航参数，纯主题页直接切明暗并显示下一动作；有业务动作的页面将主题、IconButton／文字按钮及泛型PopupMenu选项汇入唯一菜单，保留原回调与禁用。读取有效亮度决定下一次动作，写回既有`JobsDemoSettings.themeMode`及`jobs_demo_theme`，跟随系统仍可从设置选择。临时菜单随路由销毁；动作host由入口持有并销毁，不增加持久键。
 
@@ -57,7 +74,7 @@
 
 [卡片几何与两主题折叠测试](../test/demo_home_cards_test.dart)通过，几何夹具显式关闭悬浮钟以隔离卡片点击；原首页11项还验证拖排落点、关闭记忆重启、置顶／取消与最近记录。实际设备新卡片画面、全十语三主题的实体截图仍由本轮后续构建／交互单独记录，不沿用上批51.5秒包。
 
-### 3.2、四边刷新、分页与音震
+### <span id="jobs-toc-heading-6" data-jobs-toc="v2">3.2、四边刷新、分页与音震</span><!-- jobs-toc:heading-end -->
 
 `REF-01～04`已接同一[边缘控制器](../JobsByPubs/JobsDemoFoundationByPub/lib/jobs_edge_refresh.dart)及[全局适配器](../JobsByPubs/JobsDemoFoundationByPub/lib/src/adaptive_refresh.dart)。横纵两端均按实际AxisDirection定位，支持reverse、RTL和角色交换；idle／pulling／ready／running／finishing与成功／失败／无更多结果分开。阈值64，已有最大越界120逻辑像素约束保留；反向收手取消，松手触发、同列表互斥、完成留区后回弹。全局Jobs适配器完成留区350毫秒、回弹250毫秒，直接使用控制器时完成时长仍可配置、默认零；外借控制器不由视图dispose。
 
@@ -74,7 +91,7 @@
 
 专项[29项](../test/jobs_refresh_upgrade_test.dart)已通过：16个真实Widget拖动组合覆盖横纵×reverse×RTL×两端，以及120限幅／运行留区／回弹、双历史持久与失败保持、角色切换／无更多／互斥／销毁／外借、分页竞争与失败同页、嵌套轴过滤、音震配置及实际Haptic通道、三音频格式与资源一致性、十语明暗1.8倍文字无溢出。原全局适配与七动效组合16项回归通过。原生AVFoundation对最终三个WAV实际解码／prepareToPlay的3项测试通过，未将此计作人耳听感或真机触觉验收。
 
-### 3.3、原生骨架与设置保存位置
+### <span id="jobs-toc-heading-7" data-jobs-toc="v2">3.3、原生骨架与设置保存位置</span><!-- jobs-toc:heading-end -->
 
 四原生`CLOCK-01／02`已实现独立当前区卡片、醒目时间、完整城市／IANA／UTC／日期／星期；格式开关左侧随实际状态显示12或24小时制，沿用原偏好键和AM／PM。秒刷新只更新可见内容，避免重建列表及跳动。OC当前区使用独立cell复用标识，修正滚出再返回时与普通世界行复用混淆。四端真实世界页各1项、合计4项零失败；实测开关两态、秒更新和滚出返回。另1项UIFont／生产格式器测试覆盖160组合，不能将测量替代全部大字AutoLayout实画。
 
@@ -92,7 +109,7 @@ Flutter浮钟也按当前路由、前台及完成的转场决定显示和计时�
 
 四端已实际切换、终止冷启读回，并只读核对上述key落盘；展开集合与浮钟坐标仍为视图状态，不声称全部偏好或页面状态均持久。该落盘证据属于原609模拟器；后来用户授权另一任务清理设备集，沙盒随之删除。新建A3为全新沙盒，没有把旧偏好复制回去或用历史值冒称当前保存。
 
-### 3.4、当前验证快照与限制
+### <span id="jobs-toc-heading-8" data-jobs-toc="v2">3.4、当前验证快照与限制</span><!-- jobs-toc:heading-end -->
 
 最终协调版本：主工程701项通过＋1项既有字体截图跳过，Foundation25项通过，合计**726通过／1旧跳过／0失败**；300注册builder遍历属于其中1项。全域限定分析0错误／0警告／682条info。`ios-coordinated-final-build.log`记录pod解析187.3秒、Xcode230.8秒通过，冻结包`flutter-final-guarded-ocr.app`保留Kernel与三音频SHA；该包包含并行OCR任务的可编译guarded入口，不将其识别业务纳入骨架验收。旧675项失败阶段、并发OCR缺podspec构建失败等日志保留，未以最后成功掩盖历史。
 
@@ -102,7 +119,7 @@ Flutter浮钟也按当前路由、前台及完成的转场决定显示和计时�
 
 完整十语×三主题×设备／旋转／极端字体实画、多Scene窗口与开屏重播完整组合、真机声音／触觉仍待验。帧时间clamping日志尚无稳定复现和修复证据，状态仍为未解决；没有增加日志过滤或引擎规避。本轮磁盘压力后停止新大构建，跨任务按授权让出构建窗口，各自保留安装包及证据。
 
-### 3.5、横向持有提示的最后修正
+### <span id="jobs-toc-heading-9" data-jobs-toc="v2">3.5、横向持有提示的最后修正</span><!-- jobs-toc:heading-end -->
 
 上述230.8秒包的真实触控另发现：ready阶段仅揭示约84逻辑像素时，指示器仍以112宽排版，状态／历史右侧被裁。功能计数通过未计为该帧视觉通过。已将横向指标宽度限制在实际揭示区内（阈值以下允许逐渐揭示），未改变阈值、拖距、请求、音震或时间记录。
 

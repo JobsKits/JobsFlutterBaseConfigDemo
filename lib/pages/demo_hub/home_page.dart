@@ -135,6 +135,7 @@ class _DemoHomeState extends State<DemoHome> {
       layout.entries
         ..clear()
         ..addAll(ids.map(demoDirectoryId).where(known.contains).toSet());
+      restoreNativeScrollSection(layout.entries);
     });
   }
 

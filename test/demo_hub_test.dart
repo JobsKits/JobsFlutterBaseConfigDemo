@@ -310,6 +310,48 @@ void main() {
   );
 
   testWidgets(
+    '旧布局中的原生滚动条目合为一个子组，首页和 UIScrollView 搜索都能打开首例',
+    (tester) async {
+      SharedPreferences.setMockInitialValues({
+        'hub.layout.groups': [flutterOnlyDemoGroup],
+        'hub.layout.entries': [
+          'native-widget-list-view',
+          'native-widget-center',
+          'native-widget-grid-view',
+          'native-widget-refresh-indicator',
+        ],
+      });
+      await launch(tester);
+      expect(find.text('原生滚动组件'), findsOneWidget);
+      final row = find.byKey(
+        const ValueKey('demo-native-widget-single-child-scroll-view'),
+      );
+      final view = find.byKey(
+        const ValueKey('single-child-scroll-view-example'),
+      );
+      await tester.ensureVisible(row);
+      await tester.tap(row);
+      await settle(tester);
+      expect(view, findsOneWidget);
+      await tester.binding.handlePopRoute();
+      await settle(tester);
+
+      await tester.tap(find.byKey(const ValueKey('hub-menu')));
+      await settle(tester);
+      await tester.tap(find.text('搜索 Demo'));
+      await settle(tester);
+      await tester.enterText(
+        find.byKey(const ValueKey('hub-search')),
+        'UIScrollView',
+      );
+      await settle(tester);
+      await tester.tap(find.widgetWithText(ListTile, 'SingleChildScrollView'));
+      await settle(tester);
+      expect(view, findsOneWidget);
+    },
+  );
+
+  testWidgets(
     '首页展开 Builder 教学并打开独立示例',
     (tester) async {
       await launch(tester);

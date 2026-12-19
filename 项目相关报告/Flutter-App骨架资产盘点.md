@@ -46,6 +46,7 @@
 - [二十一、Demo 共用装饰、文字样式与源码排版](#demo-decorations-and-dart-layout-20261211)
 - [二十二、Flutter 工具本地包](#jobs-flutter-utils-20261211)
 - [二十三、Demo Section 目录与 Builder 教学](#demo-sections-and-builder-20261212)
+- [二十四、Flutter 原生滚动组件](#native-scrolling)
 
 </details>
 <!-- jobs-toc:end -->
@@ -53,6 +54,10 @@
 ---
 
 ## 🔥 <span id="前言">前言</span>
+
+**2026-12-19 · 一键配置与原生编译**　[iOS](../ios/Podfile) 和 [macOS](../macos/Podfile) 仅在 Flutter 安装插件时切换到各自的宿主目录，结束后恢复原工作目录。沿用工程的 Swift Package Manager 设置，避免从根目录运行 CocoaPods 时漏检 `Package.swift`。两个入口生成的锁文件在各自平台内一致，依赖版本不变，App 运行和持久化行为不变。
+
+本机用 Flutter 3.50.3 验证了[根目录与平台目录两种安装方式](../ios/README.md)和[桌面端安装](../macos/README.md)。iOS 14 个、macOS 11 个插件不再重复登记。恢复项目的 Swift 包缓存链接后，iOS 模拟器和 macOS 的 Debug 构建均通过。按独立包锁文件补齐 Pub 缓存后，Dart 分析无错误和警告，3 个本地包共 172 项测试通过。未验收真机签名及完整的一键配置界面流程。
 
 **2026-12-15 · [iOS 依赖管理](../ios/Scripts/ScriptsByPods/README.md)**　[**Xcode**](https://developer.apple.com/xcode/) 从 Runner 工作区相对路径启动 Pod Install 或 Pod Update。空回车跳过附加探测、源码归档回退及 Skills 同步，精确输入大写 `YES` 沿用[常规安装或更新流程](../ios/Podfile)。官方 CDN 的 HTTP/2 帧或流错误可在同一请求的原生重试中改用 HTTP/1.1。选择只作用于本次进程，日志独立写入系统临时目录，依赖及锁文件由 CocoaPods 管理。macOS 保留原流程。两项入口的目标定位、非 iOS 拒绝、伪终端确认与退出码、Skills 调用条件及两平台 Podfile 传参已隔离验证。实际菜单点击与完整依赖安装、更新待验。
 
@@ -585,5 +590,20 @@ Flutter 新增源码静态分析通过，iOS 模拟器 App 与 Android Debug APK
 
 - 主工程 Debug bundle 构建成功。875 项测试通过，2 项按原条件跳过。目录测试覆盖首页展开分组、打开 Builder 页面并触发面板，50 项教学测试覆盖主要交互与全部 25 个独立入口。现有 437 个目录入口保留，合计 462 项。 [首页回归](../test/demo_hub_test.dart) · [入口覆盖](../test/demo_entry_coverage_test.dart) · [教学测试](../test/builder_teaching_test.dart)
 - 检查 Flutter 资源声明、源码 URI、跨仓原生功能对照与 VS Code 运行路径。766 份 Markdown 目录通过本地转换验证。原生平台整包及模拟器启动属于后续独立验收范围。
+
+## 二十四、<span id="native-scrolling">Flutter 原生滚动组件</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
+
+「功能实验室 → Flutter 专属 Demo → 原生滚动组件」共 8 个独立页面。每页有 `main()`、问号说明和主题切换。首页长按条目可查看源码或复制命令。[按场景查看源码](../lib/pages/demos/Section@Flutter专属Demo/Section@原生滚动组件/README.md) · [目录登记](../lib/pages/demo_hub/native_scroll_teaching_catalog.dart)
+
+| 入口 | 默认值和操作 | 状态与生命周期 |
+| --- | --- | --- |
+| [SingleChildScrollView](../lib/pages/demos/Section@Flutter专属Demo/Section@原生滚动组件/Demo@SingleChildScrollView单子组件滚动/single_child_scroll_view_demo.dart) | 默认纵向 Column，初始偏移为 0。切换横向 Row 回起点。拖动看偏移和滚动条，点起点立即返回，点终点平滑滚到底。问号可查看两种写法。 | 视图与滚动条共用 ScrollController，离页释放。偏移和方向不写入磁盘。 |
+| ListView、GridView、PageView、RefreshIndicator | 列表 24 行、网格 36 格三列，分页从 A 开始，短列表从 A/B/C 下拉切换到 D/E/F。 | 从原生控件组迁入，四个 ID 沿用。增加本地条目让长屏也能滚动。分页控制器随页面释放，异步刷新在返回前检查 mounted。 |
+| ListWheelScrollView | 00 到 59，初始选中 30。松手后居中，可按索引回到 30。 | 当前索引只在页面内保存，离页释放 FixedExtentScrollController。 |
+| CustomScrollView、NestedScrollView | 前者将六格网格与 40 行列表放在同一视口。后者先显示 A，内层列表上滑时先收起共享页头，切换到 B 再返回观察原位置。 | 两个标签用 PageStorageKey 区分本路由内的滚动位置，控制器由组件树管理。保留「基础与布局」原有组合示例。 |
+
+[目录恢复](../lib/pages/demo_hub/hub_catalog.dart)和[首页](../lib/pages/demo_hub/home_page.dart)兼容本地及服务端旧排序。置顶、最近使用、折叠与主题沿用既有偏好。可搜索组件名或 `UIScrollView`。鸿蒙适配补丁的 ListView 与 GridView 路径同步更新。
+
+2026-12-19 使用项目 Flutter 3.50.3 在中文、空格路径副本完成主工程 Debug bundle 和 Web release 构建，主工程 926 项测试通过，互动和 OCR 两项可选截图测试按原条件跳过。另用真实字体渲染查看滚动页面。改动范围静态分析和 `git apply --check flutter.ohos.patch` 通过。[首页与搜索](../test/demo_hub_test.dart) · [8 个独立入口与交互](../test/native_scroll_teaching_test.dart) · [全目录说明和主题](../test/demo_toolbar_coverage_test.dart)。未进行手机、模拟器或鸿蒙整包运行验收。
 
 <a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

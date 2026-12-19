@@ -25,6 +25,7 @@
 - [首页](./home_page.dart) 的所有分组共用一套行尾操作。轻点正文或箭头进入 Demo，长按正文打开操作菜单，长按箭头可在组内排序。最近使用按打开时间排列。
 - [首页浮钟](./home_floating_controls.dart) 短按打开[世界时钟](./world_clock_page.dart)，页面标题居中。原地长按松手直接关闭，长按拖动后吸边。首页设置中的「悬浮时间按钮」可恢复显示。
 - `catalog_repository.dart`、`demo_collections.dart` 和各 `*_catalog.dart` 登记示例入口、分组与搜索数据。目录自己的翻译放在 `*_strings.dart`。
+- [原生滚动教学目录](./native_scroll_teaching_catalog.dart)将 [8 个示例](../demos/Section@Flutter专属Demo/Section@原生滚动组件/README.md)归入「Flutter 专属 Demo」下的同一个子组。搜索 `UIScrollView` 可以定位到 `SingleChildScrollView`。
 - `legacy_launch.dart`、`*_support.dart` 与 `micro_*.dart` 存放由本目录维护的兼容运行环境、容器或嵌入网页支持。
 - 新增独立示例时，把 `main()`、页面实现、测试相关说明和示例专属资源放在 [demos](../demos/README.md) 对应文件夹，在这里登记入口。
 - 跨页面共用的主题、配置与服务放在 [commons](../../commons/README.md)。iOS 原生宿主代码维护在 [iOS 工程](../../../ios/README.md)。

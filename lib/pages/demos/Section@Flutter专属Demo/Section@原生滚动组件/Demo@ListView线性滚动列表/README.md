@@ -18,6 +18,6 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">一、目录内容 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-- [list_view_demo.dart](<list_view_demo.dart>) 滚动十二个本地数字项，观察间距、固定行高、可见范围和缓存。
+- [list_view_demo.dart](<list_view_demo.dart>) 滚动 24 个本地数字项，观察间距、固定行高、可见范围和缓存。
 
 <a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

@@ -20,6 +20,7 @@ import 'interop_catalog.dart';
 import 'legacy_catalog.dart';
 import 'legacy_widget_teaching_catalog.dart';
 import 'native_catalog.dart';
+import 'native_scroll_teaching_catalog.dart';
 import 'native_widget_teaching_catalog.dart';
 import 'parallel_catalog.dart';
 import 'platform_catalog.dart';
@@ -68,6 +69,7 @@ const _carouselDemoIds = {
 
 final hubDemos = <LegacyDemoEntry>[
   ...nativeWidgetTeachingDemos,
+  ...nativeScrollTeachingDemos,
   ...wrappedWidgetTeachingDemos,
   ...legacyWidgetTeachingDemos,
   LegacyDemoEntry(
@@ -269,6 +271,7 @@ String? demoDirectorySection(LegacyDemoEntry entry) =>
     };
 
 void restoreDemoDirectoryLayout(HomeLayout layout) {
+  restoreNativeScrollSection(layout.entries);
   final restoredGroups = layout.groups.where(demoGroups.contains).toSet();
   layout.groups
     ..clear()
@@ -284,6 +287,24 @@ void restoreDemoDirectoryLayout(HomeLayout layout) {
       layout.collapsed.add(group);
     }
   }
+}
+
+// 旧排序里列表、分页和刷新分散在原生控件之间。只迁移旧记录，
+// 保留原条目的相对次序，用户在新分组里的拖排仍然优先。
+void restoreNativeScrollSection(List<String> order) {
+  if (order.isEmpty) return;
+  final ids = nativeScrollTeachingDemos.map((demo) => demo.id).toSet();
+  if (order.contains(ids.first) || !order.any(ids.contains)) return;
+  final saved = order.where(ids.contains).toList();
+  order.removeWhere(ids.contains);
+  final lastWidget = order.lastIndexWhere(
+    (id) => _directoryEntryById[id]?.group == nativeWidgetGroup,
+  );
+  order.insertAll(lastWidget + 1, {
+    ids.first,
+    ...saved,
+    ...ids,
+  });
 }
 
 bool isPreviousUiExample(LegacyDemoEntry entry) =>

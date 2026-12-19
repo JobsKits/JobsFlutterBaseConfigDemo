@@ -127,6 +127,8 @@
 
 ## 七、<span id="teaching-catalog-20261121">三组教学与公共说明</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
+当前目录中，ListView、GridView、PageView 和 RefreshIndicator 沿用原 ID，随 SingleChildScrollView、ListWheelScrollView、CustomScrollView、NestedScrollView 归入「Flutter 专属 Demo → 原生滚动组件」。[独立入口](../lib/pages/demos/Section@Flutter专属Demo/Section@原生滚动组件/README.md) · [默认值、生命周期及验证](./Flutter-App骨架资产盘点.md#native-scrolling)。下列数量是对应日期的历史记录。
+
 2026-11-21 三组教学初验时，主目录默认依次显示 Flutter 原生控件、Jobs 封装控件和功能 Demo，共 259 项。原有 152 个控件用法及界面组合可在「更多 → 既有界面示例」、搜索及已保存的置顶／最近中继续打开。当时目录总登记 411 项。源码统一含中文说明和顶层 `main()`，目录、搜索与独立运行复用实际页面。
 
 | 资产 | 入口、行为与默认值 | 持久化、生命周期与差异 |

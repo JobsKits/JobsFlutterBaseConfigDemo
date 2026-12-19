@@ -1,0 +1,7 @@
+{
+  "Platform": "MacOS",
+  "FlutterMode": "fvm",
+  "FlutterPath": "/Users/jobs/fvm/versions/stable/bin/flutter",
+  "JavaMode": "jenv",
+  "JavaHome": "/Library/Java/JavaVirtualMachines/temurin-17.jdk/Contents/Home"
+}

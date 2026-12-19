@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:jobs_flutter_base_config/commons/style/app_text_styles.dart';
 
 // 作用：按固定列数排列本地数字格。用网格代理调整列数、行距、列距和宽高比，观察列表如何在狭小页面内滚动。
-// 独立运行：flutter run -t "lib/pages/demos/Section@Flutter专属Demo/Section@Flutter原生控件/Demo@GridView网格滚动列表/grid_view_demo.dart"
+// 独立运行：flutter run -t "lib/pages/demos/Section@Flutter专属Demo/Section@原生滚动组件/Demo@GridView网格滚动列表/grid_view_demo.dart"
 
 void main() => runApp(
   const JobsDemoApp(
@@ -51,7 +51,7 @@ class GridViewTeachingDemo extends StatelessWidget {
           scrollCacheExtent: ScrollCacheExtent.pixels(
             scale.height(100),
           ), // 视口外向前或向后预建区域。
-          semanticChildCount: 24, // 供无障碍滚动播报使用的可读项数量。
+          semanticChildCount: 36, // 供无障碍滚动播报使用的可读项数量。
           dragStartBehavior: DragStartBehavior.start, // 确认拖动后开始计算位移。
           clipBehavior: Clip.hardEdge, // 裁剪越过网格视口的绘制。
           keyboardDismissBehavior:
@@ -60,7 +60,7 @@ class GridViewTeachingDemo extends StatelessWidget {
           hitTestBehavior: HitTestBehavior.opaque, // 网格空白区域也接收手势。
           children: [
             // 使用本地数字填充网格。
-            for (var index = 1; index <= 24; index++)
+            for (var index = 1; index <= 36; index++)
               ColoredBox(
                 color: colors.primaryContainer,
                 child: Center(

@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:jobs_flutter_base_config/commons/style/app_text_styles.dart';
 
 // 作用：横向滑动三个本地页面，观察页面吸附。顶部数字通过 onPageChanged 随居中的页面更新。
-// 独立运行：flutter run -t "lib/pages/demos/Section@Flutter专属Demo/Section@Flutter原生控件/Demo@PageView整页滑动/page_view_demo.dart"
+// 独立运行：flutter run -t "lib/pages/demos/Section@Flutter专属Demo/Section@原生滚动组件/Demo@PageView整页滑动/page_view_demo.dart"
 
 void main() => runApp(
   const JobsDemoApp(

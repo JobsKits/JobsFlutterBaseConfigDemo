@@ -7,16 +7,21 @@
 <details>
 <summary>📚 目录（点击展开 / 收起）</summary>
 
-- [一、目录内容](#jobs-toc-heading-1)
+- [🔥 前言](#jobs-toc-heading-1)
+- [一、目录内容](#jobs-toc-heading-2)
 
 </details>
 <!-- jobs-toc:end -->
 
 ---
 
+## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 前言</span><!-- jobs-toc:heading-end -->
+
+> 当前总行数：8（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 提供 [**Flutter**](https://flutter.dev/) 调用 iOS、Android 与鸿蒙原生功能的 Dart 入口。可供其他工程导入的公开接口放在本层。
 
-## <span id="jobs-toc-heading-1" data-jobs-toc="v2">一、目录内容 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、目录内容 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - [`src/`](./src/README.md) · 维护跨平台的蓝牙协议工具，由包入口统一导出
 - [`jobs_platform_lab.dart`](./jobs_platform_lab.dart) · 封装调用和事件订阅。`hasNativeBridge` 判断通道可用平台，`hasNativePlayerView` 单独判断播放器视图。详见[鸿蒙能力清单](../README.md#ohos)

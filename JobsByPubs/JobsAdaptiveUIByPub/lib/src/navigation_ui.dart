@@ -278,7 +278,13 @@ class _CupertinoScaffoldState extends State<_CupertinoScaffold> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => withJobsUiPlatform(
+    TargetPlatform.iOS,
+    () => _buildPage(context),
+  );
+
+  // Scaffold 的导航、抽屉与工具按钮到这一帧才会调用 .ui。
+  Widget _buildPage(BuildContext context) {
     final source = widget.source;
     final bar = _navigationBar();
     final navigationBar = switch (bar) {

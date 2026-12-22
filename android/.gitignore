@@ -1,3 +1,5 @@
+# Flutter 的 Android 子工程忽略本机构建文件和签名材料。
+# 本工程排除的 Gradle 启动文件、构建缓存与本机 SDK 配置。
 gradle-wrapper.jar
 /.gradle
 /.kotlin/
@@ -5,11 +7,13 @@ gradle-wrapper.jar
 /gradlew
 /gradlew.bat
 /local.properties
+# 插件注册文件和原生编译目录由工具链生成。
 GeneratedPluginRegistrant.java
 .cxx/
 
 # Remember to never publicly share your keystore.
 # See https://flutter.dev/to/reference-keystore
+# 签名配置和密钥库只在打包环境保留。
 key.properties
 **/*.keystore
 **/*.jks

@@ -17,6 +17,8 @@
 
 ## 🔥 <span id="前言">前言</span>
 
+> 当前总行数：8（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 这里维护应用内使用的扩展。日期、字符串、数值、Widget 列表及变换扩展通过 `package:jobs_flutter_utils/jobs_flutter_utils.dart` 复用。 [通用工具包](../../../JobsByPubs/JobsFlutterUtilsByPub/README.md)
 
 ## 一、<span id="contents">文件与目录</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>

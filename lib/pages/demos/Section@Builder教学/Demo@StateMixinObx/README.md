@@ -17,6 +17,8 @@
 
 ## 🔥 <span id="前言">前言</span>
 
+> 当前总行数：8（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 用 controller.obx 按加载、成功、空内容和失败状态构建。
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、独立运行 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->

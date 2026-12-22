@@ -17,6 +17,8 @@
 
 ## 🔥 <span id="前言">前言</span>
 
+> 当前总行数：7（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 练习不同平台数据库的记录新增、查询、修改和删除。用 [JobsMobileDB](<./Section@原生数据库/Demo@跨端数据库JobsMobileDB/README.md>) 检验离线消息重开和去重。
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、本组示例 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->

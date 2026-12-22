@@ -6,7 +6,7 @@ import 'package:jobs_demo_foundation/jobs_demo_foundation.dart'
 import '../demos/Section@Builder教学/index.dart';
 import '../demos/Section@状态管理/Demo@状态管理/state_management_demo.dart';
 import '../demos/Section@系统能力与硬件通信/Demo@应用间跳转/应用间跳转.dart';
-import '../demos/Section@Flutter专属Demo/Section@Jobs封装控件/Demo@图标图片封装用法/JobsIconfontImage_demo.dart';
+import '../demos/Section@Jobs封装控件/Demo@图标图片封装用法/JobsIconfontImage_demo.dart';
 import '../demos/Section@Flutter专属Demo/Section@功能Demo/Demo@启动与路由演示/startup_routing_demo.dart';
 import '../demos/Section@Flutter专属Demo/Section@功能Demo/Demo@第三方字体/Google_fonts_demo.dart';
 import '../demos/Section@Flutter专属Demo/Section@功能Demo/Demo@系统栏样式/系统栏样式.dart';
@@ -47,6 +47,7 @@ final demoGroups = List<String>.unmodifiable([
   stateManagementDemoGroup,
   platformChannelDemoGroup,
   builderDemoGroup,
+  wrappedWidgetGroup,
   flutterOnlyDemoGroup,
 ]);
 
@@ -76,7 +77,7 @@ final hubDemos = <LegacyDemoEntry>[
     id: 'wrapped-widget-iconfontimage',
     title: 'JobsIconfontImage',
     group: wrappedWidgetGroup,
-    sourcePath: 'lib/pages/demos/Section@Flutter专属Demo/Section@Jobs封装控件/Demo@图标图片封装用法/JobsIconfontImage_demo.dart',
+    sourcePath: 'lib/pages/demos/Section@Jobs封装控件/Demo@图标图片封装用法/JobsIconfontImage_demo.dart',
     description: iconfontImageDescription,
     builder: (_) => const JobsIconfontImageDemo(),
   ),
@@ -220,6 +221,8 @@ final hubDirectoryDemos = List<LegacyDemoEntry>.unmodifiable([
   for (final id in _stateManagementDemoIds) ?_directoryEntryById[id],
   for (final entry in platformChannelDemos) ?_directoryEntryById[entry.id],
   for (final demo in builderTeachingDemos) ?_directoryEntryById[demo.id],
+  for (final entry in _directoryEntryById.values)
+    if (demoDirectoryGroup(entry) == wrappedWidgetGroup) entry,
   for (final subgroup in _flutterOnlySubgroups.values) ...subgroup,
 ]);
 
@@ -238,6 +241,19 @@ final _flutterOnlySubgroups = _directoryEntryById.values
       },
     );
 
+// 首页只展示子组名。实际示例仍用原 ID 参与搜索、最近使用和布局记忆。
+final flutterSectionNames = List<String>.unmodifiable(
+  _flutterOnlySubgroups.keys,
+);
+
+List<LegacyDemoEntry> flutterSectionEntries(String section, HomeLayout layout) {
+  final ids = layout.ordered(
+    _flutterOnlySubgroups[section]!.map((entry) => entry.id),
+    layout.entries,
+  );
+  return [for (final id in ids) _directoryEntryById[id]!];
+}
+
 void registerDemoDirectoryStrings() =>
     JobsDemoStrings.registerTranslations(swiftCatalogTranslations);
 
@@ -248,7 +264,9 @@ String demoDirectoryGroup(LegacyDemoEntry entry) {
   if (_stateManagementDemoIds.contains(entry.id)) {
     return stateManagementDemoGroup;
   }
-  if (entry.group == platformChannelDemoGroup || entry.group == builderDemoGroup) {
+  if (entry.group == platformChannelDemoGroup ||
+      entry.group == builderDemoGroup ||
+      entry.group == wrappedWidgetGroup) {
     return entry.group;
   }
   return _swiftDirectoryByFlutterId[entry.id]?.group ?? flutterOnlyDemoGroup;
@@ -273,11 +291,25 @@ String? demoDirectorySection(LegacyDemoEntry entry) =>
 void restoreDemoDirectoryLayout(HomeLayout layout) {
   restoreNativeScrollSection(layout.entries);
   final restoredGroups = layout.groups.where(demoGroups.contains).toSet();
+  // 最早的三组布局用过同名键，不能把旧子组恢复到新版目录首位。
+  if (layout.groups.contains(nativeWidgetGroup) ||
+      layout.groups.contains(functionalDemoGroup)) {
+    restoredGroups.remove(wrappedWidgetGroup);
+  }
+  // 上一版完整目录新增组时，保持「Flutter 专属 Demo」原有的末尾位置。
+  final insertWrapped =
+      restoredGroups.length == demoGroups.length - 1 &&
+      !restoredGroups.contains(wrappedWidgetGroup) &&
+      restoredGroups.last == flutterOnlyDemoGroup;
   layout.groups
     ..clear()
     ..addAll([
-      ...restoredGroups,
-      ...demoGroups.where((group) => !restoredGroups.contains(group)),
+      for (final group in restoredGroups) ...[
+        if (insertWrapped && group == flutterOnlyDemoGroup) wrappedWidgetGroup,
+        group,
+      ],
+      if (!insertWrapped)
+        ...demoGroups.where((group) => !restoredGroups.contains(group)),
     ]);
   layout.collapsed.removeWhere(
     (group) => group != '@pinned' && !demoGroups.contains(group),

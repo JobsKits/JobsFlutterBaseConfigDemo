@@ -1,4 +1,6 @@
+# JobsDemoFoundationByPub 包忽略 Dart 工具缓存和 Flutter 插件登记文件。
 .dart_tool/
 .flutter-plugins*
+# 编译输出和覆盖率报告由本机测试与构建生成。
 build/
 coverage/

@@ -3863,7 +3863,7 @@
     "historical_evidence": "All pre-existing fields and hashes above retain their earlier migration values. The former target/entry paths and source-bucket names are historical evidence, not current runtime locations.",
     "current_fields": "Use current_target/current_entry_target/current_group for implementation navigation. Dependency locations use current_target.",
     "hash_scope": "Existing sha256_before/sha256_after values are not reasserted against current sources, whose imports, main position and factory layout changed. Current path checks prove existence only.",
-    "verification_record": "项目相关报告/Demo源码目录整理.md#single-demo-directory",
+    "verification_record": ".项目相关报告/Demo源码目录整理.md#single-demo-directory",
     "legacy_forwarders_removed": true
   }
 }

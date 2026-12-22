@@ -7,16 +7,21 @@
 <details>
 <summary>📚 目录（点击展开 / 收起）</summary>
 
-- [一、目录内容](#jobs-toc-heading-1)
+- [🔥 前言](#jobs-toc-heading-1)
+- [一、目录内容](#jobs-toc-heading-2)
 
 </details>
 <!-- jobs-toc:end -->
 
 ---
 
+## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 前言</span><!-- jobs-toc:heading-end -->
+
+> 当前总行数：12（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 三个示例使用同一组 iOS 场景。可以从 Flutter 打开 UIKit 页面，从 UIKit 页面推入一个完整 Flutter 页面，也可以把 Flutter 界面嵌进 UIKit 页面的指定位置。请在 iOS 真机或模拟器中操作。
 
-## <span id="jobs-toc-heading-1" data-jobs-toc="v2">一、目录内容 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、目录内容 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - [native_channel_demo.dart](<native_channel_demo.dart>) 组装三种原生通道教学页，并根据启动路由打开独立引擎中的承载页。
 - [native_channel_surface.dart](<native_channel_surface.dart>) 绘制原生窗口中的 Flutter 页面或嵌入区域，并收发通道消息。

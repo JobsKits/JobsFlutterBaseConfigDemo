@@ -1,17 +1,22 @@
+# Flutter 的 Windows 子工程忽略临时文件、个人设置和构建缓存。
 flutter/ephemeral/
 
+# Visual Studio 的个人配置和窗口状态。
 # Visual Studio user-specific files.
 *.suo
 *.user
 *.userosscache
 *.sln.docstates
 
+# 按目标架构生成的构建目录。
 # Visual Studio build-related files.
 x64/
 x86/
 
 # Visual Studio cache files
 # files ending in .cache can be ignored
+# 排除缓存文件。
 *.[Cc]ache
 # but keep track of directories ending in .cache
+# 保留同后缀的目录，避免排除其中的工程文件。
 !*.[Cc]ache/

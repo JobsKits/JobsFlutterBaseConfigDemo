@@ -21,6 +21,8 @@
 
 ## 🔥 <span id="前言">前言</span>
 
+> 当前总行数：44（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 用可独立运行的小例子学习 [**Flutter**](https://flutter.dev/) 和 [**GetX**](https://pub.dev/packages/get) 的 Builder。每页只展示相关 API 与观察结果，源码的中文注释说明回调何时执行、收到哪些参数。
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、上下文、布局与局部状态 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->

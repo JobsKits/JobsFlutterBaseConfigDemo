@@ -7,6 +7,7 @@
 <details>
 <summary>📚 目录（点击展开 / 收起）</summary>
 
+- [🔥 前言](#jobs-toc-heading-1)
 - [一、生成并构建](#build)
 - [二、通道与验证内容](#contracts)
 
@@ -15,11 +16,17 @@
 
 ---
 
-要构建完整 App，请走[主工程双 SDK 入口](../../../README.md#flutter-sdk-routing)。这里的[生成器](./prepare.mjs)另建只依赖 [**Flutter**](https://flutter.dev/) SDK 的独立验收宿主，便于单独排查原生通道和数据库。两者都由[项目 SDK 入口](../flutter.rb/flutter.rb)选择 [**CPF-Flutter**](https://gitcode.com/CPF-Flutter) 最新推荐稳定版。验收页调用与主工程相同的 [**ArkTS**](https://developer.huawei.com/consumer/cn/arkts/) 方法通道和 RDB 实现，数据保存到该宿主的应用沙盒。
+## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 前言</span><!-- jobs-toc:heading-end -->
 
-完整 App 还会用到本目录的 [UI 兼容包](./compat/material_ui/material_ui.dart.tmpl)和[插件版本清单](./ohos_plugins.yaml)。偏好、路径、音频、视频和图片选择分别取自 [shared_preferences](https://gitcode.com/oh-flutter/shared_preferences)、[path_provider](https://gitcode.com/oh-flutter/path_provider)、[audioplayers](https://gitcode.com/oh-flutter/audioplayers)、[video_player](https://gitcode.com/oh-flutter/video_player) 和 [OpenHarmony Flutter Packages](https://gitcode.com/openharmony-tpc/flutter_packages)。升级插件时一并核对标签、提交、子包路径及依赖关系。兼容包只在专版缓存生成 Dart 源文件。
+> 当前总行数：24（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+要构建完整 App，请走[主工程双 SDK 入口](../../../README.md#flutter-sdk-routing)。这里的[生成器](./prepare.mjs)另建只依赖 [**Flutter**](https://flutter.dev/) SDK 的独立验收宿主，便于单独排查原生通道和数据库。
 
 ## 一、<span id="build">生成并构建</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+两者都由[项目 SDK 入口](../flutter.rb/flutter.rb)选择 [**CPF-Flutter**](https://gitcode.com/CPF-Flutter) 最新推荐稳定版。验收页调用与主工程相同的 [**ArkTS**](https://developer.huawei.com/consumer/cn/arkts/) 方法通道和 RDB 实现，数据保存到该宿主的应用沙盒。
+
+完整 App 还会用到本目录的 [UI 兼容包](./compat/material_ui/material_ui.dart.tmpl)和[插件版本清单](./ohos_plugins.yaml)。偏好、路径、音频、视频和图片选择分别取自 [shared_preferences](https://gitcode.com/oh-flutter/shared_preferences)、[path_provider](https://gitcode.com/oh-flutter/path_provider)、[audioplayers](https://gitcode.com/oh-flutter/audioplayers)、[video_player](https://gitcode.com/oh-flutter/video_player) 和 [OpenHarmony Flutter Packages](https://gitcode.com/openharmony-tpc/flutter_packages)。升级插件时一并核对标签、提交、子包路径及依赖关系。兼容包只在专版缓存生成 Dart 源文件。
 
 在 [**MacOS**](https://www.apple.com/macos/) 上准备 [**Node.js**](https://nodejs.org)、[**Ruby**](https://www.ruby-lang.org)、[**fvm**](https://fvm.app) 与 [**DevEco Studio**](https://developer.huawei.com/consumer/cn/deveco-studio/) 命令行工具。DevEco CLI 归用户管理的工具缓存，可从 [**SDL 镜像**](https://libsdl.org/harmonyos-devtools/) 获取。先将 `DEVECO_CLT_HOME` 设为命令行工具目录的绝对路径，再从仓库根目录执行以下命令。首次生成时指定一个尚不存在的目录，已有宿主可直接执行后面三条 `ruby` 命令。
 

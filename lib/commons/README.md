@@ -17,6 +17,8 @@
 
 ## 🔥 <span id="前言">前言</span>
 
+> 当前总行数：12（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 跨页面重复使用的设置、样式、翻译、服务与资源统一维护在这里。主应用从 `index.dart` 导入共用 API，独立 Demo 常用 `demo.dart` 获取页面组件、样式及资源。
 
 ## 一、<span id="contents">文件与目录</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>

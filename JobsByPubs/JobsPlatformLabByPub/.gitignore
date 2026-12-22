@@ -1,2 +1,3 @@
+# JobsPlatformLabByPub 包的 Dart 工具缓存和构建输出可在本机重建。
 .dart_tool/
 build/

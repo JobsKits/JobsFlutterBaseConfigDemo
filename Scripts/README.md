@@ -7,21 +7,26 @@
 <details>
 <summary>📚 目录（点击展开 / 收起）</summary>
 
-- [一、项目级 Agent Skills](#jobs-toc-heading-1)
-- [二、开发与验证工具](#jobs-toc-heading-2)
+- [🔥 前言](#%E5%89%8D%E8%A8%80)
+- [一、项目级 Agent Skills](#jobs-toc-heading-2)
+- [二、开发与验证工具](#jobs-toc-heading-3)
 
 </details>
 <!-- jobs-toc:end -->
 
 ---
 
-## <span id="jobs-toc-heading-1" data-jobs-toc="v2">一、项目级 Agent Skills</span><!-- jobs-toc:heading-end -->
+## 🔥 <span id="前言">前言</span>
+
+> 当前总行数：17（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、项目级 Agent Skills</span><!-- jobs-toc:heading-end -->
 
 在工程根目录运行 `./Scripts/ScriptsByAI.command/ScriptsByAI.command`，安装或更新本工程的 [Agent Skills](./ScriptsByAI.command/README.md)。
 
 iOS 和 macOS 的 [CocoaPods](https://cocoapods.org/) 各自在常规 `pod install` 的 `post_integrate` 阶段非交互调用同一脚本。单次安装可用 `JOBS_SKIP_AI_SKILLS=1 pod install` 跳过 Skills 同步。[iOS 的 Xcode 基础安装](../ios/Scripts/ScriptsByPods/README.md)与 `pod update` 同样跳过。同步失败时显示告警，CocoaPods 继续收尾。
 
-## <span id="jobs-toc-heading-2" data-jobs-toc="v2">二、开发与验证工具</span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-3" data-jobs-toc="v2">二、开发与验证工具</span><!-- jobs-toc:heading-end -->
 
 - [Flutter 双 SDK 选版](./Tools/flutter.rb/README.md) · 按设备或构建目标核验官方与鸿蒙各自的最新稳定版
 - [CocoaPods 源选择](<./ScriptsByPods/【MacOS】🌐CocoaPods源自动选择.command/README.md>) · 选择公共 Specs 源

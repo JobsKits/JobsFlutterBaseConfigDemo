@@ -18,7 +18,9 @@
 
 ## 🔥 <span id="前言">前言</span>
 
-从「功能实验室 → Flutter 专属 Demo → 原生滚动组件」进入。熟悉 iOS `UIScrollView` 的话，先打开 [SingleChildScrollView](./Demo@SingleChildScrollView单子组件滚动/README.md) 对照内容、视口和偏移量。也可以在首页搜索 `UIScrollView`。每个示例都有独立的 `main()` 和中文说明，数据来自本地。
+> 当前总行数：20（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+从「功能实验室 → Flutter 专属 Demo → 原生滚动组件」进入。熟悉 iOS `UIScrollView` 的话，先打开 [SingleChildScrollView](./Demo@SingleChildScrollView单子组件滚动/README.md) 对照内容、视口和偏移量。滚动后点右上手机按钮，切换风格时滚动条外观随之变化，当前位置保留。也可以在首页搜索 `UIScrollView`。每个示例都有独立的 `main()` 和中文说明，数据来自本地。
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、按场景选组件 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 

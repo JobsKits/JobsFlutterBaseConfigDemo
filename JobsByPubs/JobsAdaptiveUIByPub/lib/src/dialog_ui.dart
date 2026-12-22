@@ -301,7 +301,7 @@ Future<T?> showJobsDialog<T>({
   if (useCupertinoUi) {
     return cupertino.showCupertinoDialog<T>(
       context: context,
-      builder: builder,
+      builder: bindJobsUiBuilder(builder),
       barrierDismissible: barrierDismissible ?? false,
       barrierColor: barrierColor,
       barrierLabel:
@@ -320,7 +320,7 @@ Future<T?> showJobsDialog<T>({
   }
   return material.showDialog<T>(
     context: context,
-    builder: builder,
+    builder: bindJobsUiBuilder(builder),
     barrierDismissible: barrierDismissible ?? true,
     barrierColor: barrierColor,
     barrierLabel: barrierLabel,
@@ -342,7 +342,7 @@ Future<T?> showJobsActionSheet<T>({
   if (useCupertinoUi) {
     return cupertino.showCupertinoModalPopup<T>(
       context: context,
-      builder: builder,
+      builder: bindJobsUiBuilder(builder),
       barrierDismissible: barrierDismissible,
       semanticsDismissible: barrierDismissible,
       useRootNavigator: useRootNavigator,
@@ -351,7 +351,7 @@ Future<T?> showJobsActionSheet<T>({
   }
   return material.showModalBottomSheet<T>(
     context: context,
-    builder: builder,
+    builder: bindJobsUiBuilder(builder),
     isDismissible: barrierDismissible,
     enableDrag: barrierDismissible,
     useRootNavigator: useRootNavigator,

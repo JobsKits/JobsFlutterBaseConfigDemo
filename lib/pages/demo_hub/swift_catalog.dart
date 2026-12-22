@@ -40,6 +40,10 @@ const swiftDemoGroups = <String, List<SwiftDemoRoute>>{
       swiftID: 'JobsPWADemoVC',
       flutterID: 'parity-pwa',
     ),
+    (
+      swiftID: null,
+      flutterID: 'jobs-remote-kits',
+    ),
   ],
   '数据库': [
     (

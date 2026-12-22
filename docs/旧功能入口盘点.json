@@ -2764,7 +2764,7 @@
     "standaloneWrappersRemoved": 175,
     "implementationEntrypointsRenamed": 46,
     "classification": "Function semantics; explicit stable-ID mapping removes the former source bucket.",
-    "verificationRecord": "项目相关报告/Demo源码目录整理.md",
+    "verificationRecord": ".项目相关报告/Demo源码目录整理.md",
     "verificationScope": "The original verification object records an earlier 306-test batch. It is retained verbatim and is not final acceptance of this source/head-entry migration.",
     "demoDirectory": "lib/demos",
     "legacyForwardersRemoved": true,

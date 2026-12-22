@@ -7,6 +7,7 @@
 <details>
 <summary>📚 目录（点击展开 / 收起）</summary>
 
+- [🔥 前言](#jobs-toc-heading-1)
 - [一、接入](#usage)
 - [二、能力与生命周期](#contents)
 
@@ -14,6 +15,10 @@
 <!-- jobs-toc:end -->
 
 ---
+
+## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 前言</span><!-- jobs-toc:heading-end -->
+
+> 当前总行数：16（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 本地 Flutter 包，提供基础值扩展、视口与路由观察、安全区、Widget 组装和图片透明占位。
 

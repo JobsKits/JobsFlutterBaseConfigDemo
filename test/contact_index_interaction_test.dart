@@ -1,5 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jobs_contact_index/jobs_contact_index.dart';
+import 'package:jobs_demo_foundation/jobs_demo_foundation.dart'
+    show JobsDemoAppBar;
 import 'package:jobs_flutter_base_config/pages/demos/Section@实用UI@Sys/Demo@联系人字母索引/联系人字母索引.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -142,9 +144,14 @@ void main() {
         ),
       );
 
-      final navigation = tester.getRect(
-        find.byWidgetPredicate((widget) => widget is AppBar),
+      // 公共导航外壳和内部的 Material 栏都继承 AppBar，只量一次实际占位。
+      final bar = find.byType(JobsDemoAppBar);
+      expect(bar, findsOneWidget);
+      expect(
+        find.descendant(of: bar, matching: find.byType(AppBar)),
+        findsOneWidget,
       );
+      final navigation = tester.getRect(bar);
       final a = find.byKey(const ValueKey('contactIndex.A'));
       final end = find.byKey(const ValueKey('contactIndex.#'));
       final railTop = tester.getTopLeft(a).dy;

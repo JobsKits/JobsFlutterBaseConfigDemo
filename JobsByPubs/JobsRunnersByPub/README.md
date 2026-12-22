@@ -1,5 +1,9 @@
 # <span id="前言">jobs_runners</span>
 
+## 🔥 前言
+
+> 当前总行数：32（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 本地使用的 [**Flutter**](https://flutter.dev/) Runner 小包，适合把任意页面快速包一层壳直接运行测试。
 
 ## 特性 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>

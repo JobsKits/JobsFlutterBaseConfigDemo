@@ -15,9 +15,11 @@ import 'package:jobs_flutter_base_config/pages/demo_hub/hub_catalog.dart'
         carouselDemoGroup,
         demoDirectoryGroup,
         flutterOnlyDemoGroup,
+        flutterSectionNames,
         hubDirectoryDemos,
         platformChannelDemoGroup,
-        stateManagementDemoGroup;
+        stateManagementDemoGroup,
+        wrappedWidgetGroup;
 import 'package:shared_preferences/shared_preferences.dart';
 
 // 作用：验证 Demo 目录的开屏衔接、搜索和结果显示。
@@ -329,10 +331,16 @@ void main() {
       final view = find.byKey(
         const ValueKey('single-child-scroll-view-example'),
       );
+      expect(row, findsNothing);
+      await tester.tap(find.text('原生滚动组件'));
+      await settle(tester);
       await tester.ensureVisible(row);
       await tester.tap(row);
       await settle(tester);
       expect(view, findsOneWidget);
+      await tester.binding.handlePopRoute();
+      await settle(tester);
+      expect(row, findsOneWidget);
       await tester.binding.handlePopRoute();
       await settle(tester);
 
@@ -714,7 +722,7 @@ void main() {
     stateManagementDemoGroup,
     platformChannelDemoGroup,
     builderDemoGroup,
-    flutterOnlyDemoGroup,
+    wrappedWidgetGroup,
   ]) {
     testWidgets(
       '首页「$group」所有条目的行尾只显示进入箭头',
@@ -760,6 +768,64 @@ void main() {
       },
     );
   }
+
+  testWidgets(
+    'Flutter 专属首页只有 13 个组名，逐个进入二级页面不写入最近使用',
+    (tester) async {
+      SharedPreferences.setMockInitialValues({
+        'hub.layout.groups': [flutterOnlyDemoGroup],
+      });
+      await launch(tester);
+      final group = find.byKey(const ValueKey('group-$flutterOnlyDemoGroup'));
+      final rows = tester
+          .widgetList<ListTile>(
+            find.descendant(
+              of: group,
+              matching: find.byType(ListTile),
+            ),
+          )
+          .where(
+            (tile) =>
+                tile.key !=
+                const ValueKey('group-toggle-$flutterOnlyDemoGroup'),
+          )
+          .toList();
+      expect(rows, hasLength(13));
+      expect(
+        rows.map((row) => (row.title as Text).data),
+        flutterSectionNames,
+      );
+      for (final row in rows) {
+        expect(row.subtitle, isNull);
+        expect(row.trailing, entryArrow);
+        final target = find.byKey(row.key!);
+        await tester.ensureVisible(target);
+        await tester.tap(target);
+        await settle(tester);
+        final section = (row.title as Text).data!;
+        final list = find.byKey(ValueKey('flutter-section-list-$section'));
+        expect(list, findsOneWidget);
+        final first = hubDirectoryDemos.firstWhere(
+          (entry) =>
+              entry.group == section &&
+              demoDirectoryGroup(entry) == flutterOnlyDemoGroup,
+        );
+        expect(
+          find.descendant(
+            of: list,
+            matching: find.byKey(ValueKey('demo-${first.id}')),
+          ),
+          findsOneWidget,
+        );
+        await tester.binding.handlePopRoute();
+        await settle(tester);
+        expect(group, findsOneWidget);
+      }
+      final prefs = await SharedPreferences.getInstance();
+      expect(prefs.getStringList('hub.recent'), isNull);
+      expect(tester.takeException(), isNull);
+    },
+  );
 
   testWidgets(
     '轮播图长按行尾箭头可调整顺序，不弹出正文菜单',
@@ -812,8 +878,11 @@ void main() {
       final destination = find.byKey(const ValueKey('center-example'));
       final prefs = await SharedPreferences.getInstance();
       final pinned = find.byKey(const ValueKey('group-@pinned'));
+      final section = find.byKey(
+        const ValueKey('flutter-section-list-Flutter 原生控件'),
+      );
 
-      Future<void> openAndReturn(Finder target) async {
+      Future<void> openAndReturn(Finder target, Finder parent) async {
         expect(
           target.hitTestable(),
           findsOneWidget,
@@ -828,11 +897,14 @@ void main() {
         );
         await tester.binding.handlePopRoute();
         await settle(tester);
-        expect(home, findsOneWidget);
+        expect(parent, findsOneWidget);
         expect(destination, findsNothing);
       }
 
-      await openAndReturn(row);
+      expect(row, findsNothing);
+      await tester.tap(find.text('Flutter 原生控件'));
+      await settle(tester);
+      await openAndReturn(row, section);
       expect(pinned, findsNothing);
       await openAndReturn(
         find
@@ -841,6 +913,7 @@ void main() {
               matching: find.byType(Icon),
             )
             .last,
+        section,
       );
       await tester.longPress(row);
       await settle(tester);
@@ -851,11 +924,14 @@ void main() {
       expect(find.text('复制运行命令'), findsOneWidget);
       await tester.tap(find.text('置顶'));
       await settle(tester);
+      await tester.binding.handlePopRoute();
+      await settle(tester);
       await openAndReturn(
         find.descendant(
           of: pinned,
           matching: row,
         ),
+        home,
       );
 
       await tester.tap(find.byTooltip('打开菜单'));
@@ -870,6 +946,7 @@ void main() {
           of: recent,
           matching: row,
         ),
+        home,
       );
       expect(
         tester.takeException(),

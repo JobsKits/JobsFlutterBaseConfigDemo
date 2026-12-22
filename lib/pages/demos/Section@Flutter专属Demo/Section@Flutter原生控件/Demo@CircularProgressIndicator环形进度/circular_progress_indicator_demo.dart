@@ -52,7 +52,8 @@ class CircularProgressIndicatorTeachingDemo extends StatelessWidget {
                 padding: EdgeInsets.all(scale.radius(4)), // 圆环与组件边缘的间距。
                 controller: null, // 可为未知进度提供外部动画控制器。
               ),
-              CircularProgressIndicator(
+              // 未知进度按平台显示转圈，左侧固定进度保留圆弧绘制参数。
+              CircularProgressIndicator.adaptive(
                 strokeWidth: scale.radius(4),
                 constraints: BoxConstraints.tight(
                   Size.square(scale.radius(44)),

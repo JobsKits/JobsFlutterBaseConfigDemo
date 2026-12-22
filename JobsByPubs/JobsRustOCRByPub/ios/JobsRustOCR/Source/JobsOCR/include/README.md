@@ -7,16 +7,21 @@
 <details>
 <summary>📚 目录（点击展开 / 收起）</summary>
 
-- [一、目录内容](#jobs-toc-heading-1)
+- [🔥 前言](#jobs-toc-heading-1)
+- [一、目录内容](#jobs-toc-heading-2)
 
 </details>
 <!-- jobs-toc:end -->
 
 ---
 
+## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 前言</span><!-- jobs-toc:heading-end -->
+
+> 当前总行数：7（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 放 Rust 识别核心的 C 接口头文件，供系统侧调用。
 
-## <span id="jobs-toc-heading-1" data-jobs-toc="v2">一、目录内容 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、目录内容 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - [`JobsOCRCore.h`](./JobsOCRCore.h) · OCR 内核的 C 接口
 

@@ -19,6 +19,8 @@
 
 ## 🔥 <span id="前言">前言</span>
 
+> 当前总行数：20（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 此 Demo 对齐 Swift 的 `FlutterDemoVC`：真实原生宿主打开一个独立 Flutter 引擎，传入初值，再接收 Flutter 回传内容。当前平台实现为 iOS；Android、Web 与桌面显示明确条件并禁用原生入口，不返回模拟成功。
 
 ## 一、<span id="flow">操作流程</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>

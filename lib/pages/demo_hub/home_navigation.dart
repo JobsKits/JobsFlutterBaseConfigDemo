@@ -342,6 +342,7 @@ class _HomeGroupHeader extends StatelessWidget {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
     final blue = context.appColors.sectionAccent;
+    final unit = group == flutterOnlyDemoGroup ? tr(context, '个分组') : 'Demo';
     final heading = Semantics(
       expanded: onToggle == null ? null : !collapsed,
       child: ListTile(
@@ -412,7 +413,7 @@ class _HomeGroupHeader extends StatelessWidget {
           ),
         ),
         subtitle: Text(
-          '$count Demo · ${tr(
+          '$count $unit · ${tr(
             context,
             collapsed ? '点击展开' : '已展开',
           )}',

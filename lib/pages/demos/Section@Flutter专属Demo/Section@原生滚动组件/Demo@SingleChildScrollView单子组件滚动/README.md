@@ -18,6 +18,8 @@
 
 ## 🔥 <span id="前言">前言</span>
 
+> 当前总行数：18（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 打开[独立入口](./single_child_scroll_view_demo.dart)，先上下拖动卡片，再点「横向 · Row」左右拖动。顶部示例随方向变化，右上角问号可查看两种写法。底部 `offset` 对应 `UIScrollView.contentOffset` 在当前滚动轴上的分量，单位是逻辑像素。
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、一个 child 如何排列多个组件 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->

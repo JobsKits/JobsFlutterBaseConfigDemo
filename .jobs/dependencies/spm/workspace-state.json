@@ -7,14 +7,28 @@
       {
         "basedOn" : null,
         "packageRef" : {
+          "identity" : "camera_avfoundation-0.10.1",
+          "kind" : "fileSystem",
+          "location" : "/Users/jobs/Documents/GitHub/JobsBaseConfig/JobsBaseConfig@JobsFlutterBaseConfigDemo/ios/Flutter/ephemeral/Packages/.packages/camera_avfoundation-0.10.1",
+          "name" : "camera_avfoundation"
+        },
+        "state" : {
+          "name" : "fileSystem",
+          "path" : "/Users/jobs/Documents/GitHub/JobsBaseConfig/JobsBaseConfig@JobsFlutterBaseConfigDemo/ios/Flutter/ephemeral/Packages/.packages/camera_avfoundation-0.10.1"
+        },
+        "subpath" : "camera_avfoundation-0.10.1"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
           "identity" : "connectivity_plus-7.3.2",
           "kind" : "fileSystem",
-          "location" : "/Users/jobs/Documents/GitHub/JobsBaseConfig/JobsBaseConfig@JobsFlutterBaseConfigDemo/macos/Flutter/ephemeral/Packages/.packages/connectivity_plus-7.3.2",
+          "location" : "/Users/jobs/Documents/GitHub/JobsBaseConfig/JobsBaseConfig@JobsFlutterBaseConfigDemo/ios/Flutter/ephemeral/Packages/.packages/connectivity_plus-7.3.2",
           "name" : "connectivity_plus"
         },
         "state" : {
           "name" : "fileSystem",
-          "path" : "/Users/jobs/Documents/GitHub/JobsBaseConfig/JobsBaseConfig@JobsFlutterBaseConfigDemo/macos/Flutter/ephemeral/Packages/.packages/connectivity_plus-7.3.2"
+          "path" : "/Users/jobs/Documents/GitHub/JobsBaseConfig/JobsBaseConfig@JobsFlutterBaseConfigDemo/ios/Flutter/ephemeral/Packages/.packages/connectivity_plus-7.3.2"
         },
         "subpath" : "connectivity_plus-7.3.2"
       },
@@ -23,40 +37,26 @@
         "packageRef" : {
           "identity" : "file_picker_darwin-2.7.0",
           "kind" : "fileSystem",
-          "location" : "/Users/jobs/Documents/GitHub/JobsBaseConfig/JobsBaseConfig@JobsFlutterBaseConfigDemo/macos/Flutter/ephemeral/Packages/.packages/file_picker_darwin-2.7.0",
+          "location" : "/Users/jobs/Documents/GitHub/JobsBaseConfig/JobsBaseConfig@JobsFlutterBaseConfigDemo/ios/Flutter/ephemeral/Packages/.packages/file_picker_darwin-2.7.0",
           "name" : "file_picker_darwin"
         },
         "state" : {
           "name" : "fileSystem",
-          "path" : "/Users/jobs/Documents/GitHub/JobsBaseConfig/JobsBaseConfig@JobsFlutterBaseConfigDemo/macos/Flutter/ephemeral/Packages/.packages/file_picker_darwin-2.7.0"
+          "path" : "/Users/jobs/Documents/GitHub/JobsBaseConfig/JobsBaseConfig@JobsFlutterBaseConfigDemo/ios/Flutter/ephemeral/Packages/.packages/file_picker_darwin-2.7.0"
         },
         "subpath" : "file_picker_darwin-2.7.0"
       },
       {
         "basedOn" : null,
         "packageRef" : {
-          "identity" : "file_selector_macos-0.9.5+2",
-          "kind" : "fileSystem",
-          "location" : "/Users/jobs/Documents/GitHub/JobsBaseConfig/JobsBaseConfig@JobsFlutterBaseConfigDemo/macos/Flutter/ephemeral/Packages/.packages/file_selector_macos-0.9.5+2",
-          "name" : "file_selector_macos"
-        },
-        "state" : {
-          "name" : "fileSystem",
-          "path" : "/Users/jobs/Documents/GitHub/JobsBaseConfig/JobsBaseConfig@JobsFlutterBaseConfigDemo/macos/Flutter/ephemeral/Packages/.packages/file_selector_macos-0.9.5+2"
-        },
-        "subpath" : "file_selector_macos-0.9.5+2"
-      },
-      {
-        "basedOn" : null,
-        "packageRef" : {
           "identity" : "flutter_local_notifications-23.0.4",
           "kind" : "fileSystem",
-          "location" : "/Users/jobs/Documents/GitHub/JobsBaseConfig/JobsBaseConfig@JobsFlutterBaseConfigDemo/macos/Flutter/ephemeral/Packages/.packages/flutter_local_notifications-23.0.4",
+          "location" : "/Users/jobs/Documents/GitHub/JobsBaseConfig/JobsBaseConfig@JobsFlutterBaseConfigDemo/ios/Flutter/ephemeral/Packages/.packages/flutter_local_notifications-23.0.4",
           "name" : "flutter_local_notifications"
         },
         "state" : {
           "name" : "fileSystem",
-          "path" : "/Users/jobs/Documents/GitHub/JobsBaseConfig/JobsBaseConfig@JobsFlutterBaseConfigDemo/macos/Flutter/ephemeral/Packages/.packages/flutter_local_notifications-23.0.4"
+          "path" : "/Users/jobs/Documents/GitHub/JobsBaseConfig/JobsBaseConfig@JobsFlutterBaseConfigDemo/ios/Flutter/ephemeral/Packages/.packages/flutter_local_notifications-23.0.4"
         },
         "subpath" : "flutter_local_notifications-23.0.4"
       },
@@ -65,26 +65,54 @@
         "packageRef" : {
           "identity" : "flutterframework",
           "kind" : "fileSystem",
-          "location" : "/Users/jobs/Documents/GitHub/JobsBaseConfig/JobsBaseConfig@JobsFlutterBaseConfigDemo/macos/Flutter/ephemeral/Packages/.packages/FlutterFramework",
+          "location" : "/Users/jobs/Documents/GitHub/JobsBaseConfig/JobsBaseConfig@JobsFlutterBaseConfigDemo/ios/Flutter/ephemeral/Packages/.packages/FlutterFramework",
           "name" : "FlutterFramework"
         },
         "state" : {
           "name" : "fileSystem",
-          "path" : "/Users/jobs/Documents/GitHub/JobsBaseConfig/JobsBaseConfig@JobsFlutterBaseConfigDemo/macos/Flutter/ephemeral/Packages/.packages/FlutterFramework"
+          "path" : "/Users/jobs/Documents/GitHub/JobsBaseConfig/JobsBaseConfig@JobsFlutterBaseConfigDemo/ios/Flutter/ephemeral/Packages/.packages/FlutterFramework"
         },
         "subpath" : "flutterframework"
       },
       {
         "basedOn" : null,
         "packageRef" : {
+          "identity" : "image_picker_ios-0.8.13+16",
+          "kind" : "fileSystem",
+          "location" : "/Users/jobs/Documents/GitHub/JobsBaseConfig/JobsBaseConfig@JobsFlutterBaseConfigDemo/ios/Flutter/ephemeral/Packages/.packages/image_picker_ios-0.8.13+16",
+          "name" : "image_picker_ios"
+        },
+        "state" : {
+          "name" : "fileSystem",
+          "path" : "/Users/jobs/Documents/GitHub/JobsBaseConfig/JobsBaseConfig@JobsFlutterBaseConfigDemo/ios/Flutter/ephemeral/Packages/.packages/image_picker_ios-0.8.13+16"
+        },
+        "subpath" : "image_picker_ios-0.8.13+16"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "integration_test",
+          "kind" : "fileSystem",
+          "location" : "/Users/jobs/Documents/GitHub/JobsBaseConfig/JobsBaseConfig@JobsFlutterBaseConfigDemo/ios/Flutter/ephemeral/Packages/.packages/integration_test",
+          "name" : "integration_test"
+        },
+        "state" : {
+          "name" : "fileSystem",
+          "path" : "/Users/jobs/Documents/GitHub/JobsBaseConfig/JobsBaseConfig@JobsFlutterBaseConfigDemo/ios/Flutter/ephemeral/Packages/.packages/integration_test"
+        },
+        "subpath" : "integration_test"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
           "identity" : "package_info_plus-10.2.2",
           "kind" : "fileSystem",
-          "location" : "/Users/jobs/Documents/GitHub/JobsBaseConfig/JobsBaseConfig@JobsFlutterBaseConfigDemo/macos/Flutter/ephemeral/Packages/.packages/package_info_plus-10.2.2",
+          "location" : "/Users/jobs/Documents/GitHub/JobsBaseConfig/JobsBaseConfig@JobsFlutterBaseConfigDemo/ios/Flutter/ephemeral/Packages/.packages/package_info_plus-10.2.2",
           "name" : "package_info_plus"
         },
         "state" : {
           "name" : "fileSystem",
-          "path" : "/Users/jobs/Documents/GitHub/JobsBaseConfig/JobsBaseConfig@JobsFlutterBaseConfigDemo/macos/Flutter/ephemeral/Packages/.packages/package_info_plus-10.2.2"
+          "path" : "/Users/jobs/Documents/GitHub/JobsBaseConfig/JobsBaseConfig@JobsFlutterBaseConfigDemo/ios/Flutter/ephemeral/Packages/.packages/package_info_plus-10.2.2"
         },
         "subpath" : "package_info_plus-10.2.2"
       },
@@ -93,12 +121,12 @@
         "packageRef" : {
           "identity" : "shared_preferences_foundation-2.6.2",
           "kind" : "fileSystem",
-          "location" : "/Users/jobs/Documents/GitHub/JobsBaseConfig/JobsBaseConfig@JobsFlutterBaseConfigDemo/macos/Flutter/ephemeral/Packages/.packages/shared_preferences_foundation-2.6.2",
+          "location" : "/Users/jobs/Documents/GitHub/JobsBaseConfig/JobsBaseConfig@JobsFlutterBaseConfigDemo/ios/Flutter/ephemeral/Packages/.packages/shared_preferences_foundation-2.6.2",
           "name" : "shared_preferences_foundation"
         },
         "state" : {
           "name" : "fileSystem",
-          "path" : "/Users/jobs/Documents/GitHub/JobsBaseConfig/JobsBaseConfig@JobsFlutterBaseConfigDemo/macos/Flutter/ephemeral/Packages/.packages/shared_preferences_foundation-2.6.2"
+          "path" : "/Users/jobs/Documents/GitHub/JobsBaseConfig/JobsBaseConfig@JobsFlutterBaseConfigDemo/ios/Flutter/ephemeral/Packages/.packages/shared_preferences_foundation-2.6.2"
         },
         "subpath" : "shared_preferences_foundation-2.6.2"
       },
@@ -107,40 +135,54 @@
         "packageRef" : {
           "identity" : "sqflite_darwin-2.4.6",
           "kind" : "fileSystem",
-          "location" : "/Users/jobs/Documents/GitHub/JobsBaseConfig/JobsBaseConfig@JobsFlutterBaseConfigDemo/macos/Flutter/ephemeral/Packages/.packages/sqflite_darwin-2.4.6",
+          "location" : "/Users/jobs/Documents/GitHub/JobsBaseConfig/JobsBaseConfig@JobsFlutterBaseConfigDemo/ios/Flutter/ephemeral/Packages/.packages/sqflite_darwin-2.4.6",
           "name" : "sqflite_darwin"
         },
         "state" : {
           "name" : "fileSystem",
-          "path" : "/Users/jobs/Documents/GitHub/JobsBaseConfig/JobsBaseConfig@JobsFlutterBaseConfigDemo/macos/Flutter/ephemeral/Packages/.packages/sqflite_darwin-2.4.6"
+          "path" : "/Users/jobs/Documents/GitHub/JobsBaseConfig/JobsBaseConfig@JobsFlutterBaseConfigDemo/ios/Flutter/ephemeral/Packages/.packages/sqflite_darwin-2.4.6"
         },
         "subpath" : "sqflite_darwin-2.4.6"
       },
       {
         "basedOn" : null,
         "packageRef" : {
-          "identity" : "url_launcher_macos-3.2.6",
+          "identity" : "url_launcher_ios-6.4.2",
           "kind" : "fileSystem",
-          "location" : "/Users/jobs/Documents/GitHub/JobsBaseConfig/JobsBaseConfig@JobsFlutterBaseConfigDemo/macos/Flutter/ephemeral/Packages/.packages/url_launcher_macos-3.2.6",
-          "name" : "url_launcher_macos"
+          "location" : "/Users/jobs/Documents/GitHub/JobsBaseConfig/JobsBaseConfig@JobsFlutterBaseConfigDemo/ios/Flutter/ephemeral/Packages/.packages/url_launcher_ios-6.4.2",
+          "name" : "url_launcher_ios"
         },
         "state" : {
           "name" : "fileSystem",
-          "path" : "/Users/jobs/Documents/GitHub/JobsBaseConfig/JobsBaseConfig@JobsFlutterBaseConfigDemo/macos/Flutter/ephemeral/Packages/.packages/url_launcher_macos-3.2.6"
+          "path" : "/Users/jobs/Documents/GitHub/JobsBaseConfig/JobsBaseConfig@JobsFlutterBaseConfigDemo/ios/Flutter/ephemeral/Packages/.packages/url_launcher_ios-6.4.2"
         },
-        "subpath" : "url_launcher_macos-3.2.6"
+        "subpath" : "url_launcher_ios-6.4.2"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "vibration-3.3.0",
+          "kind" : "fileSystem",
+          "location" : "/Users/jobs/Documents/GitHub/JobsBaseConfig/JobsBaseConfig@JobsFlutterBaseConfigDemo/ios/Flutter/ephemeral/Packages/.packages/vibration-3.3.0",
+          "name" : "vibration"
+        },
+        "state" : {
+          "name" : "fileSystem",
+          "path" : "/Users/jobs/Documents/GitHub/JobsBaseConfig/JobsBaseConfig@JobsFlutterBaseConfigDemo/ios/Flutter/ephemeral/Packages/.packages/vibration-3.3.0"
+        },
+        "subpath" : "vibration-3.3.0"
       },
       {
         "basedOn" : null,
         "packageRef" : {
           "identity" : "video_player_avfoundation-2.12.6",
           "kind" : "fileSystem",
-          "location" : "/Users/jobs/Documents/GitHub/JobsBaseConfig/JobsBaseConfig@JobsFlutterBaseConfigDemo/macos/Flutter/ephemeral/Packages/.packages/video_player_avfoundation-2.12.6",
+          "location" : "/Users/jobs/Documents/GitHub/JobsBaseConfig/JobsBaseConfig@JobsFlutterBaseConfigDemo/ios/Flutter/ephemeral/Packages/.packages/video_player_avfoundation-2.12.6",
           "name" : "video_player_avfoundation"
         },
         "state" : {
           "name" : "fileSystem",
-          "path" : "/Users/jobs/Documents/GitHub/JobsBaseConfig/JobsBaseConfig@JobsFlutterBaseConfigDemo/macos/Flutter/ephemeral/Packages/.packages/video_player_avfoundation-2.12.6"
+          "path" : "/Users/jobs/Documents/GitHub/JobsBaseConfig/JobsBaseConfig@JobsFlutterBaseConfigDemo/ios/Flutter/ephemeral/Packages/.packages/video_player_avfoundation-2.12.6"
         },
         "subpath" : "video_player_avfoundation-2.12.6"
       },
@@ -149,12 +191,12 @@
         "packageRef" : {
           "identity" : "wakelock_plus-1.8.2",
           "kind" : "fileSystem",
-          "location" : "/Users/jobs/Documents/GitHub/JobsBaseConfig/JobsBaseConfig@JobsFlutterBaseConfigDemo/macos/Flutter/ephemeral/Packages/.packages/wakelock_plus-1.8.2",
+          "location" : "/Users/jobs/Documents/GitHub/JobsBaseConfig/JobsBaseConfig@JobsFlutterBaseConfigDemo/ios/Flutter/ephemeral/Packages/.packages/wakelock_plus-1.8.2",
           "name" : "wakelock_plus"
         },
         "state" : {
           "name" : "fileSystem",
-          "path" : "/Users/jobs/Documents/GitHub/JobsBaseConfig/JobsBaseConfig@JobsFlutterBaseConfigDemo/macos/Flutter/ephemeral/Packages/.packages/wakelock_plus-1.8.2"
+          "path" : "/Users/jobs/Documents/GitHub/JobsBaseConfig/JobsBaseConfig@JobsFlutterBaseConfigDemo/ios/Flutter/ephemeral/Packages/.packages/wakelock_plus-1.8.2"
         },
         "subpath" : "wakelock_plus-1.8.2"
       },
@@ -163,12 +205,12 @@
         "packageRef" : {
           "identity" : "webview_flutter_wkwebview-3.27.2",
           "kind" : "fileSystem",
-          "location" : "/Users/jobs/Documents/GitHub/JobsBaseConfig/JobsBaseConfig@JobsFlutterBaseConfigDemo/macos/Flutter/ephemeral/Packages/.packages/webview_flutter_wkwebview-3.27.2",
+          "location" : "/Users/jobs/Documents/GitHub/JobsBaseConfig/JobsBaseConfig@JobsFlutterBaseConfigDemo/ios/Flutter/ephemeral/Packages/.packages/webview_flutter_wkwebview-3.27.2",
           "name" : "webview_flutter_wkwebview"
         },
         "state" : {
           "name" : "fileSystem",
-          "path" : "/Users/jobs/Documents/GitHub/JobsBaseConfig/JobsBaseConfig@JobsFlutterBaseConfigDemo/macos/Flutter/ephemeral/Packages/.packages/webview_flutter_wkwebview-3.27.2"
+          "path" : "/Users/jobs/Documents/GitHub/JobsBaseConfig/JobsBaseConfig@JobsFlutterBaseConfigDemo/ios/Flutter/ephemeral/Packages/.packages/webview_flutter_wkwebview-3.27.2"
         },
         "subpath" : "webview_flutter_wkwebview-3.27.2"
       }

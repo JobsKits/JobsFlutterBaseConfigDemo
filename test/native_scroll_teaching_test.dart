@@ -87,6 +87,16 @@ void main() {
     await tester.pumpAndSettle();
     expect(controller.offset, greaterThan(0));
     expect(find.text('offset = ${controller.offset.round()}'), findsOneWidget);
+    final offset = controller.offset;
+    for (final style in ['iOS风格', 'Android风格']) {
+      await tester.tap(find.byKey(const ValueKey('demo-platform-action')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(style));
+      await tester.pumpAndSettle();
+      expect(controller.positions, hasLength(1));
+      expect(controller.offset, offset);
+      expect(tester.takeException(), isNull);
+    }
     await tester.tap(find.text('终点'));
     await tester.pumpAndSettle();
     expect(controller.offset, controller.position.maxScrollExtent);

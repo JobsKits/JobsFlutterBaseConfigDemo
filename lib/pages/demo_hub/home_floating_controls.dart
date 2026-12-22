@@ -384,13 +384,12 @@ class _HomeFloatingControlsState extends State<HomeFloatingControls>
                     bounds.maxHeight - insets.bottom - verticalMargin,
                   ),
                 );
+                // 按导航栏下方的空间测量，主动拖动仍可使用整个安全区。
+                final navigationBarHeight = widget.navigationBarHeight;
                 final clockArea = Rect.fromLTRB(
-                  insets.left + horizontalMargin,
-                  area.top,
-                  math.max(
-                    insets.left + horizontalMargin,
-                    bounds.maxWidth - insets.right - horizontalMargin,
-                  ),
+                  area.left,
+                  math.min(area.bottom, area.top + (navigationBarHeight ?? 0)),
+                  area.right,
                   area.bottom,
                 );
                 final clockStyle = Theme.of(context).textTheme.bodyMedium!
@@ -408,17 +407,16 @@ class _HomeFloatingControlsState extends State<HomeFloatingControls>
                   clockLabelStyle,
                   scale,
                 );
-                final navigationBarHeight = widget.navigationBarHeight;
                 return Stack(
                   children: [
                     _Dockable(
                       key: const ValueKey('floating-clock-position'),
-                      area: clockArea,
+                      area: area,
                       size: clockGeometry.size,
                       initial: navigationBarHeight != null
                           ? Offset(
                               insets.left + scale.width(15),
-                              clockArea.top + navigationBarHeight,
+                              clockArea.top,
                             )
                           : Offset(
                               clockArea.center.dx -
@@ -429,7 +427,6 @@ class _HomeFloatingControlsState extends State<HomeFloatingControls>
                                     clockGeometry.size.height,
                                   ),
                             ),
-                      keepDockedOnResize: true,
                       longPressToDrag: true,
                       onHoldWithoutDrag: hideClock,
                       onTap: widget.onOpenClock,
@@ -648,7 +645,6 @@ class _Dockable extends StatefulWidget {
     required this.initial,
     required this.child,
     this.visible = true,
-    this.keepDockedOnResize = false,
     this.longPressToDrag = false,
     this.onHoldWithoutDrag,
     this.onTap,
@@ -658,7 +654,6 @@ class _Dockable extends StatefulWidget {
   final Offset initial;
   final Widget child;
   final bool visible;
-  final bool keepDockedOnResize;
   final bool longPressToDrag;
   final VoidCallback? onHoldWithoutDrag;
   final VoidCallback? onTap;
@@ -668,64 +663,17 @@ class _Dockable extends StatefulWidget {
 }
 
 class _DockableState extends State<_Dockable> {
-  Offset? position;
-  bool? dockedToRight;
-  bool? dockedToBottom;
+  Offset? dragPosition;
+  Alignment? docked;
   Offset? holdOrigin;
   bool dragged = false;
 
-  @override
-  void didUpdateWidget(_Dockable oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    final previous = position;
-    if (!widget.keepDockedOnResize || previous == null) return;
-    var next = previous;
-    final oldRight = math.max(
-      oldWidget.area.left,
-      oldWidget.area.right - oldWidget.size.width,
-    );
-    final oldBottom = math.max(
-      oldWidget.area.top,
-      oldWidget.area.bottom - oldWidget.size.height,
-    );
-    final rightDock =
-        dockedToRight ??
-        ((previous.dx - oldWidget.area.left).abs() < .01
-            ? false
-            : (previous.dx - oldRight).abs() < .01
-            ? true
-            : null);
-    final bottomDock =
-        dockedToBottom ??
-        ((previous.dy - oldWidget.area.top).abs() < .01
-            ? false
-            : (previous.dy - oldBottom).abs() < .01
-            ? true
-            : null);
-    if (rightDock == true) {
-      next = Offset(
-        widget.area.right - widget.size.width,
-        next.dy,
-      );
-    } else if (rightDock == false) {
-      next = Offset(
-        widget.area.left,
-        next.dy,
-      );
-    }
-    if (bottomDock == true) {
-      next = Offset(
-        next.dx,
-        widget.area.bottom - widget.size.height,
-      );
-    } else if (bottomDock == false) {
-      next = Offset(
-        next.dx,
-        widget.area.top,
-      );
-    }
-    position = confine(next);
-  }
+  // 用户吸边后记住可移动范围内的相对位置，折展时按新窗口和控件大小重算。
+  Offset get currentPosition => confine(
+    dragPosition ??
+        docked?.inscribe(widget.size, widget.area).topLeft ??
+        widget.initial,
+  );
 
   Offset confine(Offset point) => Offset(
     point.dx.clamp(
@@ -745,7 +693,9 @@ class _DockableState extends State<_Dockable> {
   );
 
   void dock() {
-    final point = confine(position ?? widget.initial);
+    // 轻点或长按获胜也会取消平移手势，未拖动时保留默认锚点。
+    if (dragPosition == null) return;
+    final point = currentPosition;
     final right = math.max(
       widget.area.left,
       widget.area.right - widget.size.width,
@@ -767,17 +717,13 @@ class _DockableState extends State<_Dockable> {
       Offset(point.dx, bottom),
     ]..sort((a, b) => (a - point).distance.compareTo((b - point).distance));
     setState(() {
-      position = edges.first;
-      dockedToRight = (position!.dx - right).abs() < .01
-          ? true
-          : (position!.dx - widget.area.left).abs() < .01
-          ? false
-          : null;
-      dockedToBottom = (position!.dy - bottom).abs() < .01
-          ? true
-          : (position!.dy - widget.area.top).abs() < .01
-          ? false
-          : null;
+      final offset = edges.first - widget.area.topLeft;
+      final travel = Offset(right, bottom) - widget.area.topLeft;
+      docked = Alignment(
+        travel.dx > 0 ? 2 * offset.dx / travel.dx - 1 : docked?.x ?? 0,
+        travel.dy > 0 ? 2 * offset.dy / travel.dy - 1 : docked?.y ?? 0,
+      );
+      dragPosition = null;
     });
     unawaited(HapticFeedback.lightImpact());
   }
@@ -791,9 +737,7 @@ class _DockableState extends State<_Dockable> {
     if (!dragged && delta.distance <= slop) return;
     setState(() {
       dragged = true;
-      dockedToRight = null;
-      dockedToBottom = null;
-      position = confine(origin + delta);
+      dragPosition = confine(origin + delta);
     });
   }
 
@@ -809,7 +753,7 @@ class _DockableState extends State<_Dockable> {
 
   @override
   Widget build(BuildContext context) {
-    final point = confine(position ?? widget.initial);
+    final point = currentPosition;
     return Positioned(
       left: point.dx,
       top: point.dy,
@@ -835,11 +779,7 @@ class _DockableState extends State<_Dockable> {
           onPanUpdate: widget.longPressToDrag
               ? null
               : (details) => setState(() {
-                  dockedToRight = null;
-                  dockedToBottom = null;
-                  position = confine(
-                    (position ?? widget.initial) + details.delta,
-                  );
+                  dragPosition = confine(currentPosition + details.delta);
                 }),
           onPanEnd: widget.longPressToDrag ? null : (_) => dock(),
           onPanCancel: widget.longPressToDrag ? null : dock,

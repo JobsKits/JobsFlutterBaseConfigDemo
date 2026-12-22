@@ -10,12 +10,12 @@ import '../lib/pages/demo_hub/hub_catalog.dart';
 
 // 作用：根据基线核对 Demo 菜单的动作、图标和交互覆盖。
 
-// 遍历真实目录构建入口，检查公共说明和主题操作。
+// 遍历真实目录构建入口，检查说明、主题和平台风格操作。
 void main() {
   final entries = hubDemos;
 
   testWidgets(
-    'all registered Demo routes expose one working help and direct global theme',
+    'all registered Demo routes expose help, theme and platform preview',
     (tester) async {
       SharedPreferences.setMockInitialValues({});
       final registeredIds = entries.map((e) => e.id).toSet();
@@ -78,6 +78,9 @@ void main() {
         );
         final direct = find.byKey(const ValueKey('demo-theme-action'));
         final help = find.byKey(const ValueKey('demo-description-action'));
+        final platform = find.byKey(const ValueKey('demo-platform-action'));
+        expect(platform, findsOneWidget, reason: entry.id);
+        expect(platform.hitTestable(), findsOneWidget, reason: entry.id);
         expect(
           direct,
           findsOneWidget,
@@ -163,6 +166,24 @@ void main() {
           isNull,
           reason: entry.id,
         );
+        // 逐页实点，覆盖自定义导航、嵌套应用和普通页面。动画型 Demo 不能无限等到静止。
+        await tester.tap(platform);
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 450));
+        final sheet = find.byType(CupertinoActionSheet);
+        expect(sheet, findsOneWidget, reason: entry.id);
+        await tester.tap(
+          find.descendant(of: sheet, matching: find.text('iOS风格')),
+        );
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 450));
+        await tester.pump();
+        expect(sheet, findsNothing, reason: entry.id);
+        expect(settings.uiPlatform, TargetPlatform.iOS, reason: entry.id);
+        expect(platform.hitTestable(), findsOneWidget, reason: entry.id);
+        expect(direct, findsOneWidget, reason: entry.id);
+        expect(help, findsOneWidget, reason: entry.id);
+        expect(tester.takeException(), isNull, reason: entry.id);
         await tester.pumpWidget(const SizedBox());
         await tester.pump(
           const Duration(

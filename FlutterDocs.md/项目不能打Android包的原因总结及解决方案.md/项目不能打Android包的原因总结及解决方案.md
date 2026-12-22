@@ -23,6 +23,8 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
+> 当前总行数：287（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 > 记录 [**Flutter**](https://flutter.dev/) 项目构建 Android 包时的典型环境兼容问题、定位过程和修复方式。执行命令前先确认项目所需的 SDK、Gradle 与 Kotlin 版本，不直接照搬历史版本号。
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、报错信息 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a><a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->

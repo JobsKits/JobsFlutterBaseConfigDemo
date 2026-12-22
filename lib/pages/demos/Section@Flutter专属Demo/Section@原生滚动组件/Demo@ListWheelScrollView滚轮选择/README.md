@@ -17,6 +17,8 @@
 
 ## 🔥 <span id="前言">前言</span>
 
+> 当前总行数：8（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 [独立入口与页面源码](./list_wheel_scroll_view_demo.dart) 用 00 到 59 演示定高滚轮。初始居中项为 30，顶部显示当前索引。
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、观察吸附与定位 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->

@@ -32,7 +32,7 @@ void main() {
       final output = Directory(
         const String.fromEnvironment(
           'INTERACTION_CAPTURE_DIR',
-          defaultValue: '项目相关报告/截图/互动蒸馏',
+          defaultValue: '.项目相关报告/截图/互动蒸馏',
         ),
       );
       await tester.runAsync(() async {

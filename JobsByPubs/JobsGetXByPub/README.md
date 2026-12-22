@@ -19,6 +19,8 @@
 
 ## 🔥 <span id="前言">前言</span>
 
+> 当前总行数：27（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 在注册中心声明一次异步工厂，第一次取用才开始初始化。适用于需要异步打开的存储或其他服务。同步构造的依赖继续用原生 `Get.put` 或 `Get.lazyPut`。
 
 ## 一、<span id="usage">声明和取用</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>

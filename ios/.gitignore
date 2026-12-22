@@ -1,3 +1,5 @@
+# Flutter 的 iOS 子工程忽略本地依赖、用户状态和生成文件。
+# Xcode 用户状态和第三方工具临时文件。
 **/dgph
 *.mode1v3
 *.mode2v3
@@ -8,12 +10,14 @@
 .sconsign.dblite
 .tags*
 **/.vagrant/
+# 本机编译结果、依赖和工作区状态。
 **/DerivedData/
 Icon?
 **/Pods/
 **/.symlinks/
 profile
 xcuserdata
+# Flutter 引擎、插件注册与构建配置由工具链提供。
 **/.generated/
 Flutter/App.framework
 Flutter/Flutter.framework
@@ -27,6 +31,7 @@ Flutter/flutter_export_environment.sh
 ServiceDefinitions.json
 Runner/GeneratedPluginRegistrant.*
 
+# 保留 Xcode 的默认配置，避免被上方个人配置规则一并排除。
 # Exceptions to above rules.
 !default.mode1v3
 !default.mode2v3

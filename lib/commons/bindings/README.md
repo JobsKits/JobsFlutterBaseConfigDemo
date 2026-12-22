@@ -17,6 +17,8 @@
 
 ## 🔥 <span id="前言">前言</span>
 
+> 当前总行数：10（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 [app_bindings.dart](./app_bindings.dart) 统一声明主应用的 [**GetX**](https://pub.dev/packages/get) 依赖。[index.dart](./index.dart) 同时导出[异步懒加载扩展](../../../JobsByPubs/JobsGetXByPub/README.md)。公共入口为 [commons/index.dart](../index.dart)。
 
 ## 一、<span id="contents">新增依赖时如何选择</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>

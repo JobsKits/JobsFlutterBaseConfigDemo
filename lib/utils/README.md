@@ -17,6 +17,8 @@
 
 ## 🔥 <span id="前言">前言</span>
 
+> 当前总行数：8（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 这里维护应用辅助代码及既有兼容工具。可独立复用的安全区、视口监听、路由观察、图片占位和扩展统一从 `package:jobs_flutter_utils/jobs_flutter_utils.dart` 导入。 [通用工具包](../../JobsByPubs/JobsFlutterUtilsByPub/README.md)
 
 ## 一、<span id="contents">文件与目录</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>

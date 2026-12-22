@@ -7,19 +7,24 @@
 <details>
 <summary>📚 目录（点击展开 / 收起）</summary>
 
-- [一、登记两个操作](#jobs-toc-heading-1)
-- [二、选择模式](#jobs-toc-heading-2)
+- [🔥 前言](#jobs-toc-heading-1)
+- [一、登记两个操作](#jobs-toc-heading-2)
+- [二、选择模式](#jobs-toc-heading-3)
 
 </details>
 <!-- jobs-toc:end -->
 
 ---
 
+## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 前言</span><!-- jobs-toc:heading-end -->
+
+> 当前总行数：19（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 安装与更新共用 [终端输出说明](jobs_pod_output.rb/README.md) 中的 `jobs_pod_output.rb`。移动工程时保留同名目录，项目根目录终端、Xcode、Sourcetree 与 Finder 入口均可使用它。
 
-在 [**Xcode**](https://developer.apple.com/xcode/) 打开 [Runner.xcworkspace](../../Runner.xcworkspace/)，选择 `Xcode → Behaviors` 下的安装或更新操作。终端显示的目标应为当前项目的 `ios/Podfile` 所在目录。先在项目根运行 `fvm flutter pub get` 准备 [**Flutter**](https://flutter.dev/) 生成配置。
+## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、登记两个操作 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-## <span id="jobs-toc-heading-1" data-jobs-toc="v2">一、登记两个操作 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+在 [**Xcode**](https://developer.apple.com/xcode/) 打开 [Runner.xcworkspace](../../Runner.xcworkspace/)，选择 `Xcode → Behaviors` 下的安装或更新操作。终端显示的目标应为当前项目的 `ios/Podfile` 所在目录。先在项目根运行 `fvm flutter pub get` 准备 [**Flutter**](https://flutter.dev/) 生成配置。
 
 Behaviors 是用户设置。换机时在 `Xcode → Behaviors → Edit Behaviors…` 为下面两项启用 `Run`。同名行为已配置时核对路径即可。路径相对于工作区所在的 `ios/` 目录，不能再加 `ios/` 前缀。
 
@@ -28,7 +33,7 @@ Behaviors 是用户设置。换机时在 `Xcode → Behaviors → Edit Behaviors
 | [🫘当前工程 · Pod Install](<./【MacOS@Xcode】🫘当前工程Pod Install.command/README.md>) | `Scripts/ScriptsByPods/【MacOS@Xcode】🫘当前工程Pod Install.command/【MacOS@Xcode】🫘当前工程Pod Install.command` |
 | [🫘当前工程 · Pod Update](<./【MacOS@Xcode】🫘当前工程Pod Update.command/README.md>) | `Scripts/ScriptsByPods/【MacOS@Xcode】🫘当前工程Pod Update.command/【MacOS@Xcode】🫘当前工程Pod Update.command` |
 
-## <span id="jobs-toc-heading-2" data-jobs-toc="v2">二、选择模式 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-3" data-jobs-toc="v2">二、选择模式 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 | 终端输入 | 行为 |
 | --- | --- |

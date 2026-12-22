@@ -1,3 +1,4 @@
+# Flutter 的 macOS 子工程忽略本机依赖、临时文件和 Xcode 用户状态。
 # Flutter-related
 **/Flutter/ephemeral/
 **/Pods/

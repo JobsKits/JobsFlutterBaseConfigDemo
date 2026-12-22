@@ -7,10 +7,11 @@
 <details>
 <summary>📚 目录（点击展开 / 收起）</summary>
 
-- [一、能力与入口](#jobs-toc-heading-1)
-- [二、接入与调用](#jobs-toc-heading-2)
-- [三、Widget 与 Unity 宿主资源](#jobs-toc-heading-3)
-- [四、依赖与验证](#jobs-toc-heading-4)
+- [🔥 前言](#jobs-toc-heading-1)
+- [一、能力与入口](#jobs-toc-heading-2)
+- [二、接入与调用](#jobs-toc-heading-3)
+- [三、Widget 与 Unity 宿主资源](#jobs-toc-heading-4)
+- [四、依赖与验证](#jobs-toc-heading-5)
 - [五、鸿蒙专版](#ohos)
 
 </details>
@@ -18,9 +19,13 @@
 
 ---
 
+## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 前言</span><!-- jobs-toc:heading-end -->
+
+> 当前总行数：64（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 [**Flutter**](https://flutter.dev/) 与原生 OC／[**Swift**](https://www.swift.org/) Demo 共用语义的系统能力适配层。自有 [**Dart**](https://dart.dev/)／Swift／[**Kotlin**](https://kotlinlang.org/)／[**ArkTS**](https://developer.huawei.com/consumer/cn/arkts/) 代码与第三方引擎分开维护，应用宿主通过公开 MethodChannel 调用。鸿蒙支持范围、权限和测试方式见[鸿蒙专版](#ohos)。
 
-## <span id="jobs-toc-heading-1" data-jobs-toc="v2">一、能力与入口 <a href="#前言">🔼</a> <a href="#🔚">🔽</a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、能力与入口 <a href="#前言">🔼</a> <a href="#🔚">🔽</a></span><!-- jobs-toc:heading-end -->
 
 | 能力 | 公开方法 / 事件 | 实际实现 |
 | --- | --- | --- |
@@ -44,7 +49,7 @@
 
 业务页面在宿主的中文功能目录，注册表为 `../../lib/pages/demo_hub/platform_catalog.dart`；主 App 和每个文件的 `main()` 使用同一页面。
 
-## <span id="jobs-toc-heading-2" data-jobs-toc="v2">二、接入与调用 <a href="#前言">🔼</a> <a href="#🔚">🔽</a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-3" data-jobs-toc="v2">二、接入与调用 <a href="#前言">🔼</a> <a href="#🔚">🔽</a></span><!-- jobs-toc:heading-end -->
 
 ```yaml
 dependencies:
@@ -68,7 +73,7 @@ RTMP 输入为完整 `rtmp(s)://host/app/stream-key`，需要用户可用的真�
 
 长按视频场景位于宿主 `lib/pages/demos/Section@直播项目相关/Demo@视频录制直播/Demo@长按视频录制/长按视频录制.dart`，沿用`platform-video`入口，不增加重复目录条目。录前选择滤镜，松手后`video.import`才渲染成片；返回真实文件的`name/path/duration/bytes/filter`后预览及保存。`player.command(load,path)`仅接受本App沙盒视频，可避免通过通道复制整段视频；`video.discard(path)`仅清理临时／cache录制，已导入文件用`video.delete(name)`清理。
 
-## <span id="jobs-toc-heading-3" data-jobs-toc="v2">三、Widget 与 Unity 宿主资源 <a href="#前言">🔼</a> <a href="#🔚">🔽</a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-4" data-jobs-toc="v2">三、Widget 与 Unity 宿主资源 <a href="#前言">🔼</a> <a href="#🔚">🔽</a></span><!-- jobs-toc:heading-end -->
 
 iOS Widget extension 源模板在 `./host_integration/JobsFlutterWidget.swift`。Runner与extension的 `JobsWidgetAppGroup` 和 entitlement 使用相同 App Group，默认 `group.com.example.jobsFlutterBaseConfigDemo`；共享键 `jobs.widget.text`、`jobs.widget.updated`，timeline kind 为 `JobsFlutterLabWidget`。App Group与实际签名团队的配置由宿主维护。Android provider和布局随插件合并，明暗资源跟随系统。
 
@@ -76,7 +81,7 @@ Unity真机引擎实体位于 `./ios/Frameworks/UnityFramework.framework`，来�
 
 Android UnityPlayer 适配需要相应 Unity Android 导出库。当前参考工程只提供 iOS导出；禁止把 iOS原生二进制当Android库或用占位页面声称引擎运行。
 
-## <span id="jobs-toc-heading-4" data-jobs-toc="v2">四、依赖与验证 <a href="#前言">🔼</a> <a href="#🔚">🔽</a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-5" data-jobs-toc="v2">四、依赖与验证 <a href="#前言">🔼</a> <a href="#🔚">🔽</a></span><!-- jobs-toc:heading-end -->
 
 HaishinKit依据原生锁定版本 `2.0.9`，依赖 Logboard；RootEncoder依据官方 `2.8.1` API，来自官方项目的 JitPack坐标。第三方源码保持上游所有权，不为消除编译警告修改供应商文件。
 

@@ -7,7 +7,8 @@
 <details>
 <summary>📚 目录（点击展开 / 收起）</summary>
 
-- [一、目录内容](#jobs-toc-heading-1)
+- [🔥 前言](#jobs-toc-heading-1)
+- [一、目录内容](#jobs-toc-heading-2)
 - [二、普通版与鸿蒙专版](#sdk-profiles)
 
 </details>
@@ -15,9 +16,13 @@
 
 ---
 
+## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 前言</span><!-- jobs-toc:heading-end -->
+
+> 当前总行数：46（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 收纳本工程自维护的本地 Dart 包和 Flutter 插件。可以在多处复用、能通过公开接口单独导入的能力适合放在这里。
 
-## <span id="jobs-toc-heading-1" data-jobs-toc="v2">一、目录内容 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、目录内容 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - [`JobsAdaptiveUIByPub/`](./JobsAdaptiveUIByPub/README.md) · 按平台切换应用壳、页面路由及控件样式
 - [`JobsAdvancedListByPub/`](./JobsAdvancedListByPub/README.md) · 可编辑、多选、置顶和切换网格的列表
@@ -70,6 +75,6 @@ frun 'JobsByPubs/JobsRefreshByPub/example/上拉加载&下拉刷新/Refresh.dart
 frun JobsByPubs/JobsRunnersByPub/example/lib/main.dart
 ```
 
-新增包或带清单的示例时，在同目录补齐鸿蒙差异。共享代码仍维护一份。直接进入包目录执行裸 `flutter` 不会应用专版差异。涉及原生平台的包还要检查各自插件声明和实现，见[体检记录](<../项目相关报告/Flutter-App骨架资产盘点.md#ohos-plugin-check>)。
+新增包或带清单的示例时，在同目录补齐鸿蒙差异。共享代码仍维护一份。直接进入包目录执行裸 `flutter` 不会应用专版差异。涉及原生平台的包还要检查各自插件声明和实现，见[体检记录](<../.项目相关报告/Flutter-App骨架资产盘点.md#ohos-plugin-check>)。
 
 <a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

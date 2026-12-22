@@ -19,6 +19,8 @@
 
 ## 🔥 <span id="前言">前言</span>
 
+> 当前总行数：32（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 为 [**Flutter**](https://flutter.dev/) 提供统一文字识别接口。iOS 与 MacOS 使用 Jobs 的 [**Rust**](https://www.rust-lang.org/) OCR 核心，鸿蒙专版使用 [**HarmonyOS Core Vision Kit**](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/core-vision-text-recognition-api/)。插件不上传图片，结果中的 `engine` 标明实际引擎。
 
 ## 一、<span id="api">能力与调用</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
@@ -55,7 +57,7 @@ await client.cancel();
 - 页面包括预置样本、选图、识别、取消、行框、引擎提供的逐行置信度与复制。页面初次打开不自动执行识别。
 - 独立自动验收入口 `lib/pages/demos/Section@系统能力与硬件通信/Demo@离线文字识别/验收入口.dart` 复用同一页面与真实插件；同名 [MacOS 原生验收脚本包](test/【MacOS】🧪移动OCR验收.command/README.md) 支持 `--simulator`／`--device`、自动设备选择和实际样本 JSON 回执，编译成功不能代替通过。
 - 宿主 `test/rust_ocr_test.dart` 覆盖协议解析、非法结果、十语、显式识别、取消晚回调及未接入平台。测试注入只用于测试，不进入生产识别路径。
-- 当前验证及未验边界见[资产盘点](../../项目相关报告/Rust-OCR集成资产盘点.md)。Dart 测试不能替代 SDK 模型推理、构建、实际页面或真机验收。
+- 当前验证及未验边界见[资产盘点](../../.项目相关报告/Rust-OCR集成资产盘点.md)。Dart 测试不能替代 SDK 模型推理、构建、实际页面或真机验收。
 - 2026-11-16已完成独立入口的官方iOS模拟器构建／启动和真实随包样本识别：35行、约645ms，模型／原始许可随App，新kernel含本轮run_id，989份Dart源码SHA未变。证据与冻结App从资产盘点进入；driver JSON是实际回调摘要，不含完整text／lines，真机与Flutter MacOS运行仍未验。
 
 目录说明见 [ios/](./ios/README.md)、[lib/](./lib/README.md)、[macos/](./macos/README.md)、[ohos/](./ohos/README.md)、[test/](./test/README.md)。

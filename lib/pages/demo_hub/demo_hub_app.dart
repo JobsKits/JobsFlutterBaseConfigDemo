@@ -237,7 +237,7 @@ class _DemoHubAppState extends State<DemoHubApp> {
     final routes = <String, WidgetBuilder>{
       '/widget': (context) => platformDemos
           .firstWhere((entry) => entry.id == 'platform-widget')
-          .builder(context),
+          .buildPage(context),
     };
     final home = DemoSplash(
       host: widget.host,

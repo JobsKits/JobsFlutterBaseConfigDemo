@@ -21,6 +21,7 @@ import '../demos/Section@微应用与容器技术学习/Demo@微应用白名单�
 import '../demos/Section@微应用与容器技术学习/Demo@微应用沙箱/微应用沙箱.dart';
 import '../demos/Section@微应用与容器技术学习/Demo@微应用平台容器/微应用平台容器.dart';
 import '../demos/Section@微应用与容器技术学习/Demo@PWA离线容器/PWA离线容器.dart';
+import '../demos/Section@微应用与容器技术学习/Demo@JobsRemoteKits远程协作/jobs_remote_kits.dart';
 
 // 作用：登记数据与工作流对照的目录条目、源码入口和导航目标。
 
@@ -114,6 +115,15 @@ final dataParityDemos = <LegacyDemoEntry>[
     description: parityPwaDescription,
     tags: const ['PWA', 'ServiceWorker', 'offline'],
     builder: (_) => const PWALabDemo(),
+  ),
+  LegacyDemoEntry(
+    id: 'jobs-remote-kits',
+    title: 'JobsRemoteKits',
+    group: '原生能力对齐',
+    sourcePath: 'lib/pages/demos/Section@微应用与容器技术学习/Demo@JobsRemoteKits远程协作/jobs_remote_kits.dart',
+    description: remoteDescription,
+    tags: const ['Rust', 'C++', 'WebAssembly', '远控', '屏幕共享'],
+    builder: (_) => const JobsRemoteKitsDemo(),
   ),
   LegacyDemoEntry(
     id: 'parity-cnid',

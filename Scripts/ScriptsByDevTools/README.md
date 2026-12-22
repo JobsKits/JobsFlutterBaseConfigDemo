@@ -1,5 +1,9 @@
 # 开发脚本
 
+## 🔥 <span id="前言">前言</span>
+
+> 当前总行数：3（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 [Git 拉取后初始化脚本](./【MacOS】⚙️Git拉取Flutter项目到本地以后的必要配置.command) 在项目内执行 `fvm install stable` 和 `fvm use stable --skip-pub-get`，再在无工程的临时目录调用项目实际 SDK 升级，刷新稳定频道缓存；不会顺带升级项目的 `pubspec.lock`。项目 SDK 由 [**FVM**](https://fvm.app/) 管理，不改本机独立全局 [**Flutter**](https://flutter.dev/) SDK，普通运行不自动升级。
 
 ## Flutter SDK网络获取

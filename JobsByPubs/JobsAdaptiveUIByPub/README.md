@@ -19,9 +19,15 @@
 
 ## 🔥 <span id="前言">前言</span>
 
-`jobs_adaptive_ui` 为 [**GetX**](https://pub.dev/packages/get) 与 [**Flutter**](https://flutter.dev/) SDK 的 App 壳，以及 Material、Cupertino 组件提供无参数的 `.ui` 扩展。在原生 [**iOS**](https://developer.apple.com/ios/) 和 [**Android**](https://developer.android.com/) 上分别选择设备风格。Web 和桌面沿用源码组件。
+> 当前总行数：35（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+`jobs_adaptive_ui` 为 [**GetX**](https://pub.dev/packages/get) 与 [**Flutter**](https://flutter.dev/) SDK 的 App 壳，以及 Material、Cupertino 组件提供无参数的 `.ui` 扩展。
 
 ## 一、<span id="usage">接入和用法</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+在原生 [**iOS**](https://developer.apple.com/ios/) 和 [**Android**](https://developer.android.com/) 上分别选择设备风格。鸿蒙按 Android 处理。Web 和桌面在没有指定预览风格时沿用源码组件。
+
+局部预览可用 `withJobsUiPlatform(platform, () => control.ui)`。它只影响回调内的适配选择。由框架稍后执行的独立 `build` 和点击回调需要各自传入风格，应用根与原生能力仍读取设备平台。[带弹窗和日期选择的完整示例](../../lib/pages/demos/Section@Flutter专属Demo/Section@基础与布局/Demo@双向UI自适应/双向UI自适应.dart)
 
 在消费工程的 `pubspec.yaml` 中添加到本包的相对路径依赖，并导入 `package:jobs_adaptive_ui/jobs_adaptive_ui.dart`。GetX App 壳来自 `package:get/get.dart`。SDK App 壳可从 `package:flutter/material.dart` 或 `package:flutter/cupertino.dart` 导入。控件级适配使用 `package:material_ui/material_ui.dart` 与 `package:cupertino_ui/cupertino_ui.dart`。
 
@@ -69,7 +75,7 @@ App 的 `.ui` 交给目标 App 壳处理导航和主题。GetX 继续管理路�
     --dart-define=JOBS_ADAPTIVE_APP=get-cupertino
   ```
 
-- 在包目录运行 `flutter test`，覆盖 App 壳、控件路由、状态与回调。运行 `dart run tool/widget_inventory.dart --verify`，检查当前导出与已审计清单是否一致。 [测试](./test/) · [工程资产盘点](../../项目相关报告/Flutter-App骨架资产盘点.md#adaptive-ui-20261209)
+- 在包目录运行 `flutter test`，覆盖 App 壳、控件路由、状态与回调。运行 `dart run tool/widget_inventory.dart --verify`，检查当前导出与已审计清单是否一致。 [测试](./test/) · [工程资产盘点](../../.项目相关报告/Flutter-App骨架资产盘点.md#adaptive-ui-20261209)
 
 目录说明见 [lib/](./lib/README.md)、[test/](./test/README.md)、[tool/](./tool/README.md)。
 

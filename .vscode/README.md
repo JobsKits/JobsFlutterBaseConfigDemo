@@ -7,6 +7,7 @@
 <details>
 <summary>📚 目录（点击展开 / 收起）</summary>
 
+- [🔥 前言](#jobs-toc-heading-1)
 - [一、目录内容](#contents)
 - [二、选择运行平台](#flutter-sdk)
 
@@ -14,6 +15,10 @@
 <!-- jobs-toc:end -->
 
 ---
+
+## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 前言</span><!-- jobs-toc:heading-end -->
+
+> 当前总行数：14（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 保存编辑器启动项、调试任务和工作区选项。
 

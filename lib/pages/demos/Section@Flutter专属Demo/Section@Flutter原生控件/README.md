@@ -17,6 +17,10 @@
 
 ## 🔥 <span id="前言">前言</span>
 
+> 当前总行数：67（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+使用右上手机按钮切换平台风格。Switch、Checkbox、Radio、Slider 和不定进度圈使用自适应构造器，固定进度弧和专用控件保留原示例写法。
+
 逐个演示 SDK 组件，适合先找到相应的 Widget，再打开示例源码。列表、网格、分页和下拉刷新见[原生滚动组件](../Section@原生滚动组件/README.md)。
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、本组示例 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->

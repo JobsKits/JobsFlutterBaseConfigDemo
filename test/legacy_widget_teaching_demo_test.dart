@@ -1,10 +1,10 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:jobs_flutter_base_config/pages/demos/Section@Flutter专属Demo/Section@Jobs封装控件/Demo@动态表单封装用法/dynamic_form_demo.dart'
+import 'package:jobs_flutter_base_config/pages/demos/Section@Jobs封装控件/Demo@动态表单封装用法/dynamic_form_demo.dart'
     as form;
-import 'package:jobs_flutter_base_config/pages/demos/Section@Flutter专属Demo/Section@Jobs封装控件/Demo@画布轮盘封装用法/lucky_wheel_demo.dart'
+import 'package:jobs_flutter_base_config/pages/demos/Section@Jobs封装控件/Demo@画布轮盘封装用法/lucky_wheel_demo.dart'
     as wheel;
-import 'package:jobs_flutter_base_config/pages/demos/Section@Flutter专属Demo/Section@Jobs封装控件/Demo@复制气泡封装用法/copy_to_clipboard_demo.dart'
+import 'package:jobs_flutter_base_config/pages/demos/Section@Jobs封装控件/Demo@复制气泡封装用法/copy_to_clipboard_demo.dart'
     as copy;
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';

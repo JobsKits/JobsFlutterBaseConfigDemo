@@ -1,10 +1,14 @@
+# JobsRustOCR 鸿蒙插件忽略本机配置、下载的依赖及生成文件。
+# Hvigor、IDE、预览和原生构建的工作目录。
 /.hvigor/
 /.idea/
 /.preview/
 /.cxx/
 /build/
+# Node.js 与鸿蒙依赖由包管理器安装。
 /node_modules/
 /oh_modules/
+# 本机生成的构建配置、SDK 路径与依赖锁文件。
 /BuildProfile.ets
 /local.properties
 /oh-package-lock.json5

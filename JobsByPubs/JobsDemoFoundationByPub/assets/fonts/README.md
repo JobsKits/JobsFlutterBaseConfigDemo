@@ -20,6 +20,8 @@
 
 ## 🔥 <span id="前言">前言</span>
 
+> 当前总行数：19（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 [Noto Serif Tibetan](https://fonts.google.com/noto/specimen/Noto+Serif+Tibetan) 为演示公共包提供本地藏文字形，覆盖全局语言选择中的 `བོད་ཡིག` 及藏文业务文案。字体随包打包，运行时不从网络下载。字体文件保留上游原始内容，未作裁剪或字形修改。
 
 ## 一、<span id="source">来源与许可</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>

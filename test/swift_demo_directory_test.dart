@@ -40,6 +40,7 @@ void main() {
           stateManagementDemoGroup,
           platformChannelDemoGroup,
           builderDemoGroup,
+          wrappedWidgetGroup,
           flutterOnlyDemoGroup,
         ],
       );
@@ -54,6 +55,7 @@ void main() {
           'parity-mpaas',
           'parity-sandbox',
           'parity-pwa',
+          'jobs-remote-kits',
         ],
       );
     },
@@ -145,6 +147,39 @@ void main() {
       );
     },
   );
+
+  test('Jobs 封装控件独立展示，其余 13 个子组覆盖全部 Flutter 专属入口', () {
+    final wrapped = hubDirectoryDemos.where(
+      (entry) => demoDirectoryGroup(entry) == wrappedWidgetGroup,
+    );
+    expect(wrapped, hasLength(43));
+    for (final entry in wrapped) {
+      expect(demoDirectorySection(entry), isNull);
+      expect(entry.entryPath, startsWith('lib/pages/demos/Section@Jobs封装控件/'));
+    }
+    expect(flutterSectionNames, [
+      nativeWidgetGroup,
+      '原生滚动组件',
+      functionalDemoGroup,
+      '交互与动画',
+      '基础与布局',
+      '网络与存储',
+      '原生能力对齐',
+      '基础功能与导航容器',
+      '媒体与设备',
+      '数据与状态',
+      '几何与粒子',
+      '交互与阅读',
+      '产品工作流',
+    ]);
+    final layout = HomeLayout();
+    expect(
+      flutterSectionNames.expand((name) => flutterSectionEntries(name, layout)),
+      hubDirectoryDemos.where(
+        (entry) => demoDirectoryGroup(entry) == flutterOnlyDemoGroup,
+      ),
+    );
+  });
 
   test(
     '状态管理与 Flutter 原生互通各自独立成组',
@@ -285,6 +320,39 @@ void main() {
       );
     },
   );
+
+  test('完整旧布局插入 Jobs 组，二级目录沿用组内次序，重启保留自定义组位置', () {
+    final layout = HomeLayout()
+      ..restore({
+        'groups': demoGroups
+            .where((name) => name != wrappedWidgetGroup)
+            .toList(),
+        'entries': [
+          'native-widget-grid-view',
+          'wrapped-widget-button',
+          'native-widget-list-view',
+        ],
+        'pinned': ['wrapped-widget-button'],
+      });
+    restoreDemoDirectoryLayout(layout);
+    expect(layout.groups, demoGroups);
+    expect(layout.collapsed, {wrappedWidgetGroup});
+    expect(layout.pinned, ['wrapped-widget-button']);
+    expect(
+      flutterSectionEntries(
+        '原生滚动组件',
+        layout,
+      ).take(3).map((entry) => entry.title),
+      ['SingleChildScrollView', 'GridView', 'ListView'],
+    );
+    layout.groups
+      ..remove(wrappedWidgetGroup)
+      ..insert(0, wrappedWidgetGroup);
+    layout.collapsed.remove(wrappedWidgetGroup);
+    final saved = layout.snapshot;
+    restoreDemoDirectoryLayout(layout);
+    expect(layout.snapshot, saved);
+  });
 
   test(
     '恢复新目录时保留自定义排序和显式折叠',

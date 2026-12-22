@@ -49,6 +49,70 @@ void main() {
     expect(Get.isRegistered<AppSettingsController>(), isFalse);
   });
 
+  testWidgets(
+    'iPhone Duo 首页折展与侧边安全区互换时，浮钟让出导航栏，旋转按钮保持在右下角',
+    (tester) async {
+      debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+      addTearDown(() => debugDefaultTargetPlatformOverride = null);
+      addTearDown(tester.view.reset);
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(390, 844);
+      final settings = JobsDemoSettings();
+      addTearDown(settings.dispose);
+      await settings.init();
+      await tester.pumpWidget(
+        JobsApp(
+          settings: settings,
+        ),
+      );
+      await tester.tap(find.text('跳过'));
+      await finishRoute(tester);
+      final clock = find.byKey(const ValueKey('floating-clock'));
+      final bar = find.byType(cupertino.CupertinoNavigationBar);
+      final spin = find.byKey(const ValueKey('floating-spin-position'));
+      final home = tester.element(find.byKey(const ValueKey('demo-home')));
+      // 首页首帧仍在开屏替换动画中，转场完成后浮层才可点击。
+      await finishRoute(tester);
+      await tester.tap(spin);
+      await tester.pump();
+      for (final (size, insets) in [
+        (const Size(390, 844), const FakeViewPadding(top: 50, bottom: 34)),
+        (const Size(960, 674), const FakeViewPadding(right: 80, bottom: 20)),
+        (const Size(960, 674), const FakeViewPadding(left: 80, bottom: 20)),
+        (const Size(674, 960), const FakeViewPadding(top: 48, bottom: 20)),
+        (const Size(320, 640), const FakeViewPadding(top: 20, bottom: 16)),
+      ]) {
+        tester.view.physicalSize = size;
+        tester.view.padding = insets;
+        tester.view.viewPadding = insets;
+        await finishRoute(tester);
+        final scale = JobsDemoScale.fromSize(size);
+        expect(
+          tester.getRect(clock).top,
+          closeTo(tester.getRect(bar).bottom + scale.height(8), .01),
+        );
+        expect(
+          tester.getRect(clock).left,
+          closeTo(insets.left + scale.width(15), .01),
+        );
+        expect(
+          tester.getRect(spin).right,
+          closeTo(size.width - insets.right - scale.width(10), .01),
+        );
+        expect(
+          tester.getRect(spin).bottom,
+          closeTo(size.height - insets.bottom - scale.height(8), .01),
+        );
+        expect(
+          tester.element(find.byKey(const ValueKey('demo-home'))),
+          same(home),
+        );
+        expect(tester.takeException(), isNull);
+      }
+      await tester.pumpWidget(const SizedBox());
+    },
+  );
+
   for (final platform in [TargetPlatform.iOS, TargetPlatform.android]) {
     testWidgets(
       '正式入口在 ${platform.name} 使用对应 GetX 宿主并保持路由',
@@ -119,6 +183,21 @@ void main() {
           find.byType(WidgetDataLabDemo),
           findsOneWidget,
         );
+
+        // 桌面小组件的命名路由也应保留原宿主和当前页面状态。
+        final page = tester.state(find.byType(WidgetDataLabDemo));
+        expect(settings.uiPlatform, platform);
+        await tester.tap(find.byKey(const ValueKey('demo-platform-action')));
+        await finishRoute(tester);
+        await tester.tap(find.text(isIOS ? 'Android风格' : 'iOS风格'));
+        await finishRoute(tester);
+        expect(
+          Theme.of(tester.element(find.byType(WidgetDataLabDemo))).platform,
+          isIOS ? TargetPlatform.android : TargetPlatform.iOS,
+        );
+        expect(defaultTargetPlatform, platform);
+        expect(tester.state(find.byType(WidgetDataLabDemo)), same(page));
+        expect(Get.key.currentState, same(navigator));
 
         Get.find<AppSettingsController>().settings
           ..setThemeMode(ThemeMode.dark)

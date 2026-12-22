@@ -1,3 +1,4 @@
+# JobsMobileDB Flutter 插件忽略本机依赖状态、库的锁文件与 Android 编译缓存。
 .dart_tool/
 .flutter-plugins-dependencies
 pubspec.lock

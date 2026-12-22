@@ -367,13 +367,11 @@ class _DemoHomeState extends State<DemoHome> {
       grouped['@recent'] = ids;
     } else {
       if (pinned.isNotEmpty) grouped['@pinned'] = pinned;
+      grouped[flutterOnlyDemoGroup] = flutterSectionNames;
       for (final id in ids.where((id) => !layout.pinned.contains(id))) {
-        grouped
-            .putIfAbsent(
-              demoDirectoryGroup(byId[id]!),
-              () => [],
-            )
-            .add(id);
+        final group = demoDirectoryGroup(byId[id]!);
+        if (group == flutterOnlyDemoGroup) continue;
+        grouped.putIfAbsent(group, () => []).add(id);
       }
     }
     final groups = [
@@ -388,6 +386,51 @@ class _DemoHomeState extends State<DemoHome> {
       ],
     ];
     final anyExpanded = groups.any((key) => !layout.collapsed.contains(key));
+    // iOS 会将 AppBar 转为 Cupertino 导航栏，浮钟应读取转换后的高度。
+    final navigationBar = _platformHubBar(
+      AppBar(
+        centerTitle: true,
+        toolbarHeight: demoScale.height(_homeToolbarHeight),
+        leadingWidth: demoScale.width(90),
+        systemOverlayStyle: systemBars,
+        backgroundColor: JobsDemoColors.homeBackground(context),
+        surfaceTintColor: Colors.transparent,
+        leading: SizedBox(
+          width: demoScale.width(60),
+          child: AnimatedBuilder(
+            animation: menu,
+            builder: (context, _) => _HomeNavigationButton(
+              tooltip: tr(context, '打开菜单'),
+              icon: widget.host.usesCupertino
+                  ? CupertinoIcons.list_bullet
+                  : Icons.menu,
+              onPressed: menu.toggle,
+              expanded: menu.isOpen,
+              isDrawer: true,
+            ),
+          ),
+        ),
+        title: const _HomeNavigationTitle(),
+        actions: [
+          Padding(
+            padding: EdgeInsetsDirectional.only(
+              end: demoScale.width(_homeMenuEndPadding),
+            ),
+            child: _HomeNavigationButton(
+              buttonKey: const ValueKey('hub-menu'),
+              tooltip: tr(context, '更多'),
+              icon: widget.host.usesCupertino
+                  ? (moreOpen
+                        ? CupertinoIcons.ellipsis_circle_fill
+                        : CupertinoIcons.ellipsis_circle)
+                  : Icons.more_vert,
+              onPressed: () => setState(() => moreOpen = !moreOpen),
+              expanded: moreOpen,
+            ),
+          ),
+        ],
+      ),
+    );
     final home = JobsSideMenu(
       controller: menu,
       fullWidth: fullMenu,
@@ -459,7 +502,7 @@ class _DemoHomeState extends State<DemoHome> {
         HomeFloatingControls(
           controller: floating,
           active: homeActive,
-          navigationBarHeight: demoScale.height(_homeToolbarHeight),
+          navigationBarHeight: navigationBar.preferredSize.height,
           showClock: showClock,
           onOpenClock: () => visit(
             (_) => WorldClockPage(
@@ -488,50 +531,7 @@ class _DemoHomeState extends State<DemoHome> {
           child: Scaffold(
             key: const ValueKey('demo-home'),
             backgroundColor: JobsDemoColors.homeBackground(context),
-            appBar: _platformHubBar(
-              AppBar(
-                centerTitle: true,
-                toolbarHeight: demoScale.height(_homeToolbarHeight),
-                leadingWidth: demoScale.width(90),
-                systemOverlayStyle: systemBars,
-                backgroundColor: JobsDemoColors.homeBackground(context),
-                surfaceTintColor: Colors.transparent,
-                leading: SizedBox(
-                  width: demoScale.width(60),
-                  child: AnimatedBuilder(
-                    animation: menu,
-                    builder: (context, _) => _HomeNavigationButton(
-                      tooltip: tr(context, '打开菜单'),
-                      icon: widget.host.usesCupertino
-                          ? CupertinoIcons.list_bullet
-                          : Icons.menu,
-                      onPressed: menu.toggle,
-                      expanded: menu.isOpen,
-                      isDrawer: true,
-                    ),
-                  ),
-                ),
-                title: const _HomeNavigationTitle(),
-                actions: [
-                  Padding(
-                    padding: EdgeInsetsDirectional.only(
-                      end: demoScale.width(_homeMenuEndPadding),
-                    ),
-                    child: _HomeNavigationButton(
-                      buttonKey: const ValueKey('hub-menu'),
-                      tooltip: tr(context, '更多'),
-                      icon: widget.host.usesCupertino
-                          ? (moreOpen
-                                ? CupertinoIcons.ellipsis_circle_fill
-                                : CupertinoIcons.ellipsis_circle)
-                          : Icons.more_vert,
-                      onPressed: () => setState(() => moreOpen = !moreOpen),
-                      expanded: moreOpen,
-                    ),
-                  ),
-                ],
-              ),
-            ),
+            appBar: navigationBar,
             body: SafeArea(
               top: false,
               child: Column(
@@ -665,6 +665,8 @@ class _DemoHomeState extends State<DemoHome> {
                                                   ),
                                           child: collapsed
                                               ? const SizedBox.shrink()
+                                              : group == flutterOnlyDemoGroup
+                                              ? _flutterSections(context)
                                               : ReorderableListView.builder(
                                                   padding: EdgeInsets.symmetric(
                                                     vertical: demoScale.height(
@@ -818,19 +820,115 @@ class _DemoHomeState extends State<DemoHome> {
     HubFilter.recent => '最近使用',
   };
 
-  Widget entryTile(LegacyDemoEntry entry, int index) {
+  Widget _flutterSections(BuildContext context) {
+    final demoScale = JobsDemoScale.of(context);
+    return ListView.separated(
+      padding: EdgeInsets.symmetric(
+        vertical: demoScale.height(10),
+      ),
+      shrinkWrap: true,
+      primary: false,
+      physics: const NeverScrollableScrollPhysics(),
+      itemCount: flutterSectionNames.length,
+      itemBuilder: (context, index) {
+        final section = flutterSectionNames[index];
+        return _directoryTile(
+          context,
+          key: ValueKey('flutter-section-$section'),
+          title: section,
+          onTap: () => visit(
+            (context) => _flutterSectionPage(context, section),
+            routeName: '/flutter-section/$section',
+          ),
+        );
+      },
+      separatorBuilder: (context, _) => Divider(
+        height: demoScale.height(1),
+        thickness: demoScale.radius(.5),
+        indent: demoScale.width(16),
+        endIndent: demoScale.width(8),
+        color: Theme.of(context).colorScheme.outlineVariant,
+      ),
+    );
+  }
+
+  Widget _flutterSectionPage(BuildContext context, String section) => Scaffold(
+    appBar: _platformHubBar(
+      AppBar(
+        title: Text(tr(context, section)),
+        centerTitle: true,
+      ),
+    ),
+    body: SafeArea(
+      // 二级路由独立刷新排序，返回首页时仍从同一份布局偏好恢复。
+      child: StatefulBuilder(
+        builder: (context, update) {
+          final entries = flutterSectionEntries(section, layout);
+          return ReorderableListView.builder(
+            key: ValueKey('flutter-section-list-$section'),
+            buildDefaultDragHandles: false,
+            itemCount: entries.length,
+            itemBuilder: (context, index) => entryTile(
+              entries[index],
+              index,
+              from: context,
+            ),
+            onReorderItem: (from, to) {
+              update(
+                () => layout.reorder(
+                  entries.map((entry) => entry.id).toList(),
+                  layout.entries,
+                  from,
+                  to > from ? to + 1 : to,
+                ),
+              );
+              saveLayout();
+            },
+          );
+        },
+      ),
+    ),
+  );
+
+  Widget entryTile(
+    LegacyDemoEntry entry,
+    int index, {
+    BuildContext? from,
+  }) {
+    final singleLineTitle = usesSwiftDirectoryRowStyle(entry);
+    return _directoryTile(
+      from ?? context,
+      key: ValueKey('demo-${entry.id}'),
+      title: demoDirectoryTitle(entry),
+      singleLineTitle: singleLineTitle,
+      subtitle: singleLineTitle ? null : _entrySubtitle(entry),
+      glyph: _homeEntryGlyphs[entry.id],
+      onTap: () => open(entry, from),
+      onLongPress: () => _showHomeEntryActions(entry),
+      dragIndex: filter == HubFilter.recent ? null : index,
+    );
+  }
+
+  Widget _directoryTile(
+    BuildContext context, {
+    required Key key,
+    required String title,
+    required VoidCallback onTap,
+    VoidCallback? onLongPress,
+    bool singleLineTitle = false,
+    String? subtitle,
+    JobsIconfontGlyph? glyph,
+    int? dragIndex,
+  }) {
     final demoScale = JobsDemoScale.of(context);
     final theme = Theme.of(context);
-    final singleLineTitle = usesSwiftDirectoryRowStyle(entry);
-    final subtitle = singleLineTitle ? null : _entrySubtitle(entry);
-    final glyph = _homeEntryGlyphs[entry.id];
     final chevron = Icon(
       CupertinoIcons.chevron_right,
       size: demoScale.radius(15),
       color: theme.colorScheme.onSurfaceVariant,
     );
     return ListTile(
-      key: ValueKey('demo-${entry.id}'),
+      key: key,
       contentPadding: EdgeInsets.symmetric(
         horizontal: demoScale.width(16),
       ),
@@ -850,10 +948,7 @@ class _DemoHomeState extends State<DemoHome> {
               ),
             ),
       title: Text(
-        tr(
-          context,
-          demoDirectoryTitle(entry),
-        ),
+        tr(context, title),
         maxLines: singleLineTitle ? 1 : null,
         overflow: singleLineTitle ? TextOverflow.ellipsis : null,
       ),
@@ -875,13 +970,13 @@ class _DemoHomeState extends State<DemoHome> {
         fontSize: demoScale.font(12),
         color: theme.colorScheme.onSurfaceVariant,
       ),
-      onTap: () => open(entry),
-      onLongPress: () => _showHomeEntryActions(entry),
+      onTap: onTap,
+      onLongPress: onLongPress,
       // 长按正文打开操作菜单，长按箭头排序。最近使用始终按打开时间排列。
-      trailing: filter == HubFilter.recent
+      trailing: dragIndex == null
           ? chevron
           : ReorderableDelayedDragStartListener(
-              index: index,
+              index: dragIndex,
               child: chevron,
             ),
     );

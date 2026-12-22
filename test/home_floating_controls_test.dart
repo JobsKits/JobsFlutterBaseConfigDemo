@@ -543,6 +543,42 @@ void main() {
   );
 
   testWidgets(
+    '旋转按钮拖回右下角后，展开与安全区换边仍保持吸附',
+    (tester) async {
+      final spin = find.byKey(const ValueKey('floating-spin-position'));
+      await mount(
+        tester,
+        viewport: const Size(390, 844),
+      );
+      await tester.drag(
+        spin,
+        const Offset(-90, -100),
+      );
+      await tester.pump();
+      await tester.drag(
+        spin,
+        const Offset(130, 140),
+      );
+      await tester.pump();
+      const viewport = Size(960, 674);
+      for (final insets in [
+        const EdgeInsets.only(right: 80, bottom: 20),
+        const EdgeInsets.only(left: 80, bottom: 20),
+      ]) {
+        await mount(
+          tester,
+          viewport: viewport,
+          safeInsets: insets,
+        );
+        final area = clockArea(viewport, insets);
+        expect(tester.getRect(spin).right, closeTo(area.right, .01));
+        expect(tester.getRect(spin).bottom, closeTo(area.bottom, .01));
+      }
+      await unmount(tester);
+    },
+  );
+
+  testWidgets(
     '旋转按钮暂停并可恢复，独占与后台停止动画',
     (tester) async {
       await mount(tester);

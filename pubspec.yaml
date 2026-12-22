@@ -199,6 +199,7 @@ flutter:
     - assets/Video/AppLaunchAssets/
     - lib/pages/demos/Section@Flutter专属Demo/Section@基础与布局/Demo@HTML富文本表格/assets/bonus_rich_text_data.json
     - lib/pages/demos/Section@微应用与容器技术学习/Demo@PWA离线容器/assets/micro_lab/index.html
+    - lib/pages/demos/Section@微应用与容器技术学习/Demo@JobsRemoteKits远程协作/index.html
     - lib/pages/demos/Section@微应用与容器技术学习/Demo@PWA离线容器/assets/micro_lab/manifest.webmanifest
     - lib/pages/demos/Section@微应用与容器技术学习/Demo@PWA离线容器/assets/micro_lab/sw.js
     - lib/pages/demos/Section@Flutter专属Demo/Section@基础与布局/Demo@图文混排与样式/assets/share_icon.png

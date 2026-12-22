@@ -15,7 +15,8 @@ jobs_sdk_stop_tree() {
 jobs_sdk_retry_note() {
     local visible="$2" tone=31
     if [[ -t 2 && -n "${TERM:-}" && "$TERM" != dumb && ${+NO_COLOR} == 0 && "${PLAIN_OUTPUT:-0}" != 1 &&
-          "${IS_SOURCETREE_RUNTIME:-0}" != 1 && "${3:-}" == <-> ]]; then
+          "${IS_SOURCETREE_RUNTIME:-0}" != 1 && "${3:-}" == <-> ]] &&
+        ! /usr/bin/env | LC_ALL=C /usr/bin/grep -iE '^(SOURCETREE|SOURCE_TREE)' >/dev/null; then
         [[ "$3" != 0 ]] || tone=32
         local colored=$'\e['"${tone}m$3"$'\e[0m'
         visible="${visible/退出码 $3/退出码 $colored}"

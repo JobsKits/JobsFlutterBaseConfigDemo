@@ -34,7 +34,8 @@ class _CheckboxTeachingDemoState extends State<CheckboxTeachingDemo> {
       ),
       body: SafeArea(
         child: Center(
-          child: Checkbox(
+          // iOS 使用 CupertinoCheckbox，三态和回调与 Android 共用。
+          child: Checkbox.adaptive(
             key: const ValueKey('checkbox-example'), // 组件身份。
             value: selected, // true 为勾选、false 为未选、null 为半选。
             tristate: true, // 允许在三种状态间切换。

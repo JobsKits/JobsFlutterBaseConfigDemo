@@ -17,6 +17,8 @@
 
 ## 🔥 <span id="前言">前言</span>
 
+> 当前总行数：13（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 本目录对应功能实验室的「几何与粒子」分组。每个 Demo 的说明提供源码位置，支持独立运行的示例也列出入口命令。
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、本组示例 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->

@@ -7,6 +7,7 @@
 <details>
 <summary>📚 目录（点击展开 / 收起）</summary>
 
+- [🔥 前言](#jobs-toc-heading-1)
 - [一、运行与检查](#usage)
 - [二、版本来源与缓存](#selection)
 - [三、执行边界](#limitations)
@@ -15,6 +16,10 @@
 <!-- jobs-toc:end -->
 
 ---
+
+## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 前言</span><!-- jobs-toc:heading-end -->
+
+> 当前总行数：43（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 [选版脚本](./flutter.rb)每次从发布源确定目标版本。默认工程与编辑器跟随官方 stable，鸿蒙单次使用 [**CPF-Flutter**](https://gitcode.com/CPF-Flutter) 最新适配稳定版。[根目录的流程图](../../../README.md#flutter-sdk-routing)说明两条路径如何检查兼容性。
 

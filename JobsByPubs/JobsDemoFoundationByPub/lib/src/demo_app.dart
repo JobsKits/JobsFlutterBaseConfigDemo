@@ -1,6 +1,6 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:flutter/foundation.dart' show defaultTargetPlatform, kIsWeb;
 import 'package:flutter/material.dart'
     as legacy
     show
@@ -106,6 +106,21 @@ class JobsDemoSettings extends ChangeNotifier {
   JobsRefreshStyle refreshStyle;
   bool refreshHaptics;
   bool refreshSound;
+  // 风格只在当前演示会话中共享。鸿蒙和其它非 iOS 目标使用 Android 风格。
+  static TargetPlatform get deviceUiPlatform =>
+      defaultTargetPlatform == TargetPlatform.iOS
+      ? TargetPlatform.iOS
+      : TargetPlatform.android;
+
+  TargetPlatform _uiPlatform = deviceUiPlatform;
+  TargetPlatform get uiPlatform => _uiPlatform;
+
+  void setUiPlatform(TargetPlatform value) {
+    if (_disposed || _uiPlatform == value) return;
+    _uiPlatform = value;
+    notifyListeners();
+  }
+
   SharedPreferences? _prefs;
   bool _disposed = false;
 
@@ -220,6 +235,59 @@ class JobsDemoScope extends InheritedNotifier<JobsDemoSettings> {
       context.dependOnInheritedWidgetOfExactType<JobsDemoScope>()?.notifier;
 
   static JobsDemoSettings of(BuildContext context) => maybeOf(context)!;
+
+  static TargetPlatform uiPlatformOf(BuildContext context) =>
+      maybeOf(context)?.uiPlatform ?? JobsDemoSettings.deviceUiPlatform;
+}
+
+/// 只更新演示内容的主题，宿主导航器及原生通道继续使用真实系统。
+class JobsDemoPlatformTheme extends StatelessWidget {
+  const JobsDemoPlatformTheme({
+    super.key,
+    required this.child,
+  });
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final platform = JobsDemoScope.uiPlatformOf(context);
+    final theme = Theme.of(context);
+    final ios = platform == TargetPlatform.iOS;
+    final scale = JobsDemoScale.of(context);
+    final buttonShape = RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(scale.radius(10)),
+    );
+    // 两套 Theme 分别供独立 UI 包和仍使用 SDK 控件的旧 Demo 读取。
+    return legacy.Theme(
+      data: legacy.Theme.of(context).copyWith(platform: platform),
+      child: Theme(
+        data: theme.copyWith(
+          platform: platform,
+          splashFactory: ios ? NoSplash.splashFactory : theme.splashFactory,
+          filledButtonTheme: ios
+              ? FilledButtonThemeData(
+                  style: (theme.filledButtonTheme.style ?? const ButtonStyle())
+                      .copyWith(shape: WidgetStatePropertyAll(buttonShape)),
+                )
+              : theme.filledButtonTheme,
+          outlinedButtonTheme: ios
+              ? OutlinedButtonThemeData(
+                  style:
+                      (theme.outlinedButtonTheme.style ?? const ButtonStyle())
+                          .copyWith(shape: WidgetStatePropertyAll(buttonShape)),
+                )
+              : theme.outlinedButtonTheme,
+        ),
+        child: ScrollConfiguration(
+          behavior: ScrollConfiguration.of(context).copyWith(
+            platform: platform,
+          ),
+          child: child,
+        ),
+      ),
+    );
+  }
 }
 
 const _demoFontFallbacks = [
@@ -427,7 +495,9 @@ class _JobsDemoAppState extends State<JobsDemoApp> {
             value: jobsDemoSystemOverlayStyle(theme.brightness),
             child: legacy.Theme(
               data: jobsLegacyTheme(theme),
-              child: child ?? const SizedBox.shrink(),
+              child: JobsDemoPlatformTheme(
+                child: child ?? const SizedBox.shrink(),
+              ),
             ),
           );
         },

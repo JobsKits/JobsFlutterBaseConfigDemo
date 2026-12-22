@@ -4,6 +4,10 @@
 
 ---
 
+## 🔥 前言
+
+> 当前总行数：68（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 [**Flutter**](https://flutter.dev/) 演示基础包。公共能力位于本目录，具体功能页面位于宿主 `lib/pages/demos/` 下的 `Demo@名字/` 目录。页面可以从首页进入，也可以作为独立目标启动。
 
 ## 一、组件入口 <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
@@ -11,9 +15,9 @@
 | API | 能力 |
 | --- | --- |
 | `JobsDemoApp(home:)` | 独立预览壳，包含十语设置和白天／黑夜／跟随系统 |
-| `JobsDemoAppBar(title:, actions:)` | 保留原AppBar配置；右侧只有主题或包含全部页面动作的菜单 |
+| `JobsDemoAppBar(title:, actions:)` | 按当前风格呈现导航栏，右侧提供手机、问号、明暗按钮，业务动作另收进菜单 |
 | `JobsDemoActions`、`JobsDemoActionHost` | Cupertino导航动作复用；已有外层导航的捕获入口集中代理内层动作，避免重复按钮 |
-| `JobsDemoSettings`、`JobsDemoScope` | 主题与语言状态，使用 SharedPreferences 保存偏好 |
+| `JobsDemoSettings`、`JobsDemoScope` | 主题与语言偏好写入 SharedPreferences，平台风格仅在当前会话共享 |
 | `tr(context, key)` | 十语业务词库；中文键不存在时保留原文 |
 | `JobsSideMenu`、`JobsSideMenuController` | 左边缘滑动、半开／全开、可配置宽度、遮罩／返回／向左拖动关闭 |
 | `JobsEmptyState` | 图标、标题、说明及重新加载入口 |
@@ -53,7 +57,7 @@ class MyDemo extends StatelessWidget {
 
 共享根应用可传入 `settings`，或者使用 `JobsDemoScope`、`jobsDemoTheme`、`jobsDemoLocales` 和 `jobsDemoLocalizationDelegates` 自行组装。
 
-Demo导航使用`JobsDemoAppBar`。没有业务动作时，右按钮直接切换白天／黑夜，图标和提示表达下一次点击的行为；已有`IconButton`、文字按钮或泛型`PopupMenuButton`动作时，主题和原动作共用一个下拉菜单，保留回调、禁用与选项。跟随系统仍在原设置中选择，快捷切换写回同一主题偏好。Cupertino导航可将`JobsDemoActions()`放入`trailing`；已有捕获外壳的入口通过`JobsDemoActionHost`和外层`actionHost: true`代理内层动作，不另添导航条。具体Demo和源码独立入口使用同一API。
+使用 `JobsDemoAppBar` 时，点手机图标打开 `showJobsDemoPlatformSheet`。两种风格同组，取消单独成组。自定义导航可直接放入 `JobsDemoPlatformAction`，在 `JobsDemoScope` 下用 `JobsDemoPlatformTheme` 包住正文。问号打开说明，明暗按钮直接切换主题。原有 `IconButton`、文字按钮和泛型 `PopupMenuButton` 共用业务菜单，保留回调、禁用状态与选项。跟随系统仍在原设置中选择，快捷切换写回同一主题偏好。Cupertino导航可将`JobsDemoActions()`放入`trailing`；已有捕获外壳的入口通过`JobsDemoActionHost`和外层`actionHost: true`代理内层动作，不另添导航条。具体Demo和源码独立入口使用同一API。
 
 普通列表通过 `JobsAdaptiveRefresh` 接入 `onRefresh`，可选 `onLoadMore` 和 `axis: Axis.horizontal`；它读取全局 `refreshStyle`，无scope时默认Flutter样式。纵向默认样式保留Material提示，横向使用Jobs四边协议。首端默认刷新、末端默认加载；`reverseRoles`交换角色，实际左右／上下位置与文案由列表的AxisDirection处理，支持reverse和RTL。未配置加载回调的首页不伪造加载更多。
 

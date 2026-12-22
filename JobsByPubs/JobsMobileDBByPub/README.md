@@ -2,6 +2,14 @@
 
 ![Jobs出品，必属精品](https://picsum.photos/1500/400)
 
+## 🔥 前言
+
+> 当前总行数：24（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+本包为跨平台应用提供离线消息的写入与核对接口。
+
+## 一、<span id="应用依赖">应用依赖</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
 把整个目录放在应用的 `Packages/Flutter/`，在应用的 `pubspec.yaml` 里声明相对路径并执行 `flutter pub get`。已有 `dependencies` 时只添加下面的 `jobs_mobile_db` 项。
 
 ```yaml
@@ -9,6 +17,8 @@ dependencies:
   jobs_mobile_db:
     path: Packages/Flutter
 ```
+
+## 二、<span id="公开接口与数据范围">公开接口与数据范围</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 用 [**Dart**](https://dart.dev) 调用[公开接口](./lib/jobs_mobile_db.dart)。首次运行用样例账号 A 生成历史消息，再写入一条待发消息。重开后检查待发数为 1，确认后即使重复确认也只有 1 条已发送。
 

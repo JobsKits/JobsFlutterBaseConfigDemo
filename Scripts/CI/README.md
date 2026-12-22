@@ -4,6 +4,10 @@
 
 ---
 
+## 🔥 前言
+
+> 当前总行数：26（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 [`../../.github/workflows/flutter-window-layout.yml`](../../.github/workflows/flutter-window-layout.yml) 在 `main` 推送、Pull Request 和手动运行时执行。只读仓库权限、完整 SHA 固定的 Actions 和单次 90 分钟限时；任何依赖解析、分析、测试、完整构建或产物校验失败都会使任务失败。
 
 ## 一、<span id="coverage">执行范围</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>

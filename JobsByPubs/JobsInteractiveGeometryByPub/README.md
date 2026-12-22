@@ -1,6 +1,12 @@
 # JobsInteractiveGeometryByPub
 
+## 🔥 <span id="前言">前言</span>
+
+> 当前总行数：24（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 Jobs 自写的 Flutter 交互几何包，供演示页和业务控件复用。运行依赖仅为 Flutter 和 `vector_math`，无网络、私有包、图片或字体依赖。
+
+## 一、<span id="api">几何接口</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 | API | 用途 |
 | --- | --- |
@@ -12,6 +18,8 @@ Jobs 自写的 Flutter 交互几何包，供演示页和业务控件复用。运
 | `SurfaceGeometry` | 可调分辨率的波动网格与扰动面片球，返回可自绘拓扑 |
 | `JobsGeometryClock` | 暂停、系统减弱动画、后台和 `TickerMode` 统一管理；恢复时不累积后台时间 |
 | `JobsGeometryLabLayout` / `JobsGeometryParameter` | 窄屏纵向滚动、宽屏左右布局及键盘可调参数 |
+
+## 二、<span id="controls">交互示例与参数</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 ```dart
 JobsArcSlider(
@@ -26,6 +34,8 @@ JobsArcSlider(
 
 包不持有页面的主题和语言状态，文案通过调用方传入；示例页沿用宿主 `JobsDemoApp` 的三种主题和十种语言。动态画面提供暂停与单步，系统减弱动画时仍可手动查看变化。
 
+## 三、<span id="tests">宿主验证</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
 在宿主根目录运行限定验证：
 
 ```sh
@@ -33,3 +43,5 @@ JobsArcSlider(
 ```
 
 目录说明见 [lib/](./lib/README.md)、[test/](./test/README.md)。
+
+<a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

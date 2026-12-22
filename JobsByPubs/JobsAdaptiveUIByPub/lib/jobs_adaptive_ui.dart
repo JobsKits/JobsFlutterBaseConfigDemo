@@ -1,5 +1,6 @@
 export 'src/app_ui.dart';
-export 'src/platform.dart' show useCupertinoUi, useMaterialUi;
+export 'src/platform.dart'
+    show useCupertinoUi, useMaterialUi, withJobsUiPlatform;
 export 'src/autocomplete_ui.dart';
 export 'src/badge_chip_ui.dart';
 export 'src/collection_ui.dart';

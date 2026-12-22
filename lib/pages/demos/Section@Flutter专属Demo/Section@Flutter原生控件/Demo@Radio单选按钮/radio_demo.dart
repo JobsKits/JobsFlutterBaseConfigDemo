@@ -47,7 +47,8 @@ class _RadioTeachingDemoState extends State<RadioTeachingDemo> {
                   Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Radio<String>(
+                      // iOS 显示 CupertinoRadio，两种外观都向同一个组提交值。
+                      Radio<String>.adaptive(
                         key: ValueKey('radio-$option'), // 组件身份。
                         value: option, // 此项被选中时发送给 RadioGroup 的值。
                         // groupValue 和 onChanged 已弃用，应由祖先 RadioGroup 统一维护。

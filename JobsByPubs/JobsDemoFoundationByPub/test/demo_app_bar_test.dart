@@ -1,5 +1,6 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter/foundation.dart' show defaultTargetPlatform;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jobs_demo_foundation/jobs_demo_foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -8,6 +9,78 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
+
+  testWidgets(
+    '平台选择分两组，取消不修改，切换不影响主题或下次启动',
+    (tester) async {
+      final settings = JobsDemoSettings(themeMode: ThemeMode.dark);
+      await settings.init();
+      addTearDown(settings.dispose);
+      final device = defaultTargetPlatform;
+      final ios = device == TargetPlatform.iOS;
+      final initial = ios ? TargetPlatform.iOS : TargetPlatform.android;
+      final other = ios ? TargetPlatform.android : TargetPlatform.iOS;
+      expect(settings.uiPlatform, initial);
+      await tester.binding.setSurfaceSize(const Size(320, 568));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      await tester.pumpWidget(
+        JobsDemoApp(
+          settings: settings,
+          showSettings: false,
+          home: Scaffold(
+            appBar: JobsDemoAppBar(title: const Text('SingleChildScrollView')),
+            body: const Text('内容'),
+          ),
+        ),
+      );
+      final trigger = find.byKey(const ValueKey('demo-platform-action'));
+      final sheet = find.byType(CupertinoActionSheet);
+      final body = find.text('内容');
+      for (final choice in ['取消', null, ios ? 'Android风格' : 'iOS风格']) {
+        await tester.tap(trigger);
+        await tester.pumpAndSettle();
+        final modal = tester.widget<CupertinoActionSheet>(sheet);
+        expect(modal.actions, hasLength(2));
+        expect(modal.cancelButton, isA<CupertinoActionSheetAction>());
+        expect(
+          tester.getCenter(find.text('Android风格')).dy,
+          lessThan(tester.getCenter(find.text('iOS风格')).dy),
+        );
+        if (choice == null) {
+          await tester.tapAt(const Offset(8, 8));
+        } else {
+          await tester.tap(find.text(choice));
+        }
+        await tester.pumpAndSettle();
+        final expected = choice == null || choice == '取消' ? initial : other;
+        expect(sheet, findsNothing);
+        expect(settings.uiPlatform, expected);
+        expect(Theme.of(tester.element(body)).platform, expected);
+        expect(settings.themeMode, ThemeMode.dark);
+        expect(defaultTargetPlatform, device);
+        expect(trigger.hitTestable(), findsOneWidget);
+        expect(
+          find.byType(CupertinoNavigationBar),
+          expected == TargetPlatform.iOS ? findsOneWidget : findsNothing,
+        );
+        if (expected == TargetPlatform.iOS) {
+          final title = tester.element(find.text('SingleChildScrollView'));
+          expect(DefaultTextStyle.of(title).maxLines, 1);
+          expect(DefaultTextStyle.of(title).overflow, TextOverflow.ellipsis);
+        }
+      }
+      final nextSession = JobsDemoSettings();
+      addTearDown(nextSession.dispose);
+      await nextSession.init();
+      expect(nextSession.uiPlatform, initial);
+      await tester.pumpWidget(const SizedBox.shrink());
+    },
+    variant: TargetPlatformVariant({
+      TargetPlatform.iOS,
+      TargetPlatform.android,
+      TargetPlatform.linux,
+    }),
+  );
 
   testWidgets(
     'one direct action switches effective theme and advertises next action',

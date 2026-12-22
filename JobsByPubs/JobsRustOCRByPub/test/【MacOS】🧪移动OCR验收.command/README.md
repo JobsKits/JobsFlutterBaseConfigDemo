@@ -20,6 +20,8 @@
 
 ## 🔥 <span id="前言">前言</span>
 
+> 当前总行数：34（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 用 [**MacOS**](https://www.apple.com/macos/) 原生 [**zsh**](https://www.zsh.org/) 构建、安装并启动当前 [**Flutter**](https://flutter.dev/) 工程的独立 OCR Demo，收集同一 [**Rust**](https://www.rust-lang.org/) 核心的真实样本结果。默认直接使用官方Flutter构建流程，复用宿主现有输出与SwiftPM缓存。脚本不要求复制设备 UDID，不使用 Python／Node，不下载模型，也不把编译成功当作识别通过。
 
 ## 一、<span id="usage">运行方式</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
@@ -36,7 +38,7 @@
 - `--simulator` 列出 iOS 模拟器，`--device` 列出 iOS 真机。通过 `fzf` 上下选择，回车／空格确认，Esc 取消。选择「刷新设备」可在当前列表重新扫描。也可用 `--name '设备显示名'` 精确筛选，唯一匹配时直接使用。
 - `--auto` 表示执行自动样本验收。这个专用脚本始终构建自动验收入口，省略该参数也不会退回人工点击模式；普通交互入口仍默认不自动识别。
 - `--project '工程路径'` 可覆盖自动向上寻找的宿主工程；复制单个脚本包后必须指向包含 `lib/pages/demos/Section@系统能力与硬件通信/Demo@离线文字识别/验收入口.dart` 的实际工程。
-- `--output '目录'` 改证据目录；默认在工程 `项目相关报告/RustOCR验收/运行-日期-唯一编号/`。`--timeout 180` 设置 App 启动后等待真实识别回执的秒数，范围 10～3600。
+- `--output '目录'` 改证据目录；默认在工程 `.项目相关报告/RustOCR验收/运行-日期-唯一编号/`。`--timeout 180` 设置 App 启动后等待真实识别回执的秒数，范围 10～3600。
 - 无隔离参数时直接执行官方 `flutter build ios`，由当前SDK管理workspace DerivedData、原生输出与SwiftPM预取，不另开冷DD，不改全局 `build-dir`。
 - `--build-root '独立构建目录'` 或 `--derived-data '现有或独立DerivedData目录'` 显式进入经过核对的原生DD覆盖模式。前者默认取其 `DerivedData` 子目录，后者精确复用指定DD；必须先确认其它构建已停止，不复用不同工程的DD。
 - DD覆盖模式仍先运行官方 `--config-only` 做真实SwiftPM预取，后续 `-clonedSourcePackagesDirPath` **始终指向当前Flutter构建目录的 `ios/SourcePackages`**，不随DD搬迁。`BUILD_DIR`也沿用官方当前输出；Dart中间文件仍可能写工程 `.dart_tool/flutter_build`，所以隔离参数不代表全部临时文件迁出。
@@ -71,6 +73,6 @@
 
 ## 四、<span id="manual">人工复核</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
 
-查看 App 样本、行框和文字结果，试选自己的图片、取消、无文字图片空态、复制、十语及白天／黑夜／跟随系统。脚本只自动验证随包样本；这些交互与真机图像选择仍需分别记录。当前已验和待验状态统一见[集成资产盘点](../../../../项目相关报告/Rust-OCR集成资产盘点.md)。
+查看 App 样本、行框和文字结果，试选自己的图片、取消、无文字图片空态、复制、十语及白天／黑夜／跟随系统。脚本只自动验证随包样本；这些交互与真机图像选择仍需分别记录。当前已验和待验状态统一见[集成资产盘点](../../../../.项目相关报告/Rust-OCR集成资产盘点.md)。
 
 <a id="🔚" href="#前言">我是有底线的➤点我回到首页</a>

@@ -1,6 +1,12 @@
 # 使用built_value解析json文件自动生成Model
 
+## 🔥 <span id="前言">前言</span>
+
+> 当前总行数：205（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 * <font color=red>**不同的 json 解析库有不同的要求和范式，因此对应的模型类定义也会有所不同；**</font>
+
+## 一、<span id="models">模型定义与路径要求</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 * **路径名中间不能包含中文**，否则执行脚本无法正常生成对应的代码；
 
@@ -9,6 +15,8 @@
 * 具体来说，`freezed` 和 `built_value` 使用的方式和生成的代码有很大差异，因此模型类的定义方式也会不同；
 
 * `built_value` 使用生成器来生成不可变类的代码，并且需要手动定义 builder 类。它使用工厂构造函数来创建实例，并且对序列化器有更复杂的要求；
+
+## 二、<span id="serialization">序列化、代码生成与运行示例</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 * *video_item.dart*和*video_item.dart*可以是任意路径，但是必须关联在主文件*built_value_demo.dart*里面
 
@@ -280,9 +288,4 @@
     ```
     
 
-
-
-
-
-
-
+<a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

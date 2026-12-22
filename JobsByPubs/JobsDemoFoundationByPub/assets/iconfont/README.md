@@ -7,14 +7,21 @@
 <details>
 <summary>📚 目录（点击展开 / 收起）</summary>
 
-暂无章节。
+- [🔥 前言](#jobs-toc-heading-1)
+- [一、图标来源与授权](#assets)
 
 </details>
 <!-- jobs-toc:end -->
 
 ---
 
+## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 前言</span><!-- jobs-toc:heading-end -->
+
+> 当前总行数：14（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 本目录供 Flutter 与现有 OC／Swift Demo 功能平行使用。图片先显示本地随包副本，随后请求对应官方 URL；网络失败保留本地图片。`invalidURL` 测试项固定回退到本地 Logo。
+
+## 一、<span id="assets">图标来源与授权</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 | 资源 | 官方来源 |
 | --- | --- |

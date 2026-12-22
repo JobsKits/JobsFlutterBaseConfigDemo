@@ -35,7 +35,9 @@ class _SwitchTeachingDemoState extends State<SwitchTeachingDemo> {
       ),
       body: SafeArea(
         child: Center(
-          child: Switch(
+          // 切换时重建开关内部的滑钮动画，避免沿用上一种外观的绘制状态。
+          key: ValueKey(Theme.of(context).platform),
+          child: Switch.adaptive(
             key: const ValueKey('switch-example'), // 组件身份。
             value: enabled, // 当前开关状态。
             onChanged: (value) => setState(() => enabled = value), // 接收并保存新值。

@@ -83,7 +83,9 @@ class _AdaptiveUiPreview extends StatelessWidget {
         Widget buildContent(BuildContext context, Widget? child) =>
             jobsModernGetBuilder(
               context,
-              child,
+              JobsDemoPlatformTheme(
+                child: child ?? const SizedBox.shrink(),
+              ),
               light: light,
               dark: dark,
             );
@@ -172,6 +174,12 @@ class _AdaptiveUiDemoState extends State<AdaptiveUiDemo> {
 
   @override
   Widget build(BuildContext context) {
+    // 只重建当前预览，保留外面的 App、路由和本页的输入状态。
+    final platform = JobsDemoScope.uiPlatformOf(context);
+    return withJobsUiPlatform(platform, () => _buildPreview(platform));
+  }
+
+  Widget _buildPreview(TargetPlatform platform) {
     final scale = JobsDemoScale.of(context);
     final title = Text(tr(context, adaptiveUiDemoTitle));
     final description = tr(
@@ -264,11 +272,12 @@ class _AdaptiveUiDemoState extends State<AdaptiveUiDemo> {
                 : material.MaterialLocalizations.of(context)
                       .formatCompactDate(_date!),
           ),
-          _chooseDate,
+          // 这些回调在点按时才执行，需要单独传入预览风格。
+          () => withJobsUiPlatform(platform, _chooseDate),
         ),
         _sourceButton(
           Text(tr(context, 'adaptiveUi.alert')),
-          _showAlert,
+          () => withJobsUiPlatform(platform, _showAlert),
         ),
       ],
     );

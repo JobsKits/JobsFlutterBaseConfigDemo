@@ -70,13 +70,15 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
+> 当前总行数：506（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 > 本文按“应用入口 → 页面骨架 → 布局 → 输入 → 交互 → 滚动 → 导航 → 反馈 → 异步 → 适配”的顺序整理 [**Flutter**](https://flutter.dev/) 常用 UI 能力。示例以当前 Material 3 API 为主；具体属性仍应以项目锁定的 Flutter SDK 文档为准。
+
+## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、控件选型总览 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a><a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - 代码示例优先展示可复用的核心写法，不为每个 Widget 重复搭建完整 App。
 - `Widget` 是不可变配置；需要持有控制器、焦点或局部可变状态时使用 `StatefulWidget`，并在 `dispose()` 中释放资源。
 - 项目自定义图标优先从 [**iconfont**](https://www.iconfont.cn/) 选取并接入统一资源层；系统语义明确的通用图标可以使用 `Icons` 或 `CupertinoIcons`。
-
-## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、控件选型总览 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a><a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 ### <span id="jobs-toc-heading-3" data-jobs-toc="v2">1.1、按场景选择 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a><a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 

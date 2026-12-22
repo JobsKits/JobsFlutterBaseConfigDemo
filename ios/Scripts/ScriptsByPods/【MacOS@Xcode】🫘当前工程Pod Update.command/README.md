@@ -7,16 +7,21 @@
 <details>
 <summary>📚 目录（点击展开 / 收起）</summary>
 
-- [一、核对目标并更新](#jobs-toc-heading-1)
+- [🔥 前言](#jobs-toc-heading-1)
+- [一、核对目标并更新](#jobs-toc-heading-2)
 
 </details>
 <!-- jobs-toc:end -->
 
 ---
 
+## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 前言</span><!-- jobs-toc:heading-end -->
+
+> 当前总行数：12（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 从 [**Xcode**](https://developer.apple.com/xcode/) 的 `Behaviors → 🫘当前工程 · Pod Update` 启动[同名脚本](<./【MacOS@Xcode】🫘当前工程Pod Update.command>)，执行 `pod update`。更新会重新解析 Podfile 允许的全部依赖。操作可能下载依赖、修改 `Pods/`、`Podfile.lock` 及工作区。先按[登记说明](../README.md)准备环境。
 
-## <span id="jobs-toc-heading-1" data-jobs-toc="v2">一、核对目标并更新 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、核对目标并更新 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 在本目录执行以下命令，仅检查工作区及 Podfile 的定位，不调用 pod、不写日志。
 

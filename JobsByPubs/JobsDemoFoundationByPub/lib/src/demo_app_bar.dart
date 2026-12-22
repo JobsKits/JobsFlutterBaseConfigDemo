@@ -1,10 +1,11 @@
+import 'package:cupertino_ui/cupertino_ui.dart' as cupertino;
 import 'package:material_ui/material_ui.dart';
 import 'demo_app.dart';
 import 'demo_description.dart';
 import 'demo_scale.dart';
 import 'demo_strings.dart';
 
-// 作用：为独立 Demo 提供导航栏和常用的说明、主题操作。
+// 作用：为 Demo 提供平台导航栏和常用的风格、说明、主题操作。
 
 /// Demo 导航统一提供说明与主题切换，业务操作排在它们左侧。
 class JobsDemoAppBar extends AppBar {
@@ -54,6 +55,84 @@ class JobsDemoAppBar extends AppBar {
            ),
          ],
        );
+
+  @override
+  State<AppBar> createState() => _DemoBarState();
+}
+
+// 保持 AppBar 的公开参数和 preferredSize，切换时只替换导航栏内部。
+class _DemoBarState extends State<AppBar> {
+  @override
+  Widget build(BuildContext context) {
+    final bar = widget;
+    if (JobsDemoScope.uiPlatformOf(context) == TargetPlatform.iOS &&
+        bar.flexibleSpace == null &&
+        bar.primary) {
+      final scaffold = Scaffold.maybeOf(context);
+      final hasDrawer = scaffold?.hasDrawer ?? false;
+      return Material(
+        color: bar.backgroundColor ?? Theme.of(context).colorScheme.surface,
+        child: cupertino.CupertinoNavigationBar(
+          // 嵌套演示可能同时存在多个导航栏，不能共享同一个 Hero。
+          transitionBetweenRoutes: false,
+          automaticallyImplyLeading: bar.automaticallyImplyLeading,
+          leading:
+              bar.leading ??
+              (hasDrawer && bar.automaticallyImplyLeading
+                  ? const DrawerButton()
+                  : null),
+          automaticallyImplyMiddle: false,
+          middle: bar.title == null
+              ? null
+              : DefaultTextStyle.merge(
+                  maxLines: 1,
+                  softWrap: false,
+                  overflow: TextOverflow.ellipsis,
+                  child: bar.title!,
+                ),
+          trailing: bar.actions!.single,
+          bottom: bar.bottom,
+          backgroundColor: bar.backgroundColor,
+          brightness: bar.systemOverlayStyle?.statusBarBrightness,
+        ),
+      );
+    }
+    return AppBar(
+      leading: bar.leading,
+      automaticallyImplyLeading: bar.automaticallyImplyLeading,
+      title: bar.title,
+      actions: bar.actions,
+      automaticallyImplyActions: bar.automaticallyImplyActions,
+      flexibleSpace: bar.flexibleSpace,
+      bottom: bar.bottom,
+      elevation: bar.elevation,
+      scrolledUnderElevation: bar.scrolledUnderElevation,
+      notificationPredicate: bar.notificationPredicate,
+      shadowColor: bar.shadowColor,
+      surfaceTintColor: bar.surfaceTintColor,
+      shape: bar.shape,
+      backgroundColor: bar.backgroundColor,
+      foregroundColor: bar.foregroundColor,
+      iconTheme: bar.iconTheme,
+      actionsIconTheme: bar.actionsIconTheme,
+      primary: bar.primary,
+      centerTitle: bar.centerTitle,
+      excludeHeaderSemantics: bar.excludeHeaderSemantics,
+      titleSpacing: bar.titleSpacing,
+      toolbarOpacity: bar.toolbarOpacity,
+      bottomOpacity: bar.bottomOpacity,
+      toolbarHeight: bar.toolbarHeight,
+      leadingWidth: bar.leadingWidth,
+      toolbarTextStyle: bar.toolbarTextStyle,
+      titleTextStyle: bar.titleTextStyle,
+      systemOverlayStyle: bar.systemOverlayStyle,
+      forceMaterialTransparency: bar.forceMaterialTransparency,
+      useDefaultSemanticsOrder: bar.useDefaultSemanticsOrder,
+      clipBehavior: bar.clipBehavior,
+      actionsPadding: bar.actionsPadding,
+      animateColor: bar.animateColor,
+    );
+  }
 }
 
 /// 旧入口捕获壳已有导航时，内层Demo把动作交给该壳，避免两排右按钮。
@@ -244,6 +323,7 @@ class _JobsDemoActionsState extends State<JobsDemoActions> {
       textDirection: TextDirection.ltr,
       children: [
         if (entries.isNotEmpty) actionMenu(entries, scale),
+        const JobsDemoPlatformAction(),
         IconButton(
           key: const ValueKey('demo-description-action'),
           tooltip: tr(context, 'Demo 说明'),
@@ -396,6 +476,100 @@ class _JobsDemoActionsState extends State<JobsDemoActions> {
     }
     return tr(context, '页面操作');
   }
+}
+
+/// 自定义导航栏也可直接使用这个入口。
+class JobsDemoPlatformAction extends StatelessWidget {
+  const JobsDemoPlatformAction({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final settings = JobsDemoScope.maybeOf(context);
+    final platform = JobsDemoScope.uiPlatformOf(context);
+    final ios = platform == TargetPlatform.iOS;
+    return IconButton(
+      key: const ValueKey('demo-platform-action'),
+      tooltip:
+          '${tr(context, '切换界面风格')} · ${tr(context, ios ? 'iOS风格' : 'Android风格')}',
+      icon: Icon(
+        ios ? Icons.phone_iphone : Icons.phone_android,
+        size: JobsDemoScale.of(context).radius(24),
+      ),
+      onPressed: settings == null
+          ? null
+          : () async {
+              final choice = await showJobsDemoPlatformSheet(
+                context,
+                selected: platform,
+              );
+              // 取消、系统返回或点击遮罩都没有选择结果。
+              if (context.mounted && choice != null) {
+                settings.setUiPlatform(choice);
+              }
+            },
+    );
+  }
+}
+
+/// 两种风格同组，取消单独成组。返回值交给调用方，弹层不持有设置。
+Future<TargetPlatform?> showJobsDemoPlatformSheet(
+  BuildContext context, {
+  required TargetPlatform selected,
+}) {
+  final colors = Theme.of(context).colorScheme;
+  return cupertino.showCupertinoModalPopup<TargetPlatform>(
+    context: context,
+    semanticsDismissible: true,
+    builder: (sheetContext) {
+      final scale = JobsDemoScale.of(sheetContext);
+      Widget option(TargetPlatform platform, String label) {
+        final checked = platform == selected;
+        return cupertino.CupertinoActionSheetAction(
+          onPressed: () => Navigator.of(sheetContext).pop(platform),
+          child: Semantics(
+            selected: checked,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                SizedBox(width: scale.width(28)),
+                Flexible(
+                  child: Text(tr(sheetContext, label)),
+                ),
+                SizedBox(
+                  width: scale.width(28),
+                  child: checked
+                      ? Icon(
+                          Icons.check,
+                          size: scale.radius(20),
+                          color: colors.primary,
+                        )
+                      : null,
+                ),
+              ],
+            ),
+          ),
+        );
+      }
+
+      return cupertino.CupertinoTheme(
+        data: cupertino.CupertinoTheme.of(sheetContext).copyWith(
+          brightness: colors.brightness,
+          primaryColor: colors.primary,
+        ),
+        child: cupertino.CupertinoActionSheet(
+          actions: [
+            option(TargetPlatform.android, 'Android风格'),
+            option(TargetPlatform.iOS, 'iOS风格'),
+          ],
+          cancelButton: cupertino.CupertinoActionSheetAction(
+            isDefaultAction: true,
+            onPressed: () => Navigator.of(sheetContext).pop(),
+            child: Text(tr(sheetContext, '取消')),
+          ),
+        ),
+      );
+    },
+  );
 }
 
 class _DemoDescriptionPage extends StatelessWidget {

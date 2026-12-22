@@ -312,6 +312,8 @@ jobs_terminal_style_bootstrap() {
        env | LC_ALL=C grep -qiE '^(SOURCETREE|SOURCE_TREE)'; then
         return 0
     fi
+    # Apple 终端支持 ANSI 文字颜色，跳过可能失答并吞掉按键的调色板查询。
+    [ "${TERM_PROGRAM:-}" = Apple_Terminal ] && return 0
     case ${JOBS_TERMINAL_STYLE_OWNER:-} in
         ''|*[!0-9]*) ;;
         *)
@@ -436,9 +438,7 @@ JOBS_COMMAND_ENTRY_ARG0="$0"
 # 仅渲染自述：标题与正文使用绿色；非彩色终端输出纯文本。
 jobs_intro_style() {
   local intro_color=0
-  if [ -t 1 ] && [ -n "${TERM:-}" ] && [ "${TERM:-}" != dumb ] &&
-     [ -z "${NO_COLOR+x}" ] && [ "${PLAIN_OUTPUT:-0}" != 1 ] &&
-     [ "${IS_SOURCETREE_RUNTIME:-0}" != 1 ]; then
+  if [ -t 1 ] && jobs_prompt_color_ready; then
     intro_color=1
   fi
   /usr/bin/awk -v color="$intro_color" -v role="${1:-body}" '
@@ -532,7 +532,7 @@ find_upward(){
 
 # 交互式读取目录（支持拖拽路径）
 read_path_interactive(){
-  local p=""; read "?请输入 Flutter 项目根目录（可拖拽）: " p
+  local p=""; read "?$(jobs_prompt_render '请输入 Flutter 项目根目录（可拖拽）: ')" p
   [[ -z "$p" ]] && { err "输入为空"; return 1; }
   p="$(normalize_path "$p")"; [[ ! -d "$p" ]] && { err "目录不存在：$p"; return 1; }
   REPLY="$p"

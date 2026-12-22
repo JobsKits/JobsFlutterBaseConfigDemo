@@ -493,6 +493,15 @@ class _LegacyAppBoundaryState extends State<LegacyAppBoundary> {
     final scale = JobsDemoScale.of(context);
     navigation.settings = settings;
     final value = widget.app;
+    // 嵌套 App 会创建自己的 Theme，在内层 Navigator 外重新接上演示风格。
+    TransitionBuilder preview(TransitionBuilder? original) =>
+        (context, child) => JobsDemoPlatformTheme(
+          child: original == null
+              ? child ?? const SizedBox.shrink()
+              : Builder(
+                  builder: (context) => original(context, child),
+                ),
+        );
     if (value is MaterialApp) {
       return MaterialApp(
         navigatorKey: navigation.key,
@@ -526,7 +535,7 @@ class _LegacyAppBoundaryState extends State<LegacyAppBoundary> {
         onGenerateRoute: value.onGenerateRoute,
         onUnknownRoute: value.onUnknownRoute,
         navigatorObservers: value.navigatorObservers ?? const [],
-        builder: value.builder,
+        builder: preview(value.builder),
       );
     }
     if (value is GetMaterialApp) {
@@ -601,7 +610,7 @@ class _LegacyAppBoundaryState extends State<LegacyAppBoundary> {
         onGenerateRoute: routeFactory,
         onUnknownRoute: value.onUnknownRoute,
         navigatorObservers: value.navigatorObservers ?? const [],
-        builder: value.builder,
+        builder: preview(value.builder),
       );
     }
     if (value is CupertinoApp) {
@@ -638,7 +647,7 @@ class _LegacyAppBoundaryState extends State<LegacyAppBoundary> {
         onGenerateRoute: value.onGenerateRoute,
         onUnknownRoute: value.onUnknownRoute,
         navigatorObservers: value.navigatorObservers ?? const [],
-        builder: value.builder,
+        builder: preview(value.builder),
       );
     }
     return value;

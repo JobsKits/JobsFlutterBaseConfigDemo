@@ -46,6 +46,42 @@ class JobsDemoStrings {
   }
 
   static const translations = <String, List<String>>{
+    '切换界面风格': [
+      '切换界面风格',
+      '切換介面風格',
+      'མཐོང་སྣང་བརྗེ་བ།',
+      'Switch interface style',
+      '表示スタイルを切り替える',
+      'Changer de style d’interface',
+      'Cambiar estilo de interfaz',
+      'Oberflächenstil wechseln',
+      'Сменить стиль интерфейса',
+      '화면 스타일 변경',
+    ],
+    'Android风格': [
+      'Android风格',
+      'Android 風格',
+      'Android རྣམ་པ།',
+      'Android style',
+      'Android スタイル',
+      'Style Android',
+      'Estilo Android',
+      'Android-Stil',
+      'Стиль Android',
+      'Android 스타일',
+    ],
+    'iOS风格': [
+      'iOS风格',
+      'iOS 風格',
+      'iOS རྣམ་པ།',
+      'iOS style',
+      'iOS スタイル',
+      'Style iOS',
+      'Estilo iOS',
+      'iOS-Stil',
+      'Стиль iOS',
+      'iOS 스타일',
+    ],
     '全局控件样式': [
       '全局控件样式',
       '全域控制項樣式',

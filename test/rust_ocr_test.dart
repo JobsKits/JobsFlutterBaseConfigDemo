@@ -504,7 +504,7 @@ void main() {
       tester.view.physicalSize = const Size(390, 844);
       addTearDown(tester.view.resetDevicePixelRatio);
       addTearDown(tester.view.resetPhysicalSize);
-      final output = Directory('项目相关报告/截图/OCR交互');
+      final output = Directory('.项目相关报告/截图/OCR交互');
       await tester.runAsync(() async {
         final fontFile = File(
           const String.fromEnvironment(

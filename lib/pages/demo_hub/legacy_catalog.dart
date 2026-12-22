@@ -2,7 +2,7 @@ import '../demos/Section@Flutter专属Demo/Section@数据与状态/Demo@公共�
 import '../demos/Section@Flutter专属Demo/Section@基础与布局/Demo@公共刷新与加载/公共刷新与加载.dart' as extra0;
 import 'package:flutter/widgets.dart';
 import 'package:jobs_demo_foundation/jobs_demo_foundation.dart'
-    show JobsDemoDescription;
+    show JobsDemoDescription, JobsDemoPlatformTheme;
 import 'legacy_strings.dart';
 import '../demos/Section@实用UI@Sys/Demo@输入框与多行文本组合/输入框与多行文本组合.dart' as extraInput;
 import '../demos/Section@实用工具集/Demo@横纵刷新与加载组合/横纵刷新与加载组合.dart' as extraRefresh;
@@ -242,12 +242,14 @@ class LegacyDemoEntry {
 
   Widget buildPage(BuildContext context) {
     final text = description;
-    if (text == null) return builder(context);
-    return JobsDemoDescription(
-      text: text,
-      child: Builder(
-        builder: builder,
-      ),
+    final page = Builder(builder: builder);
+    return JobsDemoPlatformTheme(
+      child: text == null
+          ? page
+          : JobsDemoDescription(
+              text: text,
+              child: page,
+            ),
     );
   }
 }

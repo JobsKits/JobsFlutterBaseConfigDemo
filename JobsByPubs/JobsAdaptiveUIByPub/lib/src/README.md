@@ -7,16 +7,21 @@
 <details>
 <summary>📚 目录（点击展开 / 收起）</summary>
 
-- [一、目录内容](#jobs-toc-heading-1)
+- [🔥 前言](#jobs-toc-heading-1)
+- [一、目录内容](#jobs-toc-heading-2)
 
 </details>
 <!-- jobs-toc:end -->
 
 ---
 
+## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 前言</span><!-- jobs-toc:heading-end -->
+
+> 当前总行数：46（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 维护按平台切换应用壳、页面路由及控件样式的内部实现。需要公开使用的能力由上一层的包入口统一导出。
 
-## <span id="jobs-toc-heading-1" data-jobs-toc="v2">一、目录内容 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、目录内容 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - [`app_ui.dart`](./app_ui.dart) · 为 UI 包的 App 壳和页面路由提供跨平台适配，并共用主题映射
 - [`autocomplete_ui.dart`](./autocomplete_ui.dart) · 把自动补全输入和候选项列表适配到 iOS 控件
@@ -45,7 +50,7 @@
 - [`navigation_ui.dart`](./navigation_ui.dart) · 适配页面容器、导航栏、抽屉和侧边导航
 - [`panel_ui.dart`](./panel_ui.dart) · 适配可展开面板和分组内容区域
 - [`picker_ui.dart`](./picker_ui.dart) · 适配年、日、日期范围、时间和倒计时选择器
-- [`platform.dart`](./platform.dart) · 根据 Flutter 目标平台决定启用哪套 UI 风格
+- [`platform.dart`](./platform.dart) · 按目标平台选择 UI 风格，允许预览时用 `withJobsUiPlatform` 局部指定平台
 - [`presentation_ui.dart`](./presentation_ui.dart) · 适配主题、分隔线、头像、返回按钮和常见外观控件
 - [`range_slider_ui.dart`](./range_slider_ui.dart) · 用 iOS 风格实现可调起点和终点的区间滑块
 - [`refresh_ui.dart`](./refresh_ui.dart) · 适配 Material 与 Cupertino 的下拉刷新，并保留滚动内容

@@ -43,6 +43,9 @@ class SingleChildScrollViewTeachingDemo extends StatefulWidget {
 class _SingleChildScrollViewTeachingDemoState
     extends State<SingleChildScrollViewTeachingDemo> {
   final _controller = ScrollController();
+  // 切换平台会替换 Scrollbar 的内部组件。让滚动视图随原位置一起迁移，
+  // 避免新旧视图在同一帧同时绑定控制器。
+  final _viewportKey = GlobalKey();
   Axis _axis = Axis.vertical;
 
   @override
@@ -122,15 +125,18 @@ class _SingleChildScrollViewTeachingDemoState
                 child: Scrollbar(
                   controller: _controller,
                   thumbVisibility: true,
-                  child: SingleChildScrollView(
-                    key: const ValueKey('single-child-scroll-view-example'),
-                    scrollDirection: _axis,
-                    controller: _controller, // 与滚动条共用同一个滚动位置。
-                    padding: EdgeInsets.all(scale.radius(12)),
-                    // 只接收一个 child，多个内容块由 Column 或 Row 负责排版。
-                    child: vertical
-                        ? Column(children: items)
-                        : Row(children: items),
+                  child: KeyedSubtree(
+                    key: _viewportKey,
+                    child: SingleChildScrollView(
+                      key: const ValueKey('single-child-scroll-view-example'),
+                      scrollDirection: _axis,
+                      controller: _controller, // 与滚动条共用同一个滚动位置。
+                      padding: EdgeInsets.all(scale.radius(12)),
+                      // 只接收一个 child，多个内容块由 Column 或 Row 负责排版。
+                      child: vertical
+                          ? Column(children: items)
+                          : Row(children: items),
+                    ),
                   ),
                 ),
               ),

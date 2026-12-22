@@ -1,1 +1,2 @@
+# Flutter 的 Linux 子工程忽略由工具链重建的临时文件。
 flutter/ephemeral

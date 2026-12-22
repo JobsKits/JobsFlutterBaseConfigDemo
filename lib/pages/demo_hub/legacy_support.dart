@@ -105,7 +105,9 @@ class _LegacyGetDemoAppState extends State<LegacyGetDemoApp> {
           themeMode: jobsLegacyThemeMode(settings.themeMode),
           builder: (context, child) => jobsModernGetBuilder(
             context,
-            child,
+            JobsDemoPlatformTheme(
+              child: child ?? const SizedBox.shrink(),
+            ),
             light: light,
             dark: dark,
           ),

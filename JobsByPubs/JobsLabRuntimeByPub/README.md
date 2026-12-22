@@ -1,6 +1,12 @@
 # Jobs Lab Runtime
 
+## 🔥 <span id="前言">前言</span>
+
+> 当前总行数：18（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 [Flutter](https://flutter.dev/) 功能实验室的可复用运行时，宿主依赖使用相对路径，包自身不依赖主工程。
+
+## 一、<span id="usage">公共接口与宿主接入</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 | API | 演示能力 |
 | --- | --- |
@@ -23,3 +29,5 @@ dependencies:
 验证：宿主 `test/lab_runtime_test.dart` 覆盖跨空间隔离、并发写入、白名单拒绝、补丁回滚、校验边界、压缩、密文篡改、CRUD 与计时生命周期。
 
 目录说明见 [assets/](./assets/README.md)、[bin/](./bin/README.md)、[lib/](./lib/README.md)。
+
+<a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

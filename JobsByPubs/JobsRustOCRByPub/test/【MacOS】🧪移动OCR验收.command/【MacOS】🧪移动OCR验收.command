@@ -554,9 +554,13 @@ OCR_LOCK_OWNED=0
 OCR_FINAL_WRITTEN=0
 typeset -A OCR_GENERATED_HASH
 
+ocr_display_color() {
+  [[ -t 1 && "${TERM:-dumb}" != dumb && -z "${NO_COLOR+x}" &&
+     "${PLAIN_OUTPUT:-0}" != 1 && "${IS_SOURCETREE_RUNTIME:-0}" != 1 ]] &&
+    ! /usr/bin/env | LC_ALL=C /usr/bin/grep -iE '^(SOURCETREE|SOURCE_TREE)' >/dev/null
+}
 jobs_intro_text() {
-  if [[ -t 1 && -n "${TERM:-}" && "$TERM" != dumb && -z "${NO_COLOR+x}" &&
-        "${PLAIN_OUTPUT:-0}" != 1 && "${IS_SOURCETREE_RUNTIME:-0}" != 1 ]]; then
+  if ocr_display_color; then
     printf '\033[0;32m%s\033[0m\n' "$@"
   else
     printf '%s\n' "$@"
@@ -642,7 +646,7 @@ ocr_initialize() {
   command -v xcrun >/dev/null && command -v osascript >/dev/null || return 69
   OCR_RUN_ID="$(/usr/bin/uuidgen)"
   local stamp="$(TZ=Asia/Shanghai /bin/date '+%Y.%m.%d %H-%M-%S')"
-  OCR_RUN_DIR="${OCR_OUTPUT:-$OCR_PROJECT/项目相关报告/RustOCR验收}/运行-$stamp-$OCR_RUN_ID"
+  OCR_RUN_DIR="${OCR_OUTPUT:-$OCR_PROJECT/.项目相关报告/RustOCR验收}/运行-$stamp-$OCR_RUN_ID"
   OCR_BUILD_ROOT="${OCR_BUILD_ROOT:-$OCR_PROJECT/work/RustOCRValidation}"
   if (( OCR_ISOLATED_NATIVE )); then
     OCR_DERIVED_DATA="${OCR_DERIVED_DATA:-$OCR_BUILD_ROOT/DerivedData}"
@@ -960,7 +964,12 @@ main() {
   ocr_build || return $?
   ocr_run
   local result_code=$?
-  printf '验收退出码：%s；证据：%s/evidence.json\n' "$result_code" "$OCR_RUN_DIR"
+  local display_code="$result_code" tone=31
+  if ocr_display_color; then
+    (( result_code == 0 )) && tone=32
+    printf -v display_code '\033[1;%sm%s\033[0m' "$tone" "$result_code"
+  fi
+  printf '验收退出码：%s；证据：%s/evidence.json\n' "$display_code" "$OCR_RUN_DIR"
   return "$result_code"
 }
 

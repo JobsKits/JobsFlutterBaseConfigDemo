@@ -26,15 +26,15 @@
 
 ## 一、<span id="sources">资产源与维护合同</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
 
-- [OC 新工程盘点](../../../JobsOCBaseConfigDemo@ByPods/项目相关报告/App骨架功能盘点.md)：同一需求矩阵同时列 OC 新旧实现证据。
+- [OC 新工程盘点](../../../JobsOCBaseConfigDemo@ByPods/.项目相关报告/App骨架功能盘点.md)：同一需求矩阵同时列 OC 新旧实现证据。
 - [OC 老工程盘点](../../JobsBaseConfig@JobsOCBaseConfigDemo/.项目相关报告/App骨架功能盘点.md)：与 OC 新工程需求同源，按本仓相对路径引用。
-- [Swift 盘点](../../JobsBaseConfig@JobsSwiftBaseConfigDemo/项目相关报告/App骨架功能盘点.md)：同一 SKEL 编号，保留实际默认值与占位差异。
+- [Swift 盘点](../../JobsBaseConfig@JobsSwiftBaseConfigDemo/.项目相关报告/App骨架功能盘点.md)：同一 SKEL 编号，保留实际默认值与占位差异。
 - [SwiftUI 骨架增量盘点](../../JobsBaseConfig@JobsSwiftUIBaseConfigDemo/.项目相关报告/App骨架功能盘点.md)：包含最近使用、报告目录和本次浮钟／世界时钟等增量，不冒充已完成原三UIKit工程同一25项全量骨架核查。
 - [Flutter 盘点](./Flutter-App骨架资产盘点.md)：记录原有基线与当前实现，含 API、偏好、生命周期、刷新资产来源和验收边界。
 - [帧时间错误排查](./Flutter-iOS帧时间错误排查.md)：单独记录引擎日志、源码证据和未复现边界。
 - [刷新交互与Demo公共入口资产盘点](./刷新交互与Demo公共入口资产盘点.md)：本轮刷新成功时间、横向两端、音震、Demo公共动作及首页视觉的先行需求合同；公共Demo动作追加为 `SKEL-29`，原 `SKEL-01…28` 不重排。
 
-以后每次修改 App，都在同一任务内同步对应盘点表与本表的行为、入口、默认、存储、生命周期、源码位置和验证结果。报告集中于各工程根目录的 `.项目相关报告/`，OC 新工程和 Swift UIKit 保留 `项目相关报告.md/`；`README.md` 保留根目录。移动报告同时维护入链、出链与工程引用，不修改第三方或生成代码来掩盖引用问题。
+以后每次修改 App，都在同一任务内同步对应盘点表与本表的行为、入口、默认、存储、生命周期、源码位置和验证结果。报告集中于各工程根目录的 `.项目相关报告/`；`README.md` 保留根目录。移动报告同时维护入链、出链与工程引用，不修改第三方或生成代码来掩盖引用问题。
 
 ## 二、<span id="comparison">统一资产对照</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
 
@@ -94,7 +94,7 @@
 
 原生最新证据按版本拆开：四端返回收缩／侧栏入口／卡片／开屏的正常App长链与新增偏好冷启落盘发生于历史609设备，数据已随用户授权的设备集清理移除；当前共享设备为A3（`JobsDemoSharedFinal3`），旧沙盒数据不外推。历史OC新首页41.954秒、旧38.813秒、Swift45.385秒，各1case／0失败；原开屏各6.844／8.485／8.947秒，SwiftUI首页33.631秒及最终颜色11.001秒分别通过。后续三UIKit改每首页唯一时间Timer ID，实际Manager隔离2项通过（0.012秒），不冒称真实多Scene窗口。Swift当批新UUID责任源码在隔离副本构建通过，A3开屏13.072秒／1case／0失败；当时原workspace的SDK／锁问题现已由协作方修复，当前状态见下一段。两OC final6构建通过，A3新10.225／旧7.214秒、共2case／0失败，倒计时无浮钟、skip后恢复可触；只覆盖此短链，不借用旧609长链。实际多Scene、重播／根切换及完整十语三主题继续待验。
 
-协作方最新回报：Swift原workspace已完成全构建，并由OCR独立任务实际识别35行；其使用本机SDK的offline pubget修复配置，产生7项必要锁变更。这里明确作为跨任务回报，不能计为本骨架任务独立执行OCR验收；旧隔离成功及原workspace当时阻塞均保留阶段事实，当前不再标为原workspace持续失败。识别业务边界见[Swift OCR接入盘点](../../JobsBaseConfig@JobsSwiftBaseConfigDemo/项目相关报告/RustOCR接入盘点.md)。
+协作方最新回报：Swift原workspace已完成全构建，并由OCR独立任务实际识别35行；其使用本机SDK的offline pubget修复配置，产生7项必要锁变更。这里明确作为跨任务回报，不能计为本骨架任务独立执行OCR验收；旧隔离成功及原workspace当时阻塞均保留阶段事实，当前不再标为原workspace持续失败。识别业务边界见[Swift OCR接入盘点](../../JobsBaseConfig@JobsSwiftBaseConfigDemo/.项目相关报告/RustOCR接入盘点/RustOCR接入盘点.md)。
 
 原生当前时区卡片四端已经限定实触：OC新22.904秒、旧22.030秒、Swift23.557秒、SwiftUI23.820秒，各1case／0失败；大号当前时间、完整IANA／UTC／星期、动态24↔12标题、AM／PM、秒更新不改变frame与滚动返回分别验证，生产formatter160组合另轮通过。限定iPhone18Pro／iOS27.2简中浅色，不能扩为所有语言／深色／大字画面。
 

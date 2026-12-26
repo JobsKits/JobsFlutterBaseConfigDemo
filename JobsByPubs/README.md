@@ -18,29 +18,39 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 前言</span><!-- jobs-toc:heading-end -->
 
-> 当前总行数：46（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：52（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+<!-- catalog -->
+**[Flutter/JobsByPubs 汇总官网](https://jobskits.github.io/JobsFlutterBaseConfigDemo/JobsByPubs/)** · [本地目录](./官网/index.html)　共 17 个组件，本地自建 17 个。可按功能和名称筛选，点击组件在新标签页查看详情。
+<!-- /catalog -->
+
+<span id="component-sites"></span>**组件官网**　各包官网均可离线浏览。点击组件名查看 README，打开官网可操作与组件用途对应的三维演示，查阅环境卡片、接入示例、架构与流程图。环境卡片内容居中。蓝色自建依赖可直达组件官网，橙色外援依赖可查看 GitHub 项目。正文按主题常显，代码可单独折叠和复制。评分区列出检查环境、通过范围与待验场景。普通版和鸿蒙版清单分列，运行能力按各平台实现核对。详见[官网维护说明](../Scripts/组件官网.mjs/README.md)。
+
+[GitHub Actions](../.github/workflows/website-pages.yml) 将目录与子站一起发布到 [GitHub Pages](https://jobskits.github.io/JobsFlutterBaseConfigDemo/JobsByPubs/)。在本地双击 `官网/index.html` 可离线使用，外援链接需联网。
+
+从本目录执行 `node 官网/生成目录.mjs` 更新汇总页和本文标记区。执行 `node 官网/生成目录.mjs --check` 只读核对。只有升级图形依赖或演示脚本时，才需要按[生成器说明](../Scripts/组件官网.mjs/README.md)安装开发依赖并运行 `node 官网/构建图形.mjs ../Scripts/组件官网.mjs`。
 
 收纳本工程自维护的本地 Dart 包和 Flutter 插件。可以在多处复用、能通过公开接口单独导入的能力适合放在这里。
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、目录内容 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-- [`JobsAdaptiveUIByPub/`](./JobsAdaptiveUIByPub/README.md) · 按平台切换应用壳、页面路由及控件样式
-- [`JobsAdvancedListByPub/`](./JobsAdvancedListByPub/README.md) · 可编辑、多选、置顶和切换网格的列表
-- [`JobsContactIndexByPub/`](./JobsContactIndexByPub/README.md) · 联系人分组及字母索引
-- [`JobsDemoFoundationByPub/`](./JobsDemoFoundationByPub/README.md) · 独立 Demo 的公共应用壳、样式与组件
-- [`JobsFlutterUtilsByPub/`](./JobsFlutterUtilsByPub/README.md) · 安全区、视口监听、路由观察、图片占位和通用扩展
-- [`JobsGetXByPub/`](./JobsGetXByPub/README.md) · [**GetX**](https://pub.dev/packages/get) 异步懒加载、并发复用和按标签注销
-- [`JobsInteractiveGeometryByPub/`](./JobsInteractiveGeometryByPub/README.md) · 交互几何计算与 Widget
-- [`JobsLabRuntimeByPub/`](./JobsLabRuntimeByPub/README.md) · 实验室的本地沙盒、消息分发和数据工具
-- [`JobsMediaGridByPub/`](./JobsMediaGridByPub/README.md) · 图片、视频网格和媒体预览
-- [`JobsMediaSourceSheetByPub/`](./JobsMediaSourceSheetByPub/README.md) · 拍摄或相册来源选择
-- [`JobsMobileDBByPub/`](./JobsMobileDBByPub/README.md) · 离线消息写入、重开回读、重复确认与事务检查
-- [`JobsPlatformLabByPub/`](./JobsPlatformLabByPub/README.md) · Flutter 到 iOS 和 Android 原生功能的插件
-- [`JobsProfileInteractionsByPub/`](./JobsProfileInteractionsByPub/README.md) · 头像历史、授权交互和操作反馈
-- [`JobsRefreshByPub/`](./JobsRefreshByPub/README.md) · 下拉刷新、上拉分页及其列表状态
-- [`JobsRunnersByPub/`](./JobsRunnersByPub/README.md) · Material、Cupertino 和 GetX 启动器
-- [`JobsRustOCRByPub/`](./JobsRustOCRByPub/README.md) · 基于 Rust 核心的图像文字识别
-- [`JobsSafetyGetValueByPub/`](./JobsSafetyGetValueByPub/README.md) · 带类型和默认值的 Map 安全取值
+- [`JobsAdaptiveUIByPub/`](./JobsAdaptiveUIByPub/README.md) · [官网](https://jobskits.github.io/JobsFlutterBaseConfigDemo/JobsByPubs/jobs_adaptive_ui/) · [本地](./JobsAdaptiveUIByPub/官网/index.html) · 按平台切换应用壳、页面路由及控件样式
+- [`JobsAdvancedListByPub/`](./JobsAdvancedListByPub/README.md) · [官网](https://jobskits.github.io/JobsFlutterBaseConfigDemo/JobsByPubs/jobs_advanced_list/) · [本地](./JobsAdvancedListByPub/官网/index.html) · 可编辑、多选、置顶和切换网格的列表
+- [`JobsContactIndexByPub/`](./JobsContactIndexByPub/README.md) · [官网](https://jobskits.github.io/JobsFlutterBaseConfigDemo/JobsByPubs/jobs_contact_index/) · [本地](./JobsContactIndexByPub/官网/index.html) · 联系人分组及字母索引
+- [`JobsDemoFoundationByPub/`](./JobsDemoFoundationByPub/README.md) · [官网](https://jobskits.github.io/JobsFlutterBaseConfigDemo/JobsByPubs/jobs_demo_foundation/) · [本地](./JobsDemoFoundationByPub/官网/index.html) · 独立 Demo 的公共应用壳、样式与组件
+- [`JobsFlutterUtilsByPub/`](./JobsFlutterUtilsByPub/README.md) · [官网](https://jobskits.github.io/JobsFlutterBaseConfigDemo/JobsByPubs/jobs_flutter_utils/) · [本地](./JobsFlutterUtilsByPub/官网/index.html) · 安全区、视口监听、路由观察、图片占位和通用扩展
+- [`JobsGetXByPub/`](./JobsGetXByPub/README.md) · [官网](https://jobskits.github.io/JobsFlutterBaseConfigDemo/JobsByPubs/jobs_getx/) · [本地](./JobsGetXByPub/官网/index.html) · [**GetX**](https://pub.dev/packages/get) 异步懒加载、并发复用和按标签注销
+- [`JobsInteractiveGeometryByPub/`](./JobsInteractiveGeometryByPub/README.md) · [官网](https://jobskits.github.io/JobsFlutterBaseConfigDemo/JobsByPubs/jobs_interactive_geometry/) · [本地](./JobsInteractiveGeometryByPub/官网/index.html) · 交互几何计算与 Widget
+- [`JobsLabRuntimeByPub/`](./JobsLabRuntimeByPub/README.md) · [官网](https://jobskits.github.io/JobsFlutterBaseConfigDemo/JobsByPubs/jobs_lab_runtime/) · [本地](./JobsLabRuntimeByPub/官网/index.html) · 实验室的本地沙盒、消息分发和数据工具
+- [`JobsMediaGridByPub/`](./JobsMediaGridByPub/README.md) · [官网](https://jobskits.github.io/JobsFlutterBaseConfigDemo/JobsByPubs/jobs_media_grid/) · [本地](./JobsMediaGridByPub/官网/index.html) · 图片、视频网格和媒体预览
+- [`JobsMediaSourceSheetByPub/`](./JobsMediaSourceSheetByPub/README.md) · [官网](https://jobskits.github.io/JobsFlutterBaseConfigDemo/JobsByPubs/jobs_media_source_sheet/) · [本地](./JobsMediaSourceSheetByPub/官网/index.html) · 拍摄或相册来源选择
+- [`JobsMobileDBByPub/`](./JobsMobileDBByPub/README.md) · [官网](https://jobskits.github.io/JobsFlutterBaseConfigDemo/JobsByPubs/jobs_mobile_db/) · [本地](./JobsMobileDBByPub/官网/index.html) · 离线消息写入、重开回读、重复确认与事务检查
+- [`JobsPlatformLabByPub/`](./JobsPlatformLabByPub/README.md) · [官网](https://jobskits.github.io/JobsFlutterBaseConfigDemo/JobsByPubs/jobs_platform_lab/) · [本地](./JobsPlatformLabByPub/官网/index.html) · Flutter 到 iOS 和 Android 原生功能的插件
+- [`JobsProfileInteractionsByPub/`](./JobsProfileInteractionsByPub/README.md) · [官网](https://jobskits.github.io/JobsFlutterBaseConfigDemo/JobsByPubs/jobs_profile_interactions/) · [本地](./JobsProfileInteractionsByPub/官网/index.html) · 头像历史、授权交互和操作反馈
+- [`JobsRefreshByPub/`](./JobsRefreshByPub/README.md) · [官网](https://jobskits.github.io/JobsFlutterBaseConfigDemo/JobsByPubs/jobs_refresh_load/) · [本地](./JobsRefreshByPub/官网/index.html) · 下拉刷新、上拉分页及其列表状态
+- [`JobsRunnersByPub/`](./JobsRunnersByPub/README.md) · [官网](https://jobskits.github.io/JobsFlutterBaseConfigDemo/JobsByPubs/jobs_runners/) · [本地](./JobsRunnersByPub/官网/index.html) · Material、Cupertino 和 GetX 启动器
+- [`JobsRustOCRByPub/`](./JobsRustOCRByPub/README.md) · [官网](https://jobskits.github.io/JobsFlutterBaseConfigDemo/JobsByPubs/jobs_rust_ocr/) · [本地](./JobsRustOCRByPub/官网/index.html) · 基于 Rust 核心的图像文字识别
+- [`JobsSafetyGetValueByPub/`](./JobsSafetyGetValueByPub/README.md) · [官网](https://jobskits.github.io/JobsFlutterBaseConfigDemo/JobsByPubs/jobs_safety_get_value/) · [本地](./JobsSafetyGetValueByPub/官网/index.html) · 带类型和默认值的 Map 安全取值
 
 ## 二、<span id="sdk-profiles">普通版与鸿蒙专版</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 

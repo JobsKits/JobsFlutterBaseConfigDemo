@@ -1,0 +1,26 @@
+{
+  "package": "JobsMobileDBByPub",
+  "hostTests": [
+    "test/JobsMobileDBByPub_test.dart"
+  ],
+  "digest": "59fc16dcf8a10c61147be4fac1b7e66bd47b344b07efcbf9ebede62a6bec96f9",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "Flutter 3.50.3 · Dart 3.14.3 · macOS 主机测试",
+      "kind": "宿主专项测试",
+      "scope": "账号选择、页码边界和桌面不支持分支，未执行原生数据库读写。",
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "默认示例账号 A，允许独立选择账号 B",
+        "越界页码 -1 在原生调用前拒绝",
+        "越界页码 200 在原生调用前拒绝",
+        "合法边界页码通过参数校验，桌面平台拒绝原生数据库调用"
+      ],
+      "root": "Flutter 基础工程",
+      "command": "flutter test --no-pub --machine --concurrency=2 test/JobsMobileDBByPub_test.dart"
+    }
+  ]
+}

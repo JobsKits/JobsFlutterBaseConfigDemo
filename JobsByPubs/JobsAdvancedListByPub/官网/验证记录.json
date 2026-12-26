@@ -1,0 +1,41 @@
+{
+  "package": "JobsAdvancedListByPub",
+  "hostTests": [
+    "test/advanced_message_list_test.dart",
+    "JobsByPubs/官网/联验/组件联验.dart",
+    "JobsByPubs/官网/联验/验证.mjs"
+  ],
+  "digest": "5307c9ffe9c38fb496183da2f81fa2d9689a6dee5b84a80f0aead8682cdc899c",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "Flutter 3.50.3 · Dart 3.14.3 · macOS 主机测试",
+      "kind": "宿主专项测试",
+      "scope": "多选删除确认、左滑与置顶、网格单元及消息弹窗。",
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "Selection confirmation keeps cancel and red delete in order",
+        "Trailing default delete and hold pin work with no checkbox UI",
+        "Messages open a modal and switch to the grid cell builder"
+      ],
+      "root": "Flutter 基础工程",
+      "command": "flutter test --no-pub --machine --concurrency=2 test/advanced_message_list_test.dart"
+    }
+  ],
+  "integration": {
+    "date": "2026-12-26",
+    "environment": "Flutter 3.50.3 · iPhone 17 模拟器 · iOS 27.3 · 独立应用",
+    "scope": "模型由收件箱替换为草稿箱，列表刷新，点击新行后回传对应值。",
+    "root": "Flutter 基础工程",
+    "command": "node JobsByPubs/官网/联验/验证.mjs \"$SIMULATOR_UDID\"",
+    "kind": "integration_test",
+    "cases": [
+      "jobs_advanced_list"
+    ],
+    "passed": true,
+    "failed": 0,
+    "skipped": 0
+  }
+}

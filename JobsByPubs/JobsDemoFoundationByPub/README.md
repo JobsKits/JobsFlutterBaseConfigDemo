@@ -6,7 +6,68 @@
 
 ## 🔥 前言
 
-> 当前总行数：68（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：104（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+<!-- component-guide -->
+<span id="component-guide"></span>**演示应用基座**　[组件官网](https://jobskits.github.io/JobsFlutterBaseConfigDemo/JobsByPubs/jobs_demo_foundation/) · [本地官网](./官网/index.html) · [AI 维护规约](./AGENTS.md)
+
+把单个演示页放进统一的应用外壳，复用主题、导航和输入工具。
+
+**适用环境**　`jobs_demo_foundation 0.1.0` · `Dart >=3.10.0 <4.0.0 · Flutter >=3.38.0`　[pubspec.yaml](./pubspec.yaml)
+
+鸿蒙专版清单　Dart >=3.12.2 <4.0.0 · Flutter >=3.44.9。原生能力以实现为准。
+
+**清单依赖**　[flutter_localizations](https://github.com/flutter/flutter/tree/stable/packages/flutter_localizations)、[shared_preferences](https://github.com/flutter/packages/tree/main/packages/shared_preferences/shared_preferences)、[http](https://github.com/dart-lang/http/tree/master/pkgs/http)、[audioplayers](https://github.com/bluefireteam/audioplayers/tree/main/packages/audioplayers)、[material_ui](https://github.com/flutter/packages/tree/main/packages/material_ui)、[cupertino_ui](https://github.com/flutter/packages/tree/main/packages/cupertino_ui)。
+
+**接入示例**　在宿主 pubspec.yaml 的 dependencies 下合并此项，再运行 flutter pub get。
+
+```yaml
+dependencies:
+  jobs_demo_foundation:
+    path: JobsByPubs/JobsDemoFoundationByPub
+```
+
+**调用示例**　home 接收页面 Widget。宿主演示目录和业务路由仍由调用方管理。
+
+```dart
+import 'package:flutter/widgets.dart';
+import 'package:jobs_demo_foundation/jobs_demo_foundation.dart';
+
+void main() {
+  runApp(const JobsDemoApp(home: Center(child: Text('示例页'))));
+}
+```
+
+**架构图**　[**Mermaid**](https://mermaid.js.org)
+
+```mermaid
+flowchart TD
+  H["Flutter 页面"] --> P["jobs_demo_foundation"]
+  P --> A["JobsDemoApp"]
+  A --> B["装配应用主题"]
+  P -.-> D["flutter_localizations · shared_preferences 等"]
+```
+
+**关键流程图**
+
+```mermaid
+flowchart LR
+  A["独立演示页"] --> B["JobsDemoApp"] --> C["装配应用主题"] --> D["显示首页"]
+```
+
+**数据库与版本**　通过 shared_preferences 保存主题、语言、刷新时间和图标缓存，平台外观选择仅在本次会话共享，不独立建业务库。
+
+**工程评分 · 接入就绪度 100/100**　清单、入口、接入与说明共 70 分。可复核检查占 5 分，自动化通过率占 15 分，全过且无跳过再得 5 分，应用联验占 5 分。网页模拟不计分。 [验证记录](./官网/验证记录.json)
+
+| 维度 | 得分 / 满分 | 证据与扣分原因 |
+| --- | ---: | --- |
+| 发布信息 | 20 / 20 | pubspec.yaml 标明版本和适用环境。 |
+| 入口与授权 | 15 / 15 | lib/jobs_demo_foundation.dart 可查。LICENSE 可查。 |
+| 宿主接入 | 20 / 20 | JobsByPubs/JobsDemoFoundationByPub 已出现在宿主依赖清单。 |
+| 使用说明 | 15 / 15 | 提供安装、调用、边界说明和两张可编辑图。 |
+| 自动化验证 | 25 / 25 | 2026-12-26 · Flutter 3.50.3 · Dart 3.14.3 · macOS 主机测试。包内测试 通过 28 项，失败 0，跳过 0。刷新交互、应用导航栏和侧边菜单。 |
+| 应用联验 | 5 / 5 | 2026-12-26 · Flutter 3.50.3 · iPhone 17 模拟器 · iOS 27.3 · 独立应用。宿主载入首页，并从明亮切换到暗色主题，首页读到的亮度同步变化。 |
+<!-- /component-guide -->
 
 [**Flutter**](https://flutter.dev/) 演示基础包。公共能力位于本目录，具体功能页面位于宿主 `lib/pages/demos/` 下的 `Demo@名字/` 目录。页面可以从首页进入，也可以作为独立目标启动。
 

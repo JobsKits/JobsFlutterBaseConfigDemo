@@ -1,0 +1,65 @@
+{
+  "package": "JobsDemoFoundationByPub",
+  "hostTests": [
+    "JobsByPubs/官网/联验/组件联验.dart",
+    "JobsByPubs/官网/联验/验证.mjs"
+  ],
+  "digest": "fdb0adb2d56842a019c0ecd24235f194855d5ff78a31fd25729cd45b108c1225",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "Flutter 3.50.3 · Dart 3.14.3 · macOS 主机测试",
+      "kind": "包内测试",
+      "scope": "刷新交互、应用导航栏和侧边菜单。",
+      "passed": 28,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "edge drag opens partial menu and left drag closes",
+        "short drag settles closed without leaving a scrim",
+        "full width fills viewport and close button works",
+        "scrim and system back close the menu",
+        "disabled menu cannot be opened",
+        "push joins the menu and full page at every frame (false)",
+        "push joins the menu and full page at every frame (true)",
+        "平台选择分两组，取消不修改，切换不影响主题或下次启动 (variant: TargetPlatform.iOS)",
+        "push edge drag, exposed page scrim and back all work",
+        "overlay keeps the page stationary while the menu moves",
+        "平台选择分两组，取消不修改，切换不影响主题或下次启动 (variant: TargetPlatform.android)",
+        "平台选择分两组，取消不修改，切换不影响主题或下次启动 (variant: TargetPlatform.linux)",
+        "one direct action switches effective theme and advertises next action",
+        "refresh preference survives a new settings instance and rejects unknown values",
+        "existing icon text and popup actions share one menu and keep callbacks",
+        "captured app host delegates inner actions and nested routes without duplicate entry",
+        "Cupertino navigation shares the same working theme entry",
+        "same-route inner actions remain registered while their popup overlays the page",
+        "global choices immediately switch real implementations and preserve list position",
+        "Jobs refresh works on a short list with ClampingScrollPhysics and runs once",
+        "Jobs refresh works on a short list with BouncingScrollPhysics and runs once",
+        "short pull and bottom overscroll never trigger a refresh",
+        "JobsRefreshStyle.flutter follows the finger, caps the gap and refreshes once",
+        "JobsRefreshStyle.flutter bounds a fast edge fling and cancels a reversed pull",
+        "JobsRefreshStyle.jobs follows the finger, caps the gap and refreshes once",
+        "JobsRefreshStyle.jobs bounds a fast edge fling and cancels a reversed pull",
+        "refresh setting and indicator labels have all ten translations",
+        "all ten locales remain usable in narrow large text and both themes"
+      ],
+      "root": "组件目录",
+      "command": "flutter test --no-pub --machine --concurrency=2"
+    }
+  ],
+  "integration": {
+    "date": "2026-12-26",
+    "environment": "Flutter 3.50.3 · iPhone 17 模拟器 · iOS 27.3 · 独立应用",
+    "scope": "宿主载入首页，并从明亮切换到暗色主题，首页读到的亮度同步变化。",
+    "root": "Flutter 基础工程",
+    "command": "node JobsByPubs/官网/联验/验证.mjs \"$SIMULATOR_UDID\"",
+    "kind": "integration_test",
+    "cases": [
+      "jobs_demo_foundation"
+    ],
+    "passed": true,
+    "failed": 0,
+    "skipped": 0
+  }
+}

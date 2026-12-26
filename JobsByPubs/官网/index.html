@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN" data-mode="system" style="--primary:#006d60;--light:#70decd">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flutter/JobsByPubs · 组件库</title>
+<script>try{const v=localStorage.getItem('jobs-component-theme');if(['light','dark'].includes(v))document.documentElement.dataset.mode=v}catch{}</script>
+<link rel="stylesheet" href="./Site.css">
+<script defer src="./Three.js"></script>
+<script defer src="./Directory.js"></script>
+</head>
+<body id="top">
+<header><div class="wrap bar">
+<a class="brand" href="#top"><svg aria-hidden="true" width="31" height="31" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg><strong>Flutter/JobsByPubs</strong></a>
+<nav aria-label="页内导航"><a href="#overview">统计概览</a><a href="#directory">组件目录</a><a href="#scope">收录说明</a><div class="jump" hidden><button aria-label="回到顶部"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11l7-7 7 7m-7-7v16"/></svg></button><button aria-label="到底部"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l7 7 7-7m-7 7V4"/></svg></button></div></nav>
+<label class="theme" title="切换主题">
+<svg class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="system" d="M3 4h18v13H3zM8 21h8m-4-4v4"/><path class="light" d="M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/><path class="dark" d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/></svg>
+<span class="theme-label" aria-hidden="true"><span class="system">跟随系统</span><span class="light">白天</span><span class="dark">黑夜</span></span>
+<svg class="chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+<select id="theme" aria-label="主题"><option value="system" selected>跟随系统</option><option value="light">白天</option><option value="dark">黑夜</option></select>
+</label>
+</div></header>
+<main class="wrap">
+<section class="hero" id="overview">
+<div><p class="eyebrow">Dart · Flutter</p><h1>Flutter 组件库</h1>
+<p class="intro">按用途查找本地 Dart 包与 Flutter 插件，核对 SDK 要求、平台差异和接入方式。</p><div class="stats"><div class="stat"><strong>17</strong><span>本地 Pub</span></div><div class="stat"><strong>6</strong><span>功能分类</span></div><div class="stat"><strong>17</strong><span>鸿蒙专版</span></div></div></div>
+<figure class="plot" aria-label="功能分类分布">
+<div class="donut"><div class="flat" aria-hidden="true"></div><canvas aria-hidden="true"></canvas>
+<div class="center"><strong>17</strong><span>全部组件</span></div></div>
+<div class="legend"><figcaption>按用途筛选</figcaption><button class="key" data-group="0" style="--color:#395bd9" aria-pressed="false"><i></i>界面控件<b>4</b></button><button class="key" data-group="1" style="--color:#00988c" aria-pressed="false"><i></i>列表与导航<b>4</b></button><button class="key" data-group="2" style="--color:#8964cf" aria-pressed="false"><i></i>媒体与渲染<b>3</b></button><button class="key" data-group="3" style="--color:#ea8750" aria-pressed="false"><i></i>数据与网络<b>2</b></button><button class="key" data-group="4" style="--color:#d05b80" aria-pressed="false"><i></i>系统能力<b>1</b></button><button class="key" data-group="5" style="--color:#4399ca" aria-pressed="false"><i></i>开发工具<b>3</b></button></div>
+</figure></section>
+<section id="directory" class="block">
+<div class="dock"><div class="title"><h2>组件目录 <span id="count" aria-live="polite">17</span></h2>
+<div class="tools"><label class="search"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0M16 16l5 5"/></svg><input id="query" aria-label="搜索组件" type="search" placeholder="搜索名称、用途或依赖" autocomplete="off"></label>
+
+<select id="sort" aria-label="排序方式"><option value="asc">名称 A–Z</option><option value="desc">名称 Z–A</option><option value="score">评分从高到低</option></select>
+<div class="modes"><button data-view="grid" aria-label="卡片视图" aria-pressed="true"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg></button><button data-view="list" aria-label="列表视图" aria-pressed="false"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h2m4 0h12M3 12h2m4 0h12M3 18h2m4 0h12"/></svg></button></div></div></div>
+<div class="filters"><button data-group="" aria-pressed="true">全部</button><button data-group="0" aria-pressed="false">界面控件</button><button data-group="1" aria-pressed="false">列表与导航</button><button data-group="2" aria-pressed="false">媒体与渲染</button><button data-group="3" aria-pressed="false">数据与网络</button><button data-group="4" aria-pressed="false">系统能力</button><button data-group="5" aria-pressed="false">开发工具</button><button id="clear" hidden>清空筛选</button></div></div>
+<div id="items" data-view="grid"><a class="card" data-group="0" data-source="local" data-score="95" data-deps="flutter_localizations、get、material_ui、cupertino_ui、cupertino_icons" style="--color:#395bd9" href="../JobsAdaptiveUIByPub/官网/index.html" target="_blank" rel="noopener noreferrer" aria-label="在新窗口查看 jobs_adaptive_ui · 自适应界面">
+<div class="card-head"><span class="glyph"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg></span><div><h3>jobs_adaptive_ui</h3><div class="purpose">自适应界面</div></div><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></div>
+<p>给现有应用或控件加上 .ui，让同一处声明随平台选择界面风格。</p>
+<div class="card-meta"><span>v0.1.0</span><span>Dart ≥3.14.0 &lt;4.0.0</span><span>本地自建</span><b title="接入就绪度">95 分</b></div>
+<span class="category" hidden>界面控件</span></a>
+<a class="card" data-group="1" data-source="local" data-score="95" data-deps="material_ui" style="--color:#00988c" href="../JobsAdvancedListByPub/官网/index.html" target="_blank" rel="noopener noreferrer" aria-label="在新窗口查看 jobs_advanced_list · 多选与滑动列表">
+<div class="card-head"><span class="glyph"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h2m4 0h12M3 12h2m4 0h12M3 18h2m4 0h12"/></svg></span><div><h3>jobs_advanced_list</h3><div class="purpose">多选与滑动列表</div></div><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></div>
+<p>用稳定的条目 ID 维护选中和置顶状态，让自定义单元格也能参与多选与滑动操作。</p>
+<div class="card-meta"><span>v1.0.0</span><span>Dart ≥3.14.0 &lt;4.0.0</span><span>本地自建</span><b title="接入就绪度">95 分</b></div>
+<span class="category" hidden>列表与导航</span></a>
+<a class="card" data-group="1" data-source="local" data-score="95" data-deps="unorm_dart" style="--color:#00988c" href="../JobsContactIndexByPub/官网/index.html" target="_blank" rel="noopener noreferrer" aria-label="在新窗口查看 jobs_contact_index · 通讯录索引">
+<div class="card-head"><span class="glyph"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h2m4 0h12M3 12h2m4 0h12M3 18h2m4 0h12"/></svg></span><div><h3>jobs_contact_index</h3><div class="purpose">通讯录索引</div></div><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></div>
+<p>用分组索引定位联系人，并从姓名里取出一个完整字符作为头像。</p>
+<div class="card-meta"><span>v1.0.0</span><span>Dart ≥3.14.0 &lt;4.0.0</span><span>本地自建</span><b title="接入就绪度">95 分</b></div>
+<span class="category" hidden>列表与导航</span></a>
+<a class="card" data-group="1" data-source="local" data-score="100" data-deps="flutter_localizations、shared_preferences、http、audioplayers、material_ui、cupertino_ui" style="--color:#00988c" href="../JobsDemoFoundationByPub/官网/index.html" target="_blank" rel="noopener noreferrer" aria-label="在新窗口查看 jobs_demo_foundation · 演示应用基座">
+<div class="card-head"><span class="glyph"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h2m4 0h12M3 12h2m4 0h12M3 18h2m4 0h12"/></svg></span><div><h3>jobs_demo_foundation</h3><div class="purpose">演示应用基座</div></div><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></div>
+<p>把单个演示页放进统一的应用外壳，复用主题、导航和输入工具。</p>
+<div class="card-meta"><span>v0.1.0</span><span>Dart ≥3.10.0 &lt;4.0.0</span><span>本地自建</span><b title="接入就绪度">100 分</b></div>
+<span class="category" hidden>列表与导航</span></a>
+<a class="card" data-group="0" data-source="local" data-score="95" data-deps="material_ui、transparent_image" style="--color:#395bd9" href="../JobsFlutterUtilsByPub/官网/index.html" target="_blank" rel="noopener noreferrer" aria-label="在新窗口查看 jobs_flutter_utils · 布局与基础值工具">
+<div class="card-head"><span class="glyph"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg></span><div><h3>jobs_flutter_utils</h3><div class="purpose">布局与基础值工具</div></div><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></div>
+<p>为页面内容预留安全区，并复用视口、路由观察和基础值扩展。</p>
+<div class="card-meta"><span>v1.0.0</span><span>Dart ≥3.14.0 &lt;4.0.0</span><span>本地自建</span><b title="接入就绪度">95 分</b></div>
+<span class="category" hidden>界面控件</span></a>
+<a class="card" data-group="5" data-source="local" data-score="95" data-deps="get" style="--color:#4399ca" href="../JobsGetXByPub/官网/index.html" target="_blank" rel="noopener noreferrer" aria-label="在新窗口查看 jobs_getx · 异步依赖注册">
+<div class="card-head"><span class="glyph"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg></span><div><h3>jobs_getx</h3><div class="purpose">异步依赖注册</div></div><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></div>
+<p>先登记异步工厂，在服务第一次被请求时完成初始化。</p>
+<div class="card-meta"><span>v0.1.0</span><span>Dart ≥3.14.0 &lt;4.0.0</span><span>本地自建</span><b title="接入就绪度">95 分</b></div>
+<span class="category" hidden>开发工具</span></a>
+<a class="card" data-group="0" data-source="local" data-score="95" data-deps="vector_math、material_ui" style="--color:#395bd9" href="../JobsInteractiveGeometryByPub/官网/index.html" target="_blank" rel="noopener noreferrer" aria-label="在新窗口查看 jobs_interactive_geometry · 弧形滑杆与交互几何">
+<div class="card-head"><span class="glyph"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg></span><div><h3>jobs_interactive_geometry</h3><div class="purpose">弧形滑杆与交互几何</div></div><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></div>
+<p>将弧线上的指针位置换算为进度，复用同一套角度、开口和旋转参数。</p>
+<div class="card-meta"><span>v0.1.0</span><span>Dart ≥3.14.0 &lt;4.0.0</span><span>本地自建</span><b title="接入就绪度">95 分</b></div>
+<span class="category" hidden>界面控件</span></a>
+<a class="card" data-group="5" data-source="local" data-score="100" data-deps="shared_preferences、archive、crypto、encrypt" style="--color:#4399ca" href="../JobsLabRuntimeByPub/官网/index.html" target="_blank" rel="noopener noreferrer" aria-label="在新窗口查看 jobs_lab_runtime · 实验室运行时">
+<div class="card-head"><span class="glyph"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg></span><div><h3>jobs_lab_runtime</h3><div class="purpose">实验室运行时</div></div><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></div>
+<p>在独立页面复用沙盒、编解码与计时工具。下面用一段中文演示压缩往返。</p>
+<div class="card-meta"><span>v0.1.0</span><span>Dart ≥3.14.0 &lt;4.0.0</span><span>本地自建</span><b title="接入就绪度">100 分</b></div>
+<span class="category" hidden>开发工具</span></a>
+<a class="card" data-group="2" data-source="local" data-score="95" data-deps="image_picker、material_ui、jobs_media_source_sheet、video_player" style="--color:#8964cf" href="../JobsMediaGridByPub/官网/index.html" target="_blank" rel="noopener noreferrer" aria-label="在新窗口查看 jobs_media_grid · 媒体九宫格">
+<div class="card-head"><span class="glyph"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14q2 0 2 2v14q0 2-2 2H5q-2 0-2-2V5q0-2 2-2M3 17l5-5 4 4 4-5 5 5M10 8a1.4 1.4 0 1 0-2.8 0 1.4 1.4 0 1 0 2.8 0"/></svg></span><div><h3>jobs_media_grid</h3><div class="purpose">媒体九宫格</div></div><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></div>
+<p>在三列网格里展示照片、动图和视频，编辑时可拖动排序或删除。</p>
+<div class="card-meta"><span>v1.0.0</span><span>Dart ≥3.14.0 &lt;4.0.0</span><span>本地自建</span><b title="接入就绪度">95 分</b></div>
+<span class="category" hidden>媒体与渲染</span></a>
+<a class="card" data-group="2" data-source="local" data-score="95" data-deps="material_ui" style="--color:#8964cf" href="../JobsMediaSourceSheetByPub/官网/index.html" target="_blank" rel="noopener noreferrer" aria-label="在新窗口查看 jobs_media_source_sheet · 相册与拍摄选择">
+<div class="card-head"><span class="glyph"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14q2 0 2 2v14q0 2-2 2H5q-2 0-2-2V5q0-2 2-2M3 17l5-5 4 4 4-5 5 5M10 8a1.4 1.4 0 1 0-2.8 0 1.4 1.4 0 1 0 2.8 0"/></svg></span><div><h3>jobs_media_source_sheet</h3><div class="purpose">相册与拍摄选择</div></div><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></div>
+<p>从底部面板选择相册或照相，宿主根据用户选择决定如何读取媒体。</p>
+<div class="card-meta"><span>v1.0.0</span><span>Dart ≥3.14.0 &lt;4.0.0</span><span>本地自建</span><b title="接入就绪度">95 分</b></div>
+<span class="category" hidden>媒体与渲染</span></a>
+<a class="card" data-group="3" data-source="local" data-score="95" data-deps="ffi、path_provider、web" style="--color:#ea8750" href="../JobsMobileDBByPub/官网/index.html" target="_blank" rel="noopener noreferrer" aria-label="在新窗口查看 jobs_mobile_db · 离线消息存储">
+<div class="card-head"><span class="glyph"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6a8 3 0 1 0 16 0 8 3 0 0 0-16 0M4 6v12a8 3 0 0 0 16 0V6M4 12a8 3 0 0 0 16 0"/></svg></span><div><h3>jobs_mobile_db</h3><div class="purpose">离线消息存储</div></div><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></div>
+<p>在本地写入待发消息，重新打开数据库后检查待发状态，再确认投递。</p>
+<div class="card-meta"><span>v0.1.0-dev</span><span>Dart ≥3.12.2 &lt;4.0.0</span><span>本地自建</span><b title="接入就绪度">95 分</b></div>
+<span class="category" hidden>数据与网络</span></a>
+<a class="card" data-group="4" data-source="local" data-score="100" data-deps="" style="--color:#d05b80" href="../JobsPlatformLabByPub/官网/index.html" target="_blank" rel="noopener noreferrer" aria-label="在新窗口查看 jobs_platform_lab · 原生能力桥接">
+<div class="card-head"><span class="glyph"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></svg></span><div><h3>jobs_platform_lab</h3><div class="purpose">原生能力桥接</div></div><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></div>
+<p>从 Dart 查询设备能力，再按平台支持范围调用传感器等原生接口。</p>
+<div class="card-meta"><span>v0.1.0</span><span>Dart ≥3.14.0 &lt;4.0.0</span><span>本地自建</span><b title="接入就绪度">100 分</b></div>
+<span class="category" hidden>系统能力</span></a>
+<a class="card" data-group="0" data-source="local" data-score="95" data-deps="audioplayers、jobs_media_source_sheet、material_ui、video_player" style="--color:#395bd9" href="../JobsProfileInteractionsByPub/官网/index.html" target="_blank" rel="noopener noreferrer" aria-label="在新窗口查看 jobs_profile_interactions · 登录与头像交互">
+<div class="card-head"><span class="glyph"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg></span><div><h3>jobs_profile_interactions</h3><div class="purpose">登录与头像交互</div></div><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></div>
+<p>复用登录表单和头像历史组件，让宿主控制文案、校验和提交结果。</p>
+<div class="card-meta"><span>v1.0.0</span><span>Dart ≥3.14.0 &lt;4.0.0</span><span>本地自建</span><b title="接入就绪度">95 分</b></div>
+<span class="category" hidden>界面控件</span></a>
+<a class="card" data-group="1" data-source="local" data-score="100" data-deps="jobs_demo_foundation、material_ui" style="--color:#00988c" href="../JobsRefreshByPub/官网/index.html" target="_blank" rel="noopener noreferrer" aria-label="在新窗口查看 jobs_refresh_load · 分页刷新与加载">
+<div class="card-head"><span class="glyph"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h2m4 0h12M3 12h2m4 0h12M3 18h2m4 0h12"/></svg></span><div><h3>jobs_refresh_load</h3><div class="purpose">分页刷新与加载</div></div><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></div>
+<p>让刷新和追加请求互斥，失败后保留已加载内容和当前页码。</p>
+<div class="card-meta"><span>v0.0.1</span><span>Dart ≥3.3.0 &lt;4.0.0</span><span>本地自建</span><b title="接入就绪度">100 分</b></div>
+<span class="category" hidden>列表与导航</span></a>
+<a class="card" data-group="5" data-source="local" data-score="95" data-deps="flutter_screenutil、get、material_ui、cupertino_ui" style="--color:#4399ca" href="../JobsRunnersByPub/官网/index.html" target="_blank" rel="noopener noreferrer" aria-label="在新窗口查看 jobs_runners · 独立页面启动器">
+<div class="card-head"><span class="glyph"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg></span><div><h3>jobs_runners</h3><div class="purpose">独立页面启动器</div></div><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></div>
+<p>为单个控件补齐应用外壳，直接运行页面并检查布局。</p>
+<div class="card-meta"><span>v0.1.0</span><span>Dart ≥3.3.0 &lt;4.0.0</span><span>本地自建</span><b title="接入就绪度">95 分</b></div>
+<span class="category" hidden>开发工具</span></a>
+<a class="card" data-group="2" data-source="local" data-score="95" data-deps="" style="--color:#8964cf" href="../JobsRustOCRByPub/官网/index.html" target="_blank" rel="noopener noreferrer" aria-label="在新窗口查看 jobs_rust_ocr · 本地文字识别">
+<div class="card-head"><span class="glyph"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14q2 0 2 2v14q0 2-2 2H5q-2 0-2-2V5q0-2 2-2M3 17l5-5 4 4 4-5 5 5M10 8a1.4 1.4 0 1 0-2.8 0 1.4 1.4 0 1 0 2.8 0"/></svg></span><div><h3>jobs_rust_ocr</h3><div class="purpose">本地文字识别</div></div><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></div>
+<p>把图片字节交给平台识别引擎，在设备上完成文字识别。</p>
+<div class="card-meta"><span>v0.1.0</span><span>Dart ≥3.14.0 &lt;4.0.0</span><span>本地自建</span><b title="接入就绪度">95 分</b></div>
+<span class="category" hidden>媒体与渲染</span></a>
+<a class="card" data-group="3" data-source="local" data-score="100" data-deps="" style="--color:#ea8750" href="../JobsSafetyGetValueByPub/官网/index.html" target="_blank" rel="noopener noreferrer" aria-label="在新窗口查看 jobs_safety_get_value · 安全读取字典">
+<div class="card-head"><span class="glyph"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6a8 3 0 1 0 16 0 8 3 0 0 0-16 0M4 6v12a8 3 0 0 0 16 0V6M4 12a8 3 0 0 0 16 0"/></svg></span><div><h3>jobs_safety_get_value</h3><div class="purpose">安全读取字典</div></div><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></div>
+<p>按泛型从 Map 取值，缺少键或类型不符时返回指定的默认值。</p>
+<div class="card-meta"><span>v0.0.1</span><span>Dart ≥3.3.0 &lt;4.0.0</span><span>本地自建</span><b title="接入就绪度">100 分</b></div>
+<span class="category" hidden>数据与网络</span></a></div>
+<div class="empty" hidden><h3>没有匹配的组件</h3><p>试试其他关键词，或清除当前筛选条件。</p><button id="reset">显示全部</button></div>
+</section>
+<section class="block" id="scope"><h2>收录说明</h2>
+<div class="notes"><div><h3><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg> 组件来源</h3><p>本地自建 17 个。按目录中的 pubspec.yaml 逐包收录。鸿蒙专版与普通版合并计数，SDK 范围、原生能力与平台限制在各包官网列出。</p></div>
+<div id="storage"><h3><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6a8 3 0 1 0 16 0 8 3 0 0 0-16 0M4 6v12a8 3 0 0 0 16 0V6M4 12a8 3 0 0 0 16 0"/></svg> 数据库与版本</h3><p>本目录读取组件清单生成静态页面，无需数据库。版本以各包的 pubspec.yaml 为准。自建组件的分数反映接入就绪度，测试条件和存储方案见各组件官网。</p></div></div>
+</section>
+</main>
+<footer class="wrap"><span>Flutter/JobsByPubs　/　Flutter 组件库</span><a href="../README.md" target="_blank" rel="noopener noreferrer">目录 README <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a></footer>
+</body></html>

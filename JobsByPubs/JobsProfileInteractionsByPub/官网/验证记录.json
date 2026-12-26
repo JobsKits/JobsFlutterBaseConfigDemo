@@ -1,0 +1,41 @@
+{
+  "package": "JobsProfileInteractionsByPub",
+  "hostTests": [
+    "test/avatar_history_interaction_test.dart",
+    "JobsByPubs/官网/联验/组件联验.dart",
+    "JobsByPubs/官网/联验/验证.mjs"
+  ],
+  "digest": "7ddaa4a5e328241faf5bf1fde5594b1a58d172095feddf4ffa8bb5ad93b4154f",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "Flutter 3.50.3 · Dart 3.14.3 · macOS 主机测试",
+      "kind": "宿主专项测试",
+      "scope": "头像历史的加载进度、媒体选择取消、滑动与计时重启。",
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "Video loading shows byte progress and stops when the page leaves",
+        "Avatar tap opens media actions and cancel leaves selection intact",
+        "Avatar drag clamps the header and data changes restart the photo timer"
+      ],
+      "root": "Flutter 基础工程",
+      "command": "flutter test --no-pub --machine --concurrency=2 test/avatar_history_interaction_test.dart"
+    }
+  ],
+  "integration": {
+    "date": "2026-12-26",
+    "environment": "Flutter 3.50.3 · iPhone 17 模拟器 · iOS 27.3 · 独立应用",
+    "scope": "输入账号和测试值，异步提交后显示宿主返回的校验错误，再次提交成功后清空密码。未连接线上服务。",
+    "root": "Flutter 基础工程",
+    "command": "node JobsByPubs/官网/联验/验证.mjs \"$SIMULATOR_UDID\"",
+    "kind": "integration_test",
+    "cases": [
+      "jobs_profile_interactions"
+    ],
+    "passed": true,
+    "failed": 0,
+    "skipped": 0
+  }
+}

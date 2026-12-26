@@ -1,0 +1,42 @@
+{
+  "package": "JobsFlutterUtilsByPub",
+  "hostTests": [
+    "test/JobsFlutterUtilsByPub_test.dart",
+    "JobsByPubs/官网/联验/组件联验.dart",
+    "JobsByPubs/官网/联验/验证.mjs"
+  ],
+  "digest": "9b11d2caf5d3ae85639941efbdb32cc7296eb32dece99521b4bb52f86b36eee0",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "Flutter 3.50.3 · Dart 3.14.3 · macOS 主机测试",
+      "kind": "宿主专项测试",
+      "scope": "数值截断、文件后缀判断、色值转换与嵌套安全区。",
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "小数正负值均朝零截断",
+        "图片扩展名不区分大小写，普通文档不匹配",
+        "六位色默认不透明，八位色保留透明度",
+        "嵌套安全区不重复偏移"
+      ],
+      "root": "Flutter 基础工程",
+      "command": "flutter test --no-pub --machine --concurrency=2 test/JobsFlutterUtilsByPub_test.dart"
+    }
+  ],
+  "integration": {
+    "date": "2026-12-26",
+    "environment": "Flutter 3.50.3 · iPhone 17 模拟器 · iOS 27.3 · 独立应用",
+    "scope": "读取模拟器窗口实际上下边距，布局边界与安全区误差小于 0.5 逻辑像素。",
+    "root": "Flutter 基础工程",
+    "command": "node JobsByPubs/官网/联验/验证.mjs \"$SIMULATOR_UDID\"",
+    "kind": "integration_test",
+    "cases": [
+      "jobs_flutter_utils"
+    ],
+    "passed": true,
+    "failed": 0,
+    "skipped": 0
+  }
+}

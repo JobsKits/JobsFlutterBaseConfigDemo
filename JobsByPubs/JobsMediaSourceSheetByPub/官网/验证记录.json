@@ -1,0 +1,42 @@
+{
+  "package": "JobsMediaSourceSheetByPub",
+  "hostTests": [
+    "test/JobsMediaSourceSheetByPub_test.dart",
+    "JobsByPubs/官网/联验/组件联验.dart",
+    "JobsByPubs/官网/联验/验证.mjs"
+  ],
+  "digest": "28fd00c8d6ab2437a1267462090686fc9e2e55f8d7cbe07e917efe731c743a7f",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "Flutter 3.50.3 · Dart 3.14.3 · macOS 主机测试",
+      "kind": "宿主专项测试",
+      "scope": "相册、拍摄、取消与系统返回，仅验证来源选择。",
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "选择面板 · 从相册选",
+        "选择面板 · 现场拍摄",
+        "选择面板 · 暂不添加",
+        "选择面板 · 系统返回"
+      ],
+      "root": "Flutter 基础工程",
+      "command": "flutter test --no-pub --machine --concurrency=2 test/JobsMediaSourceSheetByPub_test.dart"
+    }
+  ],
+  "integration": {
+    "date": "2026-12-26",
+    "environment": "Flutter 3.50.3 · iPhone 17 模拟器 · iOS 27.3 · 独立应用",
+    "scope": "依次点选相册、照相和取消，宿主收到两个来源枚举和空值。拍摄及权限由调用方处理，未测真机。",
+    "root": "Flutter 基础工程",
+    "command": "node JobsByPubs/官网/联验/验证.mjs \"$SIMULATOR_UDID\"",
+    "kind": "integration_test",
+    "cases": [
+      "jobs_media_source_sheet"
+    ],
+    "passed": true,
+    "failed": 0,
+    "skipped": 0
+  }
+}

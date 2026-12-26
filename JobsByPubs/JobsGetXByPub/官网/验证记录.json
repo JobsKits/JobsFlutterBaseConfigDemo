@@ -1,0 +1,49 @@
+{
+  "package": "JobsGetXByPub",
+  "hostTests": [
+    "test/jobs_getx_async_test.dart",
+    "JobsByPubs/官网/联验/组件联验.dart",
+    "JobsByPubs/官网/联验/验证.mjs"
+  ],
+  "digest": "5de2ab774b74a316e985856ed1c9cdd28c8edfd33ba7512525af6912f5f48c50",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "Flutter 3.50.3 · Dart 3.14.3 · macOS 主机测试",
+      "kind": "宿主专项测试",
+      "scope": "并发共享初始化、异常重试、按标签隔离和注销后回调。",
+      "passed": 11,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "只登记工厂，并发首次取用共享初始化，完成后可同步查找",
+        "初始化失败后保留工厂，下一次取用能重试",
+        "工厂同步通知另一个调用者时也只执行一次",
+        "控制器 onInit 失败不留下半初始化对象",
+        "按标签隔离同类型的同步实例和异步工厂",
+        "fenix 在原生删除后按需重建，reset 清空工厂",
+        "permanent 防止误删，强制注销后释放实例",
+        "注销尚未完成的工厂，迟到的控制器只释放不启动",
+        "旧工厂返回了新宿主已经接管的实例时保留其监听",
+        "deleteAsync 后旧初始化结果不能覆盖新注册",
+        "reset 后旧初始化结果不能覆盖新注册"
+      ],
+      "root": "Flutter 基础工程",
+      "command": "flutter test --no-pub --machine --concurrency=2 test/jobs_getx_async_test.dart"
+    }
+  ],
+  "integration": {
+    "date": "2026-12-26",
+    "environment": "Flutter 3.50.3 · iPhone 17 模拟器 · iOS 27.3 · 独立应用",
+    "scope": "点击触发异步工厂，按标签取回两次，工厂仅执行一次并完成注销调用。",
+    "root": "Flutter 基础工程",
+    "command": "node JobsByPubs/官网/联验/验证.mjs \"$SIMULATOR_UDID\"",
+    "kind": "integration_test",
+    "cases": [
+      "jobs_getx"
+    ],
+    "passed": true,
+    "failed": 0,
+    "skipped": 0
+  }
+}

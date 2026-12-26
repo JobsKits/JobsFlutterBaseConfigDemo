@@ -17,7 +17,9 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 前言</span><!-- jobs-toc:heading-end -->
 
-> 当前总行数：8（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+[组件官网发布](./website-pages.yml)在 main 推送或手动触发后，将 [JobsByPubs](../../JobsByPubs/README.md) 目录及各子站合并成一个 Pages 制品。构建和部署分别使用只读权限和 Pages 发布权限。
+
+> 当前总行数：9（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 保存窗口布局、测试及原生构建的流水线入口。
 

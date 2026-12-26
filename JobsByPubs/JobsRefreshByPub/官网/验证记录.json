@@ -1,0 +1,40 @@
+{
+  "package": "JobsRefreshByPub",
+  "hostTests": [
+    "test/jobs_refresh_upgrade_test.dart",
+    "JobsByPubs/官网/联验/组件联验.dart",
+    "JobsByPubs/官网/联验/验证.mjs"
+  ],
+  "digest": "5a5ad173260057d060d04ea8e64c8f244d4d40512a010c0582686084ba36807d",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "Flutter 3.50.3 · Dart 3.14.3 · macOS 主机测试",
+      "kind": "宿主专项测试",
+      "scope": "分页失败后重试及销毁后忽略延迟响应，仅计直接调用控制器的用例。",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "pagination failure preserves page/items, retries the same page and does not race refresh",
+        "pagination disposal prevents late item mutation and listener notifications"
+      ],
+      "root": "Flutter 基础工程",
+      "command": "flutter test --no-pub --machine --concurrency=2 test/jobs_refresh_upgrade_test.dart"
+    }
+  ],
+  "integration": {
+    "date": "2026-12-26",
+    "environment": "Flutter 3.50.3 · iPhone 17 模拟器 · iOS 27.3 · 独立应用",
+    "scope": "点击刷新再加载，按页请求本地数据，追加第二页结果并结束加载。",
+    "root": "Flutter 基础工程",
+    "command": "node JobsByPubs/官网/联验/验证.mjs \"$SIMULATOR_UDID\"",
+    "kind": "integration_test",
+    "cases": [
+      "jobs_refresh_load"
+    ],
+    "passed": true,
+    "failed": 0,
+    "skipped": 0
+  }
+}

@@ -21,7 +21,67 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 前言</span><!-- jobs-toc:heading-end -->
 
-> 当前总行数：64（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：99（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+<!-- component-guide -->
+<span id="component-guide"></span>**原生能力桥接**　[组件官网](https://jobskits.github.io/JobsFlutterBaseConfigDemo/JobsByPubs/jobs_platform_lab/) · [本地官网](./官网/index.html) · [AI 维护规约](./AGENTS.md)
+
+从 Dart 查询设备能力，再按平台支持范围调用传感器等原生接口。
+
+**适用环境**　`jobs_platform_lab 0.1.0` · `Dart >=3.14.0 <4.0.0 · Flutter >=3.50.0`　[pubspec.yaml](./pubspec.yaml)
+
+鸿蒙专版清单　Dart >=3.12.2 <4.0.0 · Flutter >=3.44.9。原生能力以实现为准。
+
+**清单依赖**　清单未列出额外的包依赖。
+
+**接入示例**　在宿主 pubspec.yaml 的 dependencies 下合并此项，再运行 flutter pub get。
+
+```yaml
+dependencies:
+  jobs_platform_lab:
+    path: JobsByPubs/JobsPlatformLabByPub
+```
+
+**调用示例**　在已注册插件的宿主中运行。调用具体功能前需核对能力和平台权限。
+
+```dart
+import 'package:jobs_platform_lab/jobs_platform_lab.dart';
+
+Future<void> inspectDevice() async {
+  final info = await JobsPlatformLab.invoke<Map>('capabilities');
+  print(info);
+}
+```
+
+**架构图**　[**Mermaid**](https://mermaid.js.org)
+
+```mermaid
+flowchart TD
+  H["Flutter 页面"] --> P["jobs_platform_lab"]
+  P --> A["JobsPlatformLab.invoke"]
+  A --> B["原生插件响应"]
+```
+
+**关键流程图**
+
+```mermaid
+flowchart LR
+  A["Dart 查询"] --> B["JobsPlatformLab.invoke"] --> C["原生插件响应"] --> D["能力清单"]
+```
+
+**数据库与版本**　原生录音使用应用文件目录，视频和 PDF 可生成临时副本，桌面组件分别读取 iOS App Group 与 Android 本地偏好，不独立建业务库。
+
+**工程评分 · 接入就绪度 100/100**　清单、入口、接入与说明共 70 分。可复核检查占 5 分，自动化通过率占 15 分，全过且无跳过再得 5 分，应用联验占 5 分。网页模拟不计分。 [验证记录](./官网/验证记录.json)
+
+| 维度 | 得分 / 满分 | 证据与扣分原因 |
+| --- | ---: | --- |
+| 发布信息 | 20 / 20 | pubspec.yaml 标明版本和适用环境。 |
+| 入口与授权 | 15 / 15 | lib/jobs_platform_lab.dart 可查。LICENSE 可查。 |
+| 宿主接入 | 20 / 20 | JobsByPubs/JobsPlatformLabByPub 已出现在宿主依赖清单。 |
+| 使用说明 | 15 / 15 | 提供安装、调用、边界说明和两张可编辑图。 |
+| 自动化验证 | 25 / 25 | 2026-12-26 · Flutter 3.50.3 · Dart 3.14.3 · macOS 主机测试。包内测试 通过 4 项，失败 0，跳过 0。平台条件、通道参数与订阅释放，使用模拟消息通道。 |
+| 应用联验 | 5 / 5 | 2026-12-26 · Flutter 3.50.3 · iPhone 17 模拟器 · iOS 27.3 · 独立应用。通过真实 iOS 原生通道读取平台、AR、运动、加速度与蓝牙能力字段并回显平台。未验证真机硬件可用性。 |
+<!-- /component-guide -->
 
 [**Flutter**](https://flutter.dev/) 与原生 OC／[**Swift**](https://www.swift.org/) Demo 共用语义的系统能力适配层。自有 [**Dart**](https://dart.dev/)／Swift／[**Kotlin**](https://kotlinlang.org/)／[**ArkTS**](https://developer.huawei.com/consumer/cn/arkts/) 代码与第三方引擎分开维护，应用宿主通过公开 MethodChannel 调用。鸿蒙支持范围、权限和测试方式见[鸿蒙专版](#ohos)。
 

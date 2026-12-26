@@ -1,0 +1,47 @@
+{
+  "package": "JobsLabRuntimeByPub",
+  "hostTests": [
+    "test/lab_runtime_test.dart",
+    "JobsByPubs/官网/联验/组件联验.dart",
+    "JobsByPubs/官网/联验/验证.mjs"
+  ],
+  "digest": "6394c8a1573eebc581c1815b9dc9c249284cb7ebfbe45a96beb4cffd05918b65",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "Flutter 3.50.3 · Dart 3.14.3 · macOS 主机测试",
+      "kind": "宿主专项测试",
+      "scope": "沙箱、能力调用、回滚、输入校验、编解码、本地记录与计时器。",
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "沙箱路径及账号边界保持，多个实例并发写不丢项",
+        "Bridge仅允许正确appId及显式能力，错误保持协议响应",
+        "热更新检查schema，回滚恢复原工厂值",
+        "CNID严格拒绝非法日期、校验位及序号",
+        "GZIP恢复多语言，坏输入安全失败",
+        "图片加盐每次不同，认证失败不输出图片",
+        "对象记录新增修改筛选与删除实际持久化",
+        "计时器暂停保持进度、重置和移除销毁"
+      ],
+      "root": "Flutter 基础工程",
+      "command": "flutter test --no-pub --machine --concurrency=2 test/lab_runtime_test.dart"
+    }
+  ],
+  "integration": {
+    "date": "2026-12-26",
+    "environment": "Flutter 3.50.3 · iPhone 17 模拟器 · iOS 27.3 · 独立应用",
+    "scope": "点击后执行含中文的 GZip 与 Base64 往返，确认编码内容有变化并还原原文。",
+    "root": "Flutter 基础工程",
+    "command": "node JobsByPubs/官网/联验/验证.mjs \"$SIMULATOR_UDID\"",
+    "kind": "integration_test",
+    "cases": [
+      "jobs_lab_runtime"
+    ],
+    "passed": true,
+    "failed": 0,
+    "skipped": 0,
+    "retest": "初次将 expect 写在点击回调内，导致测试框架的异步保护冲突。把断言移至点击结束后，重新运行整组 15 项均通过。"
+  }
+}

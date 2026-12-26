@@ -1,0 +1,41 @@
+{
+  "package": "JobsPlatformLabByPub",
+  "hostTests": [
+    "JobsByPubs/官网/联验/组件联验.dart",
+    "JobsByPubs/官网/联验/验证.mjs"
+  ],
+  "digest": "10883949c17a518ebd7e07c5be17ebc04bd470ea7ee545557a47b0df4240fe58",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "Flutter 3.50.3 · Dart 3.14.3 · macOS 主机测试",
+      "kind": "包内测试",
+      "scope": "平台条件、通道参数与订阅释放，使用模拟消息通道。",
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "原生通道与原生播放器使用各自的平台条件",
+        "保留方法参数及原生端不支持状态",
+        "桌面平台不调用原生通道",
+        "多主题共享一个订阅，最后一个订阅释放后通知原生端"
+      ],
+      "root": "组件目录",
+      "command": "flutter test --no-pub --machine --concurrency=2"
+    }
+  ],
+  "integration": {
+    "date": "2026-12-26",
+    "environment": "Flutter 3.50.3 · iPhone 17 模拟器 · iOS 27.3 · 独立应用",
+    "scope": "通过真实 iOS 原生通道读取平台、AR、运动、加速度与蓝牙能力字段并回显平台。未验证真机硬件可用性。",
+    "root": "Flutter 基础工程",
+    "command": "node JobsByPubs/官网/联验/验证.mjs \"$SIMULATOR_UDID\"",
+    "kind": "integration_test",
+    "cases": [
+      "jobs_platform_lab"
+    ],
+    "passed": true,
+    "failed": 0,
+    "skipped": 0
+  }
+}

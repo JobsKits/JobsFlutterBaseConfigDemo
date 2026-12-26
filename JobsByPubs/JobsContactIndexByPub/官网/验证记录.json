@@ -1,0 +1,41 @@
+{
+  "package": "JobsContactIndexByPub",
+  "hostTests": [
+    "test/contact_index_interaction_test.dart",
+    "JobsByPubs/官网/联验/组件联验.dart",
+    "JobsByPubs/官网/联验/验证.mjs"
+  ],
+  "digest": "c9c09e03d2ea5c57beb4b0731a842d2b20a2886d25923e57c2047e4267a3aead",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "Flutter 3.50.3 · Dart 3.14.3 · macOS 主机测试",
+      "kind": "宿主专项测试",
+      "scope": "头像配色、当前分组放大和联系人点击。",
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "Avatar colors match the shared native palette",
+        "Contact index scales only the current navigable group",
+        "Demo centers the rail below navigation and reports contact taps"
+      ],
+      "root": "Flutter 基础工程",
+      "command": "flutter test --no-pub --machine --concurrency=2 test/contact_index_interaction_test.dart"
+    }
+  ],
+  "integration": {
+    "date": "2026-12-26",
+    "environment": "Flutter 3.50.3 · iPhone 17 模拟器 · iOS 27.3 · 独立应用",
+    "scope": "点击后显示去除首尾空白的姓名首字，纯空白姓名显示 #。",
+    "root": "Flutter 基础工程",
+    "command": "node JobsByPubs/官网/联验/验证.mjs \"$SIMULATOR_UDID\"",
+    "kind": "integration_test",
+    "cases": [
+      "jobs_contact_index"
+    ],
+    "passed": true,
+    "failed": 0,
+    "skipped": 0
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "package": "JobsInteractiveGeometryByPub",
+  "hostTests": [
+    "JobsByPubs/官网/联验/组件联验.dart",
+    "JobsByPubs/官网/联验/验证.mjs"
+  ],
+  "digest": "a97b755fd93f9d72f257710f644e931e28f6f47fe0e15bb545c16c7ed41c37a4",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "Flutter 3.50.3 · Dart 3.14.3 · macOS 主机测试",
+      "kind": "包内测试",
+      "scope": "圆弧反解、旋转缩放、螺旋投影命中与粒子模型。",
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "圆弧反解覆盖跨越零角度、缺口和端点",
+        "迟滞门限保持一次触发，必须严格低于复位点才重新就绪",
+        "矩阵与逆矩阵对任意旋转缩放平移保持局部坐标",
+        "螺旋按深度绘制并以投影四边形从前向后命中",
+        "粒子所有模式和质量档保持数量、有限值与相同种子的复现",
+        "球面与Fibonacci使用不同采样，变形端点确实改变几何形态",
+        "Lorenz与Aizawa真实推进，异常delta忽略且大delta按上限细分",
+        "网格与面片球拓扑索引合法，零扰动为平面和单位球"
+      ],
+      "root": "组件目录",
+      "command": "flutter test --no-pub --machine --concurrency=2"
+    }
+  ],
+  "integration": {
+    "date": "2026-12-26",
+    "environment": "Flutter 3.50.3 · iPhone 17 模拟器 · iOS 27.3 · 独立应用",
+    "scope": "沿圆弧从 25% 拖至 75%，验证 onChanged 值和界面回显。",
+    "root": "Flutter 基础工程",
+    "command": "node JobsByPubs/官网/联验/验证.mjs \"$SIMULATOR_UDID\"",
+    "kind": "integration_test",
+    "cases": [
+      "jobs_interactive_geometry"
+    ],
+    "passed": true,
+    "failed": 0,
+    "skipped": 0
+  }
+}

@@ -554,7 +554,9 @@
 
 ## 🔥 <span id="前言">前言</span>
 
-> 当前总行数：15116（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：15117（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+<span id="component-sites"></span>**[Flutter/JobsByPubs](./JobsByPubs/官网/index.html)** · [在线组件目录](https://jobskits.github.io/JobsFlutterBaseConfigDemo/JobsByPubs/)　17 个本地 Pub。可按用途或名称筛选，点击组件在新标签页打开官网或本工程的接入说明。[目录与维护说明](./JobsByPubs/README.md)
 
 **JobsFlutterBaseConfigDemo** 是 Jobs 维护的跨平台实验工程。它沿用 [Objective-C](https://github.com/JobsKits/JobsOCBaseConfigDemo) 和 [Swift UIKit](https://github.com/JobsKits/JobsSwiftBaseConfigDemo) 版的「功能实验室」，把常见业务交互、系统能力和 Dart 教学放进同一个 App。
 

@@ -1,0 +1,23 @@
+{
+  "package": "JobsRustOCRByPub",
+  "hostTests": [],
+  "digest": "2a3b3fcd3fc5c4a10167a5e8fd629f721010ffbae84755a13cf023589edb316d",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "Flutter 3.50.3 · Dart 3.14.3 · macOS 主机测试",
+      "kind": "包内测试",
+      "scope": "样本、调用协议、置信度与空结果处理，使用模拟通道，未调用实际识别引擎。",
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "鸿蒙样本、图片与取消使用同一协议，系统没有提供置信度",
+        "真实零分和无分数可以区分，原协议拒绝越界分数",
+        "无文字为空结果，取消、解码失败与服务缺失原样上报"
+      ],
+      "root": "组件目录",
+      "command": "flutter test --no-pub --machine --concurrency=2"
+    }
+  ]
+}

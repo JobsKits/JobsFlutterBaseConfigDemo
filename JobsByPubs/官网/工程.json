@@ -1,0 +1,9 @@
+{
+  "platform": "Flutter",
+  "pub": true,
+  "name": "Flutter",
+  "label": "Dart · Flutter",
+  "accent": "#006d60",
+  "dark": "#70decd",
+  "note": "按目录中的 pubspec.yaml 逐包收录。鸿蒙专版与普通版合并计数，SDK 范围、原生能力与平台限制在各包官网列出。"
+}

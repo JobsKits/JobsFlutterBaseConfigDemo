@@ -19,7 +19,70 @@
 
 ## 🔥 <span id="前言">前言</span>
 
-> 当前总行数：32（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：69（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+<!-- component-guide -->
+<span id="component-guide"></span>**本地文字识别**　[组件官网](https://jobskits.github.io/JobsFlutterBaseConfigDemo/JobsByPubs/jobs_rust_ocr/) · [本地官网](./官网/index.html) · [AI 维护规约](./AGENTS.md)
+
+把图片字节交给平台识别引擎，在设备上完成文字识别。
+
+**适用环境**　`jobs_rust_ocr 0.1.0` · `Dart >=3.14.0 <4.0.0 · Flutter >=3.50.0`　[pubspec.yaml](./pubspec.yaml)
+
+鸿蒙专版清单　Dart >=3.12.2 <4.0.0 · Flutter >=3.44.9。原生能力以实现为准。
+
+**清单依赖**　清单未列出额外的包依赖。
+
+**接入示例**　在宿主 pubspec.yaml 的 dependencies 下合并此项，再运行 flutter pub get。
+
+```yaml
+dependencies:
+  jobs_rust_ocr:
+    path: JobsByPubs/JobsRustOCRByPub
+```
+
+**调用示例**　使用 PNG 或 JPEG 编码字节。iOS、MacOS 使用 Rust 核心，鸿蒙专版使用系统识别能力。
+
+```dart
+import 'package:jobs_rust_ocr/jobs_rust_ocr.dart';
+
+import 'dart:typed_data';
+
+Future<void> recognize(Uint8List bytes) async {
+  const client = JobsRustOCR();
+  final result = await client.recognize(image: bytes);
+  print(result);
+}
+```
+
+**架构图**　[**Mermaid**](https://mermaid.js.org)
+
+```mermaid
+flowchart TD
+  H["Flutter 页面"] --> P["jobs_rust_ocr"]
+  P --> A["JobsRustOCR.recognize"]
+  A --> B["原生识别引擎"]
+```
+
+**关键流程图**
+
+```mermaid
+flowchart LR
+  A["编码图片"] --> B["JobsRustOCR.recognize"] --> C["原生识别引擎"] --> D["返回文字与引擎信息"]
+```
+
+**数据库与版本**　从随包资源读取离线模型和样本，识别结果是否落盘由宿主决定，不独立建业务库。
+
+**工程评分 · 接入就绪度 95/100**　清单、入口、接入与说明共 70 分。可复核检查占 5 分，自动化通过率占 15 分，全过且无跳过再得 5 分，应用联验占 5 分。网页模拟不计分。 [验证记录](./官网/验证记录.json)
+
+| 维度 | 得分 / 满分 | 证据与扣分原因 |
+| --- | ---: | --- |
+| 发布信息 | 20 / 20 | pubspec.yaml 标明版本和适用环境。 |
+| 入口与授权 | 15 / 15 | lib/jobs_rust_ocr.dart 可查。LICENSE 可查。 |
+| 宿主接入 | 20 / 20 | JobsByPubs/JobsRustOCRByPub 已出现在宿主依赖清单。 |
+| 使用说明 | 15 / 15 | 提供安装、调用、边界说明和两张可编辑图。 |
+| 自动化验证 | 25 / 25 | 2026-12-26 · Flutter 3.50.3 · Dart 3.14.3 · macOS 主机测试。包内测试 通过 3 项，失败 0，跳过 0。样本、调用协议、置信度与空结果处理，使用模拟通道，未调用实际识别引擎。 |
+| 应用联验 | 0 / 5 |  **待验证真机离线引擎对实际图片的识别。** |
+<!-- /component-guide -->
 
 为 [**Flutter**](https://flutter.dev/) 提供统一文字识别接口。iOS 与 MacOS 使用 Jobs 的 [**Rust**](https://www.rust-lang.org/) OCR 核心，鸿蒙专版使用 [**HarmonyOS Core Vision Kit**](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/core-vision-text-recognition-api/)。插件不上传图片，结果中的 `engine` 标明实际引擎。
 

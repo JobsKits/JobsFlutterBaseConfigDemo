@@ -19,7 +19,7 @@
 
 ## 🔥 <span id="前言">前言</span>
 
-> 当前总行数：72（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：76（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 <!-- component-guide -->
 <span id="component-guide"></span>**自适应界面**　[组件官网](https://jobskits.github.io/JobsFlutterBaseConfigDemo/JobsByPubs/jobs_adaptive_ui/) · [本地官网](./官网/index.html) · [AI 维护规约](./AGENTS.md)
@@ -90,7 +90,15 @@ flowchart LR
 
 在原生 [**iOS**](https://developer.apple.com/ios/) 和 [**Android**](https://developer.android.com/) 上分别选择设备风格。鸿蒙按 Android 处理。Web 和桌面在没有指定预览风格时沿用源码组件。
 
-局部预览可用 `withJobsUiPlatform(platform, () => control.ui)`。它只影响回调内的适配选择。由框架稍后执行的独立 `build` 和点击回调需要各自传入风格，应用根与原生能力仍读取设备平台。[带弹窗和日期选择的完整示例](../../lib/pages/demos/Section@Flutter专属Demo/Section@基础与布局/Demo@双向UI自适应/双向UI自适应.dart)
+用 `withJobsUiPlatform` 局部预览控件。下例只在回调内按 `platform` 指定的风格适配 `control`。
+
+```dart
+final preview = withJobsUiPlatform(platform, () {
+  return control.ui;
+});
+```
+
+由框架稍后执行的独立 `build` 和点击回调需要各自传入风格，应用根与原生能力仍读取设备平台。[带弹窗和日期选择的完整示例](../../lib/pages/demos/Section@Flutter专属Demo/Section@基础与布局/Demo@双向UI自适应/双向UI自适应.dart)
 
 在消费工程的 `pubspec.yaml` 中添加到本包的相对路径依赖，并导入 `package:jobs_adaptive_ui/jobs_adaptive_ui.dart`。GetX App 壳来自 `package:get/get.dart`。SDK App 壳可从 `package:flutter/material.dart` 或 `package:flutter/cupertino.dart` 导入。控件级适配使用 `package:material_ui/material_ui.dart` 与 `package:cupertino_ui/cupertino_ui.dart`。
 

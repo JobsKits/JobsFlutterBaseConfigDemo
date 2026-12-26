@@ -59,7 +59,7 @@ section,[id]{scroll-margin-top:var(--bar)}
 h2{position:sticky;top:var(--bar);z-index:3;background:var(--paper);border-top:1px solid var(--line);display:flex;gap:16px;align-items:center;padding:18px 0;font-size:25px;line-height:1.4;letter-spacing:-.025em}
 
 h3{font-size:17px;margin:0 0 10px}
-.columns,.facts,.charts{display:grid;gap:32px;align-items:start;grid-template-columns:repeat(2,minmax(0,1fr))}
+.columns,.facts,.charts{display:grid;gap:32px;align-items:start;grid-template-columns:minmax(0,1fr)}
 .facts{grid-template-columns:repeat(auto-fit,minmax(min(100%,112pt),1fr));gap:10pt;align-items:stretch;margin:4px 0 18px;break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}
 .facts>div{background:light-dark(#eff6f7,#173336);padding:10pt 14pt;border-radius:6pt;color:light-dark(#526c79,#b4cfd4);font-size:14px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;text-align:center}
 .facts strong{font-size:clamp(23px,2vw,22pt);line-height:1.2;letter-spacing:-.025em;font-weight:540;color:light-dark(#087e8b,#70e1d6);margin:0;max-width:100%;font-variant-numeric:tabular-nums}
@@ -166,7 +166,7 @@ footer{padding:24px 0 60px;border-top:1px solid var(--line);font-size:13px;color
  .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
  .facts>div{padding:14px}
  .facts strong{font-size:21px}
- .hero,.columns{grid-template-columns:minmax(0,1fr)}
+ .hero{grid-template-columns:minmax(0,1fr)}
  .hero{padding:34px 0 22px;gap:18px}
  .intro{font-size:16px;margin:12px 0 20px}
  h1{margin-top:15px}
@@ -211,6 +211,45 @@ footer{padding:24px 0 60px;border-top:1px solid var(--line);font-size:13px;color
 
 .stage[data-door] .model{height:clamp(350px,32vw,450px)}
 @media(max-width:720px){.stage[data-door] .model{height:clamp(306px,93vw,407px)}}
+
+/* 调用与复制共用工具栏，窄屏让语言名独占一行。 */
+.code:has(.example-tools){container-type:inline-size}
+.code:has(.example-tools) summary{padding-right:194px}
+.example-tools{position:absolute;right:10px;top:8px;display:flex;gap:8px}
+.code .example-tools button{position:static;line-height:1.2}
+.code .example-tools .try-example{display:inline-flex;align-items:center;gap:7px;color:#deedff;background:#233a56;border:1px solid #435e7c;font-weight:550}
+.code .try-example:before{content:"";border:5px solid transparent;border-left:8px solid #a9d4ff;border-right:0}
+.code .example-tools button:hover{background:#334e70;border-color:#90c3ff}
+.code button:focus-visible{outline-color:#92c5ff}
+@media(max-width:1080px){main #install .example-tools,main .topic .example-tools{right:max(10px,calc(65px - 5vw))}}
+@media(max-width:720px){main #install .example-tools,main .topic .example-tools{right:max(10px,calc(48px - 5vw))}}
+@container (max-width: 370px){
+ .code:has(.example-tools) summary{padding-inline:11px 173px}
+ .code .example-tools button{padding-inline:8px}
+ .example-tools{gap:5px}
+}
+@container (max-width: 277px){
+ .code:has(.example-tools) summary{padding:46px 12px 6px}
+}
+html:has(dialog.preview[open]){overflow:hidden}
+.preview{width:min(648px,calc(100% - 20px));max-width:none;max-height:92dvh;overscroll-behavior:contain;border:1px solid var(--line);border-radius:17px;padding:0;background:var(--paper);color:var(--ink);box-shadow:0 20px 80px #08132a44;overflow-wrap:anywhere}
+.preview::backdrop{background:#08132a85;backdrop-filter:blur(4px)}
+.preview-head{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 23px;background:var(--paper);border-bottom:1px solid var(--line)}
+.preview-head small{display:block;color:var(--accent);font:600 13px/1.6 ui-monospace,monospace}
+.preview-head strong{display:block;font-size:21px;line-height:1.4}
+.preview-head button{flex:none;width:38px;height:38px;border-radius:50%;padding:0;font:25px/1 system-ui;color:var(--muted);border:1px solid var(--line);background:var(--panel)}
+.preview-content{margin:16px 23px 0}
+.preview-content .steps{padding-right:0}
+.preview-content .stage:not([data-door]) .model{height:clamp(192px,38dvh,324px)}
+.preview-content .fallback{max-width:92%;text-align:center}
+.preview-note{text-align:center;color:var(--muted);font-size:12px;margin:12px 14px 16px}
+@media(max-width:520px){
+ .preview-head{padding:12px 13px}
+ .preview-head strong{font-size:18px}
+ .preview-content{margin:12px 13px 0}
+ .preview-content .steps{flex-wrap:wrap;justify-content:center;max-width:100%}
+}
+@media print{.example-tools,.preview{display:none}}
 </style>
 <script defer src="./Site.js"></script>
 </head>
@@ -302,19 +341,23 @@ void main() {
 </tr>
 </tbody></table></article><article id="topic-4" class="topic"><h3>宿主接入</h3><p>在宿主 <code>pubspec.yaml</code> 声明相对于该配置文件的依赖：</p><div class="code"><details open><summary>yaml</summary><pre><code>dependencies:
   jobs_demo_foundation:
-    path: ./JobsByPubs/JobsDemoFoundationByPub</code></pre></details><button type="button" class="copy" aria-live="polite">复制</button></div><p>独立 Demo 文件保留顶层入口，将实际页面 Widget 同时暴露给首页。不要在已经运行的应用中调用另一个文件的 <code>main()</code> 或 <code>runApp()</code>。</p><div class="code"><details open><summary>dart</summary><pre><code>import 'package:flutter/material.dart';
+    path: ./JobsByPubs/JobsDemoFoundationByPub</code></pre></details><button type="button" class="copy" aria-live="polite">复制</button></div><p>独立 Demo 文件保留顶层入口，将实际页面 Widget 同时暴露给首页。不要在已经运行的应用中调用另一个文件的 <code>main()</code> 或 <code>runApp()</code>。</p><div class="code"><details><summary>dart</summary><pre><code>import 'package:flutter/material.dart';
 import 'package:jobs_demo_foundation/jobs_demo_foundation.dart';
 
-void main() =&gt; runApp(const JobsDemoApp(home: MyDemo()));
+void main() {
+  runApp(const JobsDemoApp(home: MyDemo()));
+}
 
 class MyDemo extends StatelessWidget {
   const MyDemo({super.key});
 
   @override
-  Widget build(BuildContext context) =&gt; Scaffold(
-    appBar: JobsDemoAppBar(title: Text(tr(context, '功能实验室'))),
-    body: const Center(child: Text('Jobs')),
-  );
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: JobsDemoAppBar(title: Text(tr(context, '功能实验室'))),
+      body: const Center(child: Text('Jobs')),
+    );
+  }
 }</code></pre></details><button type="button" class="copy" aria-live="polite">复制</button></div><p>共享根应用可传入 <code>settings</code>，或者使用 <code>JobsDemoScope</code>、<code>jobsDemoTheme</code>、<code>jobsDemoLocales</code> 和 <code>jobsDemoLocalizationDelegates</code> 自行组装。</p><p>使用 <code>JobsDemoAppBar</code> 时，点手机图标打开 <code>showJobsDemoPlatformSheet</code>。两种风格同组，取消单独成组。自定义导航可直接放入 <code>JobsDemoPlatformAction</code>，在 <code>JobsDemoScope</code> 下用 <code>JobsDemoPlatformTheme</code> 包住正文。问号打开说明，明暗按钮直接切换主题。原有 <code>IconButton</code>、文字按钮和泛型 <code>PopupMenuButton</code> 共用业务菜单，保留回调、禁用状态与选项。跟随系统仍在原设置中选择，快捷切换写回同一主题偏好。Cupertino导航可将<code>JobsDemoActions()</code>放入<code>trailing</code>；已有捕获外壳的入口通过<code>JobsDemoActionHost</code>和外层<code>actionHost: true</code>代理内层动作，不另添导航条。具体Demo和源码独立入口使用同一API。</p><p>普通列表通过 <code>JobsAdaptiveRefresh</code> 接入 <code>onRefresh</code>，可选 <code>onLoadMore</code> 和 <code>axis: Axis.horizontal</code>；它读取全局 <code>refreshStyle</code>，无scope时默认Flutter样式。纵向默认样式保留Material提示，横向使用Jobs四边协议。首端默认刷新、末端默认加载；<code>reverseRoles</code>交换角色，实际左右／上下位置与文案由列表的AxisDirection处理，支持reverse和RTL。未配置加载回调的首页不伪造加载更多。</p><p>Jobs效果达到64逻辑像素后松手触发，未达阈值或反向收手取消；刷新区随内容露出，运行时保留区域，结束状态展示350ms后用250ms曲线收回，双球只在运行且未减少动态效果时转动。拖动／惯性仍受120逻辑像素边界约束，短列表也可拉动，同一控制器刷新与加载互斥。<code>hasMore: false</code>阻止加载并展示无更多；业务恢复更多数据后可重新启用。抛错显示失败并允许重试，不丢原内容或时间。</p><p>传入稳定且列表独有的<code>historyKey</code>后，<code>jobs_refresh.&lt;key&gt;.refresh</code>和<code>.load</code>分别保存最近成功完成的时间；无键只保留控制器内存，不能用类名拼接导致不同列表串记录。首次明确无记录，今天／跨日时间按当前语言显示，失败不推进。正常完成的本地演示回退也属已完成操作，不表示服务同步成功。可传入外部<code>controller</code>，适配器借用而不销毁；调用方负责释放。示例：</p><div class="code"><details open><summary>dart</summary><pre><code>JobsAdaptiveRefresh(
   historyKey: 'product-gallery',
   axis: Axis.horizontal,

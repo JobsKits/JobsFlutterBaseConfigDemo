@@ -2,7 +2,7 @@
 
 ## 🔥 <span id="前言">前言</span>
 
-> 当前总行数：64（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：68（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 <!-- component-guide -->
 <span id="component-guide"></span>**弧形滑杆与交互几何**　[组件官网](https://jobskits.github.io/JobsFlutterBaseConfigDemo/JobsByPubs/jobs_interactive_geometry/) · [本地官网](./官网/index.html) · [AI 维护规约](./AGENTS.md)
@@ -91,7 +91,11 @@ JobsArcSlider(
   value: progress,
   semanticLabel: label,
   geometry: const ArcGeometry(gap: 2.1, rotation: 1.57),
-  onChanged: (value) => setState(() => progress = value),
+  onChanged: (value) {
+    setState(() {
+      progress = value;
+    });
+  },
 )
 ```
 

@@ -6,7 +6,7 @@
 
 ## 🔥 前言
 
-> 当前总行数：104（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：108（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 <!-- component-guide -->
 <span id="component-guide"></span>**演示应用基座**　[组件官网](https://jobskits.github.io/JobsFlutterBaseConfigDemo/JobsByPubs/jobs_demo_foundation/) · [本地官网](./官网/index.html) · [AI 维护规约](./AGENTS.md)
@@ -103,16 +103,20 @@ dependencies:
 import 'package:flutter/material.dart';
 import 'package:jobs_demo_foundation/jobs_demo_foundation.dart';
 
-void main() => runApp(const JobsDemoApp(home: MyDemo()));
+void main() {
+  runApp(const JobsDemoApp(home: MyDemo()));
+}
 
 class MyDemo extends StatelessWidget {
   const MyDemo({super.key});
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    appBar: JobsDemoAppBar(title: Text(tr(context, '功能实验室'))),
-    body: const Center(child: Text('Jobs')),
-  );
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: JobsDemoAppBar(title: Text(tr(context, '功能实验室'))),
+      body: const Center(child: Text('Jobs')),
+    );
+  }
 }
 ```
 

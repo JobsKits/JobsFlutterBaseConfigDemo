@@ -2,7 +2,7 @@
 
 ## 🔥 前言
 
-> 当前总行数：68（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：70（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 <!-- component-guide -->
 <span id="component-guide"></span>**独立页面启动器**　[组件官网](https://jobskits.github.io/JobsFlutterBaseConfigDemo/JobsByPubs/jobs_runners/) · [本地官网](./官网/index.html) · [AI 维护规约](./AGENTS.md)
@@ -110,7 +110,9 @@ void main() {
 runApp(
   JobsMaterialRunner.builder(
     title: 'Builder Demo',
-    builder: (context) => const Center(child: Text('builder')),
+    builder: (context) {
+      return const Center(child: Text('builder'));
+    },
   ),
 );
 ```

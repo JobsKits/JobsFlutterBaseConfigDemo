@@ -2,7 +2,7 @@
 
 ## 🔥 <span id="前言">前言</span>
 
-> 当前总行数：50（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：52（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 <!-- component-guide -->
 <span id="component-guide"></span>**多选与滑动列表**　[组件官网](https://jobskits.github.io/JobsFlutterBaseConfigDemo/JobsByPubs/jobs_advanced_list/) · [本地官网](./官网/index.html) · [AI 维护规约](./AGENTS.md)
@@ -80,7 +80,9 @@ final config = JobsAdvancedListConfig<String>()
   .byLongPress(false);
 final list = JobsAdvancedList<String>(model: model)
   .byConfig(config)
-  .byCellBuilder((context, item) => ListTile(title: Text(item.value)));
+  .byCellBuilder((context, item) {
+    return ListTile(title: Text(item.value));
+  });
 ```
 
 [消息 Demo](../../lib/pages/demos/Section@一些常见功能模块页面/Demo@聊天与站内信/聊天与站内信.dart)

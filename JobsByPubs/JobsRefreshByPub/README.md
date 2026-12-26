@@ -2,7 +2,7 @@
 
 ## 🔥 前言
 
-> 当前总行数：105（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：113（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 <!-- component-guide -->
 <span id="component-guide"></span>**分页刷新与加载**　[组件官网](https://jobskits.github.io/JobsFlutterBaseConfigDemo/JobsByPubs/jobs_refresh_load/) · [本地官网](./官网/index.html) · [AI 维护规约](./AGENTS.md)
@@ -106,7 +106,9 @@ class DemoPage extends StatefulWidget {
   const DemoPage({super.key});
 
   @override
-  State<DemoPage> createState() => _DemoPageState();
+  State<DemoPage> createState() {
+    return _DemoPageState();
+  }
 }
 
 class _DemoPageState extends State<DemoPage> {
@@ -120,10 +122,14 @@ class _DemoPageState extends State<DemoPage> {
       pageSize: 20,
       fetchPage: (page, pageSize) async {
         await Future<void>.delayed(const Duration(milliseconds: 600));
-        if (page > 3) return <String>[];
+        if (page > 3) {
+          return <String>[];
+        }
         return List.generate(
           pageSize,
-          (index) => 'item ${(page - 1) * pageSize + index + 1}',
+          (index) {
+            return 'item ${(page - 1) * pageSize + index + 1}';
+          },
         );
       },
     );
@@ -146,7 +152,9 @@ class _DemoPageState extends State<DemoPage> {
         itemBuilder: (context, item, index) {
           return ListTile(title: Text(item));
         },
-        separatorBuilder: (_, __) => const Divider(height: 1),
+        separatorBuilder: (_, __) {
+          return const Divider(height: 1);
+        },
       ),
     );
   }

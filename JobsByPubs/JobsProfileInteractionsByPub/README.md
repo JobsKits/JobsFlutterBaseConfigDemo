@@ -17,7 +17,7 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 前言</span><!-- jobs-toc:heading-end -->
 
-> 当前总行数：47（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：51（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 <!-- component-guide -->
 <span id="component-guide"></span>**登录与头像交互**　[组件官网](https://jobskits.github.io/JobsFlutterBaseConfigDemo/JobsByPubs/jobs_profile_interactions/) · [本地官网](./官网/index.html) · [AI 维护规约](./AGENTS.md)
@@ -44,8 +44,12 @@ dependencies:
 import 'package:jobs_profile_interactions/jobs_profile_interactions.dart';
 
 final login = JobsAuthDoor(
-  translate: (key) => key,
-  submit: (request) async => null,
+  translate: (key) {
+    return key;
+  },
+  submit: (request) async {
+    return null;
+  },
 );
 ```
 
